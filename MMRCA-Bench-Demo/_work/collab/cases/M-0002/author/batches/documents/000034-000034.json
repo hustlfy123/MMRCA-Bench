@@ -1,0 +1,294 @@
+{
+  "case_id": "M-0002",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0002:doc:workorder:0034",
+      "title": "Define Conditional Verification Acceptance Criteria",
+      "category": "verification_acceptance_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:34:38.000000",
+      "updated_at": "2025-05-07 10:34:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E04 Taylor — Performance analyst",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0002:cell:0000277:27",
+        "M-0002:cell:0000258:24",
+        "M-0002:unresolved_serving_pci:575"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:29:14.000000",
+        "end": "2025-05-07 10:29:23.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare prospective acceptance criteria for a later controlled verification exercise, using the conditional change-risk checklist and repeat-test protocol when available. Define evidence admissibility, comparison methods, regression checks and decision categories before any test results are collected. Distinguish verification of a repeatable observation from verification of an authorized change. No change, repeat test, recovery or acceptance decision is established by this task.",
+      "observed_facts": [
+        {
+          "text": "Four supplied samples report MAC downlink throughput below 600 Mbps: 226.57, 370.1, 404.9 and 423.58 Mbps in timestamp order. These are individual observations and do not establish a continuous impairment duration.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "S-METRIC-0005 reports 1163.83 Mbps with serving PCI 455, while S-METRIC-0010 reports 982.37 Mbps with serving PCI 575. Both belong to the original source window, not a post-change verification exercise.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "S-METRIC-0009 reports throughput 423.58 Mbps and serving SS-SINR 3.88 dB; S-METRIC-0010 reports throughput 982.37 Mbps and serving SS-SINR 1.83 dB. The two samples do not support treating higher reported SINR as a necessary sample-level condition for higher throughput.",
+          "evidence_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "S-METRIC-0007 reports serving PCI 455 at 2025-05-07 10:29:20.000000, followed by serving PCI 575 in S-METRIC-0008 at 2025-05-07 10:29:21.000000. This brackets a sampled serving-cell change without establishing a protocol procedure time or outcome.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The supplied engineering snapshot does not provide carrier frequency, bandwidth, configured handover permissions, handover parameters or configuration effective dates. It contains no engineering row resolving PCI 575 or PCI 813.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009",
+            "S-CELL-0010",
+            "S-METRIC-0003",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Predeclared comparability and acceptance rules could reduce the risk of mistaking ordinary sample variation or changed test conditions for improvement. Higher throughput already appears under both sampled serving PCIs, so an isolated later value above 600 Mbps would not independently demonstrate recovery or a causal change effect.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Review the proposed conditional change-risk checklist and controlled repeat-test protocol when available. Record their actual review state and unresolved settings rather than treating predecessor identifiers as evidence of accepted deliverables.",
+        "Prepare separate acceptance paths for an observational repeat test and for verification following a separately authorized implementation. The latter path must require an actual implementation record, authoritative object scope and temporally applicable configuration evidence before measurements can be labeled post-change.",
+        "Define an evidence-admissibility checklist covering endpoint identity, timestamps and clock interpretation, location alignment, route direction, reported speed, device and software, traffic settings, test endpoint, offered traffic, carrier context, measurement cadence and aggregation definitions. Mark unmatched or unknown conditions explicitly.",
+        "Prepare a comparison worksheet that preserves individual measurements and groups only observations meeting reviewed comparability rules. Specify that exclusions, missing values and unmatched samples must be disclosed and must not be replaced by interpolation.",
+        "Retain 600 Mbps as the original descriptive screening threshold. Include proposed reporting of below-threshold sample counts, their denominators and throughput distributions, while requiring review of repetition counts, aggregation methods, tolerances and formal decision thresholds before execution. Do not invent numerical acceptance values.",
+        "Require review of both the lower-throughput and higher-throughput portions of any admissible comparison set. Do not select only favorable samples, treat the original ten samples as a controlled baseline, or infer continuous impairment or recovery duration from discrete observations.",
+        "Define regression-review categories for coverage continuity, serving radio measurements, sampled serving-context behavior and throughput outside the originally flagged positions where a later authorized test provides coverage. Identify unavailable categories as not assessable rather than declaring them satisfactory.",
+        "Keep serving SS-RSRP and neighbor filtered Tx BRSRP separately labeled. Do not require an equivalent-power margin between them. Do not require every throughput improvement to coincide with higher SS-SINR, and do not infer protocol success from sampled serving-PCI changes.",
+        "Retain the reported DL RB statistic's including-zero qualifier. Do not use it as a utilization percentage, network-load category or standalone acceptance measure. Any later utilization or protocol outcome criterion must require its own defined and applicable evidence.",
+        "Define prospective outcome categories such as criteria met, criteria not met and inconclusive. Require an inconclusive outcome where identity, comparability, coverage or evidence sufficiency prevents assessment; unavailable evidence must not default to a pass.",
+        "Separate technical assessment, reviewer acceptance, any operational stop or rollback decision, and incident closure. Require rollback-related decisions to follow the separately authorized execution plan rather than inventing triggers in this criteria document.",
+        "Submit the proposed criteria matrix with unresolved numerical settings and review responsibilities retained. Keep test execution, observed verification outcomes, acceptance signatures and closure pending. Deferred alerts, logs and extended metrics are not prerequisites for preparing this source-based planning deliverable."
+      ],
+      "dependencies": [
+        "M-0002:doc:workorder:0032",
+        "M-0002:doc:workorder:0033"
+      ],
+      "acceptance_criteria": [
+        "The deliverable separates observational repeat-test assessment from verification of an actual authorized implementation.",
+        "Every proposed criterion identifies its measurement definition, comparison population, required inputs, assessment method, missing-data treatment and responsible manifest role.",
+        "Identity, temporal applicability and test-condition comparability are explicit entry conditions; unknown inputs remain unknown and do not produce an assumed pass.",
+        "The original four below-threshold observations and the two specified higher-throughput observations are represented as source-window context, not as controlled baseline or recovery evidence.",
+        "The 600 Mbps value is identified as a descriptive screening threshold. Formal numerical acceptance thresholds, repetition counts, tolerances and aggregation choices remain pending review.",
+        "The comparison method preserves individual observations, exposes exclusions and unmatched conditions, and does not invent measurements or continuous impairment durations.",
+        "Regression categories are defined without claiming that unmeasured route sections, protocol outcomes or service effects have been assessed.",
+        "Serving and neighbor power definitions remain distinct; scheduled RB values are not converted into utilization or load, and sampled PCI changes are not treated as protocol success.",
+        "Outcome categories include an inconclusive state with explicit evidence-insufficiency conditions.",
+        "Technical assessment, acceptance, operational action and closure remain separate decisions. No future test result, verified improvement, rollback execution or incident closure is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0003",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009",
+        "S-CELL-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "status": "open",
+          "note": "Proposed verification-criteria planning task; conditional risk-checklist and repeat-test protocol reviews remain pending. No verification has been executed or accepted."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "author": "E04 Taylor — Performance analyst",
+          "text": "Pending work: prepare the criteria matrix, admissibility checks and outcome categories. Original higher-throughput samples do not establish recovery, and this task does not authorize a test or configuration change."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await predecessor review inputs, then submit prospective verification and regression criteria with unsupported numerical settings and execution authorization explicitly pending."
+      ],
+      "related_ticket_ids": [
+        "M-0002:doc:workorder:0032",
+        "M-0002:doc:workorder:0033"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "plan_version": "v1",
+    "batch_start": 34,
+    "batch_end": 34,
+    "human_review": "pending",
+    "release_status": "synthetic_draft_not_human_accepted",
+    "approval_note": "Automatic acceptance permits this proposed documentary draft; it does not constitute human acceptance or authorize testing or network changes.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0002:doc:workorder:0034",
+        "json_path": "$.work_orders[0].observed_facts",
+        "origin": "source_and_source_availability_assessment",
+        "source_ref": "Supplied measurement and engineering records cited in each fact",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0034",
+        "json_path": "$.work_orders[0].dependencies",
+        "origin": "accepted_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[33]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0034",
+        "json_path": "$.work_orders[0].assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment[3]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0034",
+        "json_path": "$.work_orders[0].data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window and timezone",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0034",
+        "json_path": "$.work_orders[0].created_at, updated_at, status_history[*].time, work_notes[*].time",
+        "origin": "synthetic_documentary_metadata",
+        "source_ref": "case_manifest_json.timeline.collaboration_window.start; continuation convention in previous_tail",
+        "assumption_id": null,
+        "note": "The proposed task timestamp repeats the existing batch convention at the collaboration-window start. It is not an actual ticket-system issuance or network event."
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0034",
+        "json_path": "$.work_orders[0].requested_actions and acceptance_criteria",
+        "origin": "prospective_documentary_recommendation",
+        "source_ref": "Accepted work-package scope and supplied source limitations",
+        "assumption_id": null,
+        "note": "Proposed requirements only; no criterion has been approved, applied or satisfied."
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "due_at",
+          "closed_at",
+          "result"
+        ],
+        "reason": "No supported due date, closure event or completed result is supplied."
+      },
+      {
+        "fields": [
+          "verification measurements",
+          "formal numerical acceptance thresholds",
+          "repetition count",
+          "alignment tolerances",
+          "approved aggregation methods"
+        ],
+        "reason": "Future verification is unexecuted and its detailed criteria remain pending technical review."
+      },
+      {
+        "fields": [
+          "timezone",
+          "PCI 575 and PCI 813 engineering identities",
+          "frequency",
+          "bandwidth",
+          "configuration validity",
+          "handover parameters and permissions",
+          "protocol outcomes",
+          "PRB utilization",
+          "network load"
+        ],
+        "reason": "Not provided in the available source evidence."
+      }
+    ],
+    "derived_rules": [
+      {
+        "rule": "Apply the strict throughput comparison below 600 Mbps to the ten supplied samples; only S-METRIC-0006 through S-METRIC-0009 satisfy it.",
+        "origin": "deterministic_derivation"
+      },
+      {
+        "rule": "Compare adjacent serving PCI fields only to identify a sampled serving-cell change; do not derive a protocol outcome.",
+        "source_refs": [
+          "S-METRIC-0007",
+          "S-METRIC-0008"
+        ]
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly one work order is emitted, numbered 0034; no base documents or earlier work orders are repeated.",
+      "The title, assignee and predecessor dependencies match the accepted plan.",
+      "Both predecessor records are present in the supplied previous_tail; neither is represented as completed.",
+      "Evidence references identify supplied source records only; workflow dependencies are not evidence attachments.",
+      "All ten source measurement rows and all ten engineering rows were considered without generating additional observations.",
+      "The proposed documentary timestamp is within the collaboration window and precedes the evidence cutoff.",
+      "The source measurement window is not extended to the collaboration window.",
+      "No implementation, repeat-test result, recovery, accepted verification or closure is asserted.",
+      "Human review remains pending."
+    ],
+    "generated_ticket_ids": [
+      "M-0002:doc:workorder:0034"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 35,
+    "complete": false,
+    "issues": [
+      "Work order 0035 remains outside this batch.",
+      "Document generation does not indicate operational completion of any proposed task."
+    ]
+  }
+}

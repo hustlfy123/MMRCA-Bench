@@ -1,0 +1,545 @@
+{
+  "case_id": "M-0008",
+  "artifact_type": "engineer_group_chat",
+  "status": "batch_complete",
+  "batch_metadata": {
+    "start_sequence": 106,
+    "end_sequence": 120,
+    "expected_total": 150,
+    "next_sequence": 121
+  },
+  "chat": {
+    "chat_id": "M-0008:chat:main",
+    "group_name": "Drive-test throughput review",
+    "time_basis": null,
+    "participants": [
+      {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "gender": "male",
+        "role": "Drive-test engineer"
+      },
+      {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "gender": "female",
+        "role": "Radio optimization engineer"
+      },
+      {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "gender": "female",
+        "role": "Incident coordinator"
+      },
+      {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "gender": "male",
+        "role": "Performance analyst"
+      },
+      {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "gender": "female",
+        "role": "Configuration engineer"
+      },
+      {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "gender": "male",
+        "role": "Operations engineer"
+      }
+    ],
+    "messages": [
+      {
+        "message_id": "M-0008:chat:000106",
+        "sequence": 106,
+        "sent_at": "2025-05-07 11:06:12.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0008:chat:000105",
+        "message_type": "text",
+        "content": "Looking back at 10:49:37, throughput is already 424.2 Mbps on PCI 501. The first sampled change to 133 comes at 10:49:38.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0008:chat:000107",
+        "sequence": 107,
+        "sent_at": "2025-05-07 11:06:16.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0008:chat:000106",
+        "message_type": "text",
+        "content": "Exactly. Repeated serving-cell changes make mobility worth investigating, but that sequence alone doesn't explain why the dip starts earlier.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0008:chat:000108",
+        "sequence": 108,
+        "sent_at": "2025-05-07 11:06:20.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0008:chat:000107",
+        "message_type": "text",
+        "content": "I'll propose requesting records covering the onset as well as the later PCI changes, including any procedure preparation, attempts and outcomes.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0008:chat:000109",
+        "sequence": 109,
+        "sent_at": "2025-05-07 11:06:24.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0008:chat:000108",
+        "message_type": "text",
+        "content": "Could we also check timestamp alignment before comparing those records with the drive-test samples?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0008:chat:000110",
+        "sequence": 110,
+        "sent_at": "2025-05-07 11:06:28.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0008:chat:000109",
+        "message_type": "text",
+        "content": "Yes. Proposed prerequisite: establish each capture's clock basis and any offset before attributing a user-plane gap to a procedure.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0008:chat:000111",
+        "sequence": 111,
+        "sent_at": "2025-05-07 11:06:32.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0008:chat:000102",
+        "message_type": "text",
+        "content": "I'd also request the configuration effective at the sample time, rather than assume a later export represents that interval.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0008:chat:000112",
+        "sequence": 112,
+        "sent_at": "2025-05-07 11:06:36.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0008:chat:000111",
+        "message_type": "text",
+        "content": "Good catch. Keep that qualification in the request.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0008:chat:000113",
+        "sequence": 113,
+        "sent_at": "2025-05-07 11:06:40.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0008:chat:000104",
+        "message_type": "text",
+        "content": "Another comparison: scheduled RB count falls from 187.0 to 183.0 at 10:49:40–41 while throughput recovers. More scheduled RBs alone don't explain that recovery.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0008:chat:000114",
+        "sequence": 114,
+        "sent_at": "2025-05-07 11:06:44.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0008:chat:000113",
+        "message_type": "text",
+        "content": "Useful counterexample, not proof of the alternative. I'd keep scheduler behavior as a check without calling those RB counts utilization.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0008:chat:000115",
+        "sequence": 115,
+        "sent_at": "2025-05-07 11:06:48.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0008:chat:000114",
+        "message_type": "text",
+        "content": "For the repeat proposal, should we keep the traffic setup comparable and record test continuity alongside the radio capture?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0008:chat:000116",
+        "sequence": 116,
+        "sent_at": "2025-05-07 11:06:52.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0008:chat:000115",
+        "message_type": "text",
+        "content": "Yes. I'd include that as a control, then compare stable-serving and changing-serving periods rather than assume every low sample has one cause.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0008:chat:000117",
+        "sequence": 117,
+        "sent_at": "2025-05-07 11:06:56.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0008:chat:000116",
+        "message_type": "text_with_meme",
+        "content": "One check at a time, please. <careful checklist meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0008:chat:000118",
+        "sequence": 118,
+        "sent_at": "2025-05-07 11:07:00.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0008:chat:000107",
+        "message_type": "text",
+        "content": "My working hypothesis remains mobility-related interruption. To strengthen it, we'd need actual procedure timing aligned with user-plane disruption, including the onset.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0008:chat:000119",
+        "sequence": 119,
+        "sent_at": "2025-05-07 11:07:04.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0008:chat:000118",
+        "message_type": "text",
+        "content": "Let's assign the pending checks now. Riley, own the signaling request and clock-alignment requirements; report evidence gaps before any causal recommendation.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0008:chat:000120",
+        "sequence": 120,
+        "sent_at": "2025-05-07 11:07:08.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0008:chat:000119",
+        "message_type": "text",
+        "content": "I'll own that request. Validation would require identifiable procedure outcomes and comparable timestamps; otherwise, completed handovers and interruption duration stay unverified.",
+        "attachments": []
+      }
+    ],
+    "plain_text_lines": [
+      "[2025-05-07 11:06:12.000000] Engineer 4 (male): \"Looking back at 10:49:37, throughput is already 424.2 Mbps on PCI 501. The first sampled change to 133 comes at 10:49:38.\"",
+      "[2025-05-07 11:06:16.000000] Engineer 2 (female): \"Exactly. Repeated serving-cell changes make mobility worth investigating, but that sequence alone doesn't explain why the dip starts earlier.\"",
+      "[2025-05-07 11:06:20.000000] Engineer 6 (male): \"I'll propose requesting records covering the onset as well as the later PCI changes, including any procedure preparation, attempts and outcomes.\"",
+      "[2025-05-07 11:06:24.000000] Engineer 1 (male): \"Could we also check timestamp alignment before comparing those records with the drive-test samples?\"",
+      "[2025-05-07 11:06:28.000000] Engineer 6 (male): \"Yes. Proposed prerequisite: establish each capture's clock basis and any offset before attributing a user-plane gap to a procedure.\"",
+      "[2025-05-07 11:06:32.000000] Engineer 5 (female): \"I'd also request the configuration effective at the sample time, rather than assume a later export represents that interval.\"",
+      "[2025-05-07 11:06:36.000000] Engineer 3 (female): \"Good catch. Keep that qualification in the request.\"",
+      "[2025-05-07 11:06:40.000000] Engineer 4 (male): \"Another comparison: scheduled RB count falls from 187.0 to 183.0 at 10:49:40–41 while throughput recovers. More scheduled RBs alone don't explain that recovery.\"",
+      "[2025-05-07 11:06:44.000000] Engineer 2 (female): \"Useful counterexample, not proof of the alternative. I'd keep scheduler behavior as a check without calling those RB counts utilization.\"",
+      "[2025-05-07 11:06:48.000000] Engineer 1 (male): \"For the repeat proposal, should we keep the traffic setup comparable and record test continuity alongside the radio capture?\"",
+      "[2025-05-07 11:06:52.000000] Engineer 4 (male): \"Yes. I'd include that as a control, then compare stable-serving and changing-serving periods rather than assume every low sample has one cause.\"",
+      "[2025-05-07 11:06:56.000000] Engineer 5 (female): \"One check at a time, please. <careful checklist meme>\"",
+      "[2025-05-07 11:07:00.000000] Engineer 2 (female): \"My working hypothesis remains mobility-related interruption. To strengthen it, we'd need actual procedure timing aligned with user-plane disruption, including the onset.\"",
+      "[2025-05-07 11:07:04.000000] Engineer 3 (female): \"Let's assign the pending checks now. Riley, own the signaling request and clock-alignment requirements; report evidence gaps before any causal recommendation.\"",
+      "[2025-05-07 11:07:08.000000] Engineer 6 (male): \"I'll own that request. Validation would require identifiable procedure outcomes and comparable timestamps; otherwise, completed handovers and interruption duration stay unverified.\""
+    ],
+    "open_actions": [
+      {
+        "action_id": "M-0008:chat_action:000106",
+        "owner_id": "E06",
+        "description": "Request signaling records covering the throughput onset and sampled serving-cell changes, with clock-basis information.",
+        "validation_criterion": "Any supplied records must establish comparable timestamps, procedure attempts and outcomes before handover completion or interruption duration is asserted.",
+        "status": "planned"
+      },
+      {
+        "action_id": "M-0008:chat_action:000107",
+        "owner_id": "E05",
+        "description": "Request configuration evidence applicable to the original measurement interval.",
+        "validation_criterion": "Establish configuration validity at the sample time; do not substitute an undated or later export without qualification.",
+        "status": "planned"
+      },
+      {
+        "action_id": "M-0008:chat_action:000108",
+        "owner_id": "E01",
+        "description": "Include comparable traffic setup and test-continuity capture in the repeat-test proposal.",
+        "validation_criterion": "The proposed capture supports comparison of stable-serving and changing-serving periods with synchronized radio and user-plane evidence.",
+        "status": "planned"
+      }
+    ]
+  },
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "message_alignment": [
+      {
+        "message_id": "M-0008:chat:000106",
+        "observed_event_times": [
+          "2025-05-07 10:49:37.000000",
+          "2025-05-07 10:49:38.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "mac_dl_throughput_mbps",
+          "serving_pci",
+          "timestamp"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Throughput and serving PCI at the two samples",
+            "provenance": "source"
+          },
+          {
+            "claim": "First sampled serving-cell change follows the low-throughput onset",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0008:chat:000107",
+        "observed_event_times": [
+          "2025-05-07 10:49:37.000000",
+          "2025-05-07 10:49:38.000000",
+          "2025-05-07 10:49:39.000000",
+          "2025-05-07 10:49:40.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "mac_dl_throughput_mbps",
+          "timestamp"
+        ],
+        "claim_types": [
+          "hypothesis"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0008:chat:000108",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0008:chat:000109",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0008:chat:000110",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0008:chat:000111",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0008:chat:000112",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0008:chat:000113",
+        "observed_event_times": [
+          "2025-05-07 10:49:40.000000",
+          "2025-05-07 10:49:41.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0008",
+          "S-METRIC-0009"
+        ],
+        "field_paths": [
+          "dl_rb_num_including_zero",
+          "mac_dl_throughput_mbps",
+          "timestamp"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Scheduled RB counts of 187.0 and 183.0",
+            "provenance": "source"
+          },
+          {
+            "claim": "Throughput recovers while scheduled RB count decreases",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Increased scheduled RB count alone does not explain this pair",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0008:chat:000114",
+        "observed_event_times": [
+          "2025-05-07 10:49:40.000000",
+          "2025-05-07 10:49:41.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0008",
+          "S-METRIC-0009"
+        ],
+        "field_paths": [
+          "dl_rb_num_including_zero",
+          "prb_utilization_pct"
+        ],
+        "claim_types": [
+          "hypothesis",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The comparison does not establish an alternative cause",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Keep scheduler behavior as a proposed check",
+            "provenance": "synthetic"
+          },
+          {
+            "claim": "Do not relabel scheduled RB counts as utilization",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0008:chat:000115",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0008:chat:000116",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0008:chat:000117",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0008:chat:000118",
+        "observed_event_times": [
+          "2025-05-07 10:49:37.000000",
+          "2025-05-07 10:49:38.000000",
+          "2025-05-07 10:49:39.000000",
+          "2025-05-07 10:49:40.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "mac_dl_throughput_mbps",
+          "timestamp"
+        ],
+        "claim_types": [
+          "hypothesis",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Mobility-related interruption as an unverified working hypothesis",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Require procedure and user-plane timing evidence",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0008:chat:000119",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0008:chat:000120",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      }
+    ],
+    "synthetic_elements": [
+      {
+        "description": "Collaborative dialogue, sending timestamps, meme text and proposed investigation assignments.",
+        "provenance": "synthetic"
+      }
+    ],
+    "limitations": [
+      "This batch contains sequences 106–120 only; full-chat counts and meme totals require merged validation.",
+      "Only the ten original measurement samples and supplied engineering records support network observations.",
+      "No signaling records establish actual handover completion or user-plane interruption duration.",
+      "Source availability timestamps are unspecified; available_at remains null rather than inventing known_at values.",
+      "Source references resolve directly to supplied records under the accepted collaboration policy, not to entries in the empty evidence registry.",
+      "No attachments are authorized for this chat, and none are included.",
+      "Automatic acceptance of the authoring plan is not human approval of a diagnosis."
+    ],
+    "quality_checks": {
+      "english_only": true,
+      "total_messages": 15,
+      "expected_full_chat_messages": 150,
+      "participant_count": 6,
+      "all_participants_contribute": true,
+      "meme_message_count": 1,
+      "all_refs_resolve": true,
+      "chronology_valid": true,
+      "no_future_evidence": true,
+      "no_answer_label_leakage": true,
+      "plain_text_matches_messages": true,
+      "alignment_count_matches_messages": true,
+      "batch_range_valid": true,
+      "attachment_count": 0,
+      "full_chat_validation": "pending_merge"
+    }
+  }
+}

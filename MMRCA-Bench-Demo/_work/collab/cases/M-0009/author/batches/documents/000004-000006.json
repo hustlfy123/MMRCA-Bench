@@ -1,0 +1,520 @@
+{
+  "case_id": "M-0009",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0009:doc:workorder:0004",
+      "title": "Verify route-coordinate transcription",
+      "category": "measurement_validation",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:08:07.000000",
+      "updated_at": "2025-05-07 11:08:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "role": "Drive-test engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0009:cell:0000277:29",
+        "M-0009:unresolved_serving_pci:865"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:01:13.000000",
+        "end": "2025-05-07 11:01:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a sample-by-sample coordinate transcription review so that subsequent route descriptions retain the supplied longitude, latitude and timestamp associations. Release is pending the source-to-canonical reconciliation prerequisite. No road identity, travel distance or coverage geometry is established by this task.",
+      "observed_facts": [
+        {
+          "text": "The first supplied sample records longitude 128.147936 and latitude 32.623934 at 2025-05-07 11:01:13.000000.",
+          "evidence_refs": [
+            "S-METRIC-0001"
+          ]
+        },
+        {
+          "text": "The final supplied sample records longitude 128.147828 and latitude 32.623411 at 2025-05-07 11:01:22.000000.",
+          "evidence_refs": [
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The samples bracketing the observed serving-PCI difference record coordinates 128.147867, 32.623621 for serving PCI 745 and 128.147859, 32.623552 for serving PCI 865.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A coordinate transcription checklist can identify any longitude-latitude swaps or sample-association errors before spatial interpretation is attempted. No such error is currently asserted, and transcription agreement would not establish GPS accuracy.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After release of the reconciliation prerequisite, compare longitude and latitude in all ten original rows with their supplied canonical anchors.",
+        "Retain each coordinate pair with its original timestamp, serving entity and source reference.",
+        "Check coordinate ordering and numeric precision without rounding, interpolation or replacement.",
+        "Prepare a ten-row transcription checklist and flag any mismatch for review rather than silently correcting it.",
+        "Keep road names, addresses, coordinate reference system, positioning accuracy and physical route length unspecified where not supplied.",
+        "Do not calculate distances, assign geographic identities to unresolved PCIs or infer antenna coverage range."
+      ],
+      "dependencies": [
+        "M-0009:doc:workorder:0002"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "acceptance_criteria": [
+        "The checklist addresses all ten supplied coordinate pairs and their corresponding timestamps exactly once.",
+        "Longitude and latitude retain their source values and ordering.",
+        "Any transcription discrepancy is reported with both original references and values.",
+        "The review distinguishes transcription consistency from positioning accuracy.",
+        "No inferred road name, distance calculation, additional route point or geographic cell-identity assignment is included."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:08:07.000000",
+          "status": "blocked",
+          "note": "Proposed coordinate review is pending the source-to-canonical reconciliation prerequisite; no completed review is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:08:07.000000",
+          "author_id": "E01",
+          "text": "The intended output is a transcription checklist, not a reconstructed route or coverage-distance assessment. No map attachment is supplied."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain release of the reconciliation prerequisite.",
+        "Prepare the coordinate checklist using only the ten supplied source samples and their canonical anchors."
+      ],
+      "related_ticket_ids": [
+        "M-0009:doc:workorder:0002"
+      ]
+    },
+    {
+      "ticket_id": "M-0009:doc:workorder:0005",
+      "title": "Enumerate samples below the throughput threshold",
+      "category": "performance_analysis",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:08:37.000000",
+      "updated_at": "2025-05-07 11:08:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0009:cell:0000277:29",
+        "M-0009:unresolved_serving_pci:865"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:01:13.000000",
+        "end": "2025-05-07 11:01:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a reproducible sample-level exception register for MAC downlink throughput strictly below 600 Mbps. Preserve the timestamps, locations and serving identities of qualifying samples without interpreting their spacing as continuous outage duration or treating the threshold as an approved service-level commitment.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 11:01:18.000000 and 2025-05-07 11:01:19.000000, serving PCI 745 has MAC downlink throughput of 411.82 and 410.14 Mbps, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 11:01:20.000000 and 2025-05-07 11:01:21.000000, serving PCI 865 has MAC downlink throughput of 233.79 and 94.76 Mbps, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "The adjacent supplied samples at 11:01:17.000000 and 11:01:22.000000 report 1066.0 and 1069.66 Mbps, both above the screening threshold.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The four qualifying samples provide a bounded set for follow-up comparisons across two observed serving PCIs. They do not independently establish a shared mechanism, exact onset and end times, or continuous below-threshold performance between sample labels.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After release of the reconciliation prerequisite, apply the strict comparison mac_dl_throughput_mbps < 600 to all ten supplied samples.",
+        "Prepare one exception-register row per qualifying sample, including source reference, timestamp, longitude, latitude, serving PCI, stable serving entity key and MAC downlink throughput.",
+        "Retain the supplied unresolved serving entity key for PCI 865; do not invent its gNodeB ID or Cell ID.",
+        "Record the sample immediately preceding the qualifying sequence and the final supplied sample as boundary context.",
+        "Report the qualifying sample count without converting it into continuous outage duration, route length or a network-wide performance rate.",
+        "Keep the register descriptive and separate from causal assessment or remediation claims."
+      ],
+      "dependencies": [
+        "M-0009:doc:workorder:0002"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "acceptance_criteria": [
+        "The screening addresses all ten supplied samples and produces exactly four qualifying rows.",
+        "The qualifying throughput values are 411.82, 410.14, 233.79 and 94.76 Mbps at their original timestamps.",
+        "Each row retains its source coordinates and serving entity association.",
+        "The register states that the comparison is strictly below 600 Mbps and does not present that threshold as an approved service-level agreement.",
+        "Boundary context is retained without asserting exact impairment duration, a confirmed cause or recovery following a repair."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:08:37.000000",
+          "status": "blocked",
+          "note": "Proposed exception-register preparation is pending the reconciliation prerequisite; no accepted register or completed analysis is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:08:37.000000",
+          "author_id": "E04",
+          "text": "The qualifying source values can be cited directly, but formal register preparation remains pending. Consecutive sample labels must not be described as a measured continuous outage."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain release of the reconciliation prerequisite.",
+        "Prepare the four-row exception register and submit its scope and boundary wording for review."
+      ],
+      "related_ticket_ids": [
+        "M-0009:doc:workorder:0002"
+      ]
+    },
+    {
+      "ticket_id": "M-0009:doc:workorder:0006",
+      "title": "Compare throughput before the observed decline",
+      "category": "performance_analysis",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:09:07.000000",
+      "updated_at": "2025-05-07 11:09:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0009:cell:0000277:29"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:01:13.000000",
+        "end": "2025-05-07 11:01:18.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a within-window comparison of the five supplied samples preceding the first below-threshold sample. Describe the observed throughput change while preserving sample-aligned radio, speed and scheduled-RB context. This short segment is not a long-term baseline and does not establish the cause of the decline.",
+      "observed_facts": [
+        {
+          "text": "The five samples at 11:01:13.000000 through 11:01:17.000000 report MAC downlink throughput of 1041.25, 1023.81, 1032.45, 1036.31 and 1066.0 Mbps, respectively. All five report serving PCI 745.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The next supplied sample, at 11:01:18.000000, reports 411.82 Mbps while serving PCI remains 745.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "Between the samples at 11:01:17.000000 and 11:01:18.000000, serving SS-RSRP changes from -79.8 to -83.51 dBm, serving SS-SINR from 6.3 to 5.27 dB, GPS speed from 32 to 23 km/h and scheduled downlink RB observation from 194.51 to 197.4.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "At 11:01:13.000000, throughput is 1041.25 Mbps with serving SS-SINR of 4.12 dB. At 11:01:18.000000, throughput is 411.82 Mbps with serving SS-SINR of 5.27 dB.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The five preceding samples can serve as a local descriptive comparison for the first observed decline because they share the same reported serving PCI. The short duration and changing measurement context prevent treating them as a controlled experiment or persistent baseline.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        },
+        {
+          "description": "A simple rule attributing the throughput difference solely to lower sampled SINR is insufficient for these observations: the first supplied high-throughput sample has lower sampled SINR than the first below-threshold sample.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the exception-register prerequisite, prepare a six-row comparison covering the five preceding samples and the first below-threshold sample.",
+        "Retain timestamp, serving PCI, throughput, serving SS-RSRP, serving SS-SINR, GPS speed and scheduled downlink RB observation for each row.",
+        "Describe the adjacent throughput change from 1066.0 to 411.82 Mbps using the original values; label any arithmetic difference as a deterministic calculation.",
+        "Separate concurrent measurement changes from causal conclusions and retain observations that do not support a simple single-metric explanation.",
+        "Describe the first five samples as a within-window comparison segment, not as an established normal-performance baseline.",
+        "Do not infer PRB utilization, offered traffic, scheduler policy, configuration changes or protocol events from the comparison."
+      ],
+      "dependencies": [
+        "M-0009:doc:workorder:0005"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006"
+      ],
+      "acceptance_criteria": [
+        "The comparison contains exactly the six supplied samples from 11:01:13.000000 through 11:01:18.000000.",
+        "All listed measurements remain aligned to their original timestamps and retain their distinct units and meanings.",
+        "The report records that serving PCI remains 745 across the first observed throughput decline.",
+        "The discussion retains the high-throughput, lower-SINR first sample as a limitation on a simple SINR-only interpretation.",
+        "Scheduled RB observations are not described as PRB utilization or network-load percentages.",
+        "The deliverable makes no long-term baseline, confirmed-cause, completed-change or post-repair validation claim."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:09:07.000000",
+          "status": "blocked",
+          "note": "Proposed local throughput comparison is pending the exception-register prerequisite; no completed comparison or causal finding is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:09:07.000000",
+          "author_id": "E04",
+          "text": "The comparison must retain both supporting context and counterexamples. A throughput change while the serving PCI is unchanged does not identify the underlying mechanism."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain review and release of the exception-register prerequisite.",
+        "Prepare the six-row sample-aligned comparison for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0009:doc:workorder:0005"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "plan_version": "v1",
+    "artifact_scope": "Work orders 0004 through 0006 only; no foundational documents or other tickets are emitted.",
+    "approval_status": "Caller-accepted synthetic draft; human review pending. Not an approved operational release.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0009:doc:workorder:0004",
+        "json_path": "$.work_orders[0].observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001, S-METRIC-0007, S-METRIC-0008 and S-METRIC-0010: timestamps, longitude, latitude and serving PCI",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:doc:workorder:0005",
+        "json_path": "$.work_orders[1].observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0005 through S-METRIC-0010: timestamps, serving PCI and MAC downlink throughput",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:doc:workorder:0005",
+        "json_path": "$.work_orders[1].acceptance_criteria",
+        "origin": "source_and_deterministic_screening",
+        "source_ref": "All ten supplied measurement rows screened using MAC downlink throughput strictly below 600 Mbps",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:doc:workorder:0006",
+        "json_path": "$.work_orders[2].observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0006: throughput, serving PCI, serving SS-RSRP, serving SS-SINR, GPS speed and scheduled downlink RB observations",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:doc:workorder:0004",
+        "json_path": "$.work_orders[0]",
+        "origin": "proposed_synthetic_workflow",
+        "source_ref": "Accepted work-order plan entry 4; checkpoint next_index 4; previous work order 0002; frozen speaker assignments and collaboration policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:doc:workorder:0005",
+        "json_path": "$.work_orders[1]",
+        "origin": "proposed_synthetic_workflow",
+        "source_ref": "Accepted work-order plan entry 5; previous work order 0002; frozen speaker assignments and collaboration policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:doc:workorder:0006",
+        "json_path": "$.work_orders[2]",
+        "origin": "proposed_synthetic_workflow",
+        "source_ref": "Accepted work-order plan entry 6; current-batch work order 0005; frozen speaker assignments and collaboration policy",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Approved responsible-team names",
+      "Due dates and operational release approvals",
+      "Timezone, clock accuracy and KPI aggregation intervals",
+      "Coordinate reference system and positioning accuracy",
+      "Road identity and authorized distance-calculation method",
+      "Authoritative engineering identity for observed serving PCI 865",
+      "Carrier frequencies and bandwidths",
+      "PRB utilization, offered traffic and network-load measurements",
+      "Investigation results and any future validation measurements"
+    ],
+    "derived_rules": [
+      "Apply the strict throughput comparison below 600 Mbps to the ten supplied samples; only S-METRIC-0006 through S-METRIC-0009 qualify.",
+      "Use the first five supplied samples only as a local descriptive comparison segment, not a long-term baseline.",
+      "Retain the unchanged serving PCI across S-METRIC-0005 and S-METRIC-0006 without inferring a protocol event or causal mechanism.",
+      "Preserve coordinate values and timestamp associations without interpolation, geographic matching or distance calculations.",
+      "Workflow dependencies are proposed prerequisites, not evidence of completed work.",
+      "Continue the preceding batch's thirty-second authoring cadence within the frozen collaboration window; these timestamps are synthetic task-entry metadata, not radio observations."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Exactly work orders 0004, 0005 and 0006 are emitted; documents is empty.",
+        "status": "passed"
+      },
+      {
+        "check": "Titles, categories, assignees and dependencies follow the accepted work-order plan.",
+        "status": "passed"
+      },
+      {
+        "check": "Cross-batch dependency 0002 exists in the supplied previous batch; dependency 0005 exists in this batch.",
+        "status": "passed"
+      },
+      {
+        "check": "All evidence references resolve to supplied source measurements; workflow links are not presented as measurement evidence.",
+        "status": "passed"
+      },
+      {
+        "check": "Creation and update timestamps follow the preceding batch and remain within the collaboration window and evidence cutoff.",
+        "status": "passed"
+      },
+      {
+        "check": "All three work orders remain blocked with null results, null closure times and empty attachment lists.",
+        "status": "passed"
+      },
+      {
+        "check": "No new radio observations, completed requests, configuration changes, protocol events or validation results are asserted.",
+        "status": "passed"
+      },
+      {
+        "check": "No deferred machine data or parallel collaboration artifacts are required or cited.",
+        "status": "passed"
+      }
+    ],
+    "completed_ticket_ids": [],
+    "authored_ticket_ids": [
+      "M-0009:doc:workorder:0004",
+      "M-0009:doc:workorder:0005",
+      "M-0009:doc:workorder:0006"
+    ],
+    "checkpoint": {
+      "next_index": 7,
+      "last_record_id": "M-0009:doc:workorder:0006"
+    },
+    "next_ticket_number": 7,
+    "complete": false,
+    "issues": [
+      "Human review remains pending; automatic acceptance permits synthetic draft authoring only.",
+      "Operational task completion is distinct from ticket authoring. No work order is represented as completed.",
+      "Responsible-team names and due dates remain null because approved values are not supplied.",
+      "The current batch does not complete the planned 35-work-order package."
+    ]
+  }
+}

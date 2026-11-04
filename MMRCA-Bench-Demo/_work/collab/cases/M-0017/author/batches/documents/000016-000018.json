@@ -1,0 +1,525 @@
+{
+  "case_id": "M-0017",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0017:doc:workorder:0016",
+      "title": "Compile Directed Neighbor Observations",
+      "category": "radio_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:25:17.000000",
+      "updated_at": "2025-05-07 11:25:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": "Radio optimization",
+      "affected_cell_keys": [
+        "M-0017:cell:0000570:25",
+        "M-0017:cell:0000570:27",
+        "M-0017:cell:0000277:13",
+        "M-0017:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:12:23.000000",
+        "end": "2025-05-07 11:12:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a directed serving-cell and neighbor-PCI observation worksheet from all ten supplied samples. Preserve ranks, measurement references and observation boundaries. Distinguish inventory matching from globally confirmed cell identity, and do not treat observed neighbors as configured relationships.",
+      "observed_facts": [
+        {
+          "text": "While serving PCI is 440, neighbor PCI 871 appears at rank 1 and PCI 650 at rank 2 in all six samples from 2025-05-07 11:12:23.000000 through 2025-05-07 11:12:28.000000. PCI 990 additionally appears at rank 3 in the final sample of that sequence.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "While serving PCI is 871, neighbor PCI 440 appears at rank 1 and PCI 650 at rank 2 in all four samples from 2025-05-07 11:12:29.000000 through 2025-05-07 11:12:32.000000. PCI 719 additionally appears at rank 3 at 2025-05-07 11:12:30.000000.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Within the supplied engineering inventory, PCIs 440, 871, 650 and 990 each have one matching entity. The five engineering records contain no entity with PCI 719.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "Grouping non-null neighbor entries by serving identity and neighbor PCI yields six distinct directed observed pairs and 22 neighbor entries across the ten samples.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The observed neighbor set may help define subsequent configuration retrieval scopes. Visibility alone does not establish configured relations, frequency relationships, physical colocation or handover permission.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After source and engineering identity reconciliation review, extract every non-null neighbor entry from all ten samples, retaining its rank and filtered Tx BRSRP value.",
+        "Group entries by stable serving-cell key and neighbor PCI. Record first and last supplied observation timestamps, distinct observed ranks, observation count and all contributing source references.",
+        "Prepare six evidence-backed rows: serving PCI 440 to neighbor PCIs 871, 650 and 990; serving PCI 871 to neighbor PCIs 440, 650 and 719.",
+        "Match neighbor PCIs only within the supplied engineering inventory. Retain candidate keys and the limited identity scope; leave the neighbor cell key for PCI 719 null.",
+        "Set relation_kind to observed_measurement. Keep configured relation status, frequency relationship, physical colocation and handover permission unknown unless separately supported.",
+        "Distinguish neighbor filtered Tx BRSRP from serving SS-RSRP. Do not infer neighbor throughput or continuous visibility from these observations.",
+        "Submit the worksheet for technical review without adding unsupported pairs to meet a planning count."
+      ],
+      "dependencies": [
+        "M-0017:doc:workorder:0002",
+        "M-0017:doc:workorder:0004"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed worksheet accounts for all 22 non-null neighbor entries in exactly six directed observed pairs.",
+        "Pair observation counts are 6, 6 and 1 for serving PCI 440 to neighbors 871, 650 and 990, and 4, 4 and 1 for serving PCI 871 to neighbors 440, 650 and 719.",
+        "Each row retains its actual observed ranks, first and last supplied timestamps and resolving source references.",
+        "PCI 719 retains a null neighbor cell key and unresolved identity status; other identity matches are explicitly limited to the supplied inventory.",
+        "No configured relation, common carrier, physical colocation, handover permission or neighbor throughput is inferred.",
+        "Observation boundaries are not represented as configuration validity periods or proof of uninterrupted visibility."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:25:17.000000",
+          "status": "open",
+          "note": "Directed neighbor worksheet preparation is proposed and awaits source and engineering identity reconciliation review."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:25:17.000000",
+          "author": "E02",
+          "text": "The six-pair scope follows directly from supplied neighbor entries. No reviewed worksheet, configured-neighbor export or executed configuration retrieval is recorded under this work order."
+        }
+      ],
+      "result": "not yet available",
+      "next_actions": [
+        "Await review of source and engineering identity reconciliation.",
+        "Prepare the six-row observation worksheet and submit it for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0017:doc:workorder:0002",
+        "M-0017:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0017:doc:workorder:0017",
+      "title": "Request Engineering Identity for Neighbor PCI 719",
+      "category": "configuration_retrieval",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:25:47.000000",
+      "updated_at": "2025-05-07 11:25:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": "Configuration engineering",
+      "affected_cell_keys": [
+        "M-0017:cell:0000570:27"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:12:23.000000",
+        "end": "2025-05-07 11:12:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an identity clarification request for neighbor PCI 719, anchored to its single supplied observation. Keep the neighbor entity unresolved until authoritative information can distinguish possible PCI reuse and establish applicability to the observation context.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 11:12:30.000000, serving PCI 871 reports neighbor PCI 719 at rank 3 with filtered Tx BRSRP -102.18 dBm. The recorded position is longitude 128.146258 and latitude 32.62193.",
+          "evidence_refs": [
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "Serving PCI 871 matches engineering cell 0000570:27 within the supplied inventory.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "text": "The supplied engineering inventory lists PCIs 405, 650, 871, 440 and 990, with no matching engineering row for PCI 719.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "PCI 719 may correspond to an engineering entity outside the supplied inventory. The observation does not establish a unique identity, frequency relationship or performance impact.",
+          "supporting_refs": [
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After directed neighbor observation review, prepare a request containing the original timestamp, coordinates, serving-cell key, neighbor rank, PCI and measurement type.",
+        "Request authoritative candidate cell identifiers, associated gNodeB and cell identifiers, carrier context, source provenance and temporal applicability.",
+        "If multiple candidates are returned, retain them as unresolved candidates until evidence distinguishes them; do not select one by proximity or PCI alone.",
+        "Keep neighbor_cell_key, frequency and bandwidth null until supporting information is supplied and reviewed.",
+        "Do not create a new frozen engineering entity, classify the neighbor as an interferer or claim that the requested information has been retrieved."
+      ],
+      "dependencies": [
+        "M-0017:doc:workorder:0016"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0008",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed request preserves PCI 719, rank 3, filtered Tx BRSRP -102.18 dBm and the exact observation timestamp.",
+        "The known serving entity is identified separately from the unresolved neighbor entity.",
+        "Any returned candidate requires identity provenance, carrier context and temporal applicability before resolution.",
+        "No stable neighbor key, frequency, location or interference conclusion is invented.",
+        "The request remains pending and contains no claimed retrieval result."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:25:47.000000",
+          "status": "open",
+          "note": "Neighbor identity request preparation is proposed and awaits directed observation review."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:25:47.000000",
+          "author": "E05",
+          "text": "PCI 719 remains unresolved within the supplied inventory. No additional engineering entity or identity confirmation has been obtained under this work order."
+        }
+      ],
+      "result": "not yet available",
+      "next_actions": [
+        "Await review of the directed neighbor observations.",
+        "Prepare the identity clarification request with explicit ambiguity handling."
+      ],
+      "related_ticket_ids": [
+        "M-0017:doc:workorder:0016"
+      ]
+    },
+    {
+      "ticket_id": "M-0017:doc:workorder:0018",
+      "title": "Request Configured Neighbor Relation Records",
+      "category": "configuration_retrieval",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:26:17.000000",
+      "updated_at": "2025-05-07 11:26:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": "Configuration engineering",
+      "affected_cell_keys": [
+        "M-0017:cell:0000570:25",
+        "M-0017:cell:0000570:27",
+        "M-0017:cell:0000277:13",
+        "M-0017:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:12:23.000000",
+        "end": "2025-05-07 11:12:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a request for authoritative configured neighbor relation records covering the directed scopes suggested by the source measurements. Request relation existence and handover permissions independently; neither observation nor reciprocal visibility establishes configured or reciprocal permissions.",
+      "observed_facts": [
+        {
+          "text": "With serving PCI 440, the supplied samples observe neighbor PCIs 871, 650 and 990. With serving PCI 871, they observe neighbor PCIs 440, 650 and 719.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The engineering rows identify cells for PCIs 440, 871, 650 and 990 but do not provide configured neighbor relation records or handover permissions.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Configured neighbor relations may differ from the measured neighbor set. No missing, disabled or inappropriate relation is established by the available measurements and engineering rows.",
+          "supporting_refs": [],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After directed observation review, prepare six directed retrieval scopes corresponding to the six observed pairs, using stable cell keys where available.",
+        "For each scope, request whether an authoritative configured relation exists, its source and target identities, administrative status and applicable handover permissions.",
+        "Request carrier information, configuration version, effective interval and source provenance. Keep these fields null or unknown while not provided in the available configuration snapshot.",
+        "Treat both directions between cells 0000570:25 and 0000570:27 independently; do not assume reciprocal configuration or permission.",
+        "Carry the scope toward PCI 719 as identity unresolved without inventing a target key. Record identity ambiguity separately from relation existence.",
+        "Distinguish an explicitly documented absent relation from unavailable records or an incomplete export.",
+        "Do not create, enable, remove or modify relations. Any later change proposal requires verified configuration, technical review and separate authorization."
+      ],
+      "dependencies": [
+        "M-0017:doc:workorder:0016"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed request covers all six directed observed scopes without representing them as confirmed configured relations.",
+        "Relation existence, administrative status and handover permission have separate requested fields.",
+        "Both directions between the two serving entities are requested independently.",
+        "The PCI 719 target remains unresolved, and unavailable relation records are not interpreted as proof of relation absence.",
+        "Any returned record requires provenance, version and temporal applicability review before use.",
+        "No executed retrieval, configuration change or protocol outcome is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:26:17.000000",
+          "status": "open",
+          "note": "Configured neighbor relation request preparation is proposed and awaits directed observation review."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:26:17.000000",
+          "author": "E05",
+          "text": "Configured relations and permissions are not provided in the available configuration snapshot. No export, relation verification or configuration modification is recorded under this work order."
+        }
+      ],
+      "result": "not yet available",
+      "next_actions": [
+        "Await review of the directed observation worksheet.",
+        "Prepare the relation-record request with separate handling of missing records and unresolved target identity."
+      ],
+      "related_ticket_ids": [
+        "M-0017:doc:workorder:0016"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "approval_status": "Caller-accepted synthetic draft; human review pending.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0017:doc:workorder:0016",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0001 through S-CELL-0005",
+        "rule": "Group non-null neighbor entries by frozen serving identity and neighbor PCI; count entries and distinct pairs without inferring configured relations.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0017:doc:workorder:0017",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0008; S-CELL-0001 through S-CELL-0005",
+        "rule": "Preserve the observation and compare PCI 719 against the complete supplied engineering inventory.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0017:doc:workorder:0018",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "Per-fact evidence_refs",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0017:doc:workorder:0016",
+        "json_path": "$.created_at, $.updated_at, $.status_history, $.work_notes",
+        "origin": "authorized_synthetic_administrative_metadata",
+        "source_ref": "accepted_plan.author_sidecar.execution_contract.timestamp_policy; previous_tail final timestamp",
+        "rule": "Continue the preceding 30-second administrative cadence inside the collaboration window; these timestamps do not represent radio observations or completed tasks.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0017:doc:workorder:0017",
+        "json_path": "$.created_at, $.updated_at, $.status_history, $.work_notes",
+        "origin": "authorized_synthetic_administrative_metadata",
+        "source_ref": "accepted_plan.author_sidecar.execution_contract.timestamp_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0017:doc:workorder:0018",
+        "json_path": "$.created_at, $.updated_at, $.status_history, $.work_notes",
+        "origin": "authorized_synthetic_administrative_metadata",
+        "source_ref": "accepted_plan.author_sidecar.execution_contract.timestamp_policy",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "timezone",
+          "due_at",
+          "closed_at"
+        ],
+        "scope": "All three work orders",
+        "reason": "Source timezone and operational due or closure times are not supplied."
+      },
+      {
+        "fields": [
+          "configured_relation",
+          "handover_allowed",
+          "frequency",
+          "bandwidth",
+          "configuration_version",
+          "effective_from",
+          "effective_to"
+        ],
+        "scope": "Neighbor configuration retrieval scopes",
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "fields": [
+          "neighbor_cell_key"
+        ],
+        "scope": "Neighbor PCI 719",
+        "reason": "No matching engineering entity is supplied."
+      },
+      {
+        "fields": [
+          "colocation_status"
+        ],
+        "scope": "Observed neighbor pairs",
+        "reason": "Physical colocation is not established by shared or different gNodeB identifiers."
+      }
+    ],
+    "derived_rules": [
+      "There are six distinct directed observed pairs and 22 non-null neighbor entries in the supplied samples.",
+      "PCI identity matching is limited to the supplied engineering inventory.",
+      "Observation timestamps bound supplied observations, not continuous visibility or configuration validity.",
+      "Observed neighbor measurements do not establish configured relations, frequency relationships, permissions or neighbor throughput.",
+      "Missing configuration values remain unknown; no vendor defaults are substituted."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0016 through 0018 are emitted; documents is empty."
+      },
+      {
+        "check": "Continuation",
+        "status": "passed",
+        "detail": "Administrative timestamps continue after work order 0015 and remain before the evidence cutoff. Prior ticket states are not changed."
+      },
+      {
+        "check": "Reference scope",
+        "status": "passed",
+        "detail": "Evidence references resolve to supplied source or engineering records. Dependencies use established prior-task continuity or work order 0016 materialized in this batch. No parallel artifacts or nonexistent attachments are cited."
+      },
+      {
+        "check": "Operational boundary",
+        "status": "passed",
+        "detail": "All tasks remain open with results not yet available; no executed retrieval, change or validation is asserted."
+      },
+      {
+        "check": "Human review",
+        "status": "pending",
+        "detail": "Automatic draft acceptance does not establish human operational acceptance."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 19,
+    "complete": false,
+    "issues": [
+      {
+        "severity": "informational",
+        "field": "accepted_plan.author_sidecar.work_order_plan[15].deliverable",
+        "detail": "The frozen plan requests seven observed pairs but enumerates six, and the source contains exactly six. The frozen plan is retained unchanged; this batch uses six evidence-backed pairs, consistent with the supplied prior neighbor-document audit, without inventing a seventh pair."
+      }
+    ]
+  }
+}

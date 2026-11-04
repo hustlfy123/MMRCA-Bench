@@ -1,0 +1,194 @@
+{
+  "solver_data": [],
+  "qc_sidecar": {
+    "status": "ok",
+    "model_plan": {
+      "case_id": "M-0025",
+      "modality": "logs",
+      "mode": "plan",
+      "plan_version": "monitoring-v2",
+      "manifest_version": "v1",
+      "canonical_version": "v1",
+      "vendor_style": "Huawei-inspired simulated format; no proprietary code claims",
+      "execution_status": "draft_plan_ready",
+      "target_count": 20,
+      "time_window": {
+        "start": "2025-05-07 10:59:58.000000",
+        "end": "2025-05-07 11:09:37.000000"
+      },
+      "timezone": null,
+      "evidence_cutoff": "2025-05-07 11:24:07.000000",
+      "record_id_pattern": "M-0025:log:{global_index:06d}",
+      "source_processes": [
+        "MonitoringScheduler",
+        "ConfigurationSnapshotMonitor",
+        "HandoverParameterMonitor",
+        "SourceCoverageMonitor"
+      ],
+      "levels": {
+        "INFO": 20,
+        "DEBUG": 0,
+        "WARN": 0,
+        "ERROR": 0
+      },
+      "components": {
+        "MonitoringScheduler": 4,
+        "ConfigurationSnapshotMonitor": 7,
+        "HandoverParameterMonitor": 7,
+        "SourceCoverageMonitor": 6
+      },
+      "event_code_quota": {
+        "SYN-CARRIER-SNAPSHOT-INCOMPLETE": 7,
+        "SYN-HANDOVER-SNAPSHOT-INCOMPLETE": 7,
+        "SYN-SOURCE-COVERAGE-LIMITED": 6
+      },
+      "background_ratio": 1.0,
+      "severity_policy": {
+        "informational": 20,
+        "minor": 0,
+        "major": 0,
+        "critical": 0
+      },
+      "lifecycle_policy": {
+        "initial_raise_records": 12,
+        "periodic_update_records": 8,
+        "clear_records": 0,
+        "acknowledgement_records": 0,
+        "repair_records": 0,
+        "independent_fault_count": 12
+      },
+      "monitor_scope_entities": [
+        "M-0025:cell:0000570:27",
+        "M-0025:cell:0000570:51",
+        "M-0025:cell:0000570:40",
+        "M-0025:cell:0000277:13"
+      ],
+      "monitor_scope_count": 12,
+      "authorized_assessment_kinds": [
+        "carrier_snapshot_availability",
+        "handover_snapshot_availability",
+        "source_sampling_coverage"
+      ],
+      "key_event_anchors": [
+        "2025-05-07 10:59:58.000000 initial carrier snapshot assessment for M-0025:cell:0000570:27",
+        "2025-05-07 11:00:32.058824 initial handover snapshot assessment for M-0025:cell:0000570:27",
+        "2025-05-07 11:02:48.294118 initial source sampling coverage assessment for M-0025:cell:0000570:51",
+        "2025-05-07 11:04:30.470588 source sampling coverage assessment for M-0025:cell:0000570:40",
+        "2025-05-07 11:06:46.705882 periodic carrier snapshot assessment for M-0025:cell:0000570:27",
+        "2025-05-07 11:09:37.000000 final scheduled monitoring update for M-0025:cell:0000570:51"
+      ],
+      "source_reference_policy": {
+        "configuration_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004"
+        ],
+        "metric_refs": "Empty unless an approved monitoring slot explicitly supplies metric_refs",
+        "event_refs": "Empty because manifest.events is empty",
+        "alert_refs": "Empty unless a frozen registered alert reference is supplied by the caller",
+        "evidence_registry_refs": "Private sidecar only; never written into rendered_text"
+      },
+      "values_policy": {
+        "allowed_fields": [
+          "assessment_kind",
+          "assessment_sequence",
+          "assessment_window",
+          "monitor_scope_id",
+          "source_availability_state",
+          "source_refs"
+        ],
+        "forbidden_fields": [
+          "carrier_frequency",
+          "bandwidth",
+          "a3_offset",
+          "hysteresis",
+          "time_to_trigger",
+          "prb_utilization_pct",
+          "cpu_utilization",
+          "temperature",
+          "hardware_failure",
+          "transport_failure",
+          "repair_state",
+          "throughput_recovery"
+        ],
+        "origin": "All newly generated log records and unmeasured values are synthetic. Copied source reference identifiers remain source_copy at field level."
+      },
+      "sampling_and_aggregation": "No new radio measurement is generated. No interpolation, extrapolation, throughput aggregation, RB conversion, or PRB percentage derivation is permitted. Monitoring records describe availability of source configuration or source-anchor coverage only.",
+      "rendering_rule": "One compact single-line Huawei-inspired rendering per record using NE, Cell, Module, Event, and Detail fields. Every message and rendered_text value must be English and contain no root-cause conclusion.",
+      "ordering": {
+        "primary": "timestamp ascending",
+        "secondary": "frozen tie_breaker ascending",
+        "concurrency": "Multiple records may share a timestamp",
+        "cross_batch": "Global record numbering and ordering remain stable across batches"
+      },
+      "deduplication_rules": [
+        "Do not duplicate a monitoring scope and lifecycle state at the same timestamp.",
+        "Each periodic update must include its own assessment_sequence and assessment_window.",
+        "Do not treat an update as a new independent network fault.",
+        "Do not reuse identical rendered_text when assessment sequence or assessment window differs.",
+        "Do not reuse record IDs, monitor_scope_ids, or frozen alert references."
+      ],
+      "batch_boundaries": [
+        {
+          "batch_start": 1,
+          "batch_end": 5
+        },
+        {
+          "batch_start": 6,
+          "batch_end": 10
+        },
+        {
+          "batch_start": 11,
+          "batch_end": 15
+        },
+        {
+          "batch_start": 16,
+          "batch_end": 20
+        }
+      ],
+      "batch_contract": "Each generate_batch request must provide an exact monitoring_slots list for the requested closed interval. The output count must equal batch_end-batch_start+1. No additional records may be created.",
+      "checkpoint_fields": [
+        "next_index",
+        "last_record_id",
+        "last_timestamp",
+        "session_state",
+        "counter_state",
+        "manifest_version",
+        "canonical_version",
+        "plan_version"
+      ],
+      "entity_validation": "Every entity_id must resolve to manifest.entities. No UE, IMSI, IMEI, telephone number, real address, or unregistered session identifier is allowed.",
+      "quality_constraints": {
+        "record_origin": "synthetic",
+        "source_copy_allowed": "Only for explicitly copied source fields and source references",
+        "deterministic_derived_allowed": "Only for arithmetic or statistics explicitly present in an approved slot; none planned",
+        "synthetic_fields": "Background monitoring state, lifecycle text, schedule state, and unmeasured availability descriptions",
+        "cutoff_check": "All timestamps must be no later than 2025-05-07 11:24:07.000000"
+      },
+      "review_status": {
+        "automatic_structure_acceptance": "planned_only",
+        "human_review": "pending",
+        "real_collection_claim": false,
+        "formal_release": false
+      }
+    },
+    "record_provenance": [],
+    "validation_report": {
+      "row_count": "not_executed",
+      "id_and_reference_resolution": "not_executed",
+      "timestamp_order": "not_executed",
+      "cutoff_compliance": "not_executed",
+      "quota_compliance": "not_executed",
+      "background_ratio": "not_executed",
+      "duplicate_text_check": "not_executed",
+      "session_and_counter_continuity": "not_executed",
+      "canonical_metric_consistency": "not_executed",
+      "field_origin_statistics": "not_executed",
+      "english_language_check": "not_executed",
+      "label_leakage_check": "not_executed",
+      "version_consistency": "not_executed"
+    },
+    "checkpoint": null
+  }
+}

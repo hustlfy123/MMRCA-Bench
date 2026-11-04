@@ -1,0 +1,247 @@
+{
+  "case_id": "M-0003",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0003:doc:workorder:0030",
+      "title": "Define Conditional Optimization Options",
+      "category": "change_proposal",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:54:58.000000",
+      "updated_at": "2025-05-07 10:54:58.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E02 — Morgan, Radio optimization engineer",
+      "responsible_team": "Radio optimization engineering role",
+      "affected_cell_keys": [
+        "M-0003:cell:0000277:12",
+        "M-0003:cell:0000570:13",
+        "M-0003:cell:0000277:25"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:54.000000",
+        "end": "2025-05-07 10:40:03.000000"
+      },
+      "issue_description": "Prepare a conditional optimization options matrix for consideration after the joint investigation review. Each option must identify the evidence that would justify considering it, the configuration baseline and interpretation needed, and the reviews required before implementation could be proposed. The supplied observations establish a throughput difference across sequential serving segments, not a verified configuration fault. No target parameter values, selected corrective action or implementation authorization are available.",
+      "observed_facts": [
+        {
+          "text": "The four supplied samples with serving PCI 818 report MAC DL throughput of 424.65, 386.06, 289.91 and 484.21 Mbps. All four values are below 600 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The immediately preceding sample reports serving PCI 433 and throughput 1093.7 Mbps; the immediately following sample reports serving PCI 977 and throughput 1412.21 Mbps. These measurements occur at different timestamps and recorded coordinates and do not measure simultaneous alternative-cell throughput.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The engineering rows for the three serving entities contain separate mechanical and digital antenna attributes. Their digital tilt values are 6, 13 and 1, and their beam scenarios are DEFAULT, SCENARIO_2 and SCENARIO_8, respectively. The rows do not supply frequency, bandwidth, mobility-event parameters, configuration revision or effective dates.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:40:00.000000, serving PCI 818 reports SS-SINR 20.83 dB, MAC DL throughput 484.21 Mbps and DL RB Num (Including 0) of 210.87. Neighbor PCIs 433, 977 and 676 are reported as measurements, not as configured relation or permission records.",
+          "evidence_refs": [
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Evidence-gated options may be more appropriate than an immediate parameter-change recommendation because the below-threshold samples align with one serving segment while the responsible mechanism remains unresolved.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-CELL-0005"
+          ],
+          "counter_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0007"
+          ],
+          "confidence": "tentative",
+          "limitations": "This is a proposal-development rationale, not a diagnosis. Sequential measurements do not isolate cell selection, antenna configuration, mobility behavior or interference as the cause. The differing throughput at 11.95 dB and 20.83 dB serving SS-SINR also cautions against selecting an option from SINR alone."
+        }
+      ],
+      "requested_actions": [
+        "Obtain the joint investigation review package and its actual readiness and decision status. If no review has occurred, retain the options as preliminary and leave all review decisions pending.",
+        "Prepare an options matrix containing option scope, triggering evidence, supporting and conflicting source references, unresolved inputs, baseline requirements, expected mechanism, potential adverse effects, review owner and decision status.",
+        "Include a retain-current-configuration option with targeted investigation where evidence is insufficient. Identify the observations or missing inputs that would justify deferring a change rather than interpreting deferral as incident resolution.",
+        "Include an antenna or coverage-related option only conditionally: require reviewed orientation conventions, configuration applicability and any separately approved geometry evidence before proposing a physical or digital adjustment. Do not calculate geometry, combine mechanical and digital angles, or supply target tilt, azimuth, beam scenario or power values.",
+        "Include a mobility-related option only conditionally: require applicable configured relations and permissions, actual measurement-event settings and evidence sufficient to characterize the observed serving-cell changes. Do not infer an A3 event or propose offset, hysteresis or trigger-time values.",
+        "Include an overlap or interference-related option only if frequency relationships, identity resolution and comparable RF evidence support further consideration. Do not classify observed neighbors as confirmed interferers or propose a PCI or frequency reassignment from visibility or arithmetic alone.",
+        "For each conditional option, state a testable intended outcome and the future evidence needed to evaluate it without promising throughput recovery. Distinguish sequential serving throughput from simultaneous alternative-cell performance and scheduled RB counts from utilization.",
+        "Identify the verified baseline, risk assessment, rollback definition, operational approval and repeat-test design that would be required before implementation. Leave approval references, implementation dates and validation results empty.",
+        "Submit the preliminary matrix for technical review, preserving unresolved alternatives and the option to request further evidence. Do not record a selected change, authorization, command execution or completed optimization."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0003:doc:workorder:0029",
+          "required_input": "Joint investigation review package with evidence-readiness status, unresolved questions and any subsequently documented review decisions; an agenda alone does not establish a completed review.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The proposed matrix includes a retain-current-configuration option and distinct evidence gates for any antenna, mobility or interference-related option considered.",
+        "Each option identifies its triggering evidence, unresolved inputs, verified-baseline requirements, potential adverse effects and proposed review owner.",
+        "All factual measurement and engineering claims resolve to supplied source records; the dependency ticket is treated as a workflow input rather than radio evidence.",
+        "No numerical parameter target, combined antenna-angle formula, unapproved geometry result, confirmed interferer or protocol handover conclusion is introduced.",
+        "Expected outcomes are stated as hypotheses to test, not promised recovery or measured improvement.",
+        "Risk review, rollback preparation, operational approval, implementation and validation remain explicit future gates.",
+        "The matrix does not represent the joint review as completed, select an approved corrective action or claim that any network change has occurred."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-CELL-0001",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:54:58.000000",
+          "status": "open",
+          "note": "Conditional option development is proposed; joint review input, matrix preparation and technical review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:54:58.000000",
+          "author": "E02",
+          "text": "Requested output is a preliminary evidence-gated options matrix. No joint review decision, parameter target, approved change or implementation result is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the joint review package and record its actual readiness and decision status.",
+        "Prepare the conditional options matrix with explicit evidence and implementation gates for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0003:doc:workorder:0029"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "approval_status": "Caller-accepted synthetic draft; human review pending.",
+    "completion_scope": "Only work order 0030 is materialized in this response. Operational work remains proposed; the full 35-work-order package is not yet complete.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0003:doc:workorder:0030",
+        "json_path": "observed_facts; evidence_refs; working_hypotheses[*].supporting_refs; working_hypotheses[*].counter_refs",
+        "origin": "source",
+        "source_ref": "S-METRIC-0002 through S-METRIC-0008; S-CELL-0001, S-CELL-0005 and S-CELL-0006",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0030",
+        "json_path": "observed_facts[0].text",
+        "origin": "deterministic_derivation",
+        "source_ref": "S-METRIC-0004 through S-METRIC-0007: compare each mac_dl_throughput_mbps value with 600",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0030",
+        "json_path": "ticket_id; title; category; assignee; dependencies; related_ticket_ids",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=30]; case_manifest_json.speaker_assignment; previous_tail ticket 0029",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0030",
+        "json_path": "created_at; updated_at; status_history[*].time; work_notes[*].time",
+        "origin": "synthetic_coordination",
+        "source_ref": "Accepted planned authoring window and continuation of the previous_tail 20-second ticket-authoring cadence after ticket 0029",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0030",
+        "json_path": "issue_description; requested_actions; acceptance_criteria; next_actions; working_hypotheses[*].description",
+        "origin": "synthetic_proposed_task",
+        "source_ref": "Accepted work-order plan number 30 and shared_authoring_policy.work_order_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0030",
+        "json_path": "result; due_at; closed_at",
+        "origin": "unknown",
+        "source_ref": "No completed task result, committed due date or closure event is supplied.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Joint investigation review occurrence and decisions",
+      "Configuration capture time, revision, effective interval and change history",
+      "Frequency and bandwidth",
+      "Configured neighbor relations and handover permissions",
+      "Measurement events, offsets, hysteresis and time to trigger",
+      "Height and maximum transmit-power units",
+      "Approved coverage geometry method and results",
+      "Protocol confirmation and interruption timing",
+      "Engineering identity of observed PCI 676",
+      "Optimization parameter targets, operational approval and implementation dates",
+      "Post-change validation measurements",
+      "Timezone"
+    ],
+    "derived_rules": [
+      "Preserve supplied serving entity keys and engineering identifiers without removing leading zeros.",
+      "Identify below-threshold samples by comparing supplied MAC DL throughput with 600 Mbps; do not extend the measurement window.",
+      "Treat adjacent serving-entity changes as observations rather than confirmed protocol handovers.",
+      "Keep antenna components separate, neighbor filtered Tx BRSRP distinct from serving SS-RSRP, and scheduled RB counts distinct from utilization.",
+      "Treat ticket 0029 as an existing pending workflow dependency, not as evidence that a joint review occurred.",
+      "Coordination timestamps describe proposed-task authoring and do not create network observations."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Generated exactly one work order, numbered 0030, and no baseline documents.",
+      "Continued from checkpoint next_index 30 without repeating or changing preceding tickets.",
+      "Used the accepted title, category, assignee and dependency for work order 30.",
+      "Reviewed the ten source metric samples and eight engineering entities; included only source-supported facts relevant to this task.",
+      "All evidence references resolve to supplied measurement or engineering records.",
+      "The dependency on ticket 0029 resolves to a supplied previous-tail record and remains pending.",
+      "The coordination timestamp is after ticket 0029 and before the evidence cutoff.",
+      "No future reserved ticket is presented as materialized evidence or an existing attachment.",
+      "No geometry result, configuration target, completed review, approved change or recovery measurement is invented.",
+      "No source answer label or final causal determination is included."
+    ],
+    "completed_ticket_ids": [
+      "M-0003:doc:workorder:0030"
+    ],
+    "next_ticket_number": 31,
+    "complete": false,
+    "issues": [
+      {
+        "type": "review_pending",
+        "reference": "case_manifest_json.validation.human_review",
+        "detail": "Automatic acceptance permits a synthetic draft, not a human-approved operational release or network change."
+      },
+      {
+        "type": "completion_semantics",
+        "reference": "author_sidecar.completed_ticket_ids",
+        "detail": "The listed ID identifies a fully authored record in this batch, not completed operational work. Its work-order status remains open and its result remains null."
+      }
+    ]
+  }
+}

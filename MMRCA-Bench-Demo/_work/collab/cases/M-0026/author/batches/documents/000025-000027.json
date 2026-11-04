@@ -1,0 +1,690 @@
+{
+  "case_id": "M-0026",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0026:doc:workorder:0025",
+      "title": "Assess Neighbor Throughput Comparison Feasibility",
+      "category": "throughput_comparison_feasibility",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:07:27.000000",
+      "updated_at": "2025-05-07 11:07:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0026:cell:0000277:24",
+        "M-0026:unresolved_serving_pci:210",
+        "M-0026:cell:0000570:15",
+        "M-0026:cell:0000277:12",
+        "M-0026:cell:0000570:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:54:03.000000",
+        "end": "2025-05-07 10:54:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Assess whether the supplied serving-throughput and neighbor-measurement fields support a serving-versus-neighbor throughput comparison. Define the missing comparison inputs without treating neighbor rank, signal measurements, or sequential serving samples as simultaneous neighbor throughput measurements.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 10:54:06.000000, serving PCI 990 reports MAC DL throughput 386.73 Mbps, and neighbor PCI 210 is ranked first with filtered Tx BRSRP -87.97 dBm. No separate throughput value is supplied for that neighbor in this sample.",
+          "evidence_refs": [
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:54:07.000000, serving PCI 210 reports MAC DL throughput 431.36 Mbps, and neighbor PCI 990 is ranked first with filtered Tx BRSRP -92.04 dBm. This is a later serving observation, not a simultaneous throughput measurement for the preceding sample's neighbor.",
+          "evidence_refs": [
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "Serving PCI 210 reports 436.8 Mbps at 2025-05-07 10:54:08.000000 and 1070.15 Mbps at 2025-05-07 10:54:09.000000. The serving PCI is unchanged between these samples, demonstrating throughput variation within the same observed serving context.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The source rows provide PCell MAC DL throughput and neighbor PCI, rank, and filtered Tx BRSRP fields. They do not provide per-neighbor throughput or a matched alternate-cell test.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Alternate serving cells might provide different throughput under matched conditions, but the supplied records cannot establish that a particular observed neighbor offers higher throughput. Sequential serving observations have uncontrolled differences in radio, scheduling, and traffic context.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the neighbor-inventory and test-metadata reviews, prepare a feasibility matrix separating available serving throughput, neighbor radio observations, and unavailable alternate-cell throughput.",
+        "For each proposed comparison, identify whether observations are simultaneous, sequential, or absent; retain exact timestamps and measurement definitions.",
+        "Do not assign the PCell throughput value to any neighbor listed in the same row or infer throughput superiority from neighbor rank.",
+        "Keep serving SS-RSRP and neighbor filtered Tx BRSRP separately labeled. Do not use their numerical difference as a same-basis signal margin or throughput predictor.",
+        "Specify future comparison requirements: resolved cell identities, carrier and bandwidth context, comparable location and mobility, device capability, traffic demand, metric aggregation, clock alignment, and scheduling context.",
+        "If sequential alternate-cell testing is considered, require an explicit account of changing conditions and repeatability limits rather than describing it as a simultaneous comparison.",
+        "Record the current comparison as unsupported by the available evidence. Keep any additional test conditional on authorization and do not select a preferred serving cell."
+      ],
+      "dependencies": [
+        "M-0026:doc:workorder:0010",
+        "M-0026:doc:workorder:0024"
+      ],
+      "acceptance_criteria": [
+        "The proposed matrix distinguishes serving-throughput measurements from neighbor radio observations.",
+        "No neighbor receives an inferred throughput value, capacity ranking, or superiority finding.",
+        "The sequential PCI 990 and PCI 210 observations are not represented as a controlled simultaneous comparison.",
+        "The same-serving throughput variation in S-METRIC-0006 and S-METRIC-0007 remains explicit.",
+        "Future comparison requirements include identity, test-method comparability, temporal alignment, and uncontrolled-condition handling.",
+        "No alternate-cell test, serving-cell selection, configuration change, or validated performance benefit is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:07:27.000000",
+          "status": "open",
+          "note": "Comparison feasibility review proposed; neighbor inventory and test-metadata requirements remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:07:27.000000",
+          "author_id": "E04",
+          "text": "Proposed deliverable: a comparison feasibility matrix and requirements for a defensible future comparison. No neighbor throughput measurement or matched alternate-cell test is available."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the neighbor-inventory and test-metadata review inputs.",
+        "Prepare the feasibility matrix and preserve unsupported comparisons as unresolved."
+      ],
+      "related_ticket_ids": [
+        "M-0026:doc:workorder:0010",
+        "M-0026:doc:workorder:0024"
+      ]
+    },
+    {
+      "ticket_id": "M-0026:doc:workorder:0026",
+      "title": "Specify Field Replay Preconditions",
+      "category": "field_replay_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:07:47.000000",
+      "updated_at": "2025-05-07 11:07:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "role": "Drive-test engineer"
+      },
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0026:cell:0000277:24",
+        "M-0026:unresolved_serving_pci:210"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:54:03.000000",
+        "end": "2025-05-07 10:54:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Define prerequisites and a proposed repeat-test procedure for investigating the supplied throughput variation. The source window is historical reference material, not a scheduled replay interval. No repeat route, test setup, execution time, or collection authorization has been established.",
+      "observed_facts": [
+        {
+          "text": "The ten source samples contain timestamps, coordinates, and GPS speeds. Reported speeds range from 2 to 37 km/h; the first sample is at longitude 128.144736 and latitude 32.622374, and the last is at longitude 128.144857 and latitude 32.622373.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "S-METRIC-0005, S-METRIC-0006, and S-METRIC-0007 repeat longitude 128.144829 and latitude 32.622373 while reporting GPS speeds of 37, 30, and 16 km/h. These samples do not by themselves define a stationary test or a continuous reproducible route.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The engineering inventory supplies six cell rows but no carrier frequency or bandwidth, and it contains no engineering mapping for observed serving PCI 210.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-METRIC-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A repeat test with documented identity, traffic, carrier, mobility, and time context could help assess reproducibility. Without those controls, a different result would not establish either fault removal or persistence of the same mechanism.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the route, carrier-request, and test-metadata reviews, prepare a proposed replay procedure with explicit unresolved prerequisites and a no-execution gate.",
+        "Require a safely accessible route and documented location capture method before any scheduling proposal. Do not invent a road name, route distance, or additional historical coverage.",
+        "Require identity capture sufficient to distinguish cells beyond PCI, with explicit handling for unresolved PCI 210.",
+        "Require documented carrier frequency, bandwidth, device capability, test-tool version, traffic method and demand, metric definitions, and aggregation intervals before asserting comparability.",
+        "Define timestamp precision, timezone or clock basis, clock alignment, and location-quality reporting requirements for any future capture.",
+        "Specify separate capture fields for serving SS-RSRP and neighbor filtered Tx BRSRP; retain their different measurement definitions.",
+        "Describe how serving-context changes, traffic-session changes, and route or speed deviations would be recorded and considered during interpretation.",
+        "Keep any future replay evidence separate from the current ten-sample evidence set. Do not interpolate the historical data, prescribe radio parameter changes, or claim that a replay has been scheduled or performed.",
+        "List authorization and safety checks required before execution; leave the execution date, operator confirmation, and results unassigned."
+      ],
+      "dependencies": [
+        "M-0026:doc:workorder:0008",
+        "M-0026:doc:workorder:0013",
+        "M-0026:doc:workorder:0024"
+      ],
+      "acceptance_criteria": [
+        "The deliverable is a proposed procedure with an explicit prerequisite checklist, not a scheduled or completed test.",
+        "The historical measurement window remains unchanged and is not extended into a replay interval.",
+        "Route uncertainty, repeated coordinates, unresolved identity, missing carrier configuration, and missing test metadata are retained.",
+        "Required capture fields address identity, radio measurements, traffic context, location, mobility, and clock alignment.",
+        "Serving and neighbor measurement definitions remain distinct.",
+        "Execution requires authorization and safety review; no parameter change, additional observation, replay outcome, or throughput recovery is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:07:47.000000",
+          "status": "open",
+          "note": "Replay prerequisites and procedure proposed; route, carrier, and test-metadata inputs remain pending. No field activity is scheduled."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:07:47.000000",
+          "author_id": "E01",
+          "text": "Proposed deliverable: a repeat-test prerequisite checklist and procedure for later review. No additional route observation, collection authorization, or field result is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await route review, carrier retrieval requirements, and test-metadata requirements.",
+        "Prepare the conditional replay procedure without assigning an execution time or expected outcome."
+      ],
+      "related_ticket_ids": [
+        "M-0026:doc:workorder:0008",
+        "M-0026:doc:workorder:0013",
+        "M-0026:doc:workorder:0024"
+      ]
+    },
+    {
+      "ticket_id": "M-0026:doc:workorder:0027",
+      "title": "Prepare the Source Evidence Index",
+      "category": "source_evidence_indexing",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:08:07.000000",
+      "updated_at": "2025-05-07 11:08:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "role": "Operations engineer"
+      },
+      "responsible_team": "Operations engineer",
+      "affected_cell_keys": [
+        "M-0026:cell:0000277:24",
+        "M-0026:cell:0000277:13",
+        "M-0026:cell:0000277:12",
+        "M-0026:cell:0000570:13",
+        "M-0026:cell:0000570:15",
+        "M-0026:cell:0000258:24",
+        "M-0026:unresolved_serving_pci:210"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:54:03.000000",
+        "end": "2025-05-07 10:54:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an index of the supplied metric and engineering records for subsequent technical review. Preserve source-to-canonical mappings and identity limitations, and distinguish record references from attachments, workflow dependencies, and evidence that has not been supplied.",
+      "observed_facts": [
+        {
+          "text": "The supplied metric evidence consists of ten source rows, S-METRIC-0001 through S-METRIC-0010, covering 2025-05-07 10:54:03.000000 through 2025-05-07 10:54:12.000000.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The ten canonical metric records retain identifiers M-0026:metric:000286 through M-0026:metric:000295 and identify the corresponding source rows. These identifiers do not establish the availability of additional metric records.",
+          "evidence_refs": [
+            "M-0026:metric:000286",
+            "M-0026:metric:000287",
+            "M-0026:metric:000288",
+            "M-0026:metric:000289",
+            "M-0026:metric:000290",
+            "M-0026:metric:000291",
+            "M-0026:metric:000292",
+            "M-0026:metric:000293",
+            "M-0026:metric:000294",
+            "M-0026:metric:000295"
+          ]
+        },
+        {
+          "text": "The supplied engineering evidence consists of six rows, S-CELL-0001 through S-CELL-0006. Their gNodeB identifiers retain leading zeros, and Cell ID 24 occurs under both gNodeB 0000277 and gNodeB 0000258.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "Canonical serving records retain the unresolved entity key M-0026:unresolved_serving_pci:210 for the final six samples. The supplied engineering inventory does not resolve that PCI.",
+          "evidence_refs": [
+            "M-0026:metric:000290",
+            "M-0026:metric:000291",
+            "M-0026:metric:000292",
+            "M-0026:metric:000293",
+            "M-0026:metric:000294",
+            "M-0026:metric:000295",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "An explicit source-to-canonical index may reduce accidental double counting, identity conflation, and citation of unavailable material. The index itself would organize existing evidence and would not resolve any radio mechanism or missing configuration.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "M-0026:metric:000286",
+            "S-CELL-0001",
+            "S-CELL-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After source and engineering reconciliation, prepare an index containing one entry per metric source row and one per engineering source row.",
+        "For each metric entry, record its source reference, canonical record identifier, exact timestamp, frozen serving entity key, and available measurement fields.",
+        "For each engineering entry, preserve the source reference, stable entity key, gNodeB ID, Cell ID, and PCI without removing leading zeros or treating PCI as globally unique.",
+        "Represent the ten canonical metric records as alternate representations of the ten source observations, not ten additional independent measurements.",
+        "Record unresolved identities and missing configuration fields explicitly. Do not create engineering records for PCI 210 or PCI 676.",
+        "Verify that every proposed evidence reference resolves to the supplied metric or engineering inventory. Keep workflow dependencies separate from technical evidence.",
+        "Do not fabricate files, attachment identifiers, access paths, export signatures, or retrieval outcomes. Keep attachment_refs empty unless a verified supplied attachment becomes available.",
+        "Exclude unprovided alarms, network-element logs, extended metrics, and parallel collaboration artifacts. Do not require their generation to complete the index.",
+        "Keep engineering snapshot effective dates unknown and distinguish measurement timestamps from document-authoring timestamps."
+      ],
+      "dependencies": [
+        "M-0026:doc:workorder:0002",
+        "M-0026:doc:workorder:0004"
+      ],
+      "acceptance_criteria": [
+        "The proposed index accounts for all ten metric source rows and all six engineering source rows.",
+        "Each metric source row maps to its existing canonical identifier without creating additional observations.",
+        "All stable cell keys and leading-zero identifiers are preserved.",
+        "Unresolved identities remain unresolved, and engineering-only cells are not mislabeled as observed serving cells or neighbors.",
+        "Evidence references are resolvable and distinct from workflow links; no nonexistent attachment is listed.",
+        "No historical configuration interval, new measurement, completed retrieval, diagnostic conclusion, or operational closure is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "M-0026:metric:000286",
+        "M-0026:metric:000287",
+        "M-0026:metric:000288",
+        "M-0026:metric:000289",
+        "M-0026:metric:000290",
+        "M-0026:metric:000291",
+        "M-0026:metric:000292",
+        "M-0026:metric:000293",
+        "M-0026:metric:000294",
+        "M-0026:metric:000295",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:08:07.000000",
+          "status": "open",
+          "note": "Source evidence indexing proposed; source-sample and engineering-identity reconciliation remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:08:07.000000",
+          "author_id": "E06",
+          "text": "Proposed deliverable: a source-only evidence index with canonical mappings and unresolved-input annotations. No index attachment, additional evidence retrieval, or completed reconciliation is claimed."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await source-sample and engineering-identity reconciliation.",
+        "Prepare the source-only index and check reference resolution without introducing unavailable artifacts."
+      ],
+      "related_ticket_ids": [
+        "M-0026:doc:workorder:0002",
+        "M-0026:doc:workorder:0004"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 25,
+    "batch_end": 27,
+    "human_review": "pending",
+    "approval_note": "Automatic acceptance permits this synthetic draft only. It does not constitute human approval, field-test authorization, implementation authorization, or operational validation.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0026:doc:workorder:0025",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "note": "Values and field labels are preserved. Comparison limitations follow from the absence of per-neighbor throughput and matched comparison metadata.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0026",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "note": "Coordinates and speeds are copied from source rows; the speed range is the minimum and maximum of the ten supplied values. Configuration availability is checked against all six engineering rows.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0027",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0010",
+          "M-0026:metric:000286",
+          "M-0026:metric:000287",
+          "M-0026:metric:000288",
+          "M-0026:metric:000289",
+          "M-0026:metric:000290",
+          "M-0026:metric:000291",
+          "M-0026:metric:000292",
+          "M-0026:metric:000293",
+          "M-0026:metric:000294",
+          "M-0026:metric:000295",
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "note": "Inventory counts, canonical mappings, and identity limitations are derived only from supplied records.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0025",
+        "json_path": "$",
+        "origin": "caller_authorized_synthetic_workflow",
+        "source_refs": [],
+        "note": "Title, assignment, dependencies, and proposed deliverable follow accepted work package 25. Proposal timestamps continue the prior batch's 20-second authoring cadence; they are not observed operational events.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0026",
+        "json_path": "$",
+        "origin": "caller_authorized_synthetic_workflow",
+        "source_refs": [],
+        "note": "Title, assignment, dependencies, and proposed deliverable follow accepted work package 26. Requested capture conditions are future requirements, not current measurements or approved configuration values.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0027",
+        "json_path": "$",
+        "origin": "caller_authorized_synthetic_workflow",
+        "source_refs": [],
+        "note": "Title, assignment, dependencies, and proposed deliverable follow accepted work package 27. The index remains a proposed deliverable rather than an existing attachment.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "json_path": "$.work_orders[*].data_window.timezone",
+        "reason": "The frozen timeline does not specify a timezone."
+      },
+      {
+        "json_path": "$.work_orders[*]",
+        "fields": [
+          "due_at",
+          "closed_at",
+          "result"
+        ],
+        "reason": "No due dates, completed work, closure events, or investigation results are supplied or authorized."
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0025",
+        "fields": [
+          "neighbor_throughput",
+          "matched_comparison_conditions",
+          "traffic_session_metadata"
+        ],
+        "reason": "The source provides PCell throughput and neighbor radio measurements, not a controlled alternate-cell throughput comparison."
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0026",
+        "fields": [
+          "replay_route",
+          "execution_time",
+          "execution_authorization",
+          "device_and_traffic_setup",
+          "carrier_frequency",
+          "bandwidth"
+        ],
+        "reason": "Replay execution and its required setup are not established. No synthetic test configuration is approved."
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0027",
+        "fields": [
+          "engineering_effective_dates",
+          "engineering_identity_for_pci_210",
+          "engineering_identity_for_pci_676",
+          "index_attachment"
+        ],
+        "reason": "Historical configuration applicability and unresolved identities are not supplied; the requested evidence index has not been produced as an attachment."
+      }
+    ],
+    "derived_rules": [
+      "Treat canonical metric records and their source rows as representations of the same observations, not independent measurements.",
+      "Preserve stable entity keys and leading-zero engineering identifiers; do not resolve identities by PCI alone.",
+      "Neighbor rank and filtered Tx BRSRP do not establish neighbor throughput, configured relations, or carrier equality.",
+      "Sequential serving-throughput observations are not a controlled simultaneous cell comparison.",
+      "Repeated coordinates do not establish stationary testing or a continuous route.",
+      "The supplied ten samples give a GPS speed range of 2 to 37 km/h without requiring distance or trajectory calculations.",
+      "Workflow dependencies are not evidence attachments and do not imply completion.",
+      "All requested actions remain proposed or pending; future evidence must remain separate from the current source observations."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "result": "Exactly work orders 0025, 0026, and 0027 are returned. No base documents or prior work orders are repeated."
+      },
+      {
+        "check": "Continuation",
+        "result": "Identifiers continue from checkpoint 0024. Titles, assignments, and dependencies match the accepted plan."
+      },
+      {
+        "check": "Time boundaries",
+        "result": "Proposal timestamps follow the prior batch and fall within the frozen collaboration window, before the evidence cutoff. Measurement coverage remains the original ten-second sample window."
+      },
+      {
+        "check": "Evidence inventory",
+        "result": "All ten metric rows, their canonical mappings, and all six engineering rows were considered. No additional radio observations are introduced."
+      },
+      {
+        "check": "Reference integrity",
+        "result": "Evidence references resolve to supplied source or canonical records. Dependencies use the accepted same-task workflow identifiers and are not presented as technical evidence."
+      },
+      {
+        "check": "Operational state",
+        "result": "All three tickets remain open with null results and no closure, retrieval success, scheduled replay, completed test, or implemented change."
+      },
+      {
+        "check": "Language and disclosure",
+        "result": "All generated keys and text are English. No source answer labels or answer-derived diagnostic conclusions are included."
+      }
+    ],
+    "generated_ticket_ids": [
+      "M-0026:doc:workorder:0025",
+      "M-0026:doc:workorder:0026",
+      "M-0026:doc:workorder:0027"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 28,
+    "complete": false,
+    "issues": [
+      "Human review remains pending. Generated ticket drafts do not represent completed operational work.",
+      "Work orders 0028 through 0035 remain outside this requested batch."
+    ]
+  }
+}

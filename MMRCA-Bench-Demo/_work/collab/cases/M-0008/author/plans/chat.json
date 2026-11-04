@@ -1,0 +1,233 @@
+{
+  "case_id": "M-0008",
+  "artifact_type": "engineer_group_chat_plan",
+  "status": "draft",
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "plan_version": "v1",
+    "approval_mode": "automatic",
+    "human_review": "pending",
+    "rng_seed": 20261030,
+    "vendor_style": "Ericsson",
+    "chat_plan": {
+      "chat_id": "M-0008:chat:main",
+      "group_name": "Drive-test throughput review",
+      "total_messages": 150,
+      "time_basis": null,
+      "participants": [
+        {
+          "engineer_id": "E01",
+          "name": "Alex",
+          "gender": "male",
+          "role": "Drive-test engineer"
+        },
+        {
+          "engineer_id": "E02",
+          "name": "Morgan",
+          "gender": "female",
+          "role": "Radio optimization engineer"
+        },
+        {
+          "engineer_id": "E03",
+          "name": "Jordan",
+          "gender": "female",
+          "role": "Incident coordinator"
+        },
+        {
+          "engineer_id": "E04",
+          "name": "Taylor",
+          "gender": "male",
+          "role": "Performance analyst"
+        },
+        {
+          "engineer_id": "E05",
+          "name": "Casey",
+          "gender": "female",
+          "role": "Configuration engineer"
+        },
+        {
+          "engineer_id": "E06",
+          "name": "Riley",
+          "gender": "male",
+          "role": "Operations engineer"
+        }
+      ],
+      "timeline": {
+        "source_window": {
+          "start": "2025-05-07 10:49:33.000000",
+          "end": "2025-05-07 10:49:42.000000"
+        },
+        "machine_window": {
+          "start": "2025-05-07 10:44:48.000000",
+          "end": "2025-05-07 10:54:27.000000"
+        },
+        "collaboration_window": {
+          "start": "2025-05-07 10:54:57.000000",
+          "end": "2025-05-07 11:08:57.000000"
+        },
+        "evidence_cutoff": "2025-05-07 11:08:57.000000",
+        "sending_policy": "Use monotonically increasing retrospective discussion timestamps within the collaboration window. Do not imply measurements outside the source window."
+      },
+      "phases": [
+        {
+          "message_start": 1,
+          "message_end": 24,
+          "purpose": "Report the historical throughput dip and establish the available evidence.",
+          "discussion": [
+            "Alex introduces the supplied drive-test samples as a retrospective review.",
+            "Taylor identifies the four samples below 600 Mbps at 10:49:37 through 10:49:40.",
+            "Jordan separates the short observation window from the longer discussion window.",
+            "Riley proposes obtaining signaling evidence without claiming any logs or alarms are available."
+          ]
+        },
+        {
+          "message_start": 25,
+          "message_end": 55,
+          "purpose": "Reconstruct the serving-cell sequence and compare radio and scheduling measurements.",
+          "discussion": [
+            "Trace serving PCI 501 to 133 to 501 to 133 across 10:49:37 through 10:49:40.",
+            "Distinguish observed serving-cell changes from confirmed signaling handovers.",
+            "Compare the low-throughput samples with the recovery samples at 10:49:41 and 10:49:42.",
+            "Keep serving SS-RSRP and neighbor filtered Tx BRSRP explicitly distinct."
+          ]
+        },
+        {
+          "message_start": 56,
+          "message_end": 88,
+          "purpose": "Evaluate competing explanations against the supplied measurements and engineering rows.",
+          "discussion": [
+            "Casey explains that Digital Tilt 255 represents 6 degrees and reviews the supplied beam scenarios.",
+            "Taylor checks speed and scheduled RB observations against the original candidate definitions.",
+            "Morgan examines coverage and interference hypotheses without assuming frequency, bandwidth, load or mobility thresholds.",
+            "Do not reinterpret a neighboring cell providing higher throughput as an observed threshold configuration error."
+          ]
+        },
+        {
+          "message_start": 89,
+          "message_end": 118,
+          "purpose": "Challenge causal claims and prioritize pending evidence requests.",
+          "discussion": [
+            "Treat repeated serving-cell changes as a leading mobility-related hypothesis, not confirmed handover execution.",
+            "Explicitly consider that throughput declines before the first sampled serving-cell change.",
+            "Separate the isolated SINR degradation from explanations for the entire low-throughput interval.",
+            "Request signaling timestamps, mobility configuration and comparable repeat-test evidence as proposed investigations only."
+          ]
+        },
+        {
+          "message_start": 119,
+          "message_end": 150,
+          "purpose": "Assign owners and define verification conditions without declaring resolution.",
+          "discussion": [
+            "Assign trace correlation, configuration review, measurement validation and repeat-test planning.",
+            "Require evidence linking mobility procedures and user-plane interruption before promoting the hypothesis to a confirmed cause.",
+            "Keep configuration changes subject to review and approval.",
+            "Close the discussion with pending actions and explicit uncertainty, not a completed repair."
+          ]
+        }
+      ],
+      "style": {
+        "typical_message_words": "4–35",
+        "maximum_occasional_message_words": 60,
+        "meme_message_target": 8,
+        "nontechnical_message_percentage_target": "10–20",
+        "interaction": "Use short follow-ups, substantive questions, occasional corrections and backward-only reply references. Every participant contributes technical analysis or a concrete investigation plan."
+      },
+      "attachments": {
+        "planned_chat_attachment_count": 0,
+        "reason": "No registered attachment artifact IDs are supplied. The separate screenshot target does not authorize invented chat attachments or references to parallel artifacts."
+      },
+      "proposed_actions": [
+        {
+          "owner_id": "E01",
+          "description": "Prepare a repeat-test capture proposal with synchronized radio and user-plane measurements.",
+          "validation_criterion": "The proposed capture can compare throughput and serving-cell behavior around any reproduced dip.",
+          "status": "planned"
+        },
+        {
+          "owner_id": "E02",
+          "description": "Assess the mobility-related hypothesis against competing radio explanations.",
+          "validation_criterion": "Document supporting observations, contradictory timing and evidence still required for causal attribution.",
+          "status": "planned"
+        },
+        {
+          "owner_id": "E03",
+          "description": "Coordinate evidence requests and approval gates.",
+          "validation_criterion": "Each pending investigation has an owner; no configuration change is represented as approved or executed.",
+          "status": "planned"
+        },
+        {
+          "owner_id": "E04",
+          "description": "Build a source-only comparison of throughput, serving PCI, SINR, speed and scheduled RB count.",
+          "validation_criterion": "All values match the ten supplied samples, with no interpolation or PRB-utilization conversion.",
+          "status": "planned"
+        },
+        {
+          "owner_id": "E05",
+          "description": "Request mobility configuration and check the supplied engineering parameter interpretation.",
+          "validation_criterion": "Unknown mobility settings remain unknown until evidence is supplied; Digital Tilt 255 is interpreted as 6 degrees.",
+          "status": "planned"
+        },
+        {
+          "owner_id": "E06",
+          "description": "Request available signaling records for correlation with the source interval.",
+          "validation_criterion": "Any subsequently supplied records must establish actual procedure timing and outcomes before completed handovers or interruptions are asserted.",
+          "status": "planned"
+        }
+      ]
+    },
+    "evidence_policy": {
+      "permitted_metric_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "permitted_engineering_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004"
+      ],
+      "alignment_requirements": [
+        "Generate one alignment entry and one identical plain-text rendering for each message.",
+        "Bind factual assertions to supplied source references and relevant field paths.",
+        "Record observed sample times separately from message sending times.",
+        "Use source or derived provenance for supported observations and calculations; mark unsupported configuration knowledge as unknown.",
+        "Mark proposed checks as planned, interpretations as hypothesis, and conversational acknowledgments as coordination or emotive.",
+        "Do not invent known_at timestamps, registered events or materialized artifacts."
+      ],
+      "excluded_sources": [
+        "Source answer and answer labels",
+        "Deferred extended metrics",
+        "Unprovided alarms and logs",
+        "Parallel meetings, documents and screenshots"
+      ]
+    },
+    "limitations": [
+      "Only ten original measurement samples are available.",
+      "No signaling records establish handover completion or interruption duration.",
+      "Frequency, bandwidth, PRB utilization and mobility configuration are unknown.",
+      "The evidence registry and event list are empty; supplied source records remain directly usable under the accepted collaboration policy.",
+      "This output is an authoring plan, not the completed 150-message chat or a human-approved diagnosis."
+    ],
+    "quality_checks": {
+      "english_only": true,
+      "requested_message_count": 150,
+      "frozen_message_count": 150,
+      "phase_ranges_cover_target_without_gaps": true,
+      "participant_count": 6,
+      "participants_match_frozen_assignment": true,
+      "registered_attachments_available": false,
+      "new_radio_observations_planned": false,
+      "deferred_machine_artifacts_required": false,
+      "completed_chat_validation": "pending_generation",
+      "human_approval": "pending"
+    }
+  }
+}

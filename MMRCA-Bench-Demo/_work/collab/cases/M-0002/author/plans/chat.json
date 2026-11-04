@@ -1,0 +1,284 @@
+{
+  "case_id": "M-0002",
+  "artifact_type": "engineer_group_chat_plan",
+  "status": "draft",
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "plan_version": "v1",
+    "approval_status": "Automatically accepted for drafting; human review pending.",
+    "target_messages": 150,
+    "group_name": "Drive-test throughput review",
+    "vendor_style": "Ericsson",
+    "time_basis": null,
+    "participants": [
+      {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "gender": "male",
+        "role": "Drive-test engineer"
+      },
+      {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "gender": "female",
+        "role": "Radio optimization engineer"
+      },
+      {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "gender": "female",
+        "role": "Incident coordinator"
+      },
+      {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "gender": "male",
+        "role": "Performance analyst"
+      },
+      {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "gender": "female",
+        "role": "Configuration engineer"
+      },
+      {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "gender": "female",
+        "role": "Operations engineer"
+      }
+    ],
+    "timeline": {
+      "source_window": {
+        "start": "2025-05-07 10:29:14.000000",
+        "end": "2025-05-07 10:29:23.000000"
+      },
+      "machine_window": {
+        "start": "2025-05-07 10:24:29.000000",
+        "end": "2025-05-07 10:34:08.000000"
+      },
+      "collaboration_window": {
+        "start": "2025-05-07 10:34:38.000000",
+        "end": "2025-05-07 10:48:38.000000"
+      },
+      "evidence_cutoff": "2025-05-07 10:48:38.000000",
+      "scheduling_rule": "Use increasing synthetic collaboration timestamps. Discuss source samples retrospectively; the machine window does not establish additional observations."
+    },
+    "phase_plan": [
+      {
+        "sequence_start": 1,
+        "sequence_end": 24,
+        "sent_at_start": "2025-05-07 10:34:38.000000",
+        "sent_at_end": "2025-05-07 10:36:40.000000",
+        "focus": "Report the historical throughput issue and establish the available evidence.",
+        "contributions": {
+          "E01": "Introduce the supplied drive-test excerpt and its measurement window.",
+          "E04": "Identify the four below-600 Mbps samples at 10:29:19 through 10:29:22.",
+          "E03": "Assign review responsibilities and separate observations from hypotheses.",
+          "E06": "Keep requests for additional operational evidence explicitly pending."
+        },
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ]
+      },
+      {
+        "sequence_start": 25,
+        "sequence_end": 54,
+        "sent_at_start": "2025-05-07 10:36:45.000000",
+        "sent_at_end": "2025-05-07 10:39:10.000000",
+        "focus": "Cross-check RF, throughput, speed, scheduled RBs and serving PCI.",
+        "contributions": {
+          "E04": "Contrast the low-throughput interval with the high-throughput samples, including 982.37 Mbps at 1.83 dB SINR.",
+          "E01": "Confirm source timestamps, coordinates and recorded speeds without asserting new sampling.",
+          "E02": "Challenge simple one-variable explanations.",
+          "E05": "Introduce the engineering row for PCI 455 and the unresolved identity of PCI 575."
+        },
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0004"
+        ]
+      },
+      {
+        "sequence_start": 55,
+        "sequence_end": 86,
+        "sent_at_start": "2025-05-07 10:39:15.000000",
+        "sent_at_end": "2025-05-07 10:42:00.000000",
+        "focus": "Develop competing coverage, neighbor-interaction, mobility and scheduling hypotheses.",
+        "contributions": {
+          "E02": "Note that PCI 455 and PCI 575 both have remainder 5 modulo 30; retain interference as an unverified hypothesis.",
+          "E05": "Decode Digital Tilt 255 as 6 degrees and DEFAULT vertical beamwidth as 6 degrees.",
+          "E04": "Explain why recorded speeds and scheduled RB values do not support the supplied speed and low-RB explanations.",
+          "E06": "Propose checks for frequency alignment, cell identity and relevant configuration."
+        },
+        "source_refs": [
+          "S-CELL-0004",
+          "S-METRIC-0001",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "interpretation_limits": [
+          "Preserve all original candidate definitions.",
+          "A neighboring cell providing higher throughput is not an observed handover-threshold error.",
+          "Matching PCI modulo 30 is not sufficient causal proof.",
+          "Neighbor filtered Tx BRSRP and serving SS-RSRP are different measurement definitions."
+        ]
+      },
+      {
+        "sequence_start": 87,
+        "sequence_end": 116,
+        "sent_at_start": "2025-05-07 10:42:05.000000",
+        "sent_at_end": "2025-05-07 10:45:00.000000",
+        "focus": "Remove unsupported certainty and define the missing evidence.",
+        "contributions": {
+          "E01": "Locate the observed serving PCI transition between 10:29:20 and 10:29:21.",
+          "E06": "Distinguish the serving PCI change from a verified signaling handover.",
+          "E05": "Keep PCI 575 site, tilt, frequency and bandwidth unknown.",
+          "E02": "Avoid treating strong neighbors as proof of severe co-frequency overlap.",
+          "E03": "Ask each owner to state what would support or weaken their hypothesis."
+        },
+        "source_refs": [
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0004"
+        ]
+      },
+      {
+        "sequence_start": 117,
+        "sequence_end": 150,
+        "sent_at_start": "2025-05-07 10:45:05.000000",
+        "sent_at_end": "2025-05-07 10:48:38.000000",
+        "focus": "Agree on proposed investigations, ownership and validation conditions without declaring resolution.",
+        "contributions": {
+          "E03": "Summarize the working hypotheses and pending actions.",
+          "E05": "Own identity and configuration verification.",
+          "E06": "Own requests for signaling and operational evidence.",
+          "E04": "Own measurement alignment and comparison design.",
+          "E01": "Own a proposed repeat drive-test procedure.",
+          "E02": "Own the radio-interaction assessment and any later change proposal."
+        },
+        "source_refs": [],
+        "closure_rule": "End with an investigation handoff, not a confirmed root cause, executed change or successful repair."
+      }
+    ],
+    "evidence_policy": {
+      "permitted_sources": [
+        "Supplied S-METRIC source records and their canonical record IDs",
+        "Supplied S-CELL engineering records and manifest entities",
+        "Source question parameter interpretations and original candidate definitions",
+        "Earlier messages in this chat once generated"
+      ],
+      "availability_rule": "Introduce supplied excerpts naturally before dependent discussion. Do not invent receipt times, alerts or external evidence. Record source availability conservatively within the retrospective drafting context.",
+      "alignment_rule": "Each generated message receives matching alignment with observed_event_times, source_refs, field paths where applicable, claim_types and claim provenance. Derived arithmetic is distinguished from source measurements.",
+      "provenance_values": [
+        "source",
+        "derived",
+        "synthetic",
+        "unknown"
+      ],
+      "unknown_fields": [
+        "prb_utilization_pct",
+        "network_load",
+        "frequency",
+        "bandwidth",
+        "A3 settings",
+        "PCI 575 engineering configuration"
+      ],
+      "excluded_claims": [
+        "Observations outside the supplied source window",
+        "Completed signaling handovers or frequent handovers inferred from serving PCI alone",
+        "Scheduled RB counts expressed as utilization percentages",
+        "Confirmed interference based only on matching PCI modulo 30",
+        "Historical fixes, completed changes or post-change validation",
+        "References to parallel meetings, documents, work orders or screenshots",
+        "Disclosure of the source answer"
+      ]
+    },
+    "attachment_plan": {
+      "chat_attachment_count": 0,
+      "registered_artifact_ids": [],
+      "explanation": "No screenshot files are registered for chat use. The manifest's three-screenshot target belongs to the parallel screenshot modality and does not authorize invented attachments."
+    },
+    "style_plan": {
+      "meme_message_target": 9,
+      "nontechnical_message_target": 18,
+      "typical_message_length_words": "4–35",
+      "maximum_occasional_message_length_words": 60,
+      "interaction": "Use short questions, threaded replies, occasional corrections and split explanations. Every participant contributes substantive technical review or investigation planning.",
+      "meme_examples": [
+        "<thinking hard meme>",
+        "<careful optimism meme>",
+        "<checking the details meme>"
+      ]
+    },
+    "proposed_actions": [
+      {
+        "owner_id": "E05",
+        "description": "Resolve PCI 575 to a cell identity and check relevant frequency and configuration records.",
+        "validation_criterion": "Obtain an attributable cell mapping and configuration evidence; retain missing values as unknown.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E06",
+        "description": "Request signaling evidence covering the observed serving PCI transition.",
+        "validation_criterion": "Determine whether signaling records establish a handover and any associated interruption; absence of records remains unresolved.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E02",
+        "description": "Assess the matching-modulo PCI hypothesis after identity and frequency verification.",
+        "validation_criterion": "Require corroborating radio evidence before attributing interference or proposing a configuration change.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E04",
+        "description": "Specify synchronized throughput, RF and scheduler evidence for a future comparison.",
+        "validation_criterion": "Keep measurement definitions distinct and evaluate counterexamples rather than assuming a direct SINR-throughput relationship.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E01",
+        "description": "Propose a repeat test through the supplied coordinate segment.",
+        "validation_criterion": "Capture synchronized measurements under documented test conditions; evaluate below-600 Mbps recurrence without promising improvement.",
+        "status": "planned"
+      }
+    ],
+    "limitations": [
+      "This output is a plan, not the 150-message chat.",
+      "The evidence registry is empty; source references resolve through the supplied source tables and canonical records.",
+      "No deferred metrics, alerts or logs are required to draft the retrospective chat.",
+      "No new radio observations or registered attachments are available.",
+      "Source parameter explanations require explicit source-question field provenance during message generation."
+    ],
+    "quality_checks": {
+      "english_only": true,
+      "planned_message_count": 150,
+      "participant_count": 6,
+      "phase_ranges_cover_target_without_overlap": true,
+      "planned_timestamps_within_collaboration_window": true,
+      "requires_deferred_artifacts": false,
+      "generated_chat_validated": false,
+      "human_review_complete": false
+    }
+  }
+}

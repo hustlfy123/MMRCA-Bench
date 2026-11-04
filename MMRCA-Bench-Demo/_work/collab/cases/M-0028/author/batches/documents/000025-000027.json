@@ -1,0 +1,596 @@
+{
+  "case_id": "M-0028",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0028:doc:workorder:0025",
+      "title": "Check PCI Remainder Relationships",
+      "category": "pci_arithmetic_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:44:38.000000",
+      "updated_at": "2025-05-07 10:44:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0028:cell:0000277:17",
+        "M-0028:cell:0000277:0",
+        "M-0028:cell:0000258:24",
+        "M-0028:cell:0000277:27",
+        "M-0028:cell:0000570:15",
+        "M-0028:cell:0000277:12",
+        "M-0028:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:14.000000",
+        "end": "2025-05-07 10:39:23.000000"
+      },
+      "issue_description": "Prepare a reproducible PCI modulo-30 comparison for the directed serving-to-neighbor pairs in the supplied samples. Keep arithmetic results separate from identity verification, frequency relationships and interference assessment.",
+      "observed_facts": [
+        {
+          "text": "The seven engineering entries yield the following deterministic PCI remainders modulo 30: 971 gives 11; 530 gives 20; 420 gives 0; 455 gives 5; 454 gives 4; 433 gives 13; and 990 gives 0.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "While PCI 455 is serving, the observed neighbor PCIs are 433, 420, 530 and 454. Their modulo-30 remainders are 13, 0, 20 and 4 respectively, none equal to the serving remainder of 5.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0004",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "While PCI 433 is serving, the observed neighbor PCIs are 455, 420, 990, 971 and 454. Their modulo-30 remainders are 5, 0, 0, 11 and 4 respectively, none equal to the serving remainder of 13.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0009",
+            "S-METRIC-0010",
+            "S-CELL-0001",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A pairwise arithmetic check can establish whether the reported serving and neighbor PCIs share a modulo-30 remainder. The supplied directed pairs show no such equality, but this does not exclude other interference mechanisms or characterize unreported cells.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0004",
+            "S-METRIC-0007",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed neighbor candidate crosswalk with its snapshot-local identity qualifications.",
+        "Prepare a seven-entity arithmetic table retaining stable cell key, engineering reference, original PCI and remainder calculated as PCI minus 30 times the integer quotient of PCI divided by 30.",
+        "Prepare nine directed comparison rows using the non-null neighbor entries: 455 toward 433, 420, 530 and 454; and 433 toward 455, 420, 990, 971 and 454.",
+        "Include source and target remainders, an equality flag and supporting measurement references for every comparison.",
+        "Retain the shared remainder of PCIs 420 and 990 as an engineering-table arithmetic fact only. Neither is observed as serving in this source window, so do not invent a serving-to-neighbor pair between them.",
+        "Preserve missing neighbor slots and limit the comparison to reported PCIs. Do not interpret an unreported neighbor as confirmed absent.",
+        "Submit the arithmetic table and pairwise comparison for review without inferring frequency equality, interference severity or a need to change PCI."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0028:doc:workorder:0019",
+          "required_input": "Reviewed neighbor candidate crosswalk with stable keys and snapshot-local PCI identity qualifications.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0004",
+        "S-METRIC-0007",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "All seven engineering PCIs have reproducible modulo-30 results linked to stable cell keys.",
+        "All nine observed directed pairs are compared, with no equal serving-to-neighbor remainder in those pairs.",
+        "The shared remainder of PCIs 420 and 990 is not represented as an observed serving-to-neighbor relationship.",
+        "The scope excludes unreported cells and preserves missing neighbor entries as unknown.",
+        "No arithmetic result is treated as proof of interference, absence of interference, frequency equality or a configuration defect.",
+        "No PCI change, completed investigation or validation result is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "status": "open",
+          "note": "PCI arithmetic review is proposed; neighbor identity review remains pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "author_id": "E04",
+          "text": "Pending task: prepare the traceable comparison. Source-derived arithmetic checks are not evidence that the requested review has been completed or that interference has been assessed."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed candidate crosswalk.",
+        "Prepare the seven-entity arithmetic table and nine-direction comparison for review."
+      ],
+      "related_ticket_ids": [
+        "M-0028:doc:workorder:0019"
+      ]
+    },
+    {
+      "ticket_id": "M-0028:doc:workorder:0026",
+      "title": "Locate the Observed Serving Cell Change",
+      "category": "serving_cell_transition_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:44:38.000000",
+      "updated_at": "2025-05-07 10:44:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0028:cell:0000277:27",
+        "M-0028:cell:0000277:12"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:14.000000",
+        "end": "2025-05-07 10:39:23.000000"
+      },
+      "issue_description": "Prepare a sample-bounded description of the serving identity transition from PCI 455 to PCI 433. Locate the change in the supplied sequence without assigning an exact protocol event time, handover outcome or interruption duration.",
+      "observed_facts": [
+        {
+          "text": "The first six supplied samples, from 2025-05-07 10:39:14.000000 through 10:39:19.000000, report serving PCI 455. The final four samples, from 10:39:20.000000 through 10:39:23.000000, report serving PCI 433.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The adjacent samples at 10:39:19.000000 and 10:39:20.000000 report serving PCIs 455 and 433, throughputs 249.74 and 297.99 Mbps, and GPS speeds 79 and 77 km/h respectively.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "Throughput is already below 600 Mbps at 10:39:18.000000 while PCI 455 is still serving. It remains below 600 Mbps at 10:39:21.000000 while PCI 433 is serving. The following two supplied samples remain on PCI 433 and report 1126.7 and 1171.31 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Within the supplied engineering snapshot, PCI 455 maps to gNodeB 0000277, Cell 27, and PCI 433 maps to gNodeB 0000277, Cell 12. The metric records use the corresponding stable entity keys.",
+          "evidence_refs": [
+            "S-CELL-0004",
+            "S-CELL-0006",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The serving identity transition may be relevant context for the throughput sequence, but the low-rate samples span both serving contexts and begin before the observed transition. Sample-level data cannot establish whether a protocol handover caused an interruption or performance loss.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed stable identity mapping and timestamp interpretation, retaining timezone as unknown.",
+        "Prepare the ordered ten-sample serving identity sequence with source_ref, canonical record_id, original timestamp, serving PCI and stable entity key.",
+        "Mark the adjacent-sample boundary between S-METRIC-0006 and S-METRIC-0007 as serving_cell_change_observed. Retain both timestamps rather than inventing an exact protocol event timestamp.",
+        "Reconcile the sequence as one observed serving identity transition and no sampled return to PCI 455 within the supplied window. Do not claim that unsampled transitions are impossible.",
+        "Present throughput and speed immediately around the boundary, including the below-threshold sample before it and the later higher-throughput samples on PCI 433.",
+        "Separate sample spacing from protocol duration. Do not infer a one-second interruption, handover request, completion, failure, retry, timer expiry or cause code.",
+        "Submit the bounded transition description and unresolved protocol questions for review without concluding that handovers were frequent or that the serving change caused the throughput reduction."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0028:doc:workorder:0003",
+          "required_input": "Reviewed stable identity mapping for the supplied serving PCIs and engineering entities.",
+          "satisfaction_status": "pending"
+        },
+        {
+          "ticket_id": "M-0028:doc:workorder:0004",
+          "required_input": "Reviewed timestamp interpretation and sample spacing with timezone explicitly unknown.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0004",
+        "S-CELL-0006"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "All ten samples appear in timestamp order with resolvable source and canonical references.",
+        "The single observed transition is bounded by the samples at 10:39:19.000000 and 10:39:20.000000.",
+        "The description distinguishes sampled serving identity changes from protocol handover events and outcomes.",
+        "Below-threshold throughput before the transition and higher throughput later on PCI 433 remain visible as interpretation limits.",
+        "No exact protocol timestamp, interruption duration, frequent-handover finding or causal performance attribution is invented."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "status": "open",
+          "note": "Serving identity transition review is proposed; identity and timestamp input reviews remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "author_id": "E04",
+          "text": "Pending task: document the sampled transition and its limits. No protocol trace or handover outcome is supplied."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed identity and timestamp inputs.",
+        "Prepare the source-bounded transition description and submit the protocol interpretation limits."
+      ],
+      "related_ticket_ids": [
+        "M-0028:doc:workorder:0003",
+        "M-0028:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0028:doc:workorder:0027",
+      "title": "Request Mobility Parameter Configuration",
+      "category": "mobility_configuration_request",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:44:38.000000",
+      "updated_at": "2025-05-07 10:44:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0028:cell:0000277:17",
+        "M-0028:cell:0000277:0",
+        "M-0028:cell:0000258:24",
+        "M-0028:cell:0000277:27",
+        "M-0028:cell:0000570:15",
+        "M-0028:cell:0000277:12",
+        "M-0028:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:14.000000",
+        "end": "2025-05-07 10:39:23.000000"
+      },
+      "issue_description": "Prepare a read-only configuration retrieval request for the measurement event and applicable mobility parameters associated with the observed directed cell pairs. Establish parameter scope and historical applicability before assessing settings. This is a request draft, not a submitted query or received configuration export.",
+      "observed_facts": [
+        {
+          "text": "The seven supplied engineering records do not provide configured measurement events, A3 offsets, hysteresis, time-to-trigger, other mobility offsets, configuration versions or effective intervals.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "The observed neighbor retrieval scope comprises PCI 455 toward 433, 420, 530 and 454, and PCI 433 toward 455, 420, 990, 971 and 454. These observations do not establish configured relations or event selection.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0004",
+            "S-METRIC-0007",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Serving PCI changes from 455 in the sample at 10:39:19.000000 to 433 in the sample at 10:39:20.000000. The records do not identify a triggering measurement event or a protocol handover outcome.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Historically applicable mobility configuration may support a later assessment of the observed transition. Missing parameters do not demonstrate a defect, and neither neighbor visibility nor a serving PCI change establishes that A3 was configured or triggered.",
+          "supporting_refs": [
+            "S-CELL-0004",
+            "S-CELL-0006",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed configured-relation request scope and sample-bounded serving transition description. Keep their pending retrieval and protocol limitations explicit.",
+        "Prepare nine directed retrieval rows with stable source keys, qualified target candidates and supporting measurement and engineering references. Keep reciprocal directions separate.",
+        "Request the applicable measurement event, its measurement quantity and event-specific settings. Request a3_offset_db only if A3 is configured; do not substitute A3 for an unknown event.",
+        "Request hysteresis_db, time_to_trigger_ms and applicable cell-level, frequency-level or relation-level offsets with units, sign conventions, scope and any documented inheritance or override information.",
+        "Request relation and carrier identifiers needed to associate settings with each direction. Distinguish confirmed inapplicability from unavailable values.",
+        "Request configuration version, export timestamp, effective_from, effective_to and available change references sufficient to assess applicability to the exact source window.",
+        "Keep measurement_event, a3_offset_db, hysteresis_db, time_to_trigger_ms and other_offsets null with the note not provided in the available configuration snapshot until supported records are supplied. Null values must not imply zero or a vendor default.",
+        "Define a later reconciliation separating retrieved configuration facts from event observations. A configuration export alone must not be treated as proof that a particular event triggered.",
+        "Submit the request draft for review. Do not recommend replacement parameter values, claim a standards violation or include an executable vendor command."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0028:doc:workorder:0022",
+          "required_input": "Reviewed nine-direction configured-relation request scope with identity qualifications and unresolved permissions.",
+          "satisfaction_status": "pending"
+        },
+        {
+          "ticket_id": "M-0028:doc:workorder:0026",
+          "required_input": "Reviewed sample-bounded serving transition description without protocol event or outcome claims.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0004",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The request covers all nine observed directions with stable identities and snapshot-local target qualifications.",
+        "Measurement event, event-specific parameters, hysteresis, trigger timing and other offsets are requested with explicit scope and units.",
+        "A3 is conditional on confirmed configuration; no event or default parameter value is assumed.",
+        "Unknown and confirmed inapplicable values remain distinguishable.",
+        "Configuration provenance and applicability to the source window are explicit response requirements.",
+        "The deliverable claims no submitted query, received export, parameter defect, implemented change or validated improvement."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "status": "open",
+          "note": "Mobility parameter request preparation is proposed; relation-scope and serving-transition reviews remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "author_id": "E05",
+          "text": "Pending task: define the required configuration response without filling absent parameters with defaults. No configuration retrieval or mobility adjustment is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed relation scope and transition description.",
+        "Prepare the mobility configuration retrieval request and submit its scope and applicability requirements for review."
+      ],
+      "related_ticket_ids": [
+        "M-0028:doc:workorder:0022",
+        "M-0028:doc:workorder:0026"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "human_review": "pending",
+    "approval_scope": "Automatic acceptance permits synthetic draft authoring only; it is not human acceptance or authorization to execute network changes.",
+    "batch_start": 25,
+    "batch_end": 27,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0028:doc:workorder:0025",
+        "json_path": "$.observed_facts",
+        "origin": "deterministic_derivation",
+        "source_ref": "PCI values in S-CELL-0001 through S-CELL-0007 and non-null directed neighbor observations in S-METRIC-0001 through S-METRIC-0010.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0026",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "Ordered serving PCI, timestamp, speed and throughput fields in S-METRIC-0001 through S-METRIC-0010; identity mapping in S-CELL-0004 and S-CELL-0006.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0027",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_availability_review",
+        "source_ref": "Available fields in S-CELL-0001 through S-CELL-0007 and directed neighbor observations in the ten supplied source samples.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0025",
+        "json_path": "$.dependencies",
+        "origin": "authoring_structure",
+        "source_ref": "Accepted work_order_plan number 25 and existing work order 0019.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0026",
+        "json_path": "$.dependencies",
+        "origin": "authoring_structure",
+        "source_ref": "Accepted work_order_plan number 26, with dependency numbers 3 and 4.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0027",
+        "json_path": "$.dependencies",
+        "origin": "authoring_structure",
+        "source_ref": "Accepted work_order_plan number 27, existing work order 0022 and work order 0026 materialized in this batch.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0025",
+        "json_path": "$.created_at",
+        "origin": "authoring_structure",
+        "source_ref": "Manifest collaboration_window.start; continued draft timestamp convention from previous_tail.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0026",
+        "json_path": "$.created_at",
+        "origin": "authoring_structure",
+        "source_ref": "Manifest collaboration_window.start; continued draft timestamp convention from previous_tail.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0027",
+        "json_path": "$.created_at",
+        "origin": "authoring_structure",
+        "source_ref": "Manifest collaboration_window.start; continued draft timestamp convention from previous_tail.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "json_path": "$.work_orders[*].responsible_team",
+        "reason": "No approved team names are supplied; frozen personnel and roles are used without inventing teams."
+      },
+      {
+        "json_path": "$.work_orders[*].due_at",
+        "reason": "No due dates are approved."
+      },
+      {
+        "json_path": "$.work_orders[*].result",
+        "reason": "All requested investigations and retrieval tasks remain proposed; no completed results are supplied."
+      },
+      {
+        "json_path": "$.work_orders[*].data_window.timezone",
+        "reason": "Manifest timezone is null; source timestamps are preserved without a timezone suffix."
+      },
+      {
+        "json_path": "$.work_orders[2].requested_actions",
+        "reason": "Measurement event, mobility offsets, hysteresis, trigger timing, carrier context and configuration applicability are not provided. Requested fields are information requirements, not populated configuration values."
+      }
+    ],
+    "derived_rules": [
+      "All ten source metric rows and all seven engineering entities were considered; no extended observations were generated.",
+      "Compute PCI modulo 30 using integer arithmetic and compare only the nine directed pairs actually reported.",
+      "The seven PCI remainders are 971:11, 530:20, 420:0, 455:5, 454:4, 433:13 and 990:0.",
+      "Count adjacent serving identity changes in the supplied ordered samples only; one change is observed between S-METRIC-0006 and S-METRIC-0007.",
+      "A serving identity change does not establish a protocol handover event, exact event time or outcome.",
+      "Dependencies express pending required inputs, not completed predecessor work or evidence attachments.",
+      "Creation, history and note timestamps describe synthetic draft workflow, not network observations or actual query execution."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly three work orders are returned, numbered 0025 through 0027; documents is empty.",
+      "Titles, assignees and dependencies follow the accepted plan.",
+      "All evidence_refs resolve to supplied source metric or engineering records.",
+      "Work-order references are workflow dependencies only and are not presented as measurement evidence.",
+      "All tasks remain open, all dependency satisfaction statuses remain pending, and all results remain null.",
+      "All workflow timestamps lie within the collaboration window and before the evidence cutoff.",
+      "No deferred alerts, logs, extended metrics or parallel artifacts are referenced.",
+      "No answer label, final diagnosis, invented configuration value, implemented change or post-change measurement is included."
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0028:doc:workorder:0025",
+      "M-0028:doc:workorder:0026",
+      "M-0028:doc:workorder:0027"
+    ],
+    "next_ticket_number": 28,
+    "complete": false,
+    "issues": [
+      "Human review remains pending; materialized draft tickets are not completed operational tasks.",
+      "Dependencies 0003 and 0004 are retained from the accepted continuation plan; their full bodies are outside the supplied previous_tail, and no completed output or status is inferred.",
+      "Configuration retrieval remains proposed and does not require deferred machine-data generation."
+    ]
+  }
+}

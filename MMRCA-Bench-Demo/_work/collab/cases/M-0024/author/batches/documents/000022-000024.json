@@ -1,0 +1,539 @@
+{
+  "case_id": "M-0024",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0024:doc:workorder:0022",
+      "title": "Identify Observed Serving-Cell Changes",
+      "category": "mobility_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:14:27.000000",
+      "updated_at": "2025-05-07 11:14:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0024:cell:0000570:25",
+        "M-0024:cell:0000277:24",
+        "M-0024:cell:0000570:40"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:03.000000",
+        "end": "2025-05-07 11:02:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a source-linked chronology of consecutive serving-cell observations and identify change boundaries. Distinguish the observed serving-cell sequence from protocol-confirmed handovers, exact event times and mobility-related throughput loss.",
+      "observed_facts": [
+        {
+          "text": "The supplied serving sequence consists of PCI 440 in the first two samples, PCI 990 in the next four samples and PCI 405 in the final four samples. Comparing consecutive samples gives two observed serving-cell changes.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The first change is bounded by S-METRIC-0002 at 2025-05-07 11:02:04.000000, served by PCI 440, and S-METRIC-0003 at 2025-05-07 11:02:05.000000, served by PCI 990. Reported MAC DL throughput changes from 931.44 Mbps to 391.48 Mbps across these adjacent samples.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "The second change is bounded by S-METRIC-0006 at 2025-05-07 11:02:08.000000, served by PCI 990, and S-METRIC-0007 at 2025-05-07 11:02:09.000000, served by PCI 405. Reported MAC DL throughput changes from 344.71 Mbps to 900.25 Mbps across these adjacent samples.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "Within the supplied engineering snapshot, PCI 440 maps to gNodeB 0000570, Cell 25; PCI 990 maps to gNodeB 0000277, Cell 24; and PCI 405 maps to gNodeB 0000570, Cell 40. The source samples contain no protocol request, completion, failure or cause-code fields.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0004",
+            "S-CELL-0003",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Serving-cell selection or mobility procedures could be relevant to the observed throughput segmentation. Temporal alignment alone does not establish handover interruption, excessive handover frequency or a causal mobility fault; the mechanism and outcome of each change remain unverified.",
+          "supporting_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Inspect all ten supplied samples in timestamp order and compare consecutive canonical serving entity identifiers.",
+        "Prepare a chronology with source references, stable cell keys, serving PCI, timestamp and MAC DL throughput for each sample.",
+        "Record exactly two boundaries using serving_cell_change_observed: 0000570/25 to 0000277/24 and 0000277/24 to 0000570/40.",
+        "Retain the adjacent sample timestamps as observation bounds, not exact protocol event times or measured interruption durations.",
+        "Describe throughput values on either side of each boundary without treating the differences as quantified handover losses.",
+        "State that the supplied interval does not establish a long-term handover rate, ping-pong behavior or protocol success or failure.",
+        "Identify protocol-context retrieval scopes separately from conclusions supportable by the supplied sample chronology."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0024:doc:workorder:0002",
+          "required_output": "Field-level source-to-canonical reconciliation checklist.",
+          "satisfaction_status": "pending"
+        },
+        {
+          "ticket_id": "M-0024:doc:workorder:0004",
+          "required_output": "Six-entity identity lookup preserving original identifiers and frozen cell keys.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "All ten supplied samples are included in the chronology without interpolation or additional observations.",
+        "Exactly two consecutive serving-cell change boundaries are identified and linked to the four bounding source records.",
+        "The first boundary retains timestamps 11:02:04.000000 and 11:02:05.000000; the second retains 11:02:08.000000 and 11:02:09.000000 on 2025-05-07.",
+        "Stable source and target cell keys preserve the leading zeros in gNodeB identifiers.",
+        "Boundary throughput values remain 931.44 and 391.48 Mbps for the first change and 344.71 and 900.25 Mbps for the second.",
+        "No exact protocol event time, interruption duration, request, completion, failure, cause code or excessive-handover diagnosis is asserted.",
+        "Timezone remains unknown and the observation window is not extended."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0004",
+        "S-CELL-0003"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:14:27.000000",
+          "status": "open",
+          "note": "Serving-cell chronology review is proposed. Reconciliation and identity-lookup dependencies remain pending; no completed mobility analysis is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:14:27.000000",
+          "author_id": "E04",
+          "text": "Proposed output: a source-linked chronology and two bounded serving-cell changes. The supplied sequence supports observation boundaries only, not confirmation of a handover procedure or its outcome."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the pending source reconciliation and identity lookup.",
+        "Prepare the chronology with separate observed boundaries and unresolved protocol questions."
+      ],
+      "related_ticket_ids": [
+        "M-0024:doc:workorder:0002",
+        "M-0024:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0024:doc:workorder:0023",
+      "title": "Request Protocol Context for Cell Changes",
+      "category": "information_request",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:14:47.000000",
+      "updated_at": "2025-05-07 11:14:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "role": "Operations engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0024:cell:0000570:25",
+        "M-0024:cell:0000277:24",
+        "M-0024:cell:0000570:40"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:03.000000",
+        "end": "2025-05-07 11:02:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a pending request for protocol context associated with the two observed serving-cell changes. Define the correlation and provenance requirements needed to determine the change mechanism without inventing protocol records or making deferred machine-data generation a prerequisite for source-only analysis.",
+      "observed_facts": [
+        {
+          "text": "The adjacent samples at 2025-05-07 11:02:04.000000 and 11:02:05.000000 report serving PCI 440 and 990 respectively.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "The adjacent samples at 2025-05-07 11:02:08.000000 and 11:02:09.000000 report serving PCI 990 and 405 respectively.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The supplied samples report serving radio and throughput measurements but contain no explicit protocol procedure, transaction identifier, request, completion, failure, timer or cause-code fields.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Correlated protocol context, if available and separately reviewed, could distinguish the mechanism and outcome of the observed serving-cell changes. No specific handover, reselection, re-establishment or failure procedure is established by the supplied measurements.",
+          "supporting_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Prepare two protocol-context request scopes corresponding to the 11:02:04–11:02:05 and 11:02:08–11:02:09 observation boundaries on 2025-05-07.",
+        "Identify source and target entities using original gNodeB and Cell identifiers and frozen cell keys, not PCI alone.",
+        "Request available procedure identification, event timestamps, source and target identities, transaction correlation and explicit outcome information, including cause fields only where actually recorded.",
+        "Request clock basis, timezone, timestamp resolution and alignment information before correlating any protocol record with the drive-test samples.",
+        "Request evidence origin, capture coverage and completeness information so an absent event can be distinguished from an unavailable or incomplete capture.",
+        "Treat any interruption analysis as a separate question requiring suitable timing and user-plane evidence; do not infer interruption duration from the one-second sample spacing.",
+        "Keep request transmission, receipt and review pending. Continue source-only chronology analysis independently of this request and of deferred alert or log generation."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0024:doc:workorder:0022",
+          "required_output": "Source-linked chronology identifying the two observed serving-cell change boundaries without asserting protocol outcomes.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The proposed request covers both observed change boundaries with bounding source references and stable source and target entity keys.",
+        "The request distinguishes procedure identity, outcome, event timing and capture completeness as separate information requirements.",
+        "Clock alignment and timezone requirements are explicit; current timezone remains unknown.",
+        "Unavailable protocol information is not represented as an absent procedure or confirmed failure.",
+        "No protocol record, timer value, cause code, completed retrieval or measured interruption is introduced.",
+        "The request is not an execution prerequisite for analysis of the ten supplied source samples."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-CELL-0001",
+        "S-CELL-0004",
+        "S-CELL-0003"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:14:47.000000",
+          "status": "open",
+          "note": "Protocol-context request preparation is proposed. The serving-cell chronology dependency remains pending; no request transmission or response is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:14:47.000000",
+          "author_id": "E06",
+          "text": "Proposed output: two bounded protocol-evidence request scopes with correlation requirements. No protocol capture is available in the supplied evidence, and source-only review can proceed without one."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the pending serving-cell chronology before finalizing the request boundaries.",
+        "Prepare the request for coordination review while retaining all protocol mechanisms and outcomes as unverified."
+      ],
+      "related_ticket_ids": [
+        "M-0024:doc:workorder:0022"
+      ]
+    },
+    {
+      "ticket_id": "M-0024:doc:workorder:0024",
+      "title": "Request Handover Parameter Snapshots",
+      "category": "information_request",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:15:07.000000",
+      "updated_at": "2025-05-07 11:15:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0024:cell:0000570:25",
+        "M-0024:cell:0000277:24",
+        "M-0024:cell:0000570:40"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:03.000000",
+        "end": "2025-05-07 11:02:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a configuration retrieval request for the two directed entity pairs associated with observed serving-cell changes. Request applicable measurement events, offsets, hysteresis and trigger timing with configuration provenance. The pairs define retrieval scopes, not confirmed configured handover relations.",
+      "observed_facts": [
+        {
+          "text": "The first retrieval scope is gNodeB 0000570, Cell 25 to gNodeB 0000277, Cell 24, derived from consecutive observations of serving PCI 440 and 990.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-CELL-0001",
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "text": "The second retrieval scope is gNodeB 0000277, Cell 24 to gNodeB 0000570, Cell 40, derived from consecutive observations of serving PCI 990 and 405.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-CELL-0004",
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "text": "Measurement-event configuration, A3 offset, hysteresis, time to trigger, other mobility offsets, configured relations, handover permissions and configuration effective dates are not provided in the available configuration snapshot.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0004",
+            "S-CELL-0003"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Applicable configuration snapshots could clarify the measurement and mobility conditions associated with these directed pairs. Missing parameters do not establish unreasonable thresholds, an absent relation or a configuration fault, and a configuration response alone would not confirm which protocol procedure occurred.",
+          "supporting_refs": [],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Prepare a two-pair retrieval matrix using stable source and target keys and original string identifiers.",
+        "Request whether each directed relation exists and permits handover, including relation identity and administrative state where available.",
+        "Request the applicable measurement event without assuming A3. If A3 is applicable, request its offset with units and parameter definition.",
+        "Request hysteresis, time to trigger and other applicable offsets with units, scope, inheritance or override information and definitions sufficient to interpret them.",
+        "Request carrier association and frequency assignments needed to interpret the configuration without assuming co-frequency operation.",
+        "Request network configuration version, effective interval, timezone and change reference sufficient to assess applicability to the original source window.",
+        "Retain measurement_event, a3_offset_db, hysteresis_db, time_to_trigger_ms, other_offsets, version and effective dates as null with the explanation not provided in the available configuration snapshot.",
+        "Keep transmission and receipt pending. Do not select replacement parameter values, issue vendor commands or claim an engineering or standards violation."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0024:doc:workorder:0022",
+          "required_output": "Source-linked chronology identifying the two observed serving-cell change boundaries and their engineering entities.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The proposed matrix contains exactly the two directed retrieval scopes derived from the supplied consecutive serving-cell changes.",
+        "Each scope retains its source and target stable cell keys and bounding measurement references.",
+        "The request covers event type, applicable offsets, hysteresis, trigger timing, relation existence, permission and applicability metadata.",
+        "A3 is conditional rather than asserted as the configured event.",
+        "All currently unavailable configuration values remain null or unknown with an explicit missing reason.",
+        "Document creation time and source observation bounds are not presented as configuration effective dates.",
+        "No returned export, parameter suitability verdict, completed change, vendor command or protocol outcome is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-CELL-0001",
+        "S-CELL-0004",
+        "S-CELL-0003"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:15:07.000000",
+          "status": "open",
+          "note": "Handover parameter request preparation is proposed. The serving-cell chronology dependency remains pending; no configuration request transmission or retrieval response is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:15:07.000000",
+          "author_id": "E05",
+          "text": "Proposed output: a two-pair configuration retrieval matrix with field definitions and applicability requirements. Observation of a serving-cell change does not establish a configured relation or a particular trigger event."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the pending serving-cell chronology and verify the two retrieval scopes against the source records.",
+        "Prepare the configuration request for coordination review while preserving unavailable values as null."
+      ],
+      "related_ticket_ids": [
+        "M-0024:doc:workorder:0022"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "artifact_status": "synthetic_draft",
+    "human_review": "pending",
+    "approval_interpretation": "Automatic acceptance permits draft authoring only; it does not constitute human acceptance, request transmission or operational authorization.",
+    "batch_start": 22,
+    "batch_end": 24,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0024:doc:workorder:0022",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; consecutive serving entity comparisons; S-CELL-0001, S-CELL-0004 and S-CELL-0003",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0023",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0002, S-METRIC-0003, S-METRIC-0006 and S-METRIC-0007; protocol fields are absent from supplied records",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0024",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0002, S-METRIC-0003, S-METRIC-0006 and S-METRIC-0007 mapped to S-CELL-0001, S-CELL-0004 and S-CELL-0003; mobility parameters are absent from engineering rows",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0022",
+        "json_path": "$.dependencies",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=22]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0023",
+        "json_path": "$.dependencies",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=23]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0024",
+        "json_path": "$.dependencies",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=24]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0022",
+        "json_path": "$.created_at",
+        "origin": "proposed_authoring_schedule",
+        "source_ref": "Accepted ticket timestamp policy; continuation at 20-second intervals from previous_tail ticket 0021 within the collaboration window",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0023",
+        "json_path": "$.created_at",
+        "origin": "proposed_authoring_schedule",
+        "source_ref": "Accepted ticket timestamp policy; continuation at 20-second intervals within the collaboration window",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0024",
+        "json_path": "$.created_at",
+        "origin": "proposed_authoring_schedule",
+        "source_ref": "Accepted ticket timestamp policy; continuation at 20-second intervals within the collaboration window",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Timezone and clock alignment",
+      "Protocol procedure, exact event times and outcomes",
+      "Interruption duration and causal mobility-related throughput loss",
+      "Measurement event, A3 offset, hysteresis, time to trigger and other mobility offsets",
+      "Configured relation existence, administrative state and handover permission",
+      "Frequency assignments and carrier association",
+      "Network configuration version, effective dates and change references",
+      "Responsible team, due dates and retrieval responses"
+    ],
+    "derived_rules": [
+      "Compare all ten supplied canonical serving entity identifiers in timestamp order.",
+      "Retain two consecutive serving-cell change boundaries, bounded by source samples 0002/0003 and 0006/0007.",
+      "Use source timestamps as observation bounds only, not exact protocol event times.",
+      "Resolve the three serving entities against the supplied engineering snapshot without treating PCI as globally unique.",
+      "Use workflow dependencies as pending deliverables, not as technical evidence or completed prerequisites.",
+      "Continue draft creation timestamps at 20-second intervals; these timestamps describe synthetic authoring, not historical network actions."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly three work orders are emitted for the requested inclusive batch 22 through 24; documents is empty.",
+      "Identifiers continue from checkpoint ticket 0021 without duplication or reset.",
+      "All ten source metric rows and all six engineering rows were considered; this batch focuses on the three serving entities relevant to observed changes.",
+      "All evidence references resolve to supplied source metric or engineering records.",
+      "The two later tickets depend on ticket 0022 materialized in this batch; prior dependencies retain pending status.",
+      "All three work orders remain open with null results, due dates and closure times.",
+      "Creation, update, status-history and work-note timestamps agree and precede the evidence cutoff.",
+      "No protocol events, retrieval responses, new radio observations, implemented changes or validation results are invented.",
+      "No parallel collaboration artifacts, deferred machine records or answer labels are used.",
+      "No unavailable handover parameter is replaced with a default or inferred value."
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0024:doc:workorder:0022",
+      "M-0024:doc:workorder:0023",
+      "M-0024:doc:workorder:0024"
+    ],
+    "next_ticket_number": 25,
+    "complete": false,
+    "issues": [
+      "This batch materializes proposed work packages only. No investigation task or retrieval is represented as completed.",
+      "Human review remains pending; the broader 35-work-order package is not complete."
+    ]
+  }
+}

@@ -1,0 +1,469 @@
+{
+  "case_id": "M-0022",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0022:doc:workorder:0022",
+      "title": "Compare Throughput Around the Serving Transition",
+      "category": "transition_measurement_analysis",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:50:08.000000",
+      "updated_at": "2025-05-07 10:50:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Taylor (E04), Performance analyst",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:1"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare a sample-level comparison of throughput before and after the observed serving identity change. Determine the ordering of the supplied subthreshold samples relative to the observation boundary without treating the change as a confirmed handover, a cause of degradation, or a corrective action.",
+      "observed_facts": [
+        {
+          "text": "With PCI 919 serving, the samples at 2025-05-07 10:34:19.000000 and 2025-05-07 10:34:20.000000 report throughput of 354.49 and 479.72 Mbps. Both are already below 600 Mbps before the first supplied sample with serving PCI 737.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The last supplied PCI 919 sample is at 2025-05-07 10:34:20.000000. The next sample, at 2025-05-07 10:34:21.000000, reports serving PCI 737 and throughput 481.79 Mbps. These observations bound a serving identity change, not an exact protocol event.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The remaining PCI 737 samples report throughput of 492.8 Mbps at 2025-05-07 10:34:22.000000 and 1199.22 Mbps at 2025-05-07 10:34:23.000000. The final value is a source-window observation, not a post-change validation result.",
+          "evidence_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The serving transition may be relevant to performance variation, but temporal proximity alone cannot establish a mobility-related cause. Low throughput is observed on both sides of the boundary, and no implemented intervention is supplied.",
+          "supporting_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the subthreshold checklist and serving transition boundary record are accepted, prepare a five-row comparison for source samples 0006 through 0010.",
+        "Retain exact timestamps, source references, serving cell keys, throughput, serving SS-RSRP, serving SS-SINR, GPS speed, and DL RB Num (Including 0).",
+        "Mark each sample as before or after the adjacent-sample identity boundary; do not assign an exact transition time or interpret this grouping as a protocol event timeline.",
+        "Explicitly identify the two subthreshold samples preceding the first PCI 737 observation and the two subthreshold samples following it.",
+        "Describe the final above-threshold observation without calling it a repair, sustained recovery, or proof that the target cell provides higher throughput under equivalent conditions.",
+        "Submit the comparison with limitations covering simultaneous changes in serving identity, radio measurements, speed, and resource observations. Do not attribute a causal effect to any single field."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0004",
+        "M-0022:doc:workorder:0021"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0002",
+        "S-CELL-0001"
+      ],
+      "acceptance_criteria": [
+        "The proposed comparison includes all five specified source samples with exact values and inventory-resolved serving keys.",
+        "Subthreshold throughput is explicitly identified before and after the observation boundary.",
+        "The observed identity change is not presented as a confirmed RRC handover or an implemented intervention.",
+        "The final 1199.22 Mbps observation is not labeled as validated recovery or an equivalent-condition neighbor throughput comparison.",
+        "No interruption duration, causal mobility effect, new measurement, or sustained performance result is invented."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:50:08.000000",
+          "status": "blocked",
+          "note": "Pending acceptance of the subthreshold checklist and serving transition boundary record from work orders 0004 and 0021. No transition-related performance conclusion has been accepted."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:50:08.000000",
+          "author": "Taylor (E04), Performance analyst",
+          "text": "Pending action: prepare the before-and-after sample comparison. The final source sample must remain separate from any future verification activity."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the accepted threshold and transition-boundary inputs.",
+        "Prepare the five-row comparison and submit its temporal and causal limitations for review."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0004",
+        "M-0022:doc:workorder:0021"
+      ]
+    },
+    {
+      "ticket_id": "M-0022:doc:workorder:0023",
+      "title": "Define Protocol Evidence Needed for Mobility Review",
+      "category": "protocol_evidence_request",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:50:38.000000",
+      "updated_at": "2025-05-07 10:50:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Riley (E06), Operations engineer",
+      "responsible_team": "Operations engineer",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:1"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare an optional future protocol-evidence request specifying what would be needed to distinguish an observed serving identity change from a confirmed mobility procedure. This task defines evidence requirements only; it does not require deferred logs or claim that protocol records exist.",
+      "observed_facts": [
+        {
+          "text": "Adjacent samples report serving PCI 919 at 2025-05-07 10:34:20.000000 and PCI 737 at 2025-05-07 10:34:21.000000. Neither sample includes protocol messages, transaction identifiers, procedure outcomes, or cause codes.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The supplied engineering inventory maps these PCIs to cells 0000258:15 and 0000258:1 within this inventory. It does not supply protocol transaction records or mobility permissions.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0001"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Time-correlated protocol evidence could clarify the procedure associated with the identity change and its outcome. Its availability, completeness, and ability to resolve this observation are currently unknown.",
+          "supporting_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After the observation-boundary record is accepted, prepare an optional evidence request identifying both stable cell keys and the supplied source measurement window.",
+        "Specify the need for timestamp conventions, timezone, clock alignment, collection coverage, and any timing uncertainty before correlating protocol records with the drive-test samples.",
+        "Request available procedure records and correlation information sufficient to identify the involved session, source and target identities, procedure type, and explicitly recorded outcome, without prescribing or inventing a message sequence.",
+        "Require any future response to distinguish an unavailable record, an incomplete capture, and an explicitly recorded procedure result.",
+        "Keep exact transition time, trigger, protocol procedure, cause code, and outcome null until supported evidence is admitted through an authorized review process.",
+        "Submit the request specification for review without asserting that collection has occurred. Deferred logs, alerts, and extended metrics are not prerequisites for preparing this draft."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0021"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-CELL-0002",
+        "S-CELL-0001"
+      ],
+      "acceptance_criteria": [
+        "The proposed request identifies the source observation bounds and both inventory entities.",
+        "Timestamp alignment, timezone uncertainty, collection coverage, and session correlation requirements are explicit.",
+        "Unavailable evidence is not interpreted as a failed or absent mobility procedure.",
+        "No protocol message, transaction identifier, cause code, success status, or failure status is fabricated.",
+        "The deliverable remains a pending request specification, not a completed collection or a prerequisite for the current document draft."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:50:38.000000",
+          "status": "blocked",
+          "note": "Pending acceptance of the observation-boundary input from work order 0021. Optional protocol collection has not been performed and is not required to prepare the current draft."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:50:38.000000",
+          "author": "Riley (E06), Operations engineer",
+          "text": "Pending action: define protocol evidence requirements and timing safeguards. No trace availability, procedure sequence, or protocol outcome is assumed."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the accepted serving transition boundary record.",
+        "Prepare the optional protocol-evidence request for review without initiating or claiming collection."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0021"
+      ]
+    },
+    {
+      "ticket_id": "M-0022:doc:workorder:0024",
+      "title": "Review Neighbor Measurement Comparability",
+      "category": "measurement_semantics_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:51:08.000000",
+      "updated_at": "2025-05-07 10:51:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Morgan (E02), Radio optimization engineer",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:1",
+        "M-0022:cell:0000258:26",
+        "M-0022:cell:0000660:3",
+        "M-0022:cell:0000570:15",
+        "M-0022:cell:0000258:5",
+        "M-0022:cell:0000258:25",
+        "M-0022:cell:0000277:26"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare measurement-type caveats for interpreting the observed neighbor lists alongside serving signal measurements. Preserve supplied ranks and distinguish neighbor filtered Tx BRSRP from serving SS-RSRP so that visibility or signal values are not converted into unsupported throughput, frequency, or configured-relation conclusions.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 10:34:18.000000, serving PCI 919 has SS-RSRP -90.27 dBm. Neighbor PCI 737 is rank 1 with filtered Tx BRSRP -92.61 dBm, and neighbor PCI 218 is rank 2 with filtered Tx BRSRP -99.65 dBm. Serving and neighbor values have different source measurement labels.",
+          "evidence_refs": [
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:34:19.000000, serving PCI 919 has SS-RSRP -88.09 dBm and MAC downlink throughput 354.49 Mbps. Neighbor PCI 737 is rank 1 with filtered Tx BRSRP -97.42 dBm. No simultaneous neighbor throughput value is supplied.",
+          "evidence_refs": [
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:34:21.000000, PCI 737 is serving with SS-RSRP -88.39 dBm and throughput 481.79 Mbps. PCI 919 is the rank-1 neighbor with filtered Tx BRSRP -95.92 dBm. The changed measurement roles do not establish equivalent measurement conditions.",
+          "evidence_refs": [
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "In the final source sample, PCI 430 is listed at rank 4 with filtered Tx BRSRP -123.38 dBm and PCI 374 at rank 5 with -121.55 dBm. The supplied rank order is therefore not to be reconstructed solely by sorting these reported values.",
+          "evidence_refs": [
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Neighbor observations may inform a later radio-context review, but direct serving-versus-neighbor signal differences are not established as comparable selection margins. Neighbor visibility also cannot establish superior throughput or an interference mechanism.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the directed observation register and serving SS-RSRP review are accepted, prepare a measurement-semantics checklist covering all ten supplied samples.",
+        "Retain serving SS-RSRP and neighbor filtered Tx BRSRP as separate named quantities in tables and any proposed legend. Request measurement definitions before proposing a common comparison basis.",
+        "Preserve source neighbor ranks, including the final sample's rank-4 and rank-5 entries; do not silently reorder neighbors by the reported signal values.",
+        "Do not calculate a serving-versus-neighbor selection margin or infer a mobility threshold from these differently labeled measurements.",
+        "State that observed neighbor entries do not verify configured relations, handover permission, physical colocation, frequency relationship, or neighbor throughput.",
+        "Retain null neighbor slots as unavailable entries rather than evidence that a network neighbor does not exist.",
+        "Submit the checklist with explicitly unresolved measurement definitions and no inferred radio performance ranking."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0011",
+        "M-0022:doc:workorder:0016"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "acceptance_criteria": [
+        "The proposed checklist considers all ten samples and explicitly distinguishes the serving and neighbor measurement types.",
+        "Source ranks are preserved rather than recomputed from signal values.",
+        "No direct selection margin, equivalent-condition comparison, or neighbor throughput ranking is asserted.",
+        "Frequency relationship, configured relations, physical colocation, and handover permission remain unknown where supporting records are absent.",
+        "Null neighbor entries are not interpreted as confirmed network absence, and no new measurement or completed investigation is introduced."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:51:08.000000",
+          "status": "blocked",
+          "note": "Pending acceptance of the directed observation register and serving signal-strength review from work orders 0011 and 0016. Measurement comparability has not been established."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:51:08.000000",
+          "author": "Morgan (E02), Radio optimization engineer",
+          "text": "Pending action: prepare measurement-type caveats and preserve original ranks. Sharing the dBm unit does not establish that serving SS-RSRP and neighbor filtered Tx BRSRP are interchangeable."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the accepted observation register and serving signal-strength review.",
+        "Prepare the measurement-semantics checklist and submit unresolved comparability questions for review."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0011",
+        "M-0022:doc:workorder:0016"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "batch_start": 22,
+    "batch_end": 24,
+    "human_review": "pending",
+    "approval_interpretation": "Automatic acceptance permits preparation of this synthetic draft, not human acceptance, operational authorization, or completion of the proposed tasks.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0022:doc:workorder:0022",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0006 through S-METRIC-0010; S-CELL-0001; S-CELL-0002",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0023",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0007; S-METRIC-0008; S-CELL-0001; S-CELL-0002",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0024",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0005; S-METRIC-0006; S-METRIC-0008; S-METRIC-0010",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0022",
+        "json_path": "$.requested_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan: number 22",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0023",
+        "json_path": "$.requested_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan: number 23",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0024",
+        "json_path": "$.requested_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan: number 24",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Exact transition time, protocol procedure, trigger, cause code, and outcome.",
+      "Protocol record availability, session correlation, clock alignment, and capture completeness.",
+      "Measurement definitions sufficient to establish comparability of serving SS-RSRP and neighbor filtered Tx BRSRP.",
+      "Frequency, bandwidth, configured neighbor relations, and handover permissions.",
+      "Simultaneous neighbor throughput and equivalent-condition performance comparisons.",
+      "Timezone, due dates, operational investigation results, and human acceptance."
+    ],
+    "derived_rules": [
+      {
+        "field": "subthreshold observations",
+        "rule": "Apply throughput < 600 Mbps to supplied values only. Samples 0006 and 0007 precede the first supplied PCI 737 serving sample; samples 0008 and 0009 follow the adjacent-sample identity boundary."
+      },
+      {
+        "field": "serving_cell_change_observed",
+        "rule": "Compare serving identities in adjacent samples 0007 and 0008 without assigning an exact protocol event time."
+      },
+      {
+        "field": "neighbor ranks",
+        "rule": "Retain each supplied rank independently of the relative filtered Tx BRSRP values."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "authoring_choices": [
+      {
+        "fields": "created_at, updated_at, status_history.time, work_notes.time",
+        "origin": "synthetic_workflow_metadata",
+        "basis": "Continue the previous batch's 30-second authoring cadence within the frozen collaboration window.",
+        "values": [
+          "2025-05-07 10:50:08.000000",
+          "2025-05-07 10:50:38.000000",
+          "2025-05-07 10:51:08.000000"
+        ]
+      },
+      {
+        "fields": "status, work_notes, result",
+        "origin": "proposed_workflow_state",
+        "basis": "Dependencies remain pending; blocked states and null results do not represent completed operational work."
+      }
+    ],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0022 through 0024 are emitted; documents and earlier work orders are not repeated."
+      },
+      {
+        "check": "Continuation and dependencies",
+        "status": "passed",
+        "detail": "Numbering continues from checkpoint 0021. Dependencies refer only to earlier work orders identified in the supplied task state."
+      },
+      {
+        "check": "Time boundaries",
+        "status": "passed",
+        "detail": "All authoring timestamps fall within the collaboration window and precede the evidence cutoff. Measurement claims remain limited to the original source window."
+      },
+      {
+        "check": "Evidence boundaries",
+        "status": "passed",
+        "detail": "Evidence references use supplied source and engineering records only. No deferred machine data, parallel artifacts, new observations, completed changes, or validation results are asserted."
+      },
+      {
+        "check": "Measurement semantics",
+        "status": "passed",
+        "detail": "Serving SS-RSRP and neighbor filtered Tx BRSRP remain distinct; scheduled RB counts are not interpreted as utilization."
+      }
+    ],
+    "completed_ticket_ids": [
+      "M-0022:doc:workorder:0022",
+      "M-0022:doc:workorder:0023",
+      "M-0022:doc:workorder:0024"
+    ],
+    "completed_ticket_ids_interpretation": "These identifiers mark completed draft generation for this batch, not completed operational tasks.",
+    "next_ticket_number": 25,
+    "complete": false,
+    "issues": []
+  }
+}

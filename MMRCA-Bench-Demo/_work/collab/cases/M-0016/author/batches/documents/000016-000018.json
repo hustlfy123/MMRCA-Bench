@@ -1,0 +1,554 @@
+{
+  "case_id": "M-0016",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0016:doc:workorder:0016",
+      "title": "Verify Raw and Decoded Electronic Tilt",
+      "category": "antenna_parameter_semantics_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:25:47.000000",
+      "updated_at": "2025-05-07 11:25:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E05 Casey — Configuration engineer",
+      "responsible_team": "Configuration engineering",
+      "affected_cell_keys": [
+        "M-0016:cell:0000277:3",
+        "M-0016:cell:0000570:25",
+        "M-0016:cell:0000502:14",
+        "M-0016:cell:0000277:29",
+        "M-0016:cell:0000660:3",
+        "M-0016:cell:0000570:40",
+        "M-0016:cell:0000277:24",
+        "M-0016:cell:0000570:13",
+        "M-0016:cell:0000570:51"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:15:23.000000",
+        "end": "2025-05-07 11:15:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a nine-cell electronic-tilt decoding checklist that preserves raw values and applies the supplied case definition. Keep mechanical downtilt separate from decoded electronic tilt, and submit the checklist for review before these fields are used in coverage interpretation.",
+      "observed_facts": [
+        {
+          "text": "Cell 0000660/3 has Digital Tilt raw value 255. Under the supplied case definition, that raw value represents an electronic downtilt of 6 degrees rather than a physical angle of 255 degrees.",
+          "evidence_refs": [
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "The other eight raw Digital Tilt values are 6 for 0000277/3, 9 for 0000570/25, 8 for 0000502/14, 9 for 0000277/29, 6 for 0000570/40, 10 for 0000277/24, 13 for 0000570/13 and 9 for 0000570/51. The supplied definition treats these values as their stated angles in degrees.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "The two observed serving entities have separate mechanical and electronic fields: 0000277/29 has Mechanical Downtilt 6 and Digital Tilt 9; 0000277/24 has Mechanical Downtilt 2 and Digital Tilt 10.",
+          "evidence_refs": [
+            "S-CELL-0004",
+            "S-CELL-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A separate raw-to-decoded checklist may prevent the sentinel value from being interpreted as a physical angle and prevent mechanical and electronic fields from being combined without a supported model. Correct decoding alone does not establish whether any setting is appropriate for the observed route.",
+          "supporting_refs": [
+            "S-CELL-0005",
+            "S-CELL-0004",
+            "S-CELL-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed engineering identity checklist before accepting the parameter-to-entity mapping.",
+        "Prepare one row for each of the nine supplied engineering entities, retaining stable cell key, gNodeB ID, Cell ID, PCI, mechanical downtilt, digital_tilt_raw and digital_tilt_deg.",
+        "Apply the supplied decoding rule: raw value 255 maps to 6 degrees; every other supplied raw value maps to its stated angle in degrees.",
+        "Retain 255 in the raw field for 0000660/3 and record 6 only in its decoded field, with the case-definition basis identified in the working checklist.",
+        "Keep mechanical downtilt, digital azimuth and mechanical azimuth as separate source fields. Do not calculate a total tilt or combined azimuth.",
+        "Submit the nine-row checklist for configuration review. Record any discrepancy as a pending issue without modifying the supplied snapshot or recommending a change solely from the decoding exercise."
+      ],
+      "dependencies": [
+        "M-0016:doc:workorder:0004"
+      ],
+      "acceptance_criteria": [
+        "All nine supplied engineering entities are represented exactly once, with leading zeros and stable keys preserved.",
+        "The raw value 255 remains unchanged for 0000660/3 and its decoded electronic tilt is 6 degrees.",
+        "The decoded values for all eight non-sentinel rows equal their supplied raw angle values.",
+        "Mechanical downtilt and electronic tilt remain separate; no unsupported total-angle formula is introduced.",
+        "No field is labeled faulty or suitable solely because of its numerical value.",
+        "The checklist distinguishes the supplied snapshot from any unverified current configuration and does not invent effective dates or configuration history.",
+        "Preparation and review remain pending; no completed verification or parameter change is asserted."
+      ],
+      "attachment_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:25:47.000000",
+          "status": "open",
+          "note": "Electronic-tilt decoding review proposed; checklist preparation awaits the reviewed engineering identity input."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:25:47.000000",
+          "author": "E05 Casey — Configuration engineer",
+          "text": "The raw-to-decoded mapping is supplied by the case definition. This task does not establish a coverage diagnosis, a verified present-day configuration or authorization to adjust an antenna parameter."
+        }
+      ],
+      "result": "not yet available",
+      "next_actions": [
+        "Obtain the reviewed identity checklist.",
+        "Prepare the nine-row raw-to-decoded tilt checklist and submit it for review."
+      ],
+      "related_ticket_ids": [
+        "M-0016:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0016:doc:workorder:0017",
+      "title": "Verify Beam Scenario Width Mapping",
+      "category": "beam_configuration_semantics_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:26:07.000000",
+      "updated_at": "2025-05-07 11:26:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E02 Morgan — Radio optimization engineer",
+      "responsible_team": "Radio optimization",
+      "affected_cell_keys": [
+        "M-0016:cell:0000277:3",
+        "M-0016:cell:0000570:25",
+        "M-0016:cell:0000502:14",
+        "M-0016:cell:0000277:29",
+        "M-0016:cell:0000660:3",
+        "M-0016:cell:0000570:40",
+        "M-0016:cell:0000277:24",
+        "M-0016:cell:0000570:13",
+        "M-0016:cell:0000570:51"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:15:23.000000",
+        "end": "2025-05-07 11:15:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a scenario-to-vertical-beamwidth checklist using the supplied case mapping. Preserve each original Beam Scenario string, distinguish the derived width from a measured radiation pattern, and submit the checklist before coverage-model inputs are accepted.",
+      "observed_facts": [
+        {
+          "text": "Cell 0000277/3 has Beam Scenario SCENARIO_13. The supplied mapping places this scenario in the 25-degree vertical-beamwidth group.",
+          "evidence_refs": [
+            "S-CELL-0001"
+          ]
+        },
+        {
+          "text": "Cell 0000570/40 has SCENARIO_3 and cell 0000570/13 has SCENARIO_2. Both map to a vertical beamwidth of 6 degrees under the supplied definition.",
+          "evidence_refs": [
+            "S-CELL-0006",
+            "S-CELL-0008"
+          ]
+        },
+        {
+          "text": "Cells 0000570/25, 0000502/14, 0000277/29, 0000660/3, 0000277/24 and 0000570/51 have Beam Scenario DEFAULT. Each maps to a vertical beamwidth of 6 degrees.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0007",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "None of the nine supplied engineering rows has a scenario in the SCENARIO_6 through SCENARIO_11 range.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A reviewed scenario mapping may provide consistent vertical-beamwidth inputs for a later coverage assessment. The derived widths do not establish actual field radiation patterns, road coverage or the cause of the throughput observations.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0004",
+            "S-CELL-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed engineering identity checklist.",
+        "Prepare a nine-row table retaining stable cell key, original Beam Scenario, derived vertical_beamwidth_deg and the applicable case-mapping category.",
+        "Apply the supplied mapping: DEFAULT and SCENARIO_1 through SCENARIO_5 map to 6 degrees; SCENARIO_6 through SCENARIO_11 map to 12 degrees; SCENARIO_12 and above map to 25 degrees.",
+        "Check every supplied row rather than applying the serving-cell scenario to other entities.",
+        "Record the width as a case-rule derivation, not a field-measured pattern or a separately obtained equipment specification.",
+        "Submit the checklist and mapping boundaries for radio review. Do not propose a scenario change or infer a coverage footprint from the width alone."
+      ],
+      "dependencies": [
+        "M-0016:doc:workorder:0004"
+      ],
+      "acceptance_criteria": [
+        "All nine original scenario strings are preserved against their stable entity keys.",
+        "Exactly one supplied entity, 0000277/3, maps to 25 degrees; the other eight map to 6 degrees.",
+        "No supplied entity is assigned a 12-degree width, while the 12-degree mapping rule remains correctly documented.",
+        "Any unrecognized scenario encountered during review is left unresolved rather than assigned an assumed width.",
+        "Derived vertical beamwidth is not described as measured coverage, horizontal beamwidth or a verified radiation pattern.",
+        "No beam change, field verification, equipment certification or throughput outcome is claimed.",
+        "The checklist and review remain pending."
+      ],
+      "attachment_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:26:07.000000",
+          "status": "open",
+          "note": "Beam-scenario mapping review proposed; preparation and radio review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:26:07.000000",
+          "author": "E02 Morgan — Radio optimization engineer",
+          "text": "The mapping is specific to the supplied case definition. No external equipment document or measured antenna pattern has been obtained, and no preferred scenario is selected by this task."
+        }
+      ],
+      "result": "not yet available",
+      "next_actions": [
+        "Obtain the reviewed engineering identity input.",
+        "Prepare and submit the scenario-to-width checklist with the derivation basis."
+      ],
+      "related_ticket_ids": [
+        "M-0016:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0016:doc:workorder:0018",
+      "title": "Assess Inputs for a Coverage Geometry Review",
+      "category": "coverage_assessment_input_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:26:27.000000",
+      "updated_at": "2025-05-07 11:26:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E02 Morgan — Radio optimization engineer",
+      "responsible_team": "Radio optimization",
+      "affected_cell_keys": [
+        "M-0016:cell:0000277:29",
+        "M-0016:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:15:23.000000",
+        "end": "2025-05-07 11:15:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an input-readiness assessment for a possible coverage geometry review of the two observed serving entities. Separate supplied coordinates and antenna settings from missing metadata and unapproved modeling assumptions. This task requests an input inventory and limitations, not a calculated coverage footprint or a configuration recommendation.",
+      "observed_facts": [
+        {
+          "text": "Cell 0000277/29 has longitude 128.14734, latitude 32.624758, Mechanical Azimuth 230, Mechanical Downtilt 6, Digital Tilt 9, Digital Azimuth 0, Beam Scenario DEFAULT and Height 21.0.",
+          "evidence_refs": [
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "text": "Cell 0000277/24 has longitude 128.144652, latitude 32.622196, Mechanical Azimuth 25, Mechanical Downtilt 2, Digital Tilt 10, Digital Azimuth 0, Beam Scenario DEFAULT and Height 30.1. The engineering table does not specify the Height unit or its reference datum.",
+          "evidence_refs": [
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "The supplied route samples begin at longitude 128.145751, latitude 32.623913 at 2025-05-07 11:15:23.000000 and end at longitude 128.145334, latitude 32.623814 at 2025-05-07 11:15:32.000000. No road name or route elevation is supplied.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "While PCI 745 remains serving, throughput changes from 610.73 Mbps at SS-RSRP -89.03 dBm to 302.26 Mbps at -87.36 dBm and then 307.73 Mbps at -84.22 dBm. The first sample also records 1048.74 Mbps at -92.69 dBm.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The final three samples identify serving PCI 990 and record throughput values 261.01, 223.5 and 625.03 Mbps. The excerpt therefore contains both below-threshold and above-threshold throughput under that serving entity.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A coverage geometry assessment may be useful once coordinate semantics, height definitions and a suitable antenna model are supported. The available antenna settings are inputs for investigation, not proof of coverage inadequacy. Higher throughput at lower reported serving SS-RSRP and throughput decreases while SS-RSRP increases limit a simple coverage-only interpretation.",
+          "supporting_refs": [
+            "S-CELL-0004",
+            "S-CELL-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed coordinate-and-speed field assessment, electronic-tilt checklist and beam-scenario mapping before accepting geometry inputs.",
+        "Prepare an input matrix for each observed serving entity, retaining exact coordinates, raw angle fields, decoded electronic tilt, scenario-derived vertical beamwidth and source references.",
+        "Separate available fields from unresolved inputs, including coordinate reference definitions, physical antenna location, height unit and datum, route elevation, terminal antenna height, terrain or obstruction information, and an applicable antenna-pattern model.",
+        "Record frequency, bandwidth, maximum transmit-power units, configuration version and effective interval as unavailable where the supplied snapshot provides no value.",
+        "Document that no approved distance-calculation method or angle-combination formula is supplied. Do not compute cell-to-sample distance, bearing, ground intercept, total tilt or a modeled coverage boundary.",
+        "Retain the cited throughput and SS-RSRP counterexamples in the proposed review brief; do not select only observations consistent with a coverage hypothesis.",
+        "Submit the readiness matrix and proposed modeling prerequisites for technical review. Any later modeling, field inspection or parameter proposal requires separately supported inputs and authorization."
+      ],
+      "dependencies": [
+        "M-0016:doc:workorder:0005",
+        "M-0016:doc:workorder:0016",
+        "M-0016:doc:workorder:0017"
+      ],
+      "acceptance_criteria": [
+        "The matrix covers both observed serving entities and preserves their distinct coordinates and angle fields.",
+        "Each input is labeled as supplied, deterministically decoded or unavailable, with source traceability.",
+        "Height values remain 21.0 and 30.1 with unit_not_specified; no meter-based calculation is performed.",
+        "No distance, bearing, total antenna angle, footprint, road identity or coverage-edge classification is invented.",
+        "The brief includes the cited contrary observations and does not treat geometry as a confirmed explanation of the throughput behavior.",
+        "Missing configuration applicability and physical-site metadata remain explicit limitations.",
+        "The deliverable is an input-readiness assessment only; no completed coverage model, site visit, adjustment or validation measurement is claimed."
+      ],
+      "attachment_refs": [
+        "S-CELL-0004",
+        "S-CELL-0007",
+        "S-METRIC-0001",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:26:27.000000",
+          "status": "open",
+          "note": "Coverage-input readiness assessment proposed; execution awaits reviewed route-field, tilt and beam-mapping inputs."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:26:27.000000",
+          "author": "E02 Morgan — Radio optimization engineer",
+          "text": "The source window defines the observations to be reviewed, not a verified configuration effective interval. No geometry calculation or supported finding about coverage extent is available under this ticket."
+        }
+      ],
+      "result": "not yet available",
+      "next_actions": [
+        "Obtain the three reviewed prerequisite inputs without treating their open tickets as completed work.",
+        "Prepare the input-readiness matrix and submit the unresolved modeling prerequisites for review."
+      ],
+      "related_ticket_ids": [
+        "M-0016:doc:workorder:0005",
+        "M-0016:doc:workorder:0016",
+        "M-0016:doc:workorder:0017"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "plan_version": "v1",
+    "batch_start": 16,
+    "batch_end": 18,
+    "human_review": "pending",
+    "approval_interpretation": "Automatic acceptance permits synthetic draft authoring only. It does not constitute human acceptance, completed investigation or authorization for network changes.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0016:doc:workorder:0016",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0009; source_case_json.question electronic-downtilt definition; case_manifest_json.entities",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0016:doc:workorder:0017",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0009; source_case_json.question Beam Scenario mapping; case_manifest_json.entities",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0016:doc:workorder:0018",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-CELL-0004; S-CELL-0007; S-METRIC-0001; S-METRIC-0005 through S-METRIC-0010",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0016:doc:workorder:0016",
+        "json_path": "$.title; $.assignee; $.dependencies",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[number=16]; case_manifest_json.speaker_assignment",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0016:doc:workorder:0017",
+        "json_path": "$.title; $.assignee; $.dependencies",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[number=17]; case_manifest_json.speaker_assignment",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0016:doc:workorder:0018",
+        "json_path": "$.title; $.assignee; $.dependencies",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[number=18]; case_manifest_json.speaker_assignment",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0016:workorder_batch:0016-0018",
+        "json_path": "$.work_orders[*].created_at; $.work_orders[*].updated_at; $.work_orders[*].status_history; $.work_orders[*].work_notes",
+        "origin": "synthetic_coordination",
+        "source_ref": "Accepted authoring-plan timestamp conventions; previous_tail ends at 2025-05-07 11:25:27.000000; case_manifest_json.timeline.collaboration_window",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0016:workorder_batch:0016-0018",
+        "json_path": "$.work_orders[*].requested_actions; $.work_orders[*].acceptance_criteria; $.work_orders[*].next_actions; $.work_orders[*].working_hypotheses",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "Accepted work packages 16 through 18; supplied source evidence and shared_authoring_policy",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "field": "Timezone",
+        "reason": "The frozen timeline supplies no timezone."
+      },
+      {
+        "field": "Frequency, bandwidth, configuration version, effective interval and change reference",
+        "reason": "These values are not provided in the available configuration snapshot."
+      },
+      {
+        "field": "Height and maximum transmit-power units",
+        "reason": "The source table headers do not specify units; no physical-unit interpretation is introduced."
+      },
+      {
+        "field": "Geometry model inputs",
+        "reason": "Coordinate semantics, physical mounting metadata, height datum, route elevation, terminal antenna height and applicable radiation-pattern information are not supplied."
+      },
+      {
+        "field": "Distance and angle-combination methods",
+        "reason": "The frozen manifest does not provide an approved calculation method and referenced result."
+      },
+      {
+        "field": "Task execution, review outcomes, due dates and closure dates",
+        "reason": "These are proposed open work packages. No completed deliverable, human acceptance or closure is supplied."
+      }
+    ],
+    "derived_rules": [
+      "Preserve digital_tilt_raw; decode 255 as 6 degrees and other supplied values as their stated angles.",
+      "Map DEFAULT and SCENARIO_1 through SCENARIO_5 to 6 degrees, SCENARIO_6 through SCENARIO_11 to 12 degrees, and SCENARIO_12 and above to 25 degrees.",
+      "Across the nine supplied entities, eight map to 6-degree vertical beamwidth and one maps to 25 degrees.",
+      "Do not combine mechanical and electronic angles, calculate distances or infer coverage footprints.",
+      "Coordination timestamps continue the preceding batch at 20-second intervals and remain inside the collaboration window.",
+      "Dependency references indicate planned prerequisite work, not completed analyses or evidence attachments."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0016, 0017 and 0018 are returned. No base documents or earlier work orders are repeated."
+      },
+      {
+        "check": "Continuation and ownership",
+        "status": "passed",
+        "detail": "IDs, titles, assignees and dependencies follow the accepted plan and checkpoint. Only assigned personnel and role-based teams are used."
+      },
+      {
+        "check": "Source coverage and decoding",
+        "status": "passed",
+        "detail": "All ten measurement rows and nine engineering entities were considered. The tilt and beam-mapping tasks cover all nine engineering entities."
+      },
+      {
+        "check": "Reference boundaries",
+        "status": "passed",
+        "detail": "Evidence attachments use supplied source records only. Prior or same-batch work-order IDs appear only as workflow dependencies and related tasks, not as completed evidence."
+      },
+      {
+        "check": "Time and execution boundaries",
+        "status": "passed",
+        "detail": "All three creation and update times precede the evidence cutoff. Tasks remain open with unavailable results, null due and closure dates, and no implementation or validation claims."
+      },
+      {
+        "check": "Unknown preservation",
+        "status": "passed",
+        "detail": "No missing radio parameter, physical unit, configuration history, distance result or antenna-combination formula is invented."
+      },
+      {
+        "check": "Human review",
+        "status": "pending",
+        "detail": "The batch is a caller-accepted synthetic draft and remains subject to human review."
+      }
+    ],
+    "completed_ticket_ids": [
+      "M-0016:doc:workorder:0016",
+      "M-0016:doc:workorder:0017",
+      "M-0016:doc:workorder:0018"
+    ],
+    "completed_ticket_ids_interpretation": "These IDs identify fully authored records in this batch, not operationally completed work orders. All three operational statuses remain open.",
+    "next_ticket_number": 19,
+    "complete": false,
+    "issues": []
+  }
+}

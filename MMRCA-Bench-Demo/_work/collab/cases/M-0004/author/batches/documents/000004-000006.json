@@ -1,0 +1,508 @@
+{
+  "case_id": "M-0004",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0004:doc:workorder:0004",
+      "title": "Verify Engineering Inventory Identity Mapping",
+      "category": "inventory_validation",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:03:27.000000",
+      "updated_at": "2025-05-07 11:03:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan — Incident coordinator",
+      "assignee": "E05 — Casey — Configuration engineer",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0004:cell:0000570:40",
+        "M-0004:cell:0000570:27",
+        "M-0004:cell:0000277:13",
+        "M-0004:cell:0000570:15",
+        "M-0004:cell:0000258:24",
+        "M-0004:cell:0000570:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:58:03.000000",
+        "end": "2025-05-07 10:58:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a six-entity identity mapping from the supplied engineering inventory. Preserve gNodeB and Cell ID strings, including leading zeros, and use their combination as the stable identity rather than PCI alone. The mapping review is pending and does not establish the snapshot's operational effective interval.",
+      "observed_facts": [
+        {
+          "text": "The supplied inventory maps gNodeB 0000570, Cell 40 to PCI 405; gNodeB 0000570, Cell 27 to PCI 871; and gNodeB 0000277, Cell 13 to PCI 650.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "text": "The remaining inventory entries map gNodeB 0000570, Cell 15 to PCI 454; gNodeB 0000258, Cell 24 to PCI 420; and gNodeB 0000570, Cell 13 to PCI 818.",
+          "evidence_refs": [
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "Cell ID 13 occurs under two different gNodeB identifiers, so Cell ID alone does not distinguish those two supplied entities.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "The supplied measurement sequence contains serving PCI 405 and serving PCI 454, each with one matching entity in the supplied inventory.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-CELL-0001",
+            "S-CELL-0004"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A composite gNodeB ID and Cell ID mapping should prevent conflation of entities sharing a local Cell ID. PCI matches can support inventory-scoped lookup but do not establish globally unique identities or snapshot validity.",
+          "supporting_refs": [
+            "S-CELL-0003",
+            "S-CELL-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After scope review, prepare one mapping row for each of the six supplied engineering entities.",
+        "Record source_ref, stable cell key, gNodeB ID, Cell ID, and PCI without converting identifier strings to integers.",
+        "Check composite-key uniqueness and distinguish the two entries with Cell ID 13.",
+        "Check that serving PCI 405 and PCI 454 resolve only within the supplied inventory and retain that qualification.",
+        "Record unavailable snapshot capture time, effective dates, and operational configuration version as unknown; do not infer validity from the measurement timestamps.",
+        "Flag any identity discrepancy for review without modifying the frozen inventory."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0004:doc:workorder:0001",
+          "required_input": "Reviewed investigation scope or an explicit missing-input assessment.",
+          "status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The mapping contains exactly six rows, each traceable to its engineering source reference.",
+        "All stable keys, gNodeB identifiers, Cell IDs, and PCI values match the supplied inventory.",
+        "The two Cell ID 13 entries remain separate entities.",
+        "PCI-based serving identity matches are explicitly limited to the supplied inventory.",
+        "No operational validity interval, physical colocation finding, or additional entity is invented."
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-METRIC-0001",
+        "S-METRIC-0005"
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:27.000000",
+          "status": "blocked",
+          "note": "Proposed inventory mapping review awaiting scope review; no completed mapping deliverable is recorded."
+        }
+      ],
+      "work_notes": [
+        "Matching gNodeB identifiers alone does not establish physical colocation.",
+        "No formal responsible team or due date is supplied."
+      ],
+      "result": null,
+      "next_actions": [
+        "Casey to obtain the reviewed scope and prepare the six-entity mapping checklist."
+      ],
+      "related_ticket_ids": [
+        "M-0004:doc:workorder:0001"
+      ]
+    },
+    {
+      "ticket_id": "M-0004:doc:workorder:0005",
+      "title": "Check Drive-Test Position and Speed Fields",
+      "category": "drive_test_data_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:03:27.000000",
+      "updated_at": "2025-05-07 11:03:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan — Incident coordinator",
+      "assignee": "E01 — Alex — Drive-test engineer",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0004:cell:0000570:40",
+        "M-0004:cell:0000570:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:58:03.000000",
+        "end": "2025-05-07 10:58:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a source-only review of position and GPS speed fields across the ten supplied samples. Identify recorded values and clarification needs without deriving travel distance, reconstructing a road route, or treating repeated coordinates as proof of a stationary vehicle.",
+      "observed_facts": [
+        {
+          "text": "The first sample records longitude 128.146044, latitude 32.62097, and GPS speed 7 km/h at 2025-05-07 10:58:03.000000.",
+          "evidence_refs": [
+            "S-METRIC-0001"
+          ]
+        },
+        {
+          "text": "At the two below-threshold samples before the serving identity change, recorded speeds are 4 km/h and 34 km/h. The later below-threshold sample records 16 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The final three samples repeat longitude 128.145735 and latitude 32.621003 while recording GPS speeds of 22, 36, and 22 km/h respectively.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The ten recorded GPS speeds range from 4 to 36 km/h; none exceeds 40 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Repeated coordinates alongside nonzero recorded speeds may warrant clarification of position precision and field update semantics. The supplied rows do not establish a GPS fault, vehicle stop, or synchronization defect.",
+          "supporting_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the prerequisite reviews, prepare a ten-row table preserving timestamp, longitude, latitude, GPS speed, and source_ref.",
+        "Check position and speed values against the original source rows without smoothing, interpolation, or correction.",
+        "Flag repeated coordinate tuples and retain their associated nonzero speeds exactly as recorded.",
+        "Prepare clarification questions about coordinate precision, GPS speed derivation, and position update cadence without asserting an answer.",
+        "Keep timezone unknown and avoid deriving a route name, address, travel distance, or cell-to-vehicle distance.",
+        "Limit any speed comparison to the supplied samples rather than extending it to the entire drive."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0004:doc:workorder:0002",
+          "required_input": "Source-to-canonical reconciliation checklist or an explicit missing-input assessment.",
+          "status": "pending"
+        },
+        {
+          "ticket_id": "M-0004:doc:workorder:0003",
+          "required_input": "Time-basis note preserving the unknown timezone or an explicit missing-input assessment.",
+          "status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The deliverable covers all ten supplied samples with unchanged coordinates and GPS speeds.",
+        "Repeated coordinates and their associated speed values are identified without declaring a measurement fault.",
+        "Any speed-range statement is reproducible from the ten source values and limited to their observation window.",
+        "No inferred road identity, distance calculation, interpolated position, or additional movement observation is introduced.",
+        "Clarification needs are separated from source observations."
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:27.000000",
+          "status": "blocked",
+          "note": "Proposed position and speed review awaiting sample reconciliation and time-basis review."
+        }
+      ],
+      "work_notes": [
+        "Repeated coordinate strings do not independently establish vehicle motion or lack of motion.",
+        "No GPS clarification response or field verification is available."
+      ],
+      "result": null,
+      "next_actions": [
+        "Alex to obtain the prerequisite review inputs and prepare the source-only position and speed checklist."
+      ],
+      "related_ticket_ids": [
+        "M-0004:doc:workorder:0002",
+        "M-0004:doc:workorder:0003"
+      ]
+    },
+    {
+      "ticket_id": "M-0004:doc:workorder:0006",
+      "title": "Identify Samples Below the Throughput Threshold",
+      "category": "throughput_screening",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:03:27.000000",
+      "updated_at": "2025-05-07 11:03:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan — Incident coordinator",
+      "assignee": "E04 — Taylor — Performance analyst",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0004:cell:0000570:40",
+        "M-0004:cell:0000570:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:58:03.000000",
+        "end": "2025-05-07 10:58:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a reproducible screening list using recorded MAC downlink throughput strictly below 600 Mbps. Retain both the two low-throughput samples while PCI 405 serves and the separate low-throughput sample while PCI 454 serves. Screening identifies samples for review, not a confirmed fault mechanism or contractual service breach.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 10:58:05.000000, serving PCI 405 records MAC downlink throughput of 377.05 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:58:06.000000, serving PCI 405 records MAC downlink throughput of 418.82 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:58:08.000000, serving PCI 454 records MAC downlink throughput of 451.97 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The intervening sample at 2025-05-07 10:58:07.000000 records serving PCI 454 and throughput of 603.08 Mbps, which is above the screening threshold.",
+          "evidence_refs": [
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "Exactly three of the ten supplied throughput values are strictly below 600 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The adjacent low-throughput samples on PCI 405 and the later isolated low-throughput sample on PCI 454 may require separate contextual review rather than being treated as one uninterrupted degradation interval.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After sample reconciliation, apply the strict predicate mac_dl_throughput_mbps < 600 to all ten supplied rows.",
+        "Prepare a three-row screening list retaining source_ref, canonical record_id, timestamp, serving cell key, serving PCI, and throughput.",
+        "Retain the above-threshold intervening sample as context; do not merge the selected samples into a continuous outage.",
+        "Record the remaining seven source samples as not selected by this predicate without implying they satisfy an operational service-level agreement.",
+        "Describe adjacency only at the supplied sampling cadence; do not infer exact degradation onset, end time, or duration between samples.",
+        "Keep mechanism assessment and any future validation separate from this screening deliverable."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0004:doc:workorder:0002",
+          "required_input": "Source-to-canonical reconciliation checklist or an explicit missing-input assessment.",
+          "status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The selection contains only S-METRIC-0003, S-METRIC-0004, and S-METRIC-0006.",
+        "Their canonical anchors are M-0004:metric:000288, M-0004:metric:000289, and M-0004:metric:000291 respectively.",
+        "Their throughput values remain 377.05, 418.82, and 451.97 Mbps respectively.",
+        "The deliverable preserves the serving identity associated with each selected sample and includes the intervening 603.08 Mbps sample as context.",
+        "No continuous outage duration, confirmed mechanism, recovery result, or contractual breach is asserted."
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:27.000000",
+          "status": "blocked",
+          "note": "Proposed throughput screening deliverable awaiting source-to-canonical reconciliation; no completed analyst review is recorded."
+        }
+      ],
+      "work_notes": [
+        "The 600 Mbps value is an investigation screening threshold, not a supplied service-level agreement.",
+        "The explicit source values in this task do not imply that the requested reconciliation or screening deliverable has been completed."
+      ],
+      "result": null,
+      "next_actions": [
+        "Taylor to obtain the reconciliation input and prepare the three-row screening list with neighboring sample context."
+      ],
+      "related_ticket_ids": [
+        "M-0004:doc:workorder:0002"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "batch_start": 4,
+    "batch_end": 6,
+    "approval_status": "Automatically accepted for synthetic drafting only; human review remains pending.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0004:doc:workorder:0004",
+        "json_path": "$.work_orders[0].affected_cell_keys; $.work_orders[0].observed_facts",
+        "origin": "source_and_deterministic_inventory_mapping",
+        "source_ref": "S-CELL-0001 through S-CELL-0006; S-METRIC-0001; S-METRIC-0005",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0005",
+        "json_path": "$.work_orders[1].observed_facts",
+        "origin": "source_and_deterministic_comparison",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0006",
+        "json_path": "$.work_orders[2].observed_facts; $.work_orders[2].acceptance_criteria",
+        "origin": "source_and_deterministic_threshold_selection",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; canonical_metrics_jsonl.record_id",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0004",
+        "json_path": "$.work_orders[*].data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window; case_manifest_json.timeline.timezone",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0004",
+        "json_path": "$.work_orders[*].created_at; $.work_orders[*].updated_at; $.work_orders[*].status_history",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "case_manifest_json.timeline.collaboration_window.start; modality_context_json.previous_tail",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0004",
+        "json_path": "$.work_orders[*].requester; $.work_orders[*].assignee; $.work_orders[*].dependencies; $.work_orders[*].requested_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "case_manifest_json.speaker_assignment; modality_context_json.accepted_plan.author_sidecar.work_order_plan; modality_context_json.previous_tail",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Timezone and clock synchronization basis",
+      "Coordinate precision, position update cadence, and GPS speed derivation",
+      "Engineering snapshot capture time, effective interval, and operational configuration version",
+      "Formal responsible teams and due dates",
+      "Carrier frequency, bandwidth, configured neighbor relations, and mobility parameters",
+      "PRB utilization and network load",
+      "Protocol-level serving transition procedure and outcome"
+    ],
+    "derived_rules": [
+      "Construct stable inventory keys from the supplied gNodeB ID and Cell ID strings without removing leading zeros.",
+      "Treat PCI resolution as unique only within the six supplied engineering entities.",
+      "Calculate the speed range directly from the ten supplied GPS speed values: minimum 4 km/h and maximum 36 km/h.",
+      "Identify repeated coordinate tuples by exact equality of supplied values without inferring position update semantics.",
+      "Select throughput samples using the strict predicate mac_dl_throughput_mbps < 600; exactly three supplied rows satisfy it.",
+      "Use canonical record IDs only as supplied source anchors; do not generate intervening metric-grid records.",
+      "Administrative timestamps denote proposed task authoring, not completed operational work."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch identity and count",
+        "status": "passed",
+        "detail": "Exactly work orders 0004 through 0006 are included; documents and earlier work orders are not repeated."
+      },
+      {
+        "check": "Dependency continuity",
+        "status": "passed",
+        "detail": "Dependencies reference only supplied previous work orders 0001 through 0003. Their pending states are preserved."
+      },
+      {
+        "check": "Evidence coverage and resolution",
+        "status": "passed",
+        "detail": "All ten measurement rows and all six engineering entities were considered. Evidence references resolve to supplied source records only."
+      },
+      {
+        "check": "Timeline and execution boundaries",
+        "status": "passed",
+        "detail": "Administrative timestamps remain within the collaboration window and before the evidence cutoff. No completed retrieval, change, field check, retest, or closure is claimed."
+      },
+      {
+        "check": "Measurement semantics",
+        "status": "passed",
+        "detail": "No distance calculation, RF measurement equivalence, configured neighbor relation, or PRB utilization inference is introduced."
+      },
+      {
+        "check": "Human review",
+        "status": "pending",
+        "detail": "Automatic acceptance permits synthetic drafting only and does not establish human acceptance or change authorization."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "generated_ticket_ids": [
+      "M-0004:doc:workorder:0004",
+      "M-0004:doc:workorder:0005",
+      "M-0004:doc:workorder:0006"
+    ],
+    "next_ticket_number": 7,
+    "complete": false,
+    "issues": []
+  }
+}

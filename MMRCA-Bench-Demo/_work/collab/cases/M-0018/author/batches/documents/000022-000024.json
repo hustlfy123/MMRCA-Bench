@@ -1,0 +1,601 @@
+{
+  "case_id": "M-0018",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0018:doc:workorder:0022",
+      "title": "Assess Overlap Investigation Prerequisites",
+      "category": "radio_overlap_investigation_prerequisites",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:51:58.000000",
+      "updated_at": "2025-05-07 10:51:58.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": "Radio optimization",
+      "affected_cell_keys": [
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000285:15",
+        "M-0018:cell:0000255:17",
+        "M-0018:cell:0000570:15",
+        "M-0018:cell:0000570:49"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a prerequisite assessment for a possible overlapping-coverage investigation. Separate measured neighbor visibility from verified carrier relationships, physical site association, comparable radio measurements, and evidence of performance impact. The current source does not establish severe co-frequency overlap or identify an interfering cell.",
+      "observed_facts": [
+        {
+          "text": "While PCI 697 serves, PCI 236 is the rank-one measured neighbor in all six supplied samples from 10:46:13.000000 through 10:46:18.000000. While PCI 236 serves, PCI 697 is the rank-one measured neighbor in all four remaining samples. All timestamps are on 2025-05-07.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The engineering entries for PCI 697 and PCI 236 share gNodeB ID 0000285 but provide different coordinates: longitude 128.144234, latitude 32.614258 for Cell 17, and longitude 128.143803, latitude 32.612851 for Cell 15. These entries do not provide explicit physical site associations or carrier frequencies.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:46:18.000000, serving PCI 697 reports SS-SINR -2.45 dB and throughput 376.99 Mbps, with PCI 236 recorded as a neighbor at filtered Tx BRSRP -84.12 dBm. At 2025-05-07 10:46:20.000000, serving PCI 236 reports SS-SINR 6.84 dB and throughput 547.59 Mbps. The low-throughput samples therefore do not all have the same observed SINR behavior.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The source labels serving power as SS-RSRP and neighbor power as filtered Tx BRSRP. It supplies neither an equivalence between those fields nor simultaneous neighbor throughput.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Repeated neighbor visibility makes a qualified overlap review reasonable, but visibility alone does not demonstrate harmful overlap. Carrier identity, physical site association, measurement comparability, and an attributable performance mechanism remain unverified.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed carrier retrieval scope, site-association assessment, neighbor measurement semantics review, and PCI residue screening worksheet.",
+        "Prepare a prerequisite matrix for the nine observed directed pairs, separating measured visibility, resolved endpoint identity, carrier relationship, physical colocation, and evidence of performance impact.",
+        "Keep carrier relationships and physical colocation unknown wherever supporting records are unavailable; distinguish a pending request from a verified response.",
+        "Preserve separate labels for serving SS-RSRP and neighbor filtered Tx BRSRP. Do not calculate an overlap power margin from these fields without evidence supporting comparability.",
+        "Use the PCI residue worksheet only as arithmetic screening; do not treat unequal residues as proof that interference is absent.",
+        "For each proposed overlap hypothesis, identify supporting samples, contrary sample behavior, missing evidence, and the question that a later investigation would need to answer.",
+        "Submit the matrix and investigation questions for technical review without recommending an antenna, power, carrier, or PCI change from the current evidence."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 12,
+          "required_output": "Reviewed carrier and bandwidth retrieval scope, with unavailable values retained as null.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 16,
+          "required_output": "Reviewed qualified site-association assessment and unresolved coordinate metadata.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 19,
+          "required_output": "Reviewed neighbor measurement ledger and measurement comparability limitations.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 21,
+          "required_output": "Reviewed PCI modulo 30 worksheets and their interference interpretation limits.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The prerequisite matrix covers nine observed directed pairs without converting them into configured relations.",
+        "Carrier relationship, physical colocation, measurement comparability, and performance attribution are assessed as separate evidence requirements.",
+        "Missing carrier and site records remain explicitly unavailable rather than being filled with assumptions.",
+        "Unresolved neighbor identities remain unresolved, with no guessed cell keys or site assignments.",
+        "Serving SS-RSRP and neighbor filtered Tx BRSRP are not treated as equivalent measurements.",
+        "Contrary sample behavior and the limits of PCI residue screening are recorded.",
+        "The deliverable asserts no confirmed severe overlap, interfering cell, completed retrieval, or authorized network adjustment."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0003",
+        "S-CELL-0005"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:51:58.000000",
+          "status": "open",
+          "note": "Overlap prerequisite work package registered; input review, matrix preparation, and technical assessment remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:51:58.000000",
+          "author": "E02",
+          "text": "This task organizes evidence requirements rather than confirming an overlap fault. Missing configuration responses do not prevent documenting the source-only observations and their limitations."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the four reviewed prerequisite outputs.",
+        "Prepare the overlap evidence matrix and outstanding investigation questions.",
+        "Submit the source-limited assessment for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0012",
+        "M-0018:doc:workorder:0016",
+        "M-0018:doc:workorder:0019",
+        "M-0018:doc:workorder:0021"
+      ]
+    },
+    {
+      "ticket_id": "M-0018:doc:workorder:0023",
+      "title": "Locate the Observed Serving Cell Transition",
+      "category": "serving_identity_transition_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:51:59.000000",
+      "updated_at": "2025-05-07 10:51:59.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": "Performance analysis",
+      "affected_cell_keys": [
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a source-bounded record of the change in sampled serving identity from PCI 697 to PCI 236. Preserve the bracketing observations and engineering identity mapping without inventing an exact event timestamp, protocol procedure, interruption duration, or handover outcome.",
+      "observed_facts": [
+        {
+          "text": "The first six supplied samples identify serving PCI 697, and the final four identify serving PCI 236. One adjacent-sample serving identity change is visible in the ten-sample sequence.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The last supplied observation with PCI 697 serving is at 2025-05-07 10:46:18.000000, with throughput 376.99 Mbps. The first subsequent observation with PCI 236 serving is at 2025-05-07 10:46:19.000000, with throughput 563.13 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "Within the supplied engineering inventory, PCI 697 maps to gNodeB 0000285, Cell 17, and PCI 236 maps to gNodeB 0000285, Cell 15. PCI matching here is inventory-local, not a claim of global uniqueness.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "text": "Throughput is already below 600 Mbps at 2025-05-07 10:46:17.000000 while PCI 697 serves, and remains below that threshold at 2025-05-07 10:46:20.000000 while PCI 236 serves. The sampled transition is not the start or end boundary of the full observed below-threshold run.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The observed serving identity change may be relevant to the performance sequence and warrants a separate mobility evidence query. The source does not establish that a protocol handover caused the low throughput, and the visible low-rate run spans observations on both serving identities.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0008"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed source-to-canonical reconciliation and engineering identity register.",
+        "Inspect the ten observations in timestamp order and prepare an adjacent-sample serving identity comparison retaining source references and stable cell keys.",
+        "Record the observation type as serving_cell_change_observed, with the last previous-serving sample at 10:46:18.000000 and first subsequent-serving sample at 10:46:19.000000 on 2025-05-07.",
+        "Leave exact_event_time, protocol_procedure, protocol_outcome, and interruption_duration null because they are not provided in the source.",
+        "Retain throughput observations before and after the boundary as context, not as a measured handover interruption or a matched-condition cell comparison.",
+        "State that one visible sampled change does not establish the total number of protocol mobility events between samples or outside the supplied window.",
+        "Submit the transition record and its interpretation limits for technical review."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 2,
+          "required_output": "Reviewed reconciliation of ten source samples and canonical anchors without interpolation.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 7,
+          "required_output": "Reviewed engineering identity register preserving stable keys and identifier strings.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "All ten samples are checked in source timestamp order.",
+        "The sole visible adjacent-sample identity change is bracketed by S-METRIC-0006 and S-METRIC-0007.",
+        "The previous and subsequent stable cell keys are M-0018:cell:0000285:17 and M-0018:cell:0000285:15.",
+        "The observation type is serving_cell_change_observed rather than a verified handover success or failure.",
+        "Exact protocol timing, procedure, outcome, and interruption duration remain null.",
+        "The low-throughput observations on both sides of the boundary are preserved without attributing causation.",
+        "No unobserved reverse transition, frequent-handover conclusion, completed protocol verification, or performance repair is introduced."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0003",
+        "S-CELL-0005"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:51:59.000000",
+          "status": "open",
+          "note": "Serving identity transition review registered; preparation awaits the reviewed reconciliation and identity inputs."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:51:59.000000",
+          "author": "E04",
+          "text": "The bracketing timestamps identify observations, not an exact protocol event time. Their one-second separation is a sampling interval and must not be reported as service interruption duration."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed source reconciliation and identity register.",
+        "Prepare the source-bounded transition record with unsupported protocol fields left null.",
+        "Submit the record for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0002",
+        "M-0018:doc:workorder:0007"
+      ]
+    },
+    {
+      "ticket_id": "M-0018:doc:workorder:0024",
+      "title": "Request Mobility Event Evidence",
+      "category": "optional_protocol_evidence_request",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:52:00.000000",
+      "updated_at": "2025-05-07 10:52:00.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "role": "Operations engineer"
+      },
+      "responsible_team": "Operations",
+      "affected_cell_keys": [
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an optional future request for identifiable protocol evidence that could clarify the sampled serving-cell transition. Define correlation and provenance requirements without asserting that any protocol trace exists, has been retrieved, or confirms a mobility outcome. This request is not a prerequisite for the current source-only descriptive review.",
+      "observed_facts": [
+        {
+          "text": "Serving PCI 697 is recorded at 2025-05-07 10:46:18.000000 and serving PCI 236 at 2025-05-07 10:46:19.000000. The supplied measurements contain no protocol procedure, exact mobility event timestamp, cause code, or outcome.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The supplied engineering inventory maps the two observed serving PCIs to gNodeB 0000285, Cell 17 and Cell 15, respectively. It does not provide protocol traces, configured mobility events, timers, or handover permissions.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "text": "The source reports throughput below 600 Mbps before the sampled identity boundary at 10:46:17.000000 and after it at 10:46:20.000000 on 2025-05-07. This context does not quantify a protocol interruption.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "If identifiable protocol evidence becomes available, it may clarify the mobility procedure and its timing. It may also remain unavailable or insufficiently correlated; neither the existence nor the outcome of a particular handover procedure is established by the supplied samples.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed source-bounded serving identity transition record before preparing the request.",
+        "Prepare a proposed query identifying both stable cell keys, their engineering references, the full ten-sample context, and the two bracketing timestamps.",
+        "Ask whether identifiable protocol records exist for the relevant test session. If available, request original timestamps, clock and timezone metadata, endpoint identifiers, procedure identity, and any explicitly recorded outcome.",
+        "Require session correlation and clock alignment to be reviewed before associating any future record with the drive-test samples.",
+        "Preserve missing or unavailable fields as null and distinguish no available record from a verified absence of an event.",
+        "Do not prefill a handover request, success, failure, timer expiration, cause code, or interruption duration in the proposed response template.",
+        "Keep request submission, retrieval, correlation, and protocol interpretation pending. Do not cite proposed records as existing evidence or attachments.",
+        "Continue the source-only investigation independently; this optional query does not require generation of deferred logs, alerts, or extended metrics."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 23,
+          "required_output": "Reviewed transition record preserving observation bounds and unknown protocol fields.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The proposed request identifies both known serving entities and preserves the exact bracketing sample timestamps.",
+        "Requested evidence includes provenance, endpoint identity, session correlation, and clock metadata.",
+        "The request does not assume a particular mobility procedure or outcome.",
+        "Unavailable evidence, an uncorrelated candidate record, and a verified event remain distinguishable.",
+        "No unprovided protocol record ID, cause code, timer value, or interruption measurement is introduced.",
+        "Attachments remain empty until identifiable supporting records actually exist and are reviewed.",
+        "The current source-only draft remains independent of deferred machine artifacts.",
+        "No completed retrieval, protocol verification, implementation, or validation is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-CELL-0003",
+        "S-CELL-0005"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:52:00.000000",
+          "status": "open",
+          "note": "Optional mobility evidence request work package registered; request preparation awaits review of the source-bounded transition record."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:52:00.000000",
+          "author": "E06",
+          "text": "This is a pending evidence query, not confirmation that a trace is available. Any future response requires identity and clock correlation before it can support protocol conclusions; the current draft uses only the supplied source observations."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed transition record.",
+        "Prepare the optional protocol evidence query and correlation checklist for review.",
+        "Keep protocol details unknown and continue the source-only review without waiting for deferred artifacts."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0023"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_order_batch",
+    "plan_version": "v1",
+    "batch_start": 22,
+    "batch_end": 24,
+    "approval_status": "caller_accepted_synthetic_draft",
+    "human_review": "pending",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0018:doc:workorder:0022",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0003 and S-CELL-0005",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0023",
+        "json_path": "$.observed_facts",
+        "origin": "deterministic_derivation",
+        "source_ref": "Timestamp-ordered serving identity comparison of S-METRIC-0001 through S-METRIC-0010, with inventory-local mapping from S-CELL-0003 and S-CELL-0005",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0024",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0005 through S-METRIC-0008; S-CELL-0003 and S-CELL-0005",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0022",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.tickets[number=22]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0023",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.tickets[number=23]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0024",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.tickets[number=24]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:documents:batch:0022-0024",
+        "json_path": "$.work_orders[*].requester and assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment and accepted_plan.author_sidecar.work_order_plan",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:documents:batch:0022-0024",
+        "json_path": "$.work_orders[*].created_at, updated_at, status_history and work_notes",
+        "origin": "synthetic_plan",
+        "source_ref": "Accepted work-order timing rule; continuation of previous_tail creation sequence within case_manifest_json.timeline.collaboration_window",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:documents:batch:0022-0024",
+        "json_path": "$.work_orders[*].dependencies",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.tickets[number=22 through 24]; dependency outputs remain pending",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Carrier frequencies, bandwidths, and pairwise frequency relationships",
+      "Physical site associations and colocation status",
+      "Engineering identities for observed PCI 794 and PCI 618",
+      "Comparability metadata for serving SS-RSRP and neighbor filtered Tx BRSRP",
+      "Configured neighbor relations, permissions, and mobility parameters",
+      "Exact mobility event time, protocol procedure, outcome, and interruption duration",
+      "Availability and correlation of any future protocol evidence",
+      "Source timezone",
+      "Network load and PRB utilization"
+    ],
+    "derived_rules": [
+      "Compare adjacent supplied samples in timestamp order without interpolation.",
+      "The ten samples contain one visible adjacent-sample serving identity change, bracketed by S-METRIC-0006 and S-METRIC-0007.",
+      "A sampled serving identity change establishes serving_cell_change_observed only, not a verified protocol handover.",
+      "The one-second separation of bracketing sample timestamps is not an interruption-duration measurement.",
+      "Repeated neighbor visibility does not establish carrier relationship, physical colocation, harmful overlap, or neighbor throughput.",
+      "All nine directed observation pairs remain observed measurements rather than confirmed configured relations."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope and numbering",
+        "status": "passed",
+        "note": "Exactly work orders 0022 through 0024 are emitted. No base documents or previous work orders are repeated."
+      },
+      {
+        "check": "Continuation integrity",
+        "status": "passed",
+        "note": "Titles, assignees, and dependency numbers follow the accepted plan. Creation times continue the preceding batch sequence."
+      },
+      {
+        "check": "Temporal boundaries",
+        "status": "passed",
+        "note": "Creation and update timestamps fall within the collaboration window and before the evidence cutoff. Radio observations remain confined to the original source window."
+      },
+      {
+        "check": "Evidence integrity",
+        "status": "passed",
+        "note": "Evidence references resolve only to supplied metric and engineering records. Related ticket IDs indicate workflow dependencies, not completed evidence or attachments."
+      },
+      {
+        "check": "Execution boundaries",
+        "status": "passed",
+        "note": "All three work orders are open with pending dependencies, null results, and no completed retrieval, change, protocol verification, validation, or closure."
+      },
+      {
+        "check": "Deferred artifact independence",
+        "status": "passed",
+        "note": "The optional protocol query does not require deferred logs, alerts, or extended metrics for the current draft."
+      },
+      {
+        "check": "Disclosure and language",
+        "status": "passed",
+        "note": "All generated language is English. No source answer, diagnosis label, or unsupported root-cause conclusion is included."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0018:doc:workorder:0022",
+      "M-0018:doc:workorder:0023",
+      "M-0018:doc:workorder:0024"
+    ],
+    "next_ticket_number": 25,
+    "complete": false,
+    "issues": [
+      "Human review remains pending; automatic acceptance authorizes a synthetic draft only.",
+      "Work-order materialization is not operational completion. All requested deliverables remain pending.",
+      "The remaining planned work orders are outside this batch."
+    ]
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "case_id": "M-0030",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0030:doc:workorder:0016",
+      "title": "Review Scheduled Resource Block Evidence",
+      "category": "scheduled_resource_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:03:27.000000",
+      "updated_at": "2025-05-07 11:03:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E04 — Taylor, Performance analyst",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0030:cell:0000570:40",
+        "M-0030:cell:0000277:13",
+        "M-0030:cell:0000570:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:58:03.000000",
+        "end": "2025-05-07 10:58:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a sample-level review of the supplied Layer1 downlink RB counts for the original drive-test excerpt, with emphasis on the samples whose MAC DL throughput is below 600 Mbps. The review must distinguish scheduled RB counts from PRB utilization and must not infer network load, capacity exhaustion or a completed remediation from these values. Execution is blocked pending the reviewed throughput-threshold classification.",
+      "observed_facts": [
+        {
+          "text": "The supplied Layer1 DL RB counts are 210.28 and 210.29 for serving PCI 405 at 10:58:03 and 10:58:04, respectively, while the corresponding MAC DL throughput values are 964.9 and 951.32 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002"
+          ]
+        },
+        {
+          "text": "The four samples with serving PCI 650 record Layer1 DL RB counts of 210.14, 211.24, 211.18 and 196.39, with MAC DL throughput values of 377.05, 418.82, 403.08 and 251.97 Mbps, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The four samples with serving PCI 454 record Layer1 DL RB counts of 210.59, 211.27, 208.67 and 203.83, with MAC DL throughput values of 1222.48, 1288.38, 1342.73 and 1289.57 Mbps, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The source provides no PRB utilization percentage and no independent network-load counter for the observation window.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The lower throughput samples may warrant a resource-allocation and scheduling review, but the supplied scheduled RB values alone do not establish low utilization, congestion or a radio-capacity fault.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative",
+          "limitations": "The source does not define the RB aggregation interval, scheduling context, numerology, bandwidth, MCS distribution, retransmission behavior or PRB utilization. RB counts must not be converted into a utilization percentage."
+        }
+      ],
+      "requested_actions": [
+        "After the throughput-threshold classification is reviewed, create a ten-row comparison containing timestamp, source reference, serving cell key, MAC DL throughput and Layer1 DL RB count.",
+        "Identify the four samples below 600 Mbps while preserving the original one-second sample boundaries and avoiding interpolation or extension of the affected interval.",
+        "Compare the PCI 650 samples with the PCI 405 and PCI 454 samples without treating different serving-cell segments as a controlled capacity experiment.",
+        "Record PRB utilization, carrier bandwidth, scheduling configuration, MCS and retransmission counters as unavailable rather than assigning defaults.",
+        "Request any approved resource-utilization counters needed to assess load, retaining the request as pending until supporting data are received and reviewed.",
+        "Submit the source-preserving comparison for performance review; do not recommend a parameter change solely from scheduled RB counts."
+      ],
+      "dependencies": [
+        "M-0030:doc:workorder:0004"
+      ],
+      "acceptance_criteria": [
+        "All ten canonical samples appear exactly once with their original Layer1 DL RB counts and MAC DL throughput values.",
+        "The four below-600-Mbps samples are individually identified and are not represented as a continuous unmeasured impairment interval.",
+        "The deliverable explicitly states that scheduled RB count is not PRB utilization and does not report an inferred utilization percentage.",
+        "No network-load value, capacity conclusion, congestion event or completed optimization is introduced without supporting evidence.",
+        "Missing scheduling and radio-resource context is listed as unknown or not provided in the available source.",
+        "The comparison remains limited to the supplied source window and is submitted for technical review before any operational action."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:27.000000",
+          "status": "blocked",
+          "note": "Scheduled-resource review proposed; execution awaits the reviewed throughput-threshold classification."
+        }
+      ],
+      "work_notes": [],
+      "result": null,
+      "next_actions": [
+        "Await the reviewed throughput classification.",
+        "Prepare the ten-row scheduled-RB and throughput comparison with explicit PRB-utilization limitations.",
+        "Prepare a pending request for approved resource-utilization and scheduling counters if further analysis is authorized."
+      ],
+      "related_ticket_ids": [
+        "M-0030:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0030:doc:workorder:0017",
+      "title": "Document Network Load Evidence Gaps",
+      "category": "network_load_evidence_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:03:27.000000",
+      "updated_at": "2025-05-07 11:03:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E06 — Riley, Operations engineer",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0030:cell:0000570:40",
+        "M-0030:cell:0000277:13",
+        "M-0030:cell:0000570:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:58:03.000000",
+        "end": "2025-05-07 10:58:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a missing-evidence register for network-load assessment associated with the supplied drive-test excerpt. Document the absence of PRB utilization and independent load counters, distinguish these gaps from the available scheduled RB measurements, and define a controlled retrieval scope. This task is a proposed evidence review only; no alerts, logs, extended metrics or historical load values are available in the current materialized evidence.",
+      "observed_facts": [
+        {
+          "text": "The canonical metric records provide Layer1 DL RB counts for all ten samples, including values between 196.39 and 211.27, but they do not provide PRB utilization percentages.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The source window contains four MAC DL throughput samples below 600 Mbps, all associated with serving PCI 650, but the supplied records do not include an independent network-load counter for those timestamps.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The modality plan explicitly defers alerts, logs and extended metrics; no materialized alert, log or extended-metric record is available for citation in this batch.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The supplied data do not establish carrier bandwidth, scheduler configuration, simultaneous cell load, or resource-utilization aggregation semantics.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Additional resource-utilization evidence could help distinguish scheduling behavior from other explanations for the recorded throughput variation, but the current source does not support a network-load conclusion.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative",
+          "limitations": "No materialized load, alert, log or extended-metric record is supplied. Scheduled RB counts are not equivalent to utilization percentages, and the source provides no approved conversion rule."
+        }
+      ],
+      "requested_actions": [
+        "After the scheduled-resource review is available, create a gap register covering PRB utilization, cell-level load, scheduler counters, bandwidth, MCS, retransmissions and aggregation intervals.",
+        "Prepare a pending retrieval request for resource-utilization counters applicable to the three observed serving-cell identities, preserving the original source window and timezone as unknown.",
+        "Request field definitions, units, aggregation intervals and configuration applicability for each proposed counter before interpreting returned values.",
+        "Keep alerts, logs and extended metrics marked deferred or unavailable until materialized records are actually provided; do not cite planned records as existing evidence.",
+        "State explicitly that the current source cannot confirm or exclude network congestion, low utilization or scheduler limitation.",
+        "Submit the evidence-gap register for operations and performance review without initiating a network change."
+      ],
+      "dependencies": [
+        "M-0030:doc:workorder:0016"
+      ],
+      "acceptance_criteria": [
+        "The gap register distinguishes supplied scheduled RB measurements from unavailable PRB utilization and network-load counters.",
+        "The retrieval scope covers the serving-cell contexts represented by PCIs 405, 650 and 454 without inventing additional cells or measurement periods.",
+        "Every requested counter includes a requirement for definition, unit, aggregation interval and configuration applicability.",
+        "No deferred alert, log or extended-metric record is represented as materialized evidence.",
+        "The document does not infer a load percentage, congestion state, scheduler fault or root-cause conclusion from the supplied RB values.",
+        "All proposed retrieval and review steps remain pending, with no completed retrieval, configuration change or validation result reported."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:27.000000",
+          "status": "blocked",
+          "note": "Network-load evidence-gap review proposed; execution awaits the scheduled-resource review."
+        }
+      ],
+      "work_notes": [],
+      "result": null,
+      "next_actions": [
+        "Await the scheduled-resource review.",
+        "Prepare the missing-counter register and controlled retrieval scope.",
+        "Keep deferred alerts, logs and extended metrics outside the current evidence set until materialized."
+      ],
+      "related_ticket_ids": [
+        "M-0030:doc:workorder:0016"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "field_provenance": [
+      {
+        "artifact_id": "M-0030:doc:workorder:0016",
+        "json_path": "$.observed_facts[*]",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0030:doc:workorder:0017",
+        "json_path": "$.observed_facts[*]",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0030:doc:workorder:0017",
+        "json_path": "$.observed_facts[2]",
+        "origin": "deterministic_derivation",
+        "source_refs": [],
+        "note": "The modality plan marks alerts, logs and extended metrics as deferred; no materialized records are present in the supplied context.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "prb_utilization_pct",
+          "network_load",
+          "scheduler_configuration",
+          "carrier_bandwidth",
+          "mcs_distribution",
+          "retransmission_counters",
+          "aggregation_intervals"
+        ],
+        "scope": "Work orders 0016 and 0017",
+        "reason": "Not provided in the available source metrics or engineering snapshot."
+      },
+      {
+        "fields": [
+          "responsible_team"
+        ],
+        "scope": "Work orders 0016 and 0017",
+        "reason": "No approved responsible-team names are supplied."
+      },
+      {
+        "fields": [
+          "timezone"
+        ],
+        "scope": "Both data windows",
+        "reason": "The source timezone is not provided."
+      }
+    ],
+    "derived_rules": [
+      "Use the four supplied MAC DL throughput values below 600 Mbps as sample-level observations only.",
+      "Treat Layer1 DL RB count as a scheduled-resource measurement and do not convert it into PRB utilization.",
+      "Keep the original ten-sample source window unchanged.",
+      "Do not cite deferred alerts, logs or extended metrics as materialized evidence."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly two work orders were generated for the requested global batch range 16 through 17.",
+      "Ticket identifiers continue the existing sequence and do not reset.",
+      "Work order 0017 depends on work order 0016, matching the accepted plan.",
+      "All evidence references resolve to supplied source records or explicitly cited modality-plan status.",
+      "No configuration change, completed retrieval, validation measurement, alert, log or extended metric is invented.",
+      "No PRB utilization percentage or network-load value is inferred from scheduled RB counts.",
+      "No source answer label or diagnosis label is included.",
+      "The batch remains incomplete because work orders 0018 through 0035 are not generated in this response."
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 18,
+    "complete": false,
+    "issues": [
+      "Human review remains pending.",
+      "Responsible-team values are unavailable and remain null.",
+      "This response contains only work orders 0016 and 0017 as requested; the remaining planned work orders are not materialized."
+    ]
+  }
+}

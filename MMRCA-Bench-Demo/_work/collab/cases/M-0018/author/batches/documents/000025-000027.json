@@ -1,0 +1,574 @@
+{
+  "case_id": "M-0018",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0018:doc:workorder:0025",
+      "title": "Request Bidirectional Mobility Parameter Snapshots",
+      "category": "mobility_configuration_retrieval",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:52:01.000000",
+      "updated_at": "2025-05-07 10:52:01.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": "Configuration engineering",
+      "affected_cell_keys": [
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a directional retrieval request for mobility configuration applicable to the two observed serving entities during the source window. Request each direction independently, preserving unavailable event types, offsets, hysteresis, and trigger timing as null. This work package does not assume an A3 event or establish that existing settings require adjustment.",
+      "observed_facts": [
+        {
+          "text": "Serving PCI changes from 697 at 2025-05-07 10:46:18.000000 to 236 at 2025-05-07 10:46:19.000000. These samples bound an observed serving identity change but do not identify its protocol procedure, exact event time, or outcome.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The engineering inventory maps PCI 697 to gNodeB 0000285, Cell 17 and PCI 236 to gNodeB 0000285, Cell 15. Neither engineering row supplies a mobility measurement event, A3 offset, hysteresis, time to trigger, configuration revision, or effective interval.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "text": "PCI 236 appears as a measured neighbor while PCI 697 serves, and PCI 697 appears as a measured neighbor while PCI 236 serves. These measured entries do not establish configured relations, symmetric parameters, or handover permission.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Applicable directional configuration records could clarify which mobility criteria were configured during the observed sequence. The current inputs do not establish a parameter defect, an inappropriate threshold, or a need to change trigger timing.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-CELL-0003",
+            "S-CELL-0005"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed configured-neighbor retrieval scope and source-bounded serving transition record before preparing the request.",
+        "Prepare separate retrieval entries for 0000285/17 to 0000285/15 and 0000285/15 to 0000285/17. Treat these as query scopes rather than confirmed configured relations.",
+        "Request the applicable measurement event, event-specific thresholds or offsets, hysteresis, time to trigger, and any additional configured offsets with their units and scope.",
+        "Request endpoint identifiers, configured relation state, handover permission, configuration revision, effective interval, and available change reference sufficient to establish applicability to the source window.",
+        "Keep measurement_event, a3_offset_db, hysteresis_db, time_to_trigger_ms, other_offsets, version, effective_from, and effective_to null until supported by identifiable records. Describe missing values as not provided in the available configuration snapshot.",
+        "If the retrieved event is not A3, retain its actual identity and applicable fields rather than forcing its parameters into an A3 interpretation.",
+        "Require provenance and temporal applicability review before assessing parameter suitability. Do not substitute a current snapshot for historical applicability without supporting evidence.",
+        "Submit the retrieval request and comparison template for review. Any later parameter change requires a separate proposal, risk assessment, authorization, implementation plan, and validation procedure."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 15,
+          "required_output": "Reviewed configured-neighbor retrieval scope distinguishing relation state and permission from measured visibility.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 23,
+          "required_output": "Reviewed serving identity transition record preserving sample bounds and unknown protocol details.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "Both directions are requested independently with stable source and target cell keys.",
+        "The request includes event identity, applicable offsets, hysteresis, trigger timing, units, configuration provenance, and applicability metadata.",
+        "No A3 event, default offset, timer value, permission, or symmetric configuration is assumed.",
+        "Unavailable configuration remains null and is distinguished from explicitly verified absence.",
+        "A configuration response cannot support technical conclusions until its endpoint identity and temporal applicability are reviewed.",
+        "The observed serving identity change is not relabeled as a verified protocol handover.",
+        "No completed retrieval, parameter defect, implemented adjustment, or validation result is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0010",
+        "S-CELL-0003",
+        "S-CELL-0005"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:52:01.000000",
+          "status": "open",
+          "note": "Bidirectional mobility configuration work package registered; request preparation and input review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:52:01.000000",
+          "author": "E05",
+          "text": "The two directions are retrieval scopes, not verified configuration entries. No parameter export is available in the supplied evidence, and this request does not authorize a network change."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the two reviewed prerequisite outputs.",
+        "Prepare the directional request and null-preserving comparison template.",
+        "Submit the request for review without assigning default mobility values."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0015",
+        "M-0018:doc:workorder:0023"
+      ]
+    },
+    {
+      "ticket_id": "M-0018:doc:workorder:0026",
+      "title": "Review Scheduled RB Counts",
+      "category": "scheduling_resource_descriptive_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:52:02.000000",
+      "updated_at": "2025-05-07 10:52:02.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": "Performance analysis",
+      "affected_cell_keys": [
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a reproducible descriptive review of the supplied Layer1 DL RB Num (Including 0) field alongside serving identity and MAC DL throughput. Preserve fractional source values and identify the limits of resource interpretation. Scheduled RB counts must not be converted into PRB utilization or a network load percentage.",
+      "observed_facts": [
+        {
+          "text": "The ten DL RB Num (Including 0) values are 196.02, 193.65, 181.53, 185.51, 182.88, 199.0, 177.2, 199.0, 171.86, and 171.26 in source timestamp order.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The four samples below 600 Mbps have RB field values of 182.88, 199.0, 177.2, and 199.0. Their throughput values are 403.4, 376.99, 563.13, and 547.59 Mbps, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The RB field is 199.0 in two below-threshold samples. The later samples with throughput 849.07 and 813.46 Mbps have RB field values of 171.86 and 171.26. The sequence does not establish a simple increasing throughput relationship with this field.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The canonical records provide no PRB utilization percentage. The engineering rows for the observed serving entities provide no carrier frequency or bandwidth.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0006",
+            "S-METRIC-0008",
+            "S-CELL-0003",
+            "S-CELL-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Scheduling context may warrant further investigation, but the supplied RB field alone cannot establish resource sufficiency, scheduler starvation, congestion, or the mechanism behind the low throughput. Higher throughput at lower recorded RB values limits a count-only interpretation.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed throughput-threshold classification before preparing the resource ledger.",
+        "Prepare a ten-row ledger containing timestamp, stable serving cell key, original RB field value, MAC DL throughput in Mbps, threshold classification, and source reference.",
+        "Preserve the original Including 0 field semantics and fractional values; do not round them into instantaneous integer allocations.",
+        "Calculate any descriptive summaries directly from the listed samples, documenting membership, formula, and rounding. Keep the ten-sample summary separate from the four below-threshold samples.",
+        "Compare observations within each serving identity and annotate the serving identity boundary rather than assuming a continuous single-cell scheduling context.",
+        "Record missing metric-definition and aggregation metadata. Do not infer a scheduler policy, full allocation, available resource ceiling, or resource shortage from the observed maximum.",
+        "Keep PRB utilization and network load unknown. Do not divide the RB values by a guessed carrier resource total.",
+        "Submit the ledger, reproducible calculations, and interpretation limits for technical review without proposing scheduler changes from these counts alone."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 5,
+          "required_output": "Reviewed source-referenced classification of samples below 600 Mbps.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The ledger contains all ten original RB values with timestamps, serving identities, and source references.",
+        "The four below-threshold samples retain RB values 182.88, 199.0, 177.2, and 199.0.",
+        "Any summary identifies its sample set and can be reproduced from the supplied values without interpolation.",
+        "Fractional RB values and the Including 0 field label remain intact.",
+        "The review includes contrary sample behavior and does not equate count variation with causal resource limitation.",
+        "No PRB utilization, network load percentage, bandwidth, scheduler setting, or resource ceiling is invented.",
+        "No completed resource verification, scheduler adjustment, or post-change measurement is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0003",
+        "S-CELL-0005"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:52:02.000000",
+          "status": "open",
+          "note": "Scheduled RB review registered; ledger preparation and review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:52:02.000000",
+          "author": "E04",
+          "text": "The source field is a scheduling-related count, not a utilization percentage. Its aggregation metadata and available resource denominator are not supplied, so the pending review must remain descriptive."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed throughput-threshold classification.",
+        "Prepare the RB and throughput ledger with reproducible descriptive summaries.",
+        "Submit the resource interpretation limits for review."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0018:doc:workorder:0027",
+      "title": "Record Network Load Observability Gaps",
+      "category": "network_load_evidence_gap_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:52:03.000000",
+      "updated_at": "2025-05-07 10:52:03.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "role": "Operations engineer"
+      },
+      "responsible_team": "Operations",
+      "affected_cell_keys": [
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an observability-gap register explaining why network load cannot be characterized from the supplied drive-test samples and antenna configuration. Define an optional future counter request with identity, timing, and metric-definition requirements. Missing load evidence must not become a congestion diagnosis or block the current source-only review.",
+      "observed_facts": [
+        {
+          "text": "All ten canonical samples have prb_utilization_pct set to null. The source measurements provide a DL RB Num (Including 0) field but no network load percentage.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The engineering rows for PCI 697 and PCI 236 supply antenna and cell identifiers but do not provide carrier frequency, bandwidth, cell utilization counters, active-user counts, or offered traffic.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "text": "The source includes below-threshold throughput on both observed serving identities. These user-plane observations do not identify the cell-wide resource demand or distinguish high load from other performance constraints.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Cell load could be a contextual variable in a later matched-condition review, but its level and contribution are unknown. Missing utilization data is neither evidence of congestion nor evidence of spare capacity.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed carrier retrieval scope and scheduled RB review, preserving any unresolved inputs as unavailable.",
+        "Prepare a gap register separating known per-sample throughput and RB values from unavailable carrier capacity, utilization, offered traffic, and cell-wide demand information.",
+        "Retain network load value as null and category as unknown. Do not infer a percentage or a qualitative high-load classification from RB counts or low throughput.",
+        "Prepare an optional future request for applicable cell resource counters, their metric definitions, resource scope, numerator and denominator, collection interval, aggregation method, and original timestamps.",
+        "Require stable cell identity, carrier applicability, clock and timezone metadata, and temporal coverage before any future counter response is associated with the drive-test sequence.",
+        "Distinguish unavailable counters, returned null values, and verified zero values. Do not present a longer aggregation interval as a one-second observation.",
+        "Keep the optional request and any response pending. Do not cite unprovided counter records, deferred machine artifacts, or proposed attachments as existing evidence.",
+        "Submit the gap register and request specification for review while allowing the source-only descriptive investigation to continue."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 12,
+          "required_output": "Reviewed carrier and bandwidth retrieval scope with unsupported values retained as null.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 26,
+          "required_output": "Reviewed scheduled RB ledger and explicit limits on utilization and load interpretation.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The register distinguishes supplied per-sample measurements from unavailable cell-wide load evidence.",
+        "Network load and PRB utilization remain unknown or null without supporting records.",
+        "The optional request specifies metric definitions, resource scope, aggregation, endpoint identity, and temporal correlation requirements.",
+        "Unavailable data is not treated as zero utilization, congestion, or confirmed spare capacity.",
+        "No guessed bandwidth or resource denominator is used to normalize scheduled RB values.",
+        "No optional counter response is represented as retrieved, correlated, or reviewed.",
+        "The current source-only draft does not depend on generation of deferred metrics, alerts, or logs.",
+        "No congestion remedy, capacity change, completed verification, or closure is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0003",
+        "S-CELL-0005"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:52:03.000000",
+          "status": "open",
+          "note": "Load observability work package registered; gap-register preparation and optional request review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:52:03.000000",
+          "author": "E06",
+          "text": "The evidence gap can be documented without acquiring new counters. Any future load evidence requires identity, metric-definition, and time alignment review; it cannot be retrospectively assumed from the supplied RB field."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed carrier request scope and scheduled RB review.",
+        "Prepare the unknown-load register and optional counter request specification.",
+        "Submit both for review while retaining the source-only evidence boundary."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0012",
+        "M-0018:doc:workorder:0026"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "approval_status": "caller_accepted_synthetic_draft",
+    "human_review": "pending",
+    "batch_start": 25,
+    "batch_end": 27,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0018:doc:workorder:0025",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001, S-METRIC-0006, S-METRIC-0007, S-METRIC-0010; S-CELL-0003 and S-CELL-0005. Sampled serving identity comparison and inventory-local PCI matching.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0026",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: original RB values, throughput values, and throughput comparison against 600 Mbps; S-CELL-0003 and S-CELL-0005: unavailable carrier fields.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0027",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "Canonical records corresponding to S-METRIC-0001 through S-METRIC-0010: null prb_utilization_pct; S-CELL-0003 and S-CELL-0005: supplied engineering field scope.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0025",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.tickets[number=25]; shared_authoring_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0026",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.tickets[number=26]; shared_authoring_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0027",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.tickets[number=27]; shared_authoring_policy",
+        "assumption_id": null
+      }
+    ],
+    "workflow_metadata_provenance": {
+      "origin": "synthetic_workflow_metadata",
+      "scope": "Creation and update times, open status, priority, team labels, registration notes, pending dependencies, and proposed workflow text for this batch.",
+      "basis": "Accepted ticket plan, manifest role assignments, collaboration window, and previous batch checkpoint.",
+      "note": "These fields structure proposed work packages; they do not represent historical operational execution or new network observations."
+    },
+    "unknown_fields": [
+      "Directional mobility measurement events, offsets, hysteresis, trigger timing, and additional offsets",
+      "Configured relations, handover permissions, and configuration applicability intervals",
+      "Carrier frequencies and bandwidths",
+      "Network configuration revisions and change references",
+      "RB field aggregation metadata and available resource denominator",
+      "PRB utilization, network load, offered traffic, and cell-wide demand",
+      "Exact protocol mobility timing, procedure, and outcome",
+      "Source timezone",
+      "Future retrieval responses, implementation authorization, and validation results"
+    ],
+    "derived_rules": [
+      "Compare adjacent sampled serving identities only to identify an observed serving-cell change.",
+      "Resolve observed PCIs against the supplied engineering inventory without treating PCI as a global identity.",
+      "Classify throughput strictly below 600 Mbps using unchanged source values.",
+      "Preserve scheduled RB values without converting them into utilization percentages.",
+      "Do not infer event configuration, carrier relationships, or permissions from neighbor visibility."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch contract",
+        "status": "passed",
+        "note": "Exactly work orders 0025 through 0027 are emitted. No base documents or earlier work orders are repeated."
+      },
+      {
+        "check": "Continuation",
+        "status": "passed",
+        "note": "Global numbering continues from work order 0024. Titles, assignees, and dependency numbers follow the accepted plan."
+      },
+      {
+        "check": "Evidence references",
+        "status": "passed",
+        "note": "Evidence references resolve to supplied source measurements and engineering records only. Work-order links denote workflow dependencies, not completed evidence."
+      },
+      {
+        "check": "Time boundaries",
+        "status": "passed",
+        "note": "Synthetic registration times fall within the collaboration window and before the evidence cutoff. The network observation window remains unchanged."
+      },
+      {
+        "check": "Execution boundaries",
+        "status": "passed",
+        "note": "All work orders remain open with pending actions, null results, empty attachments, and no closure timestamps."
+      },
+      {
+        "check": "Unknown parameter handling",
+        "status": "passed",
+        "note": "No mobility defaults, carrier values, load percentages, protocol outcomes, or additional radio observations are introduced."
+      },
+      {
+        "check": "Review boundary",
+        "status": "passed",
+        "note": "Automatic acceptance is treated as acceptance of a synthetic draft, not human review or authorization to implement changes."
+      }
+    ],
+    "materialized_ticket_ids": [
+      "M-0018:doc:workorder:0025",
+      "M-0018:doc:workorder:0026",
+      "M-0018:doc:workorder:0027"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 28,
+    "complete": false,
+    "issues": [
+      "Human review remains pending.",
+      "Work orders 0028 through 0035 remain outside this batch.",
+      "Materialized draft tickets are not operationally completed tasks; all dependency deliverables remain pending."
+    ]
+  }
+}

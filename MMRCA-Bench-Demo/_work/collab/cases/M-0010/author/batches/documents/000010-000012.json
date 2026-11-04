@@ -1,0 +1,564 @@
+{
+  "case_id": "M-0010",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0010:doc:workorder:0010",
+      "title": "Request Frequency and Bandwidth Fields",
+      "category": "configuration_retrieval",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:44:48.000000",
+      "updated_at": "2025-05-07 10:44:48.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E05",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0010:cell:0000277:12",
+        "M-0010:cell:0000277:13",
+        "M-0010:cell:0000277:24",
+        "M-0010:cell:0000570:40",
+        "M-0010:cell:0000570:15",
+        "M-0010:cell:0000570:27",
+        "M-0010:cell:0000277:25",
+        "M-0010:cell:0000570:13",
+        "M-0010:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:37:54.000000",
+        "end": "2025-05-07 10:38:03.000000"
+      },
+      "issue_description": "Prepare a scoped request for carrier frequency and configured bandwidth for all nine supplied engineering entities. These fields are not provided in the available configuration snapshot. Keep frequency relationships unknown until entity-specific values, units, and temporal applicability are supported.",
+      "observed_facts": [
+        {
+          "text": "The nine supplied engineering records identify cells, PCIs, orientation parameters, beam scenarios, hardware modes, power values, and antenna models, but contain no carrier frequency or bandwidth fields.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:37:57.000000, serving PCI 818 is accompanied by observed neighbor PCIs 650, 433, and 454. Their visibility does not identify their carrier frequencies or establish configured neighbor relations.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-CELL-0008",
+            "S-CELL-0002",
+            "S-CELL-0001",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "Local Cell ID 13 identifies different entities under gNodeB 0000277 and gNodeB 0000570, with PCIs 650 and 818 respectively. Retrieval must distinguish these composite identities.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Entity-specific carrier and bandwidth information may enable later assessment of frequency relationships and resource context. Neither a common carrier nor any bandwidth-related performance limitation is established by the supplied records.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed nine-entity identity map before finalizing the retrieval specification.",
+        "Prepare one request entry per composite gNodeB and Cell ID key, preserving leading zeros and the corresponding engineering reference.",
+        "Request carrier frequency with its unit and field definition, configured channel bandwidth with its unit, and an explicit mapping to each supplied entity.",
+        "If multiple carriers or bandwidth definitions apply, request separate labeled entries rather than selecting an assumed primary value.",
+        "Request capture time, timezone, configuration revision, and any supported effective interval so that later values are not automatically attributed to the historical measurement window.",
+        "Keep frequency and bandwidth null until supported values are supplied; retain frequency_relation as unknown rather than inferring common-frequency operation from PCI visibility or shared gNodeB identity.",
+        "Do not infer bandwidth from throughput, TxRx Mode, or scheduled RB counts. No request dispatch or returned export is recorded by this work order."
+      ],
+      "dependencies": [
+        "M-0010:doc:workorder:0004"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009",
+        "S-METRIC-0004"
+      ],
+      "acceptance_criteria": [
+        "The pending request contains exactly nine entity-specific entries with stable cell keys and resolvable engineering references.",
+        "Frequency and bandwidth are separate requested fields with required units, definitions, and temporal provenance.",
+        "The request defines how to preserve multiple applicable carrier entries without silently selecting or merging them.",
+        "No frequency, bandwidth, common-frequency relationship, or configured relation is invented.",
+        "Acceptance of the request specification does not imply receipt of configuration data or completion of a performance assessment."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:44:48.000000",
+          "status": "open",
+          "note": "Carrier and bandwidth retrieval is proposed; identity reconciliation remains open."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:44:48.000000",
+          "author": "E05",
+          "text": "Frequency and bandwidth are not provided in the available configuration snapshot. No carrier export or bandwidth confirmation is available for this task."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the identity-map scope, then prepare the entity-specific carrier and bandwidth request for review."
+      ],
+      "related_ticket_ids": [
+        "M-0010:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0010:doc:workorder:0011",
+      "title": "Verify Tilt and Beamwidth Decoding",
+      "category": "configuration_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:44:58.000000",
+      "updated_at": "2025-05-07 10:44:58.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E05",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0010:cell:0000277:12",
+        "M-0010:cell:0000277:13",
+        "M-0010:cell:0000277:24",
+        "M-0010:cell:0000570:40",
+        "M-0010:cell:0000570:15",
+        "M-0010:cell:0000570:27",
+        "M-0010:cell:0000277:25",
+        "M-0010:cell:0000570:13",
+        "M-0010:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:37:54.000000",
+        "end": "2025-05-07 10:38:03.000000"
+      },
+      "issue_description": "Prepare a nine-row decoding verification ledger for raw Digital Tilt and Beam Scenario fields using the interpretation rules supplied with the case. Preserve mechanical and digital orientation fields separately. This task checks representation and rule application; it does not establish an antenna fault, a combined physical pointing angle, or a configuration change.",
+      "observed_facts": [
+        {
+          "text": "In engineering source order, the raw Digital Tilt values are 6, 9, 10, 6, 9, 10, 1, 13, and 6. None of the nine supplied records contains the special raw value 255.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "Beam Scenario is DEFAULT in S-CELL-0001, S-CELL-0003, S-CELL-0006, and S-CELL-0009; SCENARIO_8 in S-CELL-0002 and S-CELL-0007; SCENARIO_3 in S-CELL-0004; SCENARIO_4 in S-CELL-0005; and SCENARIO_2 in S-CELL-0008.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "For gNodeB 0000277, Cell ID 13, the source records Mechanical Azimuth 130, Mechanical Downtilt 6, Digital Tilt 9, and Digital Azimuth -10. These are distinct source fields.",
+          "evidence_refs": [
+            "S-CELL-0002"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A raw-to-decoded ledger may prevent loss of special-value semantics and confusion between beam scenario, beamwidth, and antenna orientation. The supplied fields alone do not establish the physical radiation pattern or whether any orientation is unsuitable.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed identity map before accepting the decoding ledger.",
+        "Create one ledger row per supplied engineering entity with its source reference, raw Digital Tilt, decoded digital tilt in degrees, raw Beam Scenario, and derived vertical beamwidth in degrees.",
+        "Apply the supplied case rule that raw Digital Tilt 255 represents 6 degrees and other values represent their stated degree values. Do not insert a 255-valued record into this snapshot.",
+        "Apply the supplied case mapping: DEFAULT and SCENARIO_1 through SCENARIO_5 yield 6 degrees; SCENARIO_6 through SCENARIO_11 yield 12 degrees; SCENARIO_12 and above yield 25 degrees. Leave unrecognized scenarios unresolved.",
+        "Preserve Mechanical Azimuth, Mechanical Downtilt, and Digital Azimuth separately, including the sign of digital azimuth values.",
+        "Compare the proposed decoded fields with the supplied normalized entity fields and record any discrepancy without silently modifying the raw snapshot.",
+        "Do not add mechanical and digital tilt or azimuth values into an asserted physical total. Do not recommend an adjustment solely from decoding results."
+      ],
+      "dependencies": [
+        "M-0010:doc:workorder:0004"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "acceptance_criteria": [
+        "The ledger contains nine distinct composite cell keys and retains every original Digital Tilt and Beam Scenario value.",
+        "Decoded digital tilt values equal the corresponding raw values for all nine supplied rows because no raw value is 255.",
+        "Derived vertical beamwidth is 12 degrees for S-CELL-0002 and S-CELL-0007 and 6 degrees for the other seven supplied rows.",
+        "The case-provided decoding rules are identified as interpretation rules, not retrieved vendor configuration or independent field measurements.",
+        "Mechanical and digital orientation fields remain separate; no combined physical angle, fault classification, adjustment, or completed verification is asserted."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:44:58.000000",
+          "status": "open",
+          "note": "Decoding verification is proposed; identity reconciliation and acceptance of the ledger remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:44:58.000000",
+          "author": "E05",
+          "text": "The supplied interpretation rules permit a deterministic decoding check. No physical antenna inspection, pointing-model validation, or configuration adjustment is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the identity-map input, then prepare the raw-to-decoded ledger and submit it for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0010:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0010:doc:workorder:0012",
+      "title": "Clarify Height and Power Units",
+      "category": "configuration_retrieval",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:45:08.000000",
+      "updated_at": "2025-05-07 10:45:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E05",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0010:cell:0000277:12",
+        "M-0010:cell:0000277:13",
+        "M-0010:cell:0000277:24",
+        "M-0010:cell:0000570:40",
+        "M-0010:cell:0000570:15",
+        "M-0010:cell:0000570:27",
+        "M-0010:cell:0000277:25",
+        "M-0010:cell:0000570:13",
+        "M-0010:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:37:54.000000",
+        "end": "2025-05-07 10:38:03.000000"
+      },
+      "issue_description": "Prepare a clarification request for the Height and Max Transmit Power field units and definitions in the supplied engineering table. Preserve the original numeric values with unit_not_specified until supported metadata is available. Do not use assumed units in geometry, power conversion, or coverage calculations.",
+      "observed_facts": [
+        {
+          "text": "The source headers are Height and Max Transmit Power; neither header specifies a unit. Units are not provided in the available configuration snapshot.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "Height values in engineering source order are 30.1, 30.1, 30.1, 90.0, 88.0, 35.0, 17.5, 63.5, and 72.0. Their measurement datum and units are not stated.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "Every supplied engineering record has Max Transmit Power 34.9. The source does not identify whether this value is a linear or logarithmic quantity, its aggregation basis, or whether it represents actual transmitted power during the measurements.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Clarified units and field definitions may make the engineering values usable in a later approved model. Plausible numerical magnitudes and antenna model names are insufficient to establish units, height datum, power aggregation, or actual radiated power.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0004",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed identity map before finalizing the nine-entity clarification scope.",
+        "Prepare a unit register retaining each stable cell key, engineering reference, original Height value, and original Max Transmit Power value.",
+        "Record height_unit and max_transmit_power_unit as unit_not_specified until supporting metadata is supplied.",
+        "Request the Height unit, reference datum, and definition, including whether it describes antenna mounting height, another site measurement, or a different quantity.",
+        "Request the Max Transmit Power unit and definition, including the applicable aggregation basis and distinction between a configured maximum and actual transmitted power.",
+        "Request provenance showing which records and configuration interval any clarification applies to; do not assume a single definition across hardware modes without confirmation.",
+        "Do not convert 34.9 to watts or dBm, assign a length unit to Height, calculate radiated power, or use these fields in a geometry model while their definitions remain unresolved."
+      ],
+      "dependencies": [
+        "M-0010:doc:workorder:0004"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "acceptance_criteria": [
+        "The proposed register contains all nine engineering entities and preserves every source Height and Max Transmit Power value.",
+        "Both unit fields remain unit_not_specified unless later-supported metadata is separately documented and reviewed.",
+        "The clarification request distinguishes height datum, power unit, power aggregation basis, and configured maximum versus actual transmitted power.",
+        "No inferred unit, converted power, coverage distance, or physical geometry result is introduced.",
+        "The deliverable remains a pending clarification specification rather than a claim that metadata was retrieved or values were validated."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:45:08.000000",
+          "status": "open",
+          "note": "Unit clarification is proposed; identity reconciliation remains open and no supporting unit metadata has been received."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:45:08.000000",
+          "author": "E05",
+          "text": "The original height and maximum transmit-power values remain unchanged. Their units and measurement definitions require clarification before any unit-dependent engineering calculation."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the identity-map scope, then prepare the unit register and clarification request for review."
+      ],
+      "related_ticket_ids": [
+        "M-0010:doc:workorder:0004"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "plan_version": "v1",
+    "batch_start": 10,
+    "batch_end": 12,
+    "human_review": "pending",
+    "approval_note": "Automatic acceptance permits this synthetic authoring draft only. It does not constitute human acceptance, operational approval, request dispatch, or completed work.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0010:doc:workorder:0010",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-CELL-0001 through S-CELL-0009; S-METRIC-0004",
+        "assumption_id": null,
+        "detail": "Engineering field availability, composite identities, and observed neighbor entries are taken from supplied records. Missing carrier fields remain unknown."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0011",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-CELL-0001 through S-CELL-0009",
+        "assumption_id": null,
+        "detail": "Raw tilt, beam scenario, and orientation values are preserved. No physical pointing model is introduced."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0011",
+        "json_path": "$.acceptance_criteria",
+        "origin": "deterministic_derivation",
+        "source_ref": "Supplied source-case interpretation rules; S-CELL-0001 through S-CELL-0009",
+        "assumption_id": null,
+        "detail": "Expected decoded tilt and beamwidth values follow the supplied case rules. These expectations are not a completed verification result."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0012",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-CELL-0001 through S-CELL-0009",
+        "assumption_id": null,
+        "detail": "Height and power values and the absence of source units are retained without conversion."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0010",
+        "json_path": "$.created_at; $.updated_at; $.status_history; $.work_notes",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "Accepted plan work_order_defaults; supplied previous_tail; manifest timeline.collaboration_window",
+        "assumption_id": null,
+        "detail": "The timestamp continues the prior batch's ten-second authoring cadence. The status entry and note are proposed workflow metadata, not historical operational records."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0011",
+        "json_path": "$.created_at; $.updated_at; $.status_history; $.work_notes",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "Accepted plan work_order_defaults; manifest timeline.collaboration_window",
+        "assumption_id": null,
+        "detail": "Synthetic coordination timestamp within the permitted window; no action completion is represented."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0012",
+        "json_path": "$.created_at; $.updated_at; $.status_history; $.work_notes",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "Accepted plan work_order_defaults; manifest timeline.collaboration_window",
+        "assumption_id": null,
+        "detail": "Synthetic coordination timestamp within the permitted window; no retrieval or field validation is represented."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0010",
+        "json_path": "$.requested_actions; $.acceptance_criteria; $.working_hypotheses; $.next_actions",
+        "origin": "author_proposed_workflow",
+        "source_ref": "Accepted work-order plan item 10",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0011",
+        "json_path": "$.requested_actions; $.acceptance_criteria; $.working_hypotheses; $.next_actions",
+        "origin": "author_proposed_workflow",
+        "source_ref": "Accepted work-order plan item 11",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0012",
+        "json_path": "$.requested_actions; $.acceptance_criteria; $.working_hypotheses; $.next_actions",
+        "origin": "author_proposed_workflow",
+        "source_ref": "Accepted work-order plan item 12",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Carrier frequencies and configured bandwidths",
+      "Height units, datum, and field definition",
+      "Maximum transmit-power units, aggregation basis, and field definition",
+      "Configuration capture time, revision, and effective interval",
+      "Source timezone",
+      "Physical antenna pointing and radiation pattern",
+      "Request dispatch, returned exports, and review outcomes",
+      "Due dates, closure dates, and task results"
+    ],
+    "derived_rules": [
+      {
+        "rule": "Digital tilt decoding",
+        "definition": "Preserve raw Digital Tilt. Decode 255 as 6 degrees; otherwise retain the stated degree value. None of the nine supplied rows contains 255."
+      },
+      {
+        "rule": "Vertical beamwidth decoding",
+        "definition": "DEFAULT and SCENARIO_1 through SCENARIO_5 map to 6 degrees; SCENARIO_6 through SCENARIO_11 map to 12 degrees; SCENARIO_12 and above map to 25 degrees. Do not guess unrecognized values."
+      },
+      {
+        "rule": "Scoped identity preservation",
+        "definition": "Use gNodeB ID and Cell ID as the composite entity key, retain leading zeros, and do not treat PCI as globally unique."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0010 through 0012 are emitted. No base documents or prior work orders are reproduced."
+      },
+      {
+        "check": "Continuation and dependencies",
+        "status": "passed",
+        "detail": "The supplied checkpoint starts at 10. Each new ticket depends on materialized work order 0004, whose supplied status remains open. No predecessor state is changed."
+      },
+      {
+        "check": "Evidence scope",
+        "status": "passed",
+        "detail": "All evidence references resolve to supplied source records. No parallel artifacts, deferred records, or nonexistent attachments are cited."
+      },
+      {
+        "check": "Temporal boundaries",
+        "status": "passed",
+        "detail": "Workflow timestamps follow the prior batch and remain within the collaboration window and before the evidence cutoff. The source measurement window is unchanged."
+      },
+      {
+        "check": "Unknown parameter preservation",
+        "status": "passed",
+        "detail": "No carrier, bandwidth, height unit, power unit, combined orientation angle, distance, or configuration revision is invented."
+      },
+      {
+        "check": "Operational state",
+        "status": "passed",
+        "detail": "All three tickets remain open with null results, due dates, and closure dates. Retrieval, decoding review, and unit clarification remain proposed."
+      },
+      {
+        "check": "Language and diagnosis boundaries",
+        "status": "passed",
+        "detail": "All generated keys and prose are English. No answer label or final root-cause conclusion is included."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "authored_ticket_ids": [
+      "M-0010:doc:workorder:0010",
+      "M-0010:doc:workorder:0011",
+      "M-0010:doc:workorder:0012"
+    ],
+    "next_ticket_number": 13,
+    "complete": false,
+    "issues": []
+  }
+}

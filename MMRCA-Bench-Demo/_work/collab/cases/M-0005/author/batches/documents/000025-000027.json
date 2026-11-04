@@ -1,0 +1,536 @@
+{
+  "case_id": "M-0005",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0005:doc:workorder:0025",
+      "title": "Review Scheduled Downlink Resource Block Counts",
+      "category": "scheduling_resource_analysis",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:17:37.000000",
+      "updated_at": "2025-05-07 11:17:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0005:cell:0000277:13",
+        "M-0005:cell:0000277:12"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:13.000000",
+        "end": "2025-05-07 11:08:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a source-referenced comparison of the downlink RB count field across below-threshold and adjacent higher-throughput samples. Preserve its source definition, including zero-valued scheduling intervals, and distinguish reported RB counts from PRB utilization, carrier capacity and network load.",
+      "observed_facts": [
+        {
+          "text": "The four samples below 600 Mbps report throughput and downlink RB count pairs of 501.67 Mbps and 201.08, 558.0 Mbps and 200.24, 558.51 Mbps and 196.52, and 553.29 Mbps and 200.91.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The preceding sample reports 1178.07 Mbps with RB count 208.34. The final two samples report 1349.64 Mbps with RB count 191.86 and 1336.56 Mbps with RB count 178.51.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "All ten supplied values of the field labeled '5G KPI PCell Layer1 DL RB Num (Including 0)' exceed 160. PRB utilization is not supplied for these samples.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Scheduling conditions may influence throughput, but the supplied RB counts alone cannot establish scheduler limitation or network congestion. Lower reported RB counts also occur in higher-throughput comparison samples, so a count-only interpretation requires qualification.",
+          "supporting_refs": [],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the throughput threshold classification, prepare a ten-row table retaining timestamp, stable serving key, throughput, downlink RB count including zero and source reference.",
+        "Compare the four below-threshold samples with comparison samples within each serving entity before considering the full sequence.",
+        "Check the reported values against the 160-RB review reference without presenting that reference as a vendor alarm threshold or a capacity guarantee.",
+        "Preserve decimal RB values and the source field label. Request averaging interval, aggregation scope and treatment of zero-valued intervals rather than assuming instantaneous integer allocations.",
+        "Do not convert the RB counts into PRB utilization or estimate load percentages. Carrier bandwidth, available resource denominators and applicable scheduling definitions are unavailable.",
+        "Identify additional scheduling and traffic context needed to interpret the count-throughput relationship without fabricating modulation, coding, layer allocation or scheduler records.",
+        "Submit a qualified count comparison for review; do not recommend scheduler changes from this field alone."
+      ],
+      "dependencies": [
+        "M-0005:doc:workorder:0006"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "All ten RB counts, throughput values and serving identities are preserved with resolvable source references.",
+        "The four below-threshold samples are distinguished from comparison samples without implying a completed intervention.",
+        "The review separates the supplied count field from PRB utilization and network load.",
+        "Decimal values and the 'Including 0' definition are retained; unavailable aggregation semantics are explicit.",
+        "No capacity denominator, utilization percentage, congestion finding or scheduler configuration change is invented."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:17:37.000000",
+          "status": "blocked",
+          "note": "Pending review of the throughput threshold classification; the formal RB comparison remains proposed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:17:37.000000",
+          "author": "E04",
+          "text": "Proposed output: a ten-row scheduling-count comparison and interpretation limits. Source RB counts are available, but utilization and scheduler behavior are not established."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await review of the throughput threshold classification.",
+        "Then prepare the RB comparison and record unresolved measurement semantics."
+      ],
+      "related_ticket_ids": [
+        "M-0005:doc:workorder:0006"
+      ]
+    },
+    {
+      "ticket_id": "M-0005:doc:workorder:0026",
+      "title": "Record Network Load Evidence Gaps",
+      "category": "performance_evidence_readiness",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:17:47.000000",
+      "updated_at": "2025-05-07 11:17:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "role": "Operations engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0005:cell:0000277:13",
+        "M-0005:cell:0000277:12"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:13.000000",
+        "end": "2025-05-07 11:08:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an inventory of missing evidence needed for a qualified network load assessment. Separate available terminal PCell throughput and scheduled RB counts from unavailable cell-level utilization, capacity and competing-demand context. This package documents evidence readiness, not a congestion diagnosis or a request to generate deferred machine data.",
+      "observed_facts": [
+        {
+          "text": "The supplied samples contain PCell downlink throughput and downlink RB counts, but their PRB utilization fields are null.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The engineering records for serving entities 0000277/13 and 0000277/12 do not provide carrier frequency, bandwidth, resource availability denominators or cell-level demand counters.",
+          "evidence_refs": [
+            "S-CELL-0007",
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "Below-threshold throughput is present in both serving intervals: 501.67 and 558.0 Mbps with PCI 650, followed by 558.51 and 553.29 Mbps with PCI 433. These terminal samples do not establish contemporaneous cell-wide load.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Competing demand or resource constraints could be relevant to performance, but their presence and magnitude remain unknown. Missing utilization evidence supports neither a high-load nor a low-load classification.",
+          "supporting_refs": [],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the carrier metadata request and RB count comparison, prepare a per-serving-entity evidence-gap register.",
+        "Separate terminal scheduling observations, cell-level utilization, available resource capacity and competing demand into distinct evidence categories.",
+        "For every unavailable category, record the required definition, aggregation interval, entity scope, timestamp semantics and historical applicability.",
+        "List carrier bandwidth and resource-denominator definitions as prerequisites for any future utilization calculation; do not calculate percentages from the supplied RB counts.",
+        "Identify optional future evidence such as applicable cell-level utilization and demand records without claiming those records exist, were requested or were retrieved.",
+        "Keep load value null and load category unknown for the current source window. Do not interpret missing data as zero demand or absence of congestion.",
+        "Submit the gap register for prioritization. Completion of the register must not depend on generating deferred alerts, logs or extended metrics."
+      ],
+      "dependencies": [
+        "M-0005:doc:workorder:0013",
+        "M-0005:doc:workorder:0025"
+      ],
+      "evidence_refs": [
+        "S-CELL-0002",
+        "S-CELL-0007",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "Both observed serving entities have an explicit evidence-gap entry.",
+        "Available terminal observations are distinguished from unavailable cell-wide utilization and demand evidence.",
+        "PRB utilization and load values remain null; load classification remains unknown.",
+        "Any future evidence requirement specifies entity scope, timing, aggregation and definitions.",
+        "The register can be reviewed without creating deferred machine records.",
+        "No congestion finding, capacity estimate, issued retrieval request or received counter export is claimed."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:17:47.000000",
+          "status": "blocked",
+          "note": "Pending review of the carrier metadata request and RB count comparison; the load evidence-gap register has not been produced."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:17:47.000000",
+          "author": "E06",
+          "text": "Proposed output: a load evidence-gap register with explicit unknowns and optional future input requirements. The register will not substitute terminal RB counts for cell utilization."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await review of the two prerequisite deliverables.",
+        "Then prepare the load evidence-gap register, retaining unresolved carrier information."
+      ],
+      "related_ticket_ids": [
+        "M-0005:doc:workorder:0013",
+        "M-0005:doc:workorder:0025"
+      ]
+    },
+    {
+      "ticket_id": "M-0005:doc:workorder:0027",
+      "title": "Compare Reported Speed and Throughput Samples",
+      "category": "drive_test_association_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:17:57.000000",
+      "updated_at": "2025-05-07 11:17:57.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0005:cell:0000277:13",
+        "M-0005:cell:0000277:12"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:13.000000",
+        "end": "2025-05-07 11:08:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a sample-level association review of reported GPS speed and PCell downlink throughput. Preserve the reported speed values and assess their alignment with throughput samples while retaining acquisition, traffic and radio-context limitations. A descriptive association must not be presented as a controlled causal result.",
+      "observed_facts": [
+        {
+          "text": "The four below-600-Mbps samples report speeds of 54, 63, 54 and 62 km/h, with corresponding throughputs of 501.67, 558.0, 558.51 and 553.29 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The first four samples report speeds of 19, 0, 31 and 31 km/h, with corresponding throughputs of 998.51, 876.65, 1131.58 and 1178.07 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "The final two samples report speeds of 28 and 37 km/h and throughputs of 1349.64 and 1336.56 Mbps. PCI 433 remains the serving PCI in both samples and in the preceding two below-threshold samples.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Reported speed may be associated with throughput variation in this short sequence. The four below-threshold samples coincide with higher reported speeds than the remaining samples, but route position, radio conditions, traffic context and measurement alignment are not controlled. The observations do not independently establish a causal mechanism or a general speed-performance threshold.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of coordinate and speed acquisition consistency, throughput threshold classification and traffic measurement context, prepare a ten-row comparison table.",
+        "Retain timestamp, original coordinates, reported GPS speed in km/h, stable serving key, throughput, serving SS-RSRP, serving SS-SINR, RB count and source reference.",
+        "Describe the sample-level association between reported speed and throughput, including comparisons within each serving entity. Do not treat the serving identity transition as a controlled experiment.",
+        "Preserve the reported zero-speed sample and all other source values. Do not replace reported speed using coordinate-derived estimates or calculate unapproved geographic distances.",
+        "Identify unavailable GPS speed derivation, update cadence, filtering, timestamp alignment and throughput averaging semantics as interpretation limits.",
+        "Record changing route position, radio metrics, scheduling counts and unresolved traffic context as potential confounding factors.",
+        "Keep conclusions descriptive and bounded to the ten supplied samples. Do not infer Doppler measurements, beam-tracking failures, protocol failures or a universal speed limit for throughput.",
+        "Submit the association review and unresolved questions for technical assessment. Any controlled follow-up test remains a separate proposed activity."
+      ],
+      "dependencies": [
+        "M-0005:doc:workorder:0005",
+        "M-0005:doc:workorder:0006",
+        "M-0005:doc:workorder:0007"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0002",
+        "S-CELL-0007"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "All ten samples retain their original speed, throughput, coordinate and radio values with resolvable references.",
+        "The review includes both serving intervals and all six higher-throughput comparison samples.",
+        "Reported speed is not replaced by a coordinate-derived estimate, and no geographic distance is calculated.",
+        "Acquisition alignment, averaging semantics and changing conditions are explicitly identified as limitations.",
+        "Association is distinguished from causation; no unmeasured radio mechanism or universal speed-performance threshold is asserted.",
+        "No repeat test, new observation, corrective action or validation outcome is claimed."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:17:57.000000",
+          "status": "blocked",
+          "note": "Pending review of coordinate and speed consistency, threshold classification and throughput measurement context; the formal association review remains proposed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:17:57.000000",
+          "author": "E04",
+          "text": "Proposed output: a ten-sample speed-throughput comparison with within-serving-entity context and acquisition limitations. No causal finding or follow-up measurement is available."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await review of the three prerequisite deliverables.",
+        "Then prepare the descriptive association review and submit unresolved acquisition questions."
+      ],
+      "related_ticket_ids": [
+        "M-0005:doc:workorder:0005",
+        "M-0005:doc:workorder:0006",
+        "M-0005:doc:workorder:0007"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "batch_start": 25,
+    "batch_end": 27,
+    "approval_status": "Automatically accepted synthetic draft; human review remains pending. No operational execution or human acceptance is implied.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0005:doc:workorder:0025",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: throughput, serving identity, downlink RB counts and null PRB utilization; direct comparisons with 600 Mbps and 160 RBs",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0026",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: supplied fields and missing utilization; S-CELL-0002 and S-CELL-0007: configuration field availability",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0027",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: reported GPS speed, throughput and serving PCI",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0025 through M-0005:doc:workorder:0027",
+        "json_path": "$.requester and $.assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment; accepted_plan.author_sidecar.work_order_plan entries 25 through 27",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0025 through M-0005:doc:workorder:0027",
+        "json_path": "$.created_at, $.updated_at, $.status_history, $.work_notes, $.priority and $.status",
+        "origin": "controlled_synthetic_workflow",
+        "source_ref": "Caller-accepted draft authoring policy, collaboration window, accepted work-order plan and previous batch ending at 2025-05-07 11:17:27.000000",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "responsible_team",
+          "due_at",
+          "data_window.timezone"
+        ],
+        "reason": "No responsible team, accepted due-date schedule or timezone is supplied."
+      },
+      {
+        "fields": [
+          "prb_utilization_pct",
+          "network_load_value",
+          "carrier_frequency",
+          "bandwidth",
+          "available_resource_denominator"
+        ],
+        "reason": "Not provided in the supplied source observations or available configuration snapshot."
+      },
+      {
+        "fields": [
+          "rb_aggregation_semantics",
+          "gps_speed_acquisition_semantics",
+          "cross_field_timestamp_alignment",
+          "throughput_averaging_context",
+          "traffic_session_context"
+        ],
+        "reason": "The source supplies field values but not sufficient acquisition metadata for these interpretations."
+      },
+      {
+        "fields": [
+          "result",
+          "closed_at"
+        ],
+        "reason": "The tasks remain proposed and blocked on prerequisite review; no completed investigation or closure is supported."
+      }
+    ],
+    "derived_rules": [
+      "Classify throughput strictly below 600 Mbps as below-threshold; the source-supported set is S-METRIC-0005 through S-METRIC-0008.",
+      "Compare reported RB counts directly without rounding them to integers or converting them into utilization percentages.",
+      "Use stable engineering entity keys rather than PCI as global identity.",
+      "Treat speed-throughput association as descriptive and source-window bounded, not as proof of causality.",
+      "Use ten-second timestamp increments after the prior batch solely for synthetic task registration within the collaboration window; these are not network event times.",
+      "Retain planned predecessor dependencies without asserting that their deliverables have been accepted or completed."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "result": "Exactly three work orders, numbered 0025 through 0027, are generated. No base documents or earlier work orders are repeated."
+      },
+      {
+        "check": "Continuation and dependency integrity",
+        "result": "IDs, titles and assignees follow the accepted plan. Earlier dependency IDs are supplied in the accepted continuation context; work order 0026 also depends on work order 0025 materialized in this batch. No predecessor completion is asserted."
+      },
+      {
+        "check": "Evidence integrity",
+        "result": "Evidence references use only supplied metric and engineering source records. Attachment lists are empty; no parallel artifacts or deferred machine records are cited."
+      },
+      {
+        "check": "Time boundary",
+        "result": "All registration timestamps follow the previous batch, remain inside the collaboration window and precede the evidence cutoff. Measurement references remain confined to the original source window."
+      },
+      {
+        "check": "Measurement boundaries",
+        "result": "RB counts are not utilization percentages. Reported speed is not recomputed. No geographic distance, new radio measurement or causal mechanism is invented."
+      },
+      {
+        "check": "Workflow and disclosure",
+        "result": "All three work orders remain blocked with null results and closure times. No answer label, completed change, validation result or historical repair is included."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0005:doc:workorder:0025",
+      "M-0005:doc:workorder:0026",
+      "M-0005:doc:workorder:0027"
+    ],
+    "next_ticket_number": 28,
+    "complete": false,
+    "issues": []
+  }
+}

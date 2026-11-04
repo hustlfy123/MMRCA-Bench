@@ -1,0 +1,671 @@
+{
+  "case_id": "M-0026",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0026:doc:workorder:0010",
+      "title": "Review Neighbor Ranking Persistence",
+      "category": "neighbor_observation_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:02:27.000000",
+      "updated_at": "2025-05-07 11:02:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0026:cell:0000277:24",
+        "M-0026:unresolved_serving_pci:210"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:54:03.000000",
+        "end": "2025-05-07 10:54:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a directed inventory of neighbor observations and review rank persistence within each serving context. Preserve every populated neighbor slot and its source reference without interpreting measured visibility as a configured neighbor relationship, carrier equality, handover permission, or continuous visibility between samples.",
+      "observed_facts": [
+        {
+          "text": "While PCI 990 is serving in the first four samples, PCI 210 occupies neighbor rank 1 and PCI 454 occupies rank 2 in every sample.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "While PCI 210 is serving in the final six samples, PCI 990 occupies neighbor rank 1 and PCI 454 occupies rank 2 in every sample.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "PCI 676 appears at rank 3 in S-METRIC-0002 and rank 4 in S-METRIC-0010. PCI 433 appears at rank 3 in S-METRIC-0003 and rank 4 in S-METRIC-0007. PCI 818 appears at rank 3 in S-METRIC-0007, S-METRIC-0008, and S-METRIC-0010.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The supplied engineering inventory includes PCI 990, PCI 454, PCI 433, and PCI 818. It contains no row for PCI 210 or PCI 676; supplied-inventory PCI matches do not establish global identity uniqueness.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Repeated rank-1 and rank-2 observations provide a useful basis for prioritizing identity and carrier checks. Rank persistence alone does not establish a performance impairment, higher neighbor throughput, or a configured mobility relationship.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0007"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After source and engineering reconciliation, inventory all populated neighbor entries by serving entity, neighbor PCI, timestamp, rank, and filtered Tx BRSRP.",
+        "Group entries by directed serving-entity-to-neighbor-PCI pair, retaining a separate rank observation and source reference for each contributing sample.",
+        "Check persistence separately within the four PCI 990 serving samples and the six PCI 210 serving samples; do not merge reverse directions.",
+        "Use engineering-backed keys only for unique matches within the supplied inventory. Keep neighbor keys null for PCI 210 and PCI 676 and preserve the frozen unresolved serving key for PCI 210.",
+        "Retain null slots as missing observations, not proof that a neighbor was absent.",
+        "Keep configured relation status unavailable, frequency relation unknown, and handover permission null."
+      ],
+      "dependencies": [
+        "M-0026:doc:workorder:0002",
+        "M-0026:doc:workorder:0004"
+      ],
+      "acceptance_criteria": [
+        "The proposed inventory accounts for all 27 populated neighbor entries in the ten supplied samples.",
+        "Grouping produces nine distinct directed observation pairs without inventing an additional pair.",
+        "Every contributing sample retains its exact rank, filtered Tx BRSRP value, timestamp, and source reference.",
+        "First and last observation times bound listed samples only and are not presented as continuous visibility intervals.",
+        "No observed pair is presented as a configured relation, confirmed co-frequency pair, permitted handover path, or established fault."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:02:27.000000",
+          "status": "open",
+          "note": "Neighbor-ranking review proposed; source and engineering reconciliation dependencies remain open."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:02:27.000000",
+          "author_id": "E02",
+          "text": "Proposed deliverable: a source-linked directed observation inventory and qualified rank-persistence summary. No configuration retrieval or completed neighbor assessment is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the source and engineering reconciliation reviews.",
+        "Prepare the directed inventory and preserve unresolved identities and configuration gaps."
+      ],
+      "related_ticket_ids": [
+        "M-0026:doc:workorder:0002",
+        "M-0026:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0026:doc:workorder:0011",
+      "title": "Document Radio Measurement Comparability",
+      "category": "measurement_definition_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:02:47.000000",
+      "updated_at": "2025-05-07 11:02:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0026:cell:0000277:24",
+        "M-0026:unresolved_serving_pci:210"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:54:03.000000",
+        "end": "2025-05-07 10:54:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Define comparison limits for the supplied serving SS-RSRP, serving SS-SINR, and neighbor filtered Tx BRSRP fields. Shared power units do not establish identical measurement definitions. Prevent unsupported signal margins, strongest-cell claims, and neighbor throughput conclusions from entering subsequent analysis.",
+      "observed_facts": [
+        {
+          "text": "S-METRIC-0004 reports serving PCI 990 SS-RSRP of -82.42 dBm and SS-SINR of 7.01 dB, alongside rank-1 neighbor PCI 210 filtered Tx BRSRP of -87.97 dBm. The source labels identify distinct serving and neighbor measurement fields.",
+          "evidence_refs": [
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "S-METRIC-0005 reports serving PCI 210 SS-RSRP of -86.66 dBm, while neighbor PCI 990 has filtered Tx BRSRP of -92.04 dBm. The change in serving context does not make these measurement definitions interchangeable.",
+          "evidence_refs": [
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The supplied throughput field is PCell Layer2 MAC DL throughput. Neighbor entries supply PCI, rank, and filtered Tx BRSRP, but no simultaneous neighbor throughput measurement.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Some proposed serving-versus-neighbor signal comparisons may require measurement-definition and acquisition metadata before their numerical differences can be interpreted. The available field labels alone do not justify treating serving SS-RSRP and neighbor filtered Tx BRSRP as equivalent measurements.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Following the serving-radio and neighbor-ranking reviews, prepare a field-definition checklist preserving the original names and units of serving SS-RSRP, serving SS-SINR, neighbor filtered Tx BRSRP, and PCell MAC DL throughput.",
+        "Separate same-field descriptive comparisons from cross-definition comparisons that require additional metadata.",
+        "Specify missing acquisition, filtering, reference-signal, beam-association, and temporal-alignment information needed to assess comparability; do not invent those settings.",
+        "Require any proposed table or plot containing both power fields to label them separately and state that they use different measurement definitions.",
+        "Flag unsupported subtraction-based serving-to-neighbor signal margins and strongest-cell claims for review.",
+        "Document that neighbor rank and neighbor power readings cannot substitute for simultaneous neighbor throughput measurements."
+      ],
+      "dependencies": [
+        "M-0026:doc:workorder:0009",
+        "M-0026:doc:workorder:0010"
+      ],
+      "acceptance_criteria": [
+        "The proposed checklist distinguishes dBm power fields from the dB SS-SINR field and the Mbps throughput field.",
+        "Serving SS-RSRP and neighbor filtered Tx BRSRP retain separate names and definitions throughout the proposed analysis guidance.",
+        "Any requested comparison metadata remains pending unless supported by additional authorized evidence.",
+        "No equivalent-RSRP claim, unsupported serving-to-neighbor signal margin, or inferred neighbor throughput is accepted.",
+        "The deliverable identifies comparison limitations without claiming that a measurement fault or radio impairment has been confirmed."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0007"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:02:47.000000",
+          "status": "open",
+          "note": "Measurement-comparability review proposed; serving-radio and neighbor-ranking reviews remain open."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:02:47.000000",
+          "author_id": "E04",
+          "text": "Proposed deliverable: measurement-definition caveats and comparison requirements. No acquisition settings have been retrieved and no cross-definition calibration is asserted."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the serving-radio and neighbor-ranking review inputs.",
+        "Prepare the field-definition checklist and pending metadata requirements."
+      ],
+      "related_ticket_ids": [
+        "M-0026:doc:workorder:0009",
+        "M-0026:doc:workorder:0010"
+      ]
+    },
+    {
+      "ticket_id": "M-0026:doc:workorder:0012",
+      "title": "Review Scheduled Resource Block Counts",
+      "category": "scheduling_resource_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:03:07.000000",
+      "updated_at": "2025-05-07 11:03:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0026:cell:0000277:24",
+        "M-0026:unresolved_serving_pci:210"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:54:03.000000",
+        "end": "2025-05-07 10:54:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Review the supplied PCell Layer1 DL RB Num (Including 0) field across the full source set and the below-600 Mbps subset. Prepare reproducible count summaries while keeping scheduled RB counts separate from PRB utilization, carrier capacity, and network load.",
+      "observed_facts": [
+        {
+          "text": "The ten DL RB counts in timestamp order are 166, 169, 165, 160, 178, 194, 182, 177, 174, and 170. Their arithmetic mean is 173.5, with a minimum of 160 and maximum of 194.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The four below-600 Mbps samples have DL RB counts of 165, 160, 178, and 194, respectively. Their arithmetic mean is 174.25.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "Between S-METRIC-0006 and S-METRIC-0007, serving PCI remains 210, DL RB count decreases from 194 to 182, and throughput increases from 436.8 to 1070.15 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "PRB utilization is null in all ten supplied canonical records. The engineering rows do not provide carrier frequency or bandwidth.",
+          "evidence_refs": [
+            "M-0026:metric:000286",
+            "M-0026:metric:000287",
+            "M-0026:metric:000288",
+            "M-0026:metric:000289",
+            "M-0026:metric:000290",
+            "M-0026:metric:000291",
+            "M-0026:metric:000292",
+            "M-0026:metric:000293",
+            "M-0026:metric:000294",
+            "M-0026:metric:000295",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Scheduling context may be relevant to throughput interpretation, but these RB counts alone cannot establish resource starvation, utilization, or load. The same-serving comparison also limits a simple assumption that more reported RBs must correspond to higher throughput.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After threshold verification, prepare a ten-row review retaining timestamp, source reference, serving identity, MAC DL throughput, and the exact DL RB Num (Including 0) value.",
+        "Verify the full-set sum, arithmetic mean, minimum, and maximum using only the ten supplied counts.",
+        "Verify the four-sample below-threshold subset and calculate its count sum and arithmetic mean separately.",
+        "Preserve the including-zero field definition; do not reinterpret the values as a nonzero-only scheduling average or as a continuous allocation trace.",
+        "Include the S-METRIC-0006 to S-METRIC-0007 comparison as a limit on a count-only throughput explanation.",
+        "List carrier resource-grid, scheduling aggregation, utilization-counter, and traffic-context inputs needed for further assessment, with their current availability left unknown.",
+        "Do not convert RB counts into utilization percentages or assign a network-load category."
+      ],
+      "dependencies": [
+        "M-0026:doc:workorder:0007"
+      ],
+      "acceptance_criteria": [
+        "The proposed summary preserves all ten counts and their exact sample associations.",
+        "The full-set count sum reproduces 1735, the arithmetic mean 173.5, the minimum 160, and the maximum 194.",
+        "The four below-threshold samples reproduce a count sum of 697 and an arithmetic mean of 174.25.",
+        "No supplied count is classified as below 160; the count of exactly 160 remains distinct from a strict below-160 condition.",
+        "PRB utilization, network load, and carrier capacity remain unknown rather than being inferred from the counts.",
+        "No scheduling fault, completed optimization, or validated throughput improvement is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "M-0026:metric:000286",
+        "M-0026:metric:000287",
+        "M-0026:metric:000288",
+        "M-0026:metric:000289",
+        "M-0026:metric:000290",
+        "M-0026:metric:000291",
+        "M-0026:metric:000292",
+        "M-0026:metric:000293",
+        "M-0026:metric:000294",
+        "M-0026:metric:000295",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:07.000000",
+          "status": "open",
+          "note": "Scheduled-RB review proposed; threshold verification remains open and no completed scheduling assessment is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:03:07.000000",
+          "author_id": "E04",
+          "text": "Proposed deliverable: source-linked RB count summaries and interpretation limits. Arithmetic values are reproducible from supplied samples, not evidence of an executed operational review or an available utilization measurement."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await threshold-verification review.",
+        "Prepare the RB count summary and identify missing scheduling and capacity inputs."
+      ],
+      "related_ticket_ids": [
+        "M-0026:doc:workorder:0007"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "human_review": "pending",
+    "approval_note": "Automatic acceptance permits this synthetic draft only; it does not constitute human approval, execution authorization, or operational validation.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0026:doc:workorder:0010",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "note": "Ranks and identities come from supplied records; persistence statements compare populated slots within each serving context.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0010",
+        "json_path": "$.acceptance_criteria",
+        "origin": "deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "note": "Counting populated neighbor slots gives 27 entries. Grouping by directed serving entity and neighbor PCI gives nine distinct pairs.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0011",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0007"
+        ],
+        "note": "Field names, units, values, and the absence of neighbor throughput fields are preserved from supplied source records.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0012",
+        "json_path": "$.observed_facts[0:3]",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "note": "Counts and throughput values are copied. Full-set mean is 1735 divided by 10; below-threshold subset mean is 697 divided by 4.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0012",
+        "json_path": "$.observed_facts[3]",
+        "origin": "source",
+        "source_refs": [
+          "M-0026:metric:000286",
+          "M-0026:metric:000287",
+          "M-0026:metric:000288",
+          "M-0026:metric:000289",
+          "M-0026:metric:000290",
+          "M-0026:metric:000291",
+          "M-0026:metric:000292",
+          "M-0026:metric:000293",
+          "M-0026:metric:000294",
+          "M-0026:metric:000295",
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "note": "Null PRB utilization and absent carrier configuration remain unknown.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "scope": "All three work orders",
+        "fields": [
+          "data_window.timezone",
+          "due_at",
+          "closed_at",
+          "result"
+        ],
+        "reason": "Timezone and due dates are unspecified; execution, closure, and results remain pending."
+      },
+      {
+        "scope": "Neighbor and measurement-comparability reviews",
+        "fields": [
+          "Engineering identity for PCI 210 and PCI 676",
+          "Configured neighbor relationships",
+          "Frequency relationships",
+          "Handover permissions",
+          "Cross-definition measurement alignment metadata",
+          "Simultaneous neighbor throughput"
+        ],
+        "reason": "These inputs are not provided in the supplied source observations or available configuration snapshot."
+      },
+      {
+        "scope": "Scheduled resource block review",
+        "fields": [
+          "PRB utilization",
+          "Network load",
+          "Carrier frequency",
+          "Bandwidth",
+          "Resource-grid capacity",
+          "Scheduling aggregation metadata",
+          "Traffic context"
+        ],
+        "reason": "Scheduled RB counts do not supply these values, and no approved replacements are available."
+      }
+    ],
+    "derived_rules": [
+      "Count only populated neighbor entries; group by directed serving entity and neighbor PCI.",
+      "Rank persistence applies only to the listed samples within each serving context.",
+      "Resolve engineering keys only by unique matches within the supplied inventory, without asserting global PCI uniqueness.",
+      "Serving SS-RSRP and neighbor filtered Tx BRSRP remain different measurement definitions.",
+      "Use the strict throughput condition below 600 Mbps to select S-METRIC-0003 through S-METRIC-0006.",
+      "Calculate arithmetic means from the supplied sample counts without inferring continuous scheduling behavior.",
+      "Scheduled RB counts do not establish PRB utilization, network load, or carrier capacity."
+    ],
+    "synthetic_assumptions_used": [
+      {
+        "assumption_id": "M-0026:authoring:batch0010-0012:administrative",
+        "origin": "accepted_plan_and_shared_authoring_policy",
+        "scope": [
+          "Proposal timestamps",
+          "Requester assignment",
+          "Priority",
+          "Task wording",
+          "Status history",
+          "Work notes"
+        ],
+        "note": "Administrative proposal content follows the accepted continuation pattern. Creation and update times advance by 20 seconds from the previous batch and remain within the frozen collaboration window. These values are not historical network observations."
+      }
+    ],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Requested batch",
+        "result": "Exactly work orders 0010 through 0012 are returned, with documents empty and no repeated earlier work orders."
+      },
+      {
+        "check": "Continuation and dependencies",
+        "result": "Identifiers, assignees, and dependency links follow the accepted plan. Dependencies resolve to supplied earlier work orders or work order 0010 in this batch; none implies completed execution."
+      },
+      {
+        "check": "Evidence references",
+        "result": "All evidence references resolve to supplied metric, canonical, or engineering records. Workflow links are not used as measurement evidence."
+      },
+      {
+        "check": "Observation inventory",
+        "result": "All ten metric rows and six engineering rows were considered. The source supports 27 populated neighbor entries and nine directed pairs."
+      },
+      {
+        "check": "Arithmetic",
+        "result": "Full-set RB sum and mean are 1735 and 173.5. Below-threshold subset RB sum and mean are 697 and 174.25."
+      },
+      {
+        "check": "Temporal and operational boundary",
+        "result": "All proposal timestamps fall before the evidence cutoff. No additional radio observations, completed investigations, implemented changes, validation measurements, or closures are asserted."
+      },
+      {
+        "check": "Language and disclosure",
+        "result": "Generated text and keys are English. Work orders contain no source answer labels or diagnostic conclusions."
+      }
+    ],
+    "completed_ticket_ids": [
+      "M-0026:doc:workorder:0001",
+      "M-0026:doc:workorder:0002",
+      "M-0026:doc:workorder:0003",
+      "M-0026:doc:workorder:0004",
+      "M-0026:doc:workorder:0005",
+      "M-0026:doc:workorder:0006",
+      "M-0026:doc:workorder:0007",
+      "M-0026:doc:workorder:0008",
+      "M-0026:doc:workorder:0009",
+      "M-0026:doc:workorder:0010",
+      "M-0026:doc:workorder:0011",
+      "M-0026:doc:workorder:0012"
+    ],
+    "completed_ticket_ids_semantics": "Cumulative authored draft identifiers only. Every listed operational task remains open; this list does not indicate completed investigation or implementation.",
+    "next_ticket_number": 13,
+    "complete": false,
+    "issues": [
+      "The accepted plan describes ten directed observation pairs, but the supplied records support nine. This batch uses the source-derived count without modifying the frozen plan or inventing observations.",
+      "Human review remains pending. Automatic acceptance authorizes synthetic drafting only.",
+      "Work orders 0013 through 0035 remain outside this requested batch."
+    ]
+  }
+}

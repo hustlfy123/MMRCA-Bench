@@ -1,0 +1,496 @@
+{
+  "case_id": "M-0001",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0001:doc:workorder:0034",
+      "title": "Design a Conditional Repeat-Test Procedure",
+      "category": "conditional_validation_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:27:17.000000",
+      "updated_at": "2025-05-07 11:27:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "role": "Drive-test engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0001:cell:0000285:5",
+        "M-0001:cell:0000285:2"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:21:53.000000",
+        "end": "2025-05-07 11:22:02.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a conditional repeat-test procedure with comparable sampling, explicit review criteria and authorization gates. The procedure must distinguish a repeat baseline test from validation following an authorized change. No test date, implemented change or future result is established.",
+      "observed_facts": [
+        {
+          "text": "The ten supplied samples extend from 2025-05-07 11:21:53.000000 through 2025-05-07 11:22:02.000000 at one-second timestamp spacing. The source timezone is not supplied.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Four supplied MAC DL throughput values are below 600 Mbps: 286.92, 239.44, 279.41 and 209.76 Mbps at 2025-05-07 11:21:55.000000 through 2025-05-07 11:21:58.000000, respectively. These sample values do not establish continuous below-threshold performance between timestamps.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The sample at 2025-05-07 11:21:58.000000 reports serving PCI 591, SS-RSRP -62.23 dBm, SS-SINR 20.66 dB and throughput 209.76 Mbps. The next supplied sample reports throughput 774.03 Mbps. Neither observation is a post-change test result.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The supplied engineering inventory maps PCI 434 to gNodeB 0000285, Cell ID 5, and PCI 591 to gNodeB 0000285, Cell ID 2. These mappings are unique within the supplied inventory and do not establish global PCI uniqueness.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A repeat test with documented traffic demand and comparable measurement definitions could help assess reproducibility. Differences in session conditions, serving identity or operational context could otherwise limit comparison with the original samples.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        },
+        {
+          "description": "Throughput should be assessed alongside radio quality and test context rather than judged from radio quality alone, because the supplied sequence includes low throughput with strong reported radio quality. This does not establish the cause of that sample.",
+          "supporting_refs": [
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0007"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Confirm acceptance of the conditional option matrix, risk and rollback requirements, and operational approval checklist. Acceptance of planning documents must not be interpreted as permission to execute a change or field test.",
+        "Prepare separate procedural branches for an unchanged-configuration repeat baseline and, only if later authorized and documented, a post-change comparison. Leave execution dates and change references null.",
+        "Define the proposed comparison area using the supplied sample coordinates and timestamps as reference points. Do not invent a road name, address, extended route or coordinate-derived speed.",
+        "Propose one-second sampling for comparison with the supplied timestamp spacing. Require documentation of actual sampling cadence, missing samples, metric aggregation semantics, timezone and clock alignment before interpretation.",
+        "Specify collection of timestamp, coordinates, reported GPS speed, stable serving identity, serving SS-RSRP, serving SS-SINR, Layer2 MAC DL throughput, DL RB Num (Including 0), and available neighbor measurements. Keep serving SS-RSRP and neighbor filtered Tx BRSRP separately labeled.",
+        "Require documented traffic-generation settings, session continuity, offered demand and configuration applicability for any later comparison. Where original context remains unavailable, explicitly limit claims of comparability.",
+        "Use the existing strict below-600-Mbps comparison as a proposed reporting criterion. Report sample count, below-threshold count, missing-data count and serving identity for each comparison set. Do not invent a required pass rate, observation duration or improvement margin.",
+        "Propose that an eligible comparison require complete provenance, adequate traffic-demand context and an accepted comparison scope. If these conditions are unmet, classify the comparison as inconclusive rather than passed.",
+        "Require technical review of any additional service-continuity, radio-quality or rollback limits before execution. Keep numerical limits not supplied by the case pending.",
+        "Do not relabel resource counts as utilization or fill missing frequency, bandwidth, load or mobility settings with defaults.",
+        "Reserve any later test observations for a separately authorized evidence update. Submit only the proposed procedure and blank result template under the current evidence cutoff."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0001:doc:workorder:0031",
+          "required_condition": "Conditional optimization options reviewed and accepted as planning inputs without assuming selection or implementation.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0032",
+          "required_condition": "Risk and rollback requirements reviewed and accepted, with actual readiness and numerical safeguards separately pending.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0033",
+          "required_condition": "Operational approval checklist reviewed and accepted; any actual execution still requires applicable authorization.",
+          "completion_status": "not_established"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0005",
+        "S-CELL-0008"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed procedure separately describes repeat-baseline and conditional post-change branches, with execution and authorization unclaimed.",
+        "The measurement specification preserves source metric definitions and proposes comparable cadence without creating new observations.",
+        "The reporting template includes the strict below-600-Mbps sample comparison, contributing sample counts, missing-data accounting and serving identities.",
+        "Eligibility for comparison requires provenance and documented context; missing comparability inputs permit an inconclusive disposition.",
+        "Additional pass rates, improvement margins, test duration and operational limits remain pending review rather than being invented.",
+        "The procedure contains no future results, post-fix recovery claim or interpretation of original samples as validation."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "status": "open",
+          "note": "Conditional repeat-test planning proposed. Dependency acceptance, execution authorization and all future measurements remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "author_engineer_id": "E01",
+          "note": "The intended deliverables are a proposed procedure and blank comparison template. No test appointment, field execution, change record or validation attachment is registered."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm readiness of the three planning dependencies.",
+        "Prepare the conditional procedure and comparison eligibility checklist.",
+        "Submit for review without initiating testing or recording outcomes."
+      ],
+      "related_ticket_ids": [
+        "M-0001:doc:workorder:0031",
+        "M-0001:doc:workorder:0032",
+        "M-0001:doc:workorder:0033"
+      ]
+    },
+    {
+      "ticket_id": "M-0001:doc:workorder:0035",
+      "title": "Define Evidence-Based Closure Requirements",
+      "category": "closure_requirements_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:27:17.000000",
+      "updated_at": "2025-05-07 11:27:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0001:cell:0000285:5",
+        "M-0001:cell:0000285:2"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:21:53.000000",
+        "end": "2025-05-07 11:22:02.000000",
+        "timezone": null
+      },
+      "issue_description": "Define the evidence and review requirements for a later closure decision. Distinguish completion of source-only documentation from resolution of an operational issue. The current investigation remains open; this task does not record a diagnosis, successful repair, approved disposition or closure.",
+      "observed_facts": [
+        {
+          "text": "The supplied source window begins at 2025-05-07 11:21:53.000000 with throughput 877.59 Mbps and ends at 2025-05-07 11:22:02.000000 with throughput 805.02 Mbps. Endpoint values alone do not establish sustained performance or resolution of the intervening low-throughput observations.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The supplied sequence includes four throughput samples below 600 Mbps and an adjacent serving PCI change from 434 at 2025-05-07 11:21:56.000000 to 591 at 2025-05-07 11:21:57.000000. Exact protocol procedure timing and outcome are not supplied.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The original samples at 2025-05-07 11:21:58.000000 and 2025-05-07 11:21:59.000000 report throughput 209.76 and 774.03 Mbps. They contain no evidence of an intervening authorized configuration change or repair.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Explicit closure requirements could prevent later high-throughput source samples or completion of planning documents from being mistaken for evidence of an operational repair.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        },
+        {
+          "description": "A source-only assessment may be documented with unresolved questions, but documentation completeness does not establish that a technical cause has been confirmed or service performance validated.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Confirm readiness of the source evidence index, joint technical review preparation, operational approval gate and conditional repeat-test procedure. Do not assume any prerequisite review has been accepted.",
+        "Prepare a closure checklist that separately records source-documentation completeness, technical review disposition, unresolved questions, operational action status, authorization status and applicable validation status.",
+        "Require factual statements to resolve to supplied source records and distinguish original observations, deterministic interpretations and tentative explanations. Any later evidence must belong to a separately authorized update.",
+        "Require a documented technical review before any later causal conclusion is accepted. Record counterexamples and limitations, including low throughput with strong reported radio quality.",
+        "For an intervention-based closure proposal, require applicable authorization, a traceable baseline, exact implemented scope, execution records, risk disposition and authorized validation evidence. Do not populate these fields from planning documents.",
+        "For a no-change disposition, require an explicit rationale, unresolved-risk statement and accountable reviewer decision. Do not present no-change acceptance or documentation completion as a demonstrated repair.",
+        "Require any validation claim to meet the reviewed comparison eligibility and acceptance criteria. Original later source samples must not substitute for a repeat test or establish sustained recovery.",
+        "Define handling of outstanding work packages: retain as open, return for clarification, or propose a separately reviewed disposition. Do not close dependent tasks automatically.",
+        "Keep closure authority, decision time, final disposition and closure reference null until supported. Coordination responsibility does not establish approval authority.",
+        "Submit the proposed checklist with all decision fields pending. Optional acquisition and deferred modalities remain unnecessary for completing the current source-only documentation."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0001:doc:workorder:0029",
+          "required_condition": "Source evidence index reviewed and accepted with source records and canonical aliases distinguished from unavailable material.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0030",
+          "required_condition": "Joint technical review preparation accepted, while actual review findings and decisions remain separately evidenced requirements.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0033",
+          "required_condition": "Operational approval gate checklist reviewed and accepted without implying that any operational authorization exists.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0034",
+          "required_condition": "Conditional repeat-test procedure reviewed and accepted as a plan, without implying execution or successful validation.",
+          "completion_status": "not_established"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed checklist distinguishes documentation completeness, technical disposition, operational action and validation rather than combining them into one completion flag.",
+        "Intervention-based and no-change dispositions have separate evidence requirements, and neither is preselected.",
+        "A later causal conclusion requires reviewed supporting evidence, counterexamples and scope limitations; no final diagnosis is entered now.",
+        "Original high-throughput samples cannot satisfy a post-change validation requirement or establish sustained recovery.",
+        "Outstanding dependencies retain their own pending status unless a separately supported disposition is recorded.",
+        "Closure authority, decision time, final disposition and closure reference remain null; the investigation and this work order remain open."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "status": "open",
+          "note": "Evidence-based closure requirements proposed. Prerequisite acceptance, final review, validation and closure remain unestablished."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "author_engineer_id": "E03",
+          "note": "This task defines future decision requirements only. No closure decision, confirmed repair, final technical conclusion or validation record is registered."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm readiness of the four planning dependencies.",
+        "Prepare the closure evidence checklist with pending decision fields.",
+        "Submit for review while retaining open operational status."
+      ],
+      "related_ticket_ids": [
+        "M-0001:doc:workorder:0029",
+        "M-0001:doc:workorder:0030",
+        "M-0001:doc:workorder:0033",
+        "M-0001:doc:workorder:0034"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 34,
+    "batch_end": 35,
+    "target_work_order_count": 35,
+    "human_review": "pending",
+    "approval_scope": "Automatic acceptance permits this synthetic authoring draft only; it does not establish human acceptance or operational authorization.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0001:doc:workorder:0034",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0005; S-CELL-0008",
+        "rule": "Retain supplied values; compare timestamps and throughput thresholds; resolve serving identities only within the supplied engineering inventory.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0035",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001; S-METRIC-0003 through S-METRIC-0007; S-METRIC-0010",
+        "rule": "Retain sample values and distinguish adjacent serving identity changes from protocol-confirmed procedures.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0034",
+        "json_path": "$.requested_actions",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=34] and supplied source observations",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0035",
+        "json_path": "$.requested_actions",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=35] and supplied source observations",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "timezone",
+          "due_at",
+          "responsible_team"
+        ],
+        "reason": "No source timezone, accepted due date or organizational team was supplied."
+      },
+      {
+        "fields": [
+          "frequency",
+          "bandwidth",
+          "PRB utilization",
+          "network load",
+          "mobility configuration"
+        ],
+        "reason": "Not provided in the available configuration snapshot or supplied measurements."
+      },
+      {
+        "fields": [
+          "future test date",
+          "numerical improvement margin",
+          "required pass rate",
+          "test duration",
+          "operational limits"
+        ],
+        "reason": "No accepted execution plan or operational acceptance limits were supplied."
+      },
+      {
+        "fields": [
+          "operational approval authority",
+          "closure authority",
+          "final disposition",
+          "validation results"
+        ],
+        "reason": "No applicable authorization, closure decision or later validation evidence was supplied."
+      }
+    ],
+    "derived_rules": [
+      {
+        "name": "sample_threshold_classification",
+        "rule": "Strictly compare supplied MAC DL throughput with 600 Mbps; four supplied samples are below the threshold. Do not infer continuous duration."
+      },
+      {
+        "name": "sample_cadence",
+        "rule": "The ten supplied timestamps have one-second spacing. The proposed repeat-test cadence is a planning choice, not evidence that future sampling occurred."
+      },
+      {
+        "name": "serving_identity_change",
+        "rule": "Adjacent samples show serving PCI 434 followed by 591; exact protocol timing and outcome remain unknown."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "synthetic_workflow_metadata": {
+      "fields": [
+        "created_at",
+        "updated_at",
+        "status_history",
+        "work_notes",
+        "priority",
+        "status"
+      ],
+      "basis": "Continue the supplied prior-batch authoring convention at the collaboration-window start, 2025-05-07 11:27:17.000000. These entries describe proposed tasks, not historical operational actions."
+    },
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0034 and 0035 are emitted; documents and earlier work orders are not repeated."
+      },
+      {
+        "check": "Continuation",
+        "status": "passed_with_note",
+        "detail": "The explicit request and checkpoint next_index both specify 34. The supplied previous_tail includes 0033, although checkpoint.last_record_id names 0032. No prior state was overwritten or regenerated."
+      },
+      {
+        "check": "Dependency integrity",
+        "status": "passed",
+        "detail": "Dependencies reference supplied prior-batch work orders or work order 0034 materialized in this batch. They are workflow gates, not evidence of completed actions."
+      },
+      {
+        "check": "Evidence boundaries",
+        "status": "passed",
+        "detail": "Factual references use supplied metric and engineering records only. No parallel artifact, deferred modality or nonexistent attachment is cited."
+      },
+      {
+        "check": "Time and outcomes",
+        "status": "passed",
+        "detail": "Task metadata remains within the collaboration window and cutoff. Future tests, approvals, changes, validation and closure remain proposed or pending."
+      },
+      {
+        "check": "Operational completion",
+        "status": "passed",
+        "detail": "Both tasks remain open, results and closure times are null, and no predecessor completion is asserted."
+      },
+      {
+        "check": "Human acceptance",
+        "status": "pending",
+        "detail": "The authoring draft remains subject to human review."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0001:doc:workorder:0034",
+      "M-0001:doc:workorder:0035"
+    ],
+    "next_ticket_number": null,
+    "complete": true,
+    "completion_scope": "Final requested authoring batch in the accepted 35-work-order continuation. This flag indicates authoring completion, not completed operational work, human acceptance or independent revalidation of earlier batches.",
+    "issues": [
+      {
+        "severity": "informational",
+        "field": "modality_context_json.checkpoint.last_record_id",
+        "detail": "The checkpoint names 0032 while previous_tail contains 0033. The requested continuation remains unambiguous at 0034."
+      }
+    ]
+  }
+}

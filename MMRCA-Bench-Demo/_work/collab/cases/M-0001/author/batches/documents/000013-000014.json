@@ -1,0 +1,453 @@
+{
+  "case_id": "M-0001",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0001:doc:workorder:0013",
+      "title": "Investigate Throughput and Radio-Quality Divergence",
+      "category": "performance_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:27:17.000000",
+      "updated_at": "2025-05-07 11:27:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0001:cell:0000285:2"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:21:57.000000",
+        "end": "2025-05-07 11:21:59.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a tentative explanation matrix for the low MAC DL throughput reported alongside strong serving radio-quality values at 2025-05-07 11:21:58.000000. Compare adjacent supplied samples and identify the additional context needed to distinguish possible explanations. Do not treat temporal association as a confirmed scheduler, application, transport or mobility fault.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 11:21:57.000000, serving PCI 591 reports SS-RSRP -85.59 dBm, SS-SINR 6.15 dB, MAC DL throughput 279.41 Mbps and DL RB Num (Including 0) 196.01.",
+          "evidence_refs": [
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 11:21:58.000000, the same serving PCI reports SS-RSRP -62.23 dBm, SS-SINR 20.66 dB, MAC DL throughput 209.76 Mbps and DL RB Num (Including 0) 181.34. PRB utilization is not provided.",
+          "evidence_refs": [
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 11:21:59.000000, serving PCI remains 591 and reports SS-RSRP -61.67 dBm, SS-SINR 21.68 dB, MAC DL throughput 774.03 Mbps and DL RB Num (Including 0) 204.24.",
+          "evidence_refs": [
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "Between the supplied samples at 11:21:58 and 11:21:59, reported throughput crosses from below to above 600 Mbps while the reported serving PCI remains unchanged. These observations do not establish the exact recovery time or a corrective action.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A description based solely on poor instantaneous serving SS-RSRP or SS-SINR is insufficient for the 11:21:58 sample. Short-term resource allocation, traffic availability, measurement aggregation or procedure-related effects are possible investigation categories, but none is established by these measurements.",
+          "supporting_refs": [
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0007"
+          ],
+          "confidence": "tentative"
+        },
+        {
+          "description": "The reported RB count changes alongside throughput between the two adjacent samples, making resource context worth reviewing. The counts alone do not establish resource starvation, network load or a causal relationship, and both counts exceed 160.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After acceptance of the post-transition source-sample review, prepare a three-row comparison of the supplied 11:21:57, 11:21:58 and 11:21:59 samples, preserving their timestamps and metric definitions.",
+        "Create a tentative explanation matrix with separate columns for candidate mechanism, source observation motivating review, contrary or limiting evidence, missing input and proposed next check.",
+        "Include resource allocation, offered traffic or application behavior, measurement timing or aggregation, and possible procedure-related effects as unverified investigation categories rather than diagnosed faults.",
+        "For each category, distinguish absence of supporting data from evidence against the category. Do not claim that application records, transport measurements or protocol logs have been inspected.",
+        "Retain DL RB Num (Including 0) as a resource-count metric; leave PRB utilization and network load unknown.",
+        "Identify test-session timing, traffic-generation context and metric aggregation definitions as optional pending clarification requests. Do not require deferred network logs or extended metrics to complete the source-only matrix.",
+        "Submit the matrix for technical review without selecting a confirmed mechanism, asserting a completed repair or treating the later source sample as post-change validation."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0001:doc:workorder:0012",
+          "required_condition": "Post-transition source-sample comparison reviewed and accepted as the observation basis for the divergence assessment.",
+          "completion_status": "not_established"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed comparison preserves all three supplied samples, including 209.76 Mbps alongside SS-RSRP -62.23 dBm and SS-SINR 20.66 dB at 11:21:58.",
+        "Every explanation-matrix row separates observed motivation, evidence limitations, missing input and a proposed check; no row presents an unverified mechanism as established.",
+        "The adjacent 774.03 Mbps sample is retained as comparison context rather than evidence of an implemented remedy or sustained restoration.",
+        "RB counts are not converted into utilization percentages, and missing traffic, transport, protocol and aggregation context remains explicitly unavailable.",
+        "The matrix can be prepared from supplied records alone, with optional acquisition requests left pending."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "status": "open",
+          "note": "Divergence assessment proposed; execution awaits acceptance of the post-transition source-sample review."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "author_engineer_id": "E04",
+          "note": "The explanation matrix and reviewer decision remain pending. No application, transport or protocol evidence has been obtained under this task."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm readiness of the post-transition review dependency.",
+        "Prepare the source comparison and tentative explanation matrix.",
+        "Submit missing-input questions separately from the source-supported observations."
+      ],
+      "related_ticket_ids": [
+        "M-0001:doc:workorder:0012"
+      ]
+    },
+    {
+      "ticket_id": "M-0001:doc:workorder:0014",
+      "title": "Build the Observed Neighbor Pair Inventory",
+      "category": "neighbor_measurement_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:27:17.000000",
+      "updated_at": "2025-05-07 11:27:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0001:cell:0000285:5",
+        "M-0001:cell:0000285:2"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:21:53.000000",
+        "end": "2025-05-07 11:22:02.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an auditable inventory of directed serving-cell and observed neighbor-PCI pairs from all ten supplied samples. Retain source ranks, observation bounds and measurement references. Distinguish inventory-local identity matches from unresolved PCIs and measured neighbors from operationally configured relations.",
+      "observed_facts": [
+        {
+          "text": "Across the first four samples, serving PCI 434 has non-null neighbor entries for PCIs 591, 240, 208, 236, 618 and 697.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "Across the remaining six samples, serving PCI 591 has non-null neighbor entries for PCIs 434, 240, 697, 840, 618, 794, 454, 946 and 149.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The nine supplied engineering records contain no matching entity for observed neighbor PCIs 618, 794, 946 or 149. This is a limitation of the supplied inventory, not proof of an invalid neighbor measurement.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009",
+            "S-METRIC-0003",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 11:21:57.000000, neighbor PCI 840 occupies source rank 4 with filtered Tx BRSRP -99.84 dBm, while PCI 618 occupies source rank 5 with -97.38 dBm. Source ranks therefore must be retained rather than recreated by sorting the reported values.",
+          "evidence_refs": [
+            "S-METRIC-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Directed pair aggregation can provide a reproducible index for subsequent identity and configuration requests. An observed pair alone cannot establish a configured relation, same-frequency operation, physical colocation, handover permission or neighbor throughput.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After acceptance of source reconciliation and serving-identity mapping, inspect all five neighbor positions in every supplied sample and retain each non-null neighbor entry with timestamp, source rank and filtered Tx BRSRP.",
+        "Group entries by the ordered pair of canonical serving cell key and neighbor PCI. Keep reverse directions separate and do not create relationships between two cells seen only as neighbors.",
+        "For each pair, list every contributing measurement reference, distinct source ranks and the earliest and latest supplied observation timestamps.",
+        "Search all nine engineering records for each neighbor PCI. Assign a neighbor key only for a unique inventory-local match; retain candidate lists and unresolved status where no unique match exists.",
+        "Leave neighbor keys null for PCIs 618, 794, 946 and 149. Do not manufacture keys or resolve identities using geographic proximity.",
+        "Classify every pair as observed_measurement. Leave frequency relation and colocation status unknown, handover permission null and source configuration document reference null.",
+        "Preserve missing neighbor slots as missing source entries, not additional pairs. Do not interpolate visibility between first and last observations.",
+        "Keep serving SS-RSRP and neighbor filtered Tx BRSRP identified as different measurement quantities; do not infer neighbor throughput or a same-frequency interference mechanism.",
+        "Submit the inventory for review without claiming that a configured-relation export or external identity lookup has occurred."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0001:doc:workorder:0002",
+          "required_condition": "Source-to-canonical reconciliation reviewed and accepted for all ten supplied samples.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0005",
+          "required_condition": "Serving-identity mapping reviewed and accepted as the stable-key basis for directed pair aggregation.",
+          "completion_status": "not_established"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed inventory accounts for every non-null neighbor entry in all ten samples and yields exactly 15 unique directed pairs: six from serving PCI 434 and nine from serving PCI 591.",
+        "Every pair has traceable contributing measurement references, original observed ranks and first and last timestamps bounded by the source window.",
+        "Neighbor identities are matched only against the supplied nine-record inventory; PCIs 618, 794, 946 and 149 retain null neighbor keys.",
+        "Source rank 4 for PCI 840 and rank 5 for PCI 618 at 11:21:57 remain unchanged despite their reported signal-value ordering.",
+        "All rows remain observed_measurement, with configured relation, frequency relationship, physical colocation and handover permission unestablished.",
+        "No continuous neighbor visibility, equivalent serving-neighbor RSRP comparison, neighbor throughput or completed configuration retrieval is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "status": "open",
+          "note": "Observed neighbor pair inventory proposed; execution awaits acceptance of source reconciliation and serving-identity mapping."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "author_engineer_id": "E04",
+          "note": "The requested inventory and reviewer acceptance remain pending. Only supplied measurement and engineering records are available as evidence; no configured-relation export is registered."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm readiness of both input dependencies.",
+        "Prepare the directed pair inventory with per-pair provenance.",
+        "Submit unresolved identities and unavailable configuration fields as separate review questions."
+      ],
+      "related_ticket_ids": [
+        "M-0001:doc:workorder:0002",
+        "M-0001:doc:workorder:0005"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 13,
+    "batch_end": 14,
+    "human_review": "pending",
+    "approval_scope": "Automatic acceptance permits this synthetic authoring draft only; it does not establish human acceptance or operational approval.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0001:doc:workorder:0013",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0005, S-METRIC-0006 and S-METRIC-0007; direct metric transcription and adjacent-sample threshold comparison",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0014",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010 and S-CELL-0001 through S-CELL-0009; directed pair aggregation and inventory-local PCI matching",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0013",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_proposed_workflow",
+        "source_ref": "Accepted work-order plan number 13 and shared authoring policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0014",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_proposed_workflow",
+        "source_ref": "Accepted work-order plan number 14 and shared authoring policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0013",
+        "json_path": "$.created_at",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "Frozen collaboration-window start; continued timestamp convention from supplied prior work orders",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0014",
+        "json_path": "$.created_at",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "Frozen collaboration-window start; continued timestamp convention from supplied prior work orders",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "responsible_team",
+          "due_at",
+          "timezone"
+        ],
+        "scope": "Both work orders",
+        "reason": "Organizational team, due dates and timezone were not supplied."
+      },
+      {
+        "fields": [
+          "result",
+          "closed_at"
+        ],
+        "scope": "Both work orders",
+        "reason": "Task execution, reviewer acceptance and closure are not established."
+      },
+      {
+        "fields": [
+          "PRB utilization",
+          "network load",
+          "test-session context",
+          "traffic-generation context",
+          "metric aggregation definitions",
+          "protocol procedure details"
+        ],
+        "scope": "Divergence assessment",
+        "reason": "These inputs are unavailable in the supplied evidence."
+      },
+      {
+        "fields": [
+          "frequency_relation",
+          "colocation_status",
+          "handover_allowed",
+          "configured neighbor relations",
+          "source configuration document reference"
+        ],
+        "scope": "Observed neighbor pairs",
+        "reason": "Measured neighbor entries do not establish these operational properties."
+      }
+    ],
+    "derived_rules": [
+      {
+        "name": "directed_neighbor_pair_aggregation",
+        "rule": "Group non-null neighbor entries by canonical serving entity and neighbor PCI, preserving original ranks and contributing timestamps. The source produces six pairs from serving PCI 434 and nine from serving PCI 591."
+      },
+      {
+        "name": "inventory_local_identity_matching",
+        "rule": "Resolve a neighbor key only through a unique PCI match among the nine supplied engineering entities; no global PCI uniqueness or geographic identity inference is asserted."
+      },
+      {
+        "name": "threshold_comparison",
+        "rule": "Compare supplied MAC DL throughput with 600 Mbps without interpolation or claims about exact onset, recovery or sustained restoration."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 13 and 14 are emitted; no base documents or earlier work orders are repeated."
+      },
+      {
+        "check": "Continuation",
+        "status": "passed",
+        "detail": "Explicit batch bounds and checkpoint next_index 13 agree. The stale checkpoint last_record_id is not used to renumber or alter previously supplied records."
+      },
+      {
+        "check": "Reference boundaries",
+        "status": "passed",
+        "detail": "Evidence references use supplied source measurements and engineering records only. Workflow dependencies use prior ticket identifiers supplied in the accepted plan and prior-batch context; no parallel artifacts or future ticket identifiers are cited as evidence."
+      },
+      {
+        "check": "Temporal boundaries",
+        "status": "passed",
+        "detail": "Workflow metadata uses the collaboration-window start, before the evidence cutoff. Measurement windows remain bounded by original source samples."
+      },
+      {
+        "check": "Outcome boundaries",
+        "status": "passed",
+        "detail": "Both tickets remain open with null results, no attachments and no asserted completed acquisition, review, change, validation or repair."
+      },
+      {
+        "check": "Human acceptance",
+        "status": "pending",
+        "detail": "The batch remains an authoring draft awaiting human review."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 15,
+    "complete": false,
+    "issues": []
+  }
+}

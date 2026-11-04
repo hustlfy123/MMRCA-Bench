@@ -1,0 +1,546 @@
+{
+  "case_id": "M-0022",
+  "artifact_type": "engineer_group_chat",
+  "status": "batch_complete",
+  "batch_metadata": {
+    "start_sequence": 46,
+    "end_sequence": 60,
+    "expected_total": 150,
+    "next_sequence": 61
+  },
+  "chat": {
+    "chat_id": "M-0022:chat:main",
+    "group_name": "Drive-test throughput review",
+    "time_basis": null,
+    "participants": [
+      {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "gender": "male",
+        "role": "Drive-test engineer"
+      },
+      {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "gender": "female",
+        "role": "Radio optimization engineer"
+      },
+      {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "gender": "female",
+        "role": "Incident coordinator"
+      },
+      {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "gender": "female",
+        "role": "Performance analyst"
+      },
+      {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "gender": "female",
+        "role": "Configuration engineer"
+      },
+      {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "gender": "male",
+        "role": "Operations engineer"
+      }
+    ],
+    "messages": [
+      {
+        "message_id": "M-0022:chat:000046",
+        "sequence": 46,
+        "sent_at": "2025-05-07 10:43:35.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0022:chat:000045",
+        "message_type": "text",
+        "content": "Looking back at 10:34:16: 1452.96 Mbps, serving SS-RSRP -82.41 dBm and SS-SINR 14.57 dB on PCI 919.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0022:chat:000047",
+        "sequence": 47,
+        "sent_at": "2025-05-07 10:43:38.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0022:chat:000046",
+        "message_type": "text",
+        "content": "At 10:34:17, throughput is 1374.25 Mbps with SS-SINR 12.96 dB. At 10:34:18, it's still 1036.54 Mbps despite SS-SINR falling to 10.26 dB.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0022:chat:000048",
+        "sequence": 48,
+        "sent_at": "2025-05-07 10:43:41.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0022:chat:000047",
+        "message_type": "text",
+        "content": "That challenges a simple SINR cutoff explanation. Could we inspect the neighbor measurements at the first low-throughput sample?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0022:chat:000049",
+        "sequence": 49,
+        "sent_at": "2025-05-07 10:43:44.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0022:chat:000048",
+        "message_type": "text",
+        "content": "At 10:34:19, top neighbor PCI 737 has filtered Tx BRSRP -97.42 dBm. Serving PCI 919 has SS-RSRP -88.09 dBm.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0022:chat:000050",
+        "sequence": 50,
+        "sent_at": "2025-05-07 10:43:47.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0022:chat:000049",
+        "message_type": "text",
+        "content": "Keep those measurement labels explicit. The supplied columns are serving SS-RSRP and neighbor filtered Tx BRSRP, not a matched serving-versus-neighbor SS-RSRP pair.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0022:chat:000051",
+        "sequence": 51,
+        "sent_at": "2025-05-07 10:43:50.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0022:chat:000050",
+        "message_type": "text",
+        "content": "Agreed. Let's not use their difference as proof of a mobility threshold error.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0022:chat:000052",
+        "sequence": 52,
+        "sent_at": "2025-05-07 10:43:53.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0022:chat:000049",
+        "message_type": "text",
+        "content": "The same sample lists PCI 218 at -109.11 dBm filtered Tx BRSRP. Neighbor presence alone doesn't establish severe overlap.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0022:chat:000053",
+        "sequence": 53,
+        "sent_at": "2025-05-07 10:43:56.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0022:chat:000052",
+        "message_type": "text",
+        "content": "Let's carry both cautions into the antenna review: no direct measurement equivalence, and no interference verdict from the neighbor list.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0022:chat:000054",
+        "sequence": 54,
+        "sent_at": "2025-05-07 10:44:00.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0022:chat:000053",
+        "message_type": "text_with_meme",
+        "content": "One column at a time, then the geometry. Casey, could you walk us through the serving-cell settings? <checking the numbers meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0022:chat:000055",
+        "sequence": 55,
+        "sent_at": "2025-05-07 10:44:06.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0022:chat:000054",
+        "message_type": "text",
+        "content": "Engineering table: PCI 919 is gNodeB 0000258, cell 15. Mechanical downtilt is 6 degrees, digital tilt 9 degrees, beam scenario SCENARIO_1.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0022:chat:000056",
+        "sequence": 56,
+        "sent_at": "2025-05-07 10:44:13.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0022:chat:000055",
+        "message_type": "text",
+        "content": "The supplied scenario rule gives SCENARIO_1 a 6-degree vertical beamwidth. PCI 919's listed height is 15.0; mechanical azimuth 70 degrees, digital azimuth 0 degrees.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0022:chat:000057",
+        "sequence": 57,
+        "sent_at": "2025-05-07 10:44:20.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0022:chat:000056",
+        "message_type": "text",
+        "content": "Those settings make excessive downtilt worth investigating as a coverage hypothesis. They don't establish where the actual beam intersects this route.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0022:chat:000058",
+        "sequence": 58,
+        "sent_at": "2025-05-07 10:44:27.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0022:chat:000057",
+        "message_type": "text",
+        "content": "For that review, the 10:34:19 sample is at longitude 128.140834, latitude 32.623263. Could we anchor the geometry check there first?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0022:chat:000059",
+        "sequence": 59,
+        "sent_at": "2025-05-07 10:44:35.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0022:chat:000057",
+        "message_type": "text",
+        "content": "I'd also request dated configuration evidence before treating the table as confirmation of the installed settings. That's a proposed check, not a discrepancy finding.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0022:chat:000060",
+        "sequence": 60,
+        "sent_at": "2025-05-07 10:44:43.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0022:chat:000059",
+        "message_type": "text",
+        "content": "Keep that pending. Casey, please compare PCI 737 next, including its beam scenario, before we prioritize any configuration trial.",
+        "attachments": []
+      }
+    ],
+    "plain_text_lines": [
+      "[2025-05-07 10:43:35.000000] Engineer 4 (female): \"Looking back at 10:34:16: 1452.96 Mbps, serving SS-RSRP -82.41 dBm and SS-SINR 14.57 dB on PCI 919.\"",
+      "[2025-05-07 10:43:38.000000] Engineer 4 (female): \"At 10:34:17, throughput is 1374.25 Mbps with SS-SINR 12.96 dB. At 10:34:18, it's still 1036.54 Mbps despite SS-SINR falling to 10.26 dB.\"",
+      "[2025-05-07 10:43:41.000000] Engineer 2 (female): \"That challenges a simple SINR cutoff explanation. Could we inspect the neighbor measurements at the first low-throughput sample?\"",
+      "[2025-05-07 10:43:44.000000] Engineer 1 (male): \"At 10:34:19, top neighbor PCI 737 has filtered Tx BRSRP -97.42 dBm. Serving PCI 919 has SS-RSRP -88.09 dBm.\"",
+      "[2025-05-07 10:43:47.000000] Engineer 6 (male): \"Keep those measurement labels explicit. The supplied columns are serving SS-RSRP and neighbor filtered Tx BRSRP, not a matched serving-versus-neighbor SS-RSRP pair.\"",
+      "[2025-05-07 10:43:50.000000] Engineer 5 (female): \"Agreed. Let's not use their difference as proof of a mobility threshold error.\"",
+      "[2025-05-07 10:43:53.000000] Engineer 4 (female): \"The same sample lists PCI 218 at -109.11 dBm filtered Tx BRSRP. Neighbor presence alone doesn't establish severe overlap.\"",
+      "[2025-05-07 10:43:56.000000] Engineer 3 (female): \"Let's carry both cautions into the antenna review: no direct measurement equivalence, and no interference verdict from the neighbor list.\"",
+      "[2025-05-07 10:44:00.000000] Engineer 2 (female): \"One column at a time, then the geometry. Casey, could you walk us through the serving-cell settings? <checking the numbers meme>\"",
+      "[2025-05-07 10:44:06.000000] Engineer 5 (female): \"Engineering table: PCI 919 is gNodeB 0000258, cell 15. Mechanical downtilt is 6 degrees, digital tilt 9 degrees, beam scenario SCENARIO_1.\"",
+      "[2025-05-07 10:44:13.000000] Engineer 5 (female): \"The supplied scenario rule gives SCENARIO_1 a 6-degree vertical beamwidth. PCI 919's listed height is 15.0; mechanical azimuth 70 degrees, digital azimuth 0 degrees.\"",
+      "[2025-05-07 10:44:20.000000] Engineer 2 (female): \"Those settings make excessive downtilt worth investigating as a coverage hypothesis. They don't establish where the actual beam intersects this route.\"",
+      "[2025-05-07 10:44:27.000000] Engineer 1 (male): \"For that review, the 10:34:19 sample is at longitude 128.140834, latitude 32.623263. Could we anchor the geometry check there first?\"",
+      "[2025-05-07 10:44:35.000000] Engineer 6 (male): \"I'd also request dated configuration evidence before treating the table as confirmation of the installed settings. That's a proposed check, not a discrepancy finding.\"",
+      "[2025-05-07 10:44:43.000000] Engineer 3 (female): \"Keep that pending. Casey, please compare PCI 737 next, including its beam scenario, before we prioritize any configuration trial.\""
+    ],
+    "open_actions": [
+      {
+        "action_id": "M-0022:chat_action:000046",
+        "owner_id": "E05",
+        "description": "Propose obtaining dated configuration evidence to verify installed antenna settings against the engineering table.",
+        "validation_criterion": "Identify the evidence date and compare tilt and beam settings without presuming a discrepancy.",
+        "status": "planned"
+      },
+      {
+        "action_id": "M-0022:chat_action:000047",
+        "owner_id": "E02",
+        "description": "Review coverage geometry using the supplied engineering parameters and route coordinates.",
+        "validation_criterion": "Document geometry assumptions and uncertainties before recommending any configuration trial.",
+        "status": "planned"
+      }
+    ]
+  },
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "message_alignment": [
+      {
+        "message_id": "M-0022:chat:000046",
+        "observed_event_times": [
+          "2025-05-07 10:34:16.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003"
+        ],
+        "field_paths": [
+          "mac_dl_throughput_mbps",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db",
+          "serving_pci"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 10:43:35.000000"
+      },
+      {
+        "message_id": "M-0022:chat:000047",
+        "observed_event_times": [
+          "2025-05-07 10:34:17.000000",
+          "2025-05-07 10:34:18.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005"
+        ],
+        "field_paths": [
+          "mac_dl_throughput_mbps",
+          "serving_ss_sinr_db"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 10:43:38.000000"
+      },
+      {
+        "message_id": "M-0022:chat:000048",
+        "observed_event_times": [
+          "2025-05-07 10:34:17.000000",
+          "2025-05-07 10:34:18.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005"
+        ],
+        "field_paths": [
+          "mac_dl_throughput_mbps",
+          "serving_ss_sinr_db"
+        ],
+        "claim_types": [
+          "hypothesis",
+          "coordination"
+        ],
+        "provenance": "derived",
+        "available_at": "2025-05-07 10:43:41.000000"
+      },
+      {
+        "message_id": "M-0022:chat:000049",
+        "observed_event_times": [
+          "2025-05-07 10:34:19.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "neighbors[0].pci",
+          "neighbors[0].filtered_tx_brsrp_dbm",
+          "serving_pci",
+          "serving_ss_rsrp_dbm"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 10:43:44.000000"
+      },
+      {
+        "message_id": "M-0022:chat:000050",
+        "observed_event_times": [
+          "2025-05-07 10:34:19.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "serving_ss_rsrp_dbm",
+          "neighbors[0].filtered_tx_brsrp_dbm"
+        ],
+        "claim_types": [
+          "observed",
+          "coordination"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 10:43:47.000000"
+      },
+      {
+        "message_id": "M-0022:chat:000051",
+        "observed_event_times": [
+          "2025-05-07 10:34:19.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "serving_ss_rsrp_dbm",
+          "neighbors[0].filtered_tx_brsrp_dbm"
+        ],
+        "claim_types": [
+          "hypothesis",
+          "coordination"
+        ],
+        "provenance": "derived",
+        "available_at": "2025-05-07 10:43:50.000000"
+      },
+      {
+        "message_id": "M-0022:chat:000052",
+        "observed_event_times": [
+          "2025-05-07 10:34:19.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "neighbors[1].pci",
+          "neighbors[1].filtered_tx_brsrp_dbm"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "PCI 218 has filtered Tx BRSRP -109.11 dBm.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Neighbor presence does not establish severe overlap.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": "2025-05-07 10:43:53.000000"
+      },
+      {
+        "message_id": "M-0022:chat:000053",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:43:56.000000"
+      },
+      {
+        "message_id": "M-0022:chat:000054",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:44:00.000000"
+      },
+      {
+        "message_id": "M-0022:chat:000055",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0002"
+        ],
+        "field_paths": [
+          "gnodeb_id",
+          "cell_id",
+          "pci",
+          "mechanical_downtilt",
+          "digital_tilt_deg",
+          "beam_scenario"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 10:44:06.000000"
+      },
+      {
+        "message_id": "M-0022:chat:000056",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0002"
+        ],
+        "field_paths": [
+          "vertical_beamwidth_deg",
+          "height",
+          "mechanical_azimuth",
+          "digital_azimuth"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 10:44:13.000000"
+      },
+      {
+        "message_id": "M-0022:chat:000057",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0002"
+        ],
+        "field_paths": [
+          "mechanical_downtilt",
+          "digital_tilt_deg",
+          "vertical_beamwidth_deg"
+        ],
+        "claim_types": [
+          "hypothesis"
+        ],
+        "provenance": "derived",
+        "available_at": "2025-05-07 10:44:20.000000"
+      },
+      {
+        "message_id": "M-0022:chat:000058",
+        "observed_event_times": [
+          "2025-05-07 10:34:19.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "longitude",
+          "latitude"
+        ],
+        "claim_types": [
+          "observed",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Sample coordinates are longitude 128.140834, latitude 32.623263.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Use that location as an initial geometry-review anchor.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": "2025-05-07 10:44:27.000000"
+      },
+      {
+        "message_id": "M-0022:chat:000059",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:44:35.000000"
+      },
+      {
+        "message_id": "M-0022:chat:000060",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:44:43.000000"
+      }
+    ],
+    "synthetic_elements": [
+      "Message wording, send times, reply structure and collaboration are authored.",
+      "The meme placeholder is authored, not an attachment.",
+      "Actions are proposed only; no configuration retrieval, change or repeat test is reported as completed."
+    ],
+    "limitations": [
+      "This batch contains sequences 46 through 60 only.",
+      "Prior reply targets resolve against the supplied previous-tail messages.",
+      "Only original measurements and engineering records are used; deferred machine data and parallel artifacts are excluded.",
+      "Engineering records have no supplied observation timestamp or historical known_at value. Alignment available_at denotes conversational introduction, not historical collection.",
+      "Height is quoted without adding a unit absent from the source header.",
+      "No cause or remediation has been verified; human review remains pending.",
+      "Whole-chat meme and nontechnical-message quotas cannot be validated from this batch alone."
+    ],
+    "quality_checks": {
+      "english_only": true,
+      "total_messages": 15,
+      "expected_total_messages": 150,
+      "participant_count": 6,
+      "meme_message_count": 1,
+      "attachment_count": 0,
+      "all_refs_resolve": true,
+      "chronology_valid": true,
+      "no_future_evidence": true,
+      "no_answer_label_leakage": true,
+      "plain_text_matches_messages": true,
+      "alignment_count_matches_messages": true,
+      "batch_sequence_valid": true,
+      "human_review_status": "pending"
+    }
+  }
+}

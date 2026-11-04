@@ -1,0 +1,199 @@
+{
+  "solver_data": [
+    {
+      "plan_type": "alert_generation_plan",
+      "case_id": "M-0027",
+      "manifest_version": "v1",
+      "canonical_version": "v1",
+      "plan_version": "monitoring-v2",
+      "vendor_style": "Nokia",
+      "status": "draft",
+      "mode": "plan",
+      "target_count": 20,
+      "time_window": {
+        "start": "2025-05-07 10:57:58.000000",
+        "end": "2025-05-07 11:07:37.000000",
+        "timezone": null
+      },
+      "evidence_cutoff": "2025-05-07 11:22:07.000000",
+      "entity_scope": [
+        "M-0027:cell:0000277:29",
+        "M-0027:cell:0000277:28",
+        "M-0027:cell:0000570:40",
+        "M-0027:cell:0000659:51",
+        "M-0027:cell:0000277:24",
+        "M-0027:cell:0000570:51",
+        "M-0027:cell:0000502:14",
+        "M-0027:cell:0000277:3",
+        "M-0027:cell:0000255:26"
+      ],
+      "allocation": {
+        "carrier_snapshot_availability": 6,
+        "handover_snapshot_availability": 6,
+        "source_sampling_coverage": 6,
+        "source_anchor_throughput_threshold": 2,
+        "total_background_records": 18,
+        "total_source_anchor_records": 2
+      },
+      "lifecycle": {
+        "background": "Each monitoring scope raises once and may receive scheduled updates; no acknowledge or clear records are planned without newly approved qualifying evidence.",
+        "source_anchor": "Each source-threshold observation is a single raise record.",
+        "planned_lifecycle_counts": {
+          "raise": 20,
+          "update": 0,
+          "acknowledge": 0,
+          "clear": 0
+        },
+        "initial_active_instances": []
+      },
+      "monitoring_rules": [
+        {
+          "assessment_kind": "carrier_snapshot_availability",
+          "alarm_code": "SYN-CARRIER-SNAPSHOT-INCOMPLETE",
+          "severity": "minor",
+          "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no carrier setting is inferred.",
+          "origin": "synthetic",
+          "scope_count": 6
+        },
+        {
+          "assessment_kind": "handover_snapshot_availability",
+          "alarm_code": "SYN-HANDOVER-SNAPSHOT-INCOMPLETE",
+          "severity": "minor",
+          "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+          "origin": "synthetic",
+          "scope_count": 6
+        },
+        {
+          "assessment_kind": "source_sampling_coverage",
+          "alarm_code": "SYN-SOURCE-COVERAGE-LIMITED",
+          "severity": "minor",
+          "condition": "Only registered source-anchor observations are available as source data; synthetic extensions do not constitute additional measured evidence.",
+          "origin": "synthetic",
+          "scope_count": 6
+        },
+        {
+          "assessment_kind": "source_anchor_throughput_threshold",
+          "alarm_code": "SYN-THROUGHPUT-OBSERVATION",
+          "severity": "minor",
+          "condition": "A registered source observation is below the configured downlink throughput threshold of 600 Mbps.",
+          "threshold": {
+            "metric": "mac_dl_throughput_mbps",
+            "operator": "<",
+            "value": 600,
+            "unit": "Mbps"
+          },
+          "source_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ],
+          "canonical_metric_refs": [
+            "M-0027:metric:000287",
+            "M-0027:metric:000288"
+          ],
+          "scope_count": 2
+        }
+      ],
+      "schedule_policy": {
+        "ordering": [
+          "timestamp",
+          "tie_breaker"
+        ],
+        "background_assessment_sequence": "Use the frozen monitoring schedule and preserve each slot timestamp, scope, assessment sequence, and assessment window.",
+        "source_anchor_sequence": "Use the exact registered source observation timestamp and canonical metric reference.",
+        "updates_must_differ_by": [
+          "assessment_window",
+          "assessment_sequence"
+        ],
+        "same_timestamp_allowed": true,
+        "no_padding": true,
+        "no_unregistered_entities": true,
+        "no_unobserved_radio_parameters": true
+      },
+      "rendering_policy": {
+        "notification_type": "Synthetic monitoring notification",
+        "severity": "minor",
+        "managed_object": "Use the registered entity_id as the Nokia DN context.",
+        "required_fields": [
+          "NotificationType",
+          "Severity",
+          "DN",
+          "AdditionalInfo"
+        ],
+        "custom_alarm_codes_must_start_with": "SYN-",
+        "language": "English"
+      },
+      "provenance_policy": {
+        "alert_record_origin": "synthetic",
+        "embedded_source_metric_fields": "source",
+        "derived_fields": "derived only when reproducible from supplied observations",
+        "unobserved_or_interpolated_fields": "synthetic",
+        "missing_provenance": "unknown"
+      },
+      "batch_boundaries": [
+        {
+          "start": 1,
+          "end": 5
+        },
+        {
+          "start": 6,
+          "end": 10
+        },
+        {
+          "start": 11,
+          "end": 15
+        },
+        {
+          "start": 16,
+          "end": 20
+        }
+      ],
+      "generation_constraints": [
+        "Use only manifest-registered entities and pre-registered alarm instance identities.",
+        "Do not infer carrier frequency, bandwidth, A3 parameters, PRB utilization, hardware failures, transport failures, repairs, acknowledgements, or recovery measurements.",
+        "Do not treat monitoring records as evidence that an actual network alarm occurred.",
+        "Keep all timestamps within the machine window and at or before the evidence cutoff.",
+        "Keep source metric values unchanged when referenced.",
+        "Do not emit solver-visible root-cause conclusions or source answer labels."
+      ],
+      "approval_state": {
+        "approval_mode": "automatic",
+        "caller_policy_status": "accepted_by_generator_for_draft",
+        "human_review": "pending",
+        "human_approval_claimed": false
+      }
+    }
+  ],
+  "qc_sidecar": {
+    "status": "draft",
+    "exact_count": {
+      "expected": 20,
+      "observed": 0,
+      "status": "not_applicable_for_plan"
+    },
+    "id_uniqueness": "not_executed",
+    "lifecycle_validity": "not_executed",
+    "cross_batch_state": "not_executed",
+    "reference_resolution": "not_executed",
+    "canonical_numeric_consistency": "not_executed",
+    "cutoff_check": "not_executed",
+    "language_check": "pass",
+    "background_quota_check": "pass",
+    "duplicate_rate_check": "not_executed",
+    "vendor_synthetic_code_check": "pass",
+    "provenance_field_statistics": {
+      "synthetic": 0,
+      "source": 0,
+      "derived": 0,
+      "unknown": 0,
+      "status": "not_executed"
+    },
+    "label_leakage_check": "pass",
+    "version_check": {
+      "manifest_version": "v1",
+      "canonical_version": "v1",
+      "plan_version": "monitoring-v2",
+      "status": "pass"
+    },
+    "required_next_input": "A frozen accepted alert plan and an execute_batch request with exact monitoring_slots are required before generating alert records."
+  }
+}

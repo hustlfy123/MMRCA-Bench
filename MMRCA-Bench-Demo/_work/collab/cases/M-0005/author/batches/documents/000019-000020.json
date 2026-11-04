@@ -1,0 +1,468 @@
+{
+  "case_id": "M-0005",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0005:doc:workorder:0019",
+      "title": "Assess Evidence Needed for Overlapping Coverage Review",
+      "category": "radio_investigation_planning",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:16:37.000000",
+      "updated_at": "2025-05-07 11:16:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0005:cell:0000277:13",
+        "M-0005:cell:0000277:12",
+        "M-0005:cell:0000570:13",
+        "M-0005:cell:0000570:40",
+        "M-0005:cell:0000285:15",
+        "M-0005:cell:0000570:27",
+        "M-0005:cell:0000255:17",
+        "M-0005:cell:0000570:15",
+        "M-0005:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:13.000000",
+        "end": "2025-05-07 11:08:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a conditional evidence-readiness plan for reviewing overlapping coverage among the observed serving and neighbor entities. Distinguish measured neighbor visibility from comparable coverage evidence, verified carrier relationships and physical site association. The proposed assessment must not classify overlap severity or attribute throughput degradation to overlap using the supplied observations alone.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 11:08:14.000000, serving PCI 650 has SS-RSRP -87.8 dBm and throughput 876.65 Mbps. Rank-1 neighbor PCI 433 has filtered Tx BRSRP -84.12 dBm. These power fields have different source measurement definitions and do not establish an equivalent serving-to-neighbor coverage margin.",
+          "evidence_refs": [
+            "S-METRIC-0002"
+          ]
+        },
+        {
+          "text": "The below-600-Mbps samples at 2025-05-07 11:08:17.000000 and 2025-05-07 11:08:18.000000 list neighbor PCI 433 while PCI 650 is serving. The next two below-threshold samples list neighbor PCI 650 while PCI 433 is serving. Neighbor visibility is present in both serving intervals, but does not establish its performance effect.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The engineering snapshot identifies the two serving entities as 0000277/13 and 0000277/12. Their shared gNodeB identifier establishes engineering grouping, not verified physical colocation. Carrier frequency and bandwidth are not provided in the available configuration snapshot.",
+          "evidence_refs": [
+            "S-CELL-0007",
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "The final source sample lists neighbor PCI 818 at rank 2 with a null filtered Tx BRSRP value. Its identity observation cannot supply a missing coverage measurement.",
+          "evidence_refs": [
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Observed neighbor visibility makes a conditional overlap review relevant, but a harmful overlapping-coverage mechanism remains unverified. Assessment would require applicable carrier metadata, comparable measurement definitions and supporting physical site information; neighbor presence alone is insufficient.",
+          "supporting_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0005",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0009"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the carrier metadata request, engineering grouping note and measurement-comparability constraints, prepare an evidence-readiness matrix for the thirteen source-supported directed observed pairs.",
+        "For each pair, distinguish observation membership, carrier relationship, physical colocation, measurement comparability and historical configuration applicability. Keep unsupported fields unknown.",
+        "Use source references and supplied ranks to identify the samples available for each pair without treating first and last observation timestamps as continuous visibility.",
+        "Require applicable carrier information before classifying any pair as co-frequency. Do not infer carrier relationships from PCI, shared gNodeB identifiers or neighbor reporting.",
+        "Identify what measurement definitions and acquisition metadata would be needed before using a serving-to-neighbor power comparison. Do not calculate an equivalent margin from serving SS-RSRP and neighbor filtered Tx BRSRP.",
+        "Compare neighbor presence in below-threshold and higher-throughput source samples as descriptive context only; do not treat presence as proof of interference or absence from a Top 5 list as proof of no coverage.",
+        "Retain missing signal values, including the final PCI 818 observation, without interpolation.",
+        "List the additional evidence and review decisions needed for any future overlap-severity assessment. Do not invent a severity threshold, geographic distance, site classification or confirmed interference mechanism."
+      ],
+      "dependencies": [
+        "M-0005:doc:workorder:0013",
+        "M-0005:doc:workorder:0014",
+        "M-0005:doc:workorder:0017"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed readiness matrix covers all thirteen observed directed pairs and links each pair to supplied source records.",
+        "Carrier relationship, physical colocation and measurement comparability are separate fields with explicit unresolved states.",
+        "Serving SS-RSRP and neighbor filtered Tx BRSRP are not combined into an equivalent power margin.",
+        "Missing measurements remain missing, and Top 5 membership is not interpreted as a complete coverage inventory.",
+        "The plan states what evidence is needed before assessing overlap severity or performance impact.",
+        "No same-frequency finding, physical site classification, geographic calculation, confirmed interference mechanism or configuration change is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:16:37.000000",
+          "status": "blocked",
+          "note": "Pending review of the carrier metadata request, engineering grouping note and measurement-comparability constraints; the overlap evidence-readiness plan has not been produced."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:16:37.000000",
+          "author": "E02",
+          "text": "Proposed output: a pair-level readiness matrix and conditional overlap assessment plan. Higher-throughput samples also contain observed neighbors, so neighbor visibility alone will not be used as a causal finding."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await review of the three prerequisite deliverables, retaining unavailable carrier and site information explicitly.",
+        "Then prepare the readiness matrix and submit the conditional evidence requirements for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0005:doc:workorder:0013",
+        "M-0005:doc:workorder:0014",
+        "M-0005:doc:workorder:0017"
+      ]
+    },
+    {
+      "ticket_id": "M-0005:doc:workorder:0020",
+      "title": "Check PCI Residue Relationships",
+      "category": "identity_relationship_analysis",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:16:47.000000",
+      "updated_at": "2025-05-07 11:16:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0005:cell:0000570:15",
+        "M-0005:cell:0000277:12",
+        "M-0005:cell:0000285:15",
+        "M-0005:cell:0000570:40",
+        "M-0005:cell:0000570:13",
+        "M-0005:cell:0000255:17",
+        "M-0005:cell:0000277:13",
+        "M-0005:cell:0000570:27",
+        "M-0005:cell:0000277:24",
+        "M-0005:cell:0000570:25"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:13.000000",
+        "end": "2025-05-07 11:08:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a reproducible PCI modulo-30 comparison for the observed directed neighbor pairs, using stable engineering identities and source-sample membership. Keep arithmetic relationships separate from radio interference findings and distinguish inventory-only coincidences from observed serving-neighbor relationships.",
+      "observed_facts": [
+        {
+          "text": "The observed serving PCIs are 650 and 433, mapped within the supplied engineering snapshot to 0000277/13 and 0000277/12. Their deterministic modulo-30 residues are 20 and 13 respectively.",
+          "evidence_refs": [
+            "S-CELL-0007",
+            "S-CELL-0002",
+            "S-METRIC-0001",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The six distinct neighbor PCIs observed while PCI 650 is serving are 433, 818, 405, 236, 871 and 240. Their modulo-30 residues are 13, 8, 15, 26, 1 and 0 respectively; none equals the serving residue 20.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The seven distinct neighbor PCIs observed while PCI 433 is serving are 650, 818, 236, 454, 240, 871 and 990. Their modulo-30 residues are 20, 8, 26, 4, 0, 1 and 0 respectively; none equals the serving residue 13.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Engineering PCI 440 has modulo-30 residue 20, equal to that of PCI 650, but PCI 440 is not present as a serving or neighbor PCI in the ten supplied samples. This inventory coincidence is not an observed serving-neighbor pair.",
+          "evidence_refs": [
+            "S-CELL-0010",
+            "S-CELL-0007",
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A shared serving-neighbor modulo-30 residue could be considered as an arithmetic screening relationship if an observed pair supported it. The supplied observed-pair set contains no such equality. This limited result does not exclude unobserved cells or other interference mechanisms, and residue equality alone would not establish interference.",
+          "supporting_refs": [],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After acceptance of the engineering identity mapping and observed-pair inventory, prepare an arithmetic table for all ten engineering entities using residue = PCI - 30 * floor(PCI / 30). Preserve each stable key and original PCI.",
+        "Prepare a separate thirteen-row directed observed-pair table containing serving PCI, neighbor PCI, both residues, equality status and contributing measurement references.",
+        "Independently recompute each residue and verify that no supplied observed serving-neighbor pair has equal modulo-30 residues.",
+        "Retain the final PCI 818 identity observation despite its null signal measurement; residue arithmetic requires the supplied PCI, not an invented signal value.",
+        "Keep the PCI 440 and PCI 650 inventory coincidence separate from the observed-pair table. Do not introduce PCI 440 as an observed neighbor.",
+        "Do not interpret equal residues among two neighbor entities as an equal-residue relationship with the serving entity.",
+        "State the limits of the arithmetic screen: carrier relationships are unknown, Top 5 reporting is not an exhaustive interference inventory, and no protocol or interference-source measurements are supplied.",
+        "Submit the reproducible comparison for review without recommending a PCI change or declaring interference confirmed or universally excluded."
+      ],
+      "dependencies": [
+        "M-0005:doc:workorder:0003",
+        "M-0005:doc:workorder:0011"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009",
+        "S-CELL-0010",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The engineering arithmetic table covers all ten entities with unchanged stable keys and PCIs.",
+        "The stated formula produces residues in the range 0 through 29 and is independently checked.",
+        "The observed-pair table contains exactly thirteen directed pairs with resolvable measurement references.",
+        "The comparison records no equal serving-neighbor residues within the supplied observed-pair set, without extending that result beyond the source window and reported neighbors.",
+        "PCI 440 remains inventory-only, and its residue coincidence with PCI 650 is not presented as an observed radio relationship.",
+        "The missing PCI 818 signal value remains null and does not remove its identity from the arithmetic check.",
+        "No same-frequency assumption, confirmed interference finding, universal interference exclusion or approved PCI adjustment is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:16:47.000000",
+          "status": "blocked",
+          "note": "Pending acceptance of the engineering identity mapping and observed-pair inventory; the formal arithmetic comparison has not been produced."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:16:47.000000",
+          "author": "E04",
+          "text": "Proposed output: a ten-entity residue table and thirteen-pair comparison with source membership. The arithmetic values stated here are reproducible source-derived inputs, not a completed radio investigation or authorization to change PCI assignments."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await acceptance of the identity mapping and observed-pair inventory.",
+        "Then prepare and independently check the residue comparison, retaining its observation and interpretation boundaries."
+      ],
+      "related_ticket_ids": [
+        "M-0005:doc:workorder:0003",
+        "M-0005:doc:workorder:0011"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "batch_start": 19,
+    "batch_end": 20,
+    "approval_status": "Automatically accepted synthetic draft; human review remains pending.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0005:doc:workorder:0019",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0002, S-METRIC-0005 through S-METRIC-0008, S-METRIC-0010, S-CELL-0002 and S-CELL-0007",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0020",
+        "json_path": "$.observed_facts",
+        "origin": "deterministic_derivation",
+        "source_ref": "PCI fields in S-CELL-0001 through S-CELL-0010 and directed neighbor membership in S-METRIC-0001 through S-METRIC-0010",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0019",
+        "json_path": "$.assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment: E02; accepted_plan work-order number 19",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0020",
+        "json_path": "$.assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment: E04; accepted_plan work-order number 20",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0019",
+        "json_path": "$.created_at, $.updated_at, $.status_history, $.work_notes",
+        "origin": "controlled_synthetic_workflow",
+        "source_ref": "Accepted synthetic draft policy; collaboration window; continuation after work-order 0018 at 11:16:27.000000",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0020",
+        "json_path": "$.created_at, $.updated_at, $.status_history, $.work_notes",
+        "origin": "controlled_synthetic_workflow",
+        "source_ref": "Accepted synthetic draft policy; collaboration window; ten-second authoring cadence continued from previous_tail",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "carrier_frequency",
+          "bandwidth",
+          "physical_colocation",
+          "configured_relation_status",
+          "handover_allowed",
+          "configuration_effectivity"
+        ],
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "fields": [
+          "measurement_comparability_metadata",
+          "overlap_severity",
+          "confirmed_interference_source"
+        ],
+        "reason": "The supplied measurements do not establish equivalent serving and neighbor measurement definitions or a verified interference mechanism."
+      },
+      {
+        "fields": [
+          "responsible_team",
+          "due_at",
+          "data_window.timezone"
+        ],
+        "reason": "No approved team, due schedule or timezone is supplied."
+      }
+    ],
+    "derived_rules": [
+      "Compute PCI residue as PCI - 30 * floor(PCI / 30); this is arithmetic, not a new radio observation.",
+      "Compare residues only after retaining stable entity identity and directed observed-pair membership.",
+      "The supplied observations contain thirteen directed pairs: six from serving PCI 650 and seven from serving PCI 433.",
+      "Do not add inventory-only PCI 440 to the observed-pair inventory.",
+      "Retain non-null neighbor identities even when their signal measurements are null.",
+      "Keep serving SS-RSRP distinct from neighbor filtered Tx BRSRP.",
+      "Treat ticket dependencies as workflow links, not evidence that prerequisite work has been completed."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "result": "Exactly work-orders 0019 and 0020 are materialized; documents is empty and earlier tickets are not repeated or updated."
+      },
+      {
+        "check": "Continuation",
+        "result": "Creation timestamps follow work-order 0018, remain within the collaboration window and precede the evidence cutoff."
+      },
+      {
+        "check": "Workflow state",
+        "result": "Both tickets remain blocked on prerequisite review. Results and closure times are null; no retrieval, implementation or validation is claimed."
+      },
+      {
+        "check": "Reference integrity",
+        "result": "Evidence references resolve to supplied source and engineering records. Dependency links use prior ticket IDs supported by the accepted continuation plan and previous batch context. No parallel artifacts or deferred machine records are cited."
+      },
+      {
+        "check": "Arithmetic",
+        "result": "Serving residues are 20 for PCI 650 and 13 for PCI 433. No observed serving-neighbor pair shares a residue. PCI 440 shares residue 20 with PCI 650 but is inventory-only."
+      },
+      {
+        "check": "Evidence boundary",
+        "result": "No new radio observations, geographic calculations, carrier assumptions, configuration values or diagnosis conclusion are introduced."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0005:doc:workorder:0019",
+      "M-0005:doc:workorder:0020"
+    ],
+    "next_ticket_number": 21,
+    "complete": false,
+    "issues": [
+      {
+        "type": "inherited_planning_count_discrepancy",
+        "location": "accepted_plan.author_sidecar.base_document_plan[1].planned_rows",
+        "description": "The accepted plan states fourteen observed directed pairs, while the source records support thirteen. This batch follows the source-supported count, consistent with the previous observation inventory ticket.",
+        "handling": "No additional pair is fabricated and the frozen plan is not modified.",
+        "review_status": "pending"
+      }
+    ]
+  }
+}

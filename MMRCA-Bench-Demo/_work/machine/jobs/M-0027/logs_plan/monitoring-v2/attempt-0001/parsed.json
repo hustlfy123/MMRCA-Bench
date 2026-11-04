@@ -1,0 +1,269 @@
+{
+  "solver_data": [],
+  "qc_sidecar": {
+    "status": "draft",
+    "model_plan": {
+      "case_id": "M-0027",
+      "mode": "plan",
+      "plan_version": "monitoring-v2",
+      "manifest_version": "v1",
+      "canonical_version": "v1",
+      "vendor_style": "Nokia-inspired simulated format",
+      "status": "ok",
+      "target_count": 20,
+      "time_window": {
+        "start": "2025-05-07 10:57:58.000000",
+        "end": "2025-05-07 11:07:37.000000",
+        "timezone": null,
+        "evidence_cutoff": "2025-05-07 11:22:07.000000"
+      },
+      "source_policy": "Synthetic monitoring records only; no claim of original Nokia network logs, live alarms, additional radio observations, operator acknowledgement, repair, or root-cause confirmation.",
+      "processes": [
+        {
+          "process": "CarrierSnapshotMonitor",
+          "component": "ConfigurationInventory",
+          "level_quota": {
+            "INFO": 7
+          },
+          "assessment_kind": "carrier_snapshot_availability",
+          "event_code": "SYN-CARRIER-SNAPSHOT-INCOMPLETE"
+        },
+        {
+          "process": "HandoverSnapshotMonitor",
+          "component": "MobilityConfiguration",
+          "level_quota": {
+            "INFO": 7
+          },
+          "assessment_kind": "handover_snapshot_availability",
+          "event_code": "SYN-HANDOVER-SNAPSHOT-INCOMPLETE"
+        },
+        {
+          "process": "SourceCoverageMonitor",
+          "component": "EvidenceRegistry",
+          "level_quota": {
+            "INFO": 6
+          },
+          "assessment_kind": "source_sampling_coverage",
+          "event_code": "SYN-SOURCE-COVERAGE-LIMITED"
+        }
+      ],
+      "severity_policy": {
+        "all_records": "informational",
+        "forbidden_levels": [
+          "WARN",
+          "ERROR",
+          "CRITICAL"
+        ],
+        "forbidden_claims": [
+          "radio failure",
+          "congestion",
+          "PRB utilization",
+          "configuration defect",
+          "handover failure",
+          "throughput recovery",
+          "root cause identified"
+        ]
+      },
+      "background_ratio": {
+        "background_records": 20,
+        "background_ratio": 1.0,
+        "source_anchor_symptom_records": 0,
+        "independent_fault_count": 0
+      },
+      "quota_allocation": {
+        "carrier_snapshot_availability": 7,
+        "handover_snapshot_availability": 7,
+        "source_sampling_coverage": 6,
+        "total": 20
+      },
+      "time_allocation": {
+        "schedule": "Use the frozen monitoring_slots supplied during batch generation.",
+        "ordering": [
+          "timestamp",
+          "tie_breaker"
+        ],
+        "lifecycle": "Each monitoring scope raises once and may receive scheduled updates; no clear or acknowledgement records.",
+        "minimum_distinctness": "Every record must have a distinct monitoring scope, assessment sequence, assessment interval, or source-data state. Repeated assessments are not independent faults."
+      },
+      "entities": {
+        "allowed_entity_ids": [
+          "M-0027:cell:0000277:29",
+          "M-0027:cell:0000277:28",
+          "M-0027:cell:0000570:40",
+          "M-0027:cell:0000659:51",
+          "M-0027:cell:0000277:24",
+          "M-0027:cell:0000570:51",
+          "M-0027:cell:0000502:14",
+          "M-0027:cell:0000277:3",
+          "M-0027:cell:0000255:26"
+        ],
+        "entity_source_policy": "Use only entity identities registered in the manifest and runtime policy.",
+        "session_space": "No UE, IMSI, IMEI, phone number, user address, or unregistered session identifier is permitted."
+      },
+      "monitor_scope_space": {
+        "allowed_scope_count": 27,
+        "scope_policy": "Use only the frozen monitor_scope_id, entity_id, assessment_kind, alarm_code, alarm_name, condition, origin, and source_refs supplied by caller_monitoring_policy.",
+        "source_refs": "Retain the supplied S-CELL references exactly; do not create new source references."
+      },
+      "event_anchors": {
+        "source_configuration_anchors": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-CELL-0007",
+          "S-CELL-0008",
+          "S-CELL-0009"
+        ],
+        "metric_anchors": "No metric anchor is required unless explicitly present in a monitoring slot.",
+        "event_refs": [],
+        "alert_refs": "No alert reference may be created unless a frozen alert record is supplied for the batch."
+      },
+      "allowed_protocol_events": [],
+      "protocol_event_policy": "Do not generate RRC, A3, Xn, NG, handover command, handover failure, acknowledgement, configuration update, repair, restart, or response events.",
+      "sampling_and_aggregation": {
+        "strategy": "Record monitoring assessments over existing source entities and frozen monitoring scopes.",
+        "measurement_policy": "Do not invent radio measurements, frequency, bandwidth, PRB percentage, CPU, temperature, A3 offset, hysteresis, time-to-trigger, or throughput values.",
+        "aggregation_policy": "No metric aggregation is required for this plan. If a later slot supplies observations, preserve them exactly and state the observation time and scope.",
+        "source_coverage_definition": "Availability of registered source material only; not geographic or radio coverage performance."
+      },
+      "record_contract": {
+        "required_fields": [
+          "record_id",
+          "case_id",
+          "timestamp",
+          "entity_id",
+          "level",
+          "component",
+          "event_code",
+          "message",
+          "values",
+          "metric_refs",
+          "rendered_text"
+        ],
+        "record_id_format": "M-0027:log:{global_index:06d}",
+        "origin": "synthetic",
+        "rendered_text_style": "Nokia-inspired simulated syntax using DN, Process, Notification, and Text fields; no proprietary code claim.",
+        "message_language": "English",
+        "newline_policy": "No newline in rendered_text."
+      },
+      "stable_order": {
+        "primary": [
+          "timestamp",
+          "tie_breaker"
+        ],
+        "secondary": [
+          "record_id"
+        ],
+        "global_index_policy": "Use one-based global indices and preserve indices across batches.",
+        "batch_boundaries": [
+          {
+            "start": 1,
+            "end": 5
+          },
+          {
+            "start": 6,
+            "end": 10
+          },
+          {
+            "start": 11,
+            "end": 15
+          },
+          {
+            "start": 16,
+            "end": 20
+          }
+        ]
+      },
+      "deduplication_rules": [
+        "Reject duplicate record_id values.",
+        "Reject duplicate timestamp, entity_id, event_code, assessment_sequence, and assessment_window combinations.",
+        "Do not use record_id changes alone to distinguish otherwise identical records.",
+        "Do not reuse a rendered_text string when the monitoring assessment, interval, sequence, or values are unchanged.",
+        "Do not treat periodic updates as separate network faults."
+      ],
+      "batch_execution_requirements": {
+        "mode": "generate_batch",
+        "required_inputs": [
+          "batch_start",
+          "batch_end",
+          "target_count",
+          "monitoring_slots",
+          "accepted_plan",
+          "checkpoint"
+        ],
+        "range_rule": "1 <= batch_start <= batch_end <= target_count",
+        "slot_rule": "Each generated record must correspond to exactly one supplied monitoring slot.",
+        "checkpoint_rule": "Continue from the frozen next_index, last_timestamp, last_record_id, process state, and counter state.",
+        "capacity_rule": "If frozen monitoring_slots do not cover the requested batch, return INSUFFICIENT_PLANNED_LOG_CAPACITY without emitting partial records."
+      },
+      "provenance_policy": {
+        "record_origin": "synthetic",
+        "source_copied_fields": "source",
+        "derived_fields": "derived",
+        "unobserved_monitoring_state": "synthetic",
+        "unknown_fields": "unknown",
+        "sidecar_requirement": "Report field-level origins and exact source_refs for every generated record."
+      },
+      "validation_scope": {
+        "planned_checks": [
+          "record count",
+          "global ID format",
+          "entity resolution",
+          "monitoring slot resolution",
+          "timestamp ordering",
+          "evidence cutoff",
+          "quota allocation",
+          "event and alert reference validity",
+          "English-only content",
+          "root-cause label leakage",
+          "version consistency",
+          "duplicate rendered text",
+          "source reference preservation"
+        ],
+        "execution_status": "not_executed",
+        "external_validation_required": true
+      },
+      "approval_boundary": {
+        "approval_mode": "automatic",
+        "draft_acceptance": "Caller-authorized synthetic monitoring draft execution only.",
+        "human_review": "pending",
+        "formal_release": false,
+        "real_collection_claim": false
+      }
+    },
+    "qc_sidecar_requirements": {
+      "solver_data_row_count": 0,
+      "planned_output_row_count": 20,
+      "checks": {
+        "actual_text_validation": "not_executed",
+        "audio_validation": "not_checked",
+        "image_validation": "not_checked",
+        "schedule_validation": "not_executed",
+        "hash_validation": "not_executed"
+      },
+      "required_generation_sidecar_fields": [
+        "exact_row_count",
+        "record_id_resolution",
+        "entity_resolution",
+        "monitoring_slot_resolution",
+        "timestamp_order",
+        "evidence_cutoff_check",
+        "level_quota",
+        "component_quota",
+        "background_ratio",
+        "duplicate_rendered_text_ratio",
+        "session_continuity",
+        "counter_continuity",
+        "metric_consistency",
+        "field_origin_statistics",
+        "english_content_check",
+        "label_leakage_check",
+        "version_consistency",
+        "checkpoint"
+      ]
+    }
+  }
+}

@@ -1,0 +1,511 @@
+{
+  "case_id": "M-0008",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0008:doc:workorder:0019",
+      "title": "Enumerate Observed Serving Cell Changes",
+      "category": "serving_identity_sequence_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:00:57.000000",
+      "updated_at": "2025-05-07 11:00:57.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0008:cell:0000570:38",
+        "M-0008:cell:0000570:39"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:49:33.000000",
+        "end": "2025-05-07 10:49:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a reproducible register of adjacent-sample serving identity changes across all ten supplied samples. Resolve the serving PCIs against the supplied engineering inventory and retain the samples bounding each change. The register must distinguish observed identity transitions from protocol-level handover requests, completions or failures.",
+      "observed_facts": [
+        {
+          "text": "The serving PCI sequence across the ten supplied samples is 501, 501, 501, 501, 501, 133, 501, 133, 133, 133 in timestamp order.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Within the supplied inventory, PCI 501 maps to cell 0000570/38 and PCI 133 maps to cell 0000570/39.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "Three adjacent-sample boundaries show a serving identity change: PCI 501 to 133 between 10:49:37.000000 and 10:49:38.000000, PCI 133 to 501 between 10:49:38.000000 and 10:49:39.000000, and PCI 501 to 133 between 10:49:39.000000 and 10:49:40.000000 on 2025-05-07.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The alternating serving identities warrant a mobility-focused investigation. The sampled sequence alone does not establish how many protocol procedures occurred, their exact times, their outcomes or whether any procedure caused a throughput interruption.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Await reviewed source reconciliation and engineering identity mapping before accepting the transition register.",
+        "Order all ten samples by their supplied timestamps and retain their source references and canonical record IDs.",
+        "Compare each of the nine adjacent sample pairs using stable serving cell identity resolved within the supplied inventory.",
+        "Prepare one row for each differing pair, containing the earlier and later sample references, bounding timestamps, source cell key, target cell key and classification serving_cell_change_observed.",
+        "Retain both timestamps as observation bounds; do not substitute either sample timestamp for an exact protocol event time.",
+        "Record the unchanged adjacent pairs as supporting sequence context without assuming that no unobserved activity occurred between samples.",
+        "Submit the three-boundary register for review without assigning handover outcomes, timer values or cause codes."
+      ],
+      "dependencies": [
+        "M-0008:doc:workorder:0002",
+        "M-0008:doc:workorder:0006"
+      ],
+      "acceptance_criteria": [
+        "All ten supplied samples and all nine adjacent pairs are covered by the sequence check.",
+        "Exactly three observed identity-change boundaries are listed: sample pairs 0005/0006, 0006/0007 and 0007/0008.",
+        "The listed directions are cell 0000570/38 to 0000570/39, cell 0000570/39 to 0000570/38, and cell 0000570/38 to 0000570/39.",
+        "Every change row retains both supporting sample references and both bounding timestamps.",
+        "No exact protocol event timestamp, handover success or failure, procedure count, timer or cause code is inferred.",
+        "The inventory-bounded identity mapping preserves leading zeros and does not assert global PCI uniqueness."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:00:57.000000",
+          "status": "open",
+          "note": "Serving identity sequence review is proposed and awaits reviewed source and identity inputs. The listed sample boundaries are review inputs, not verified protocol events."
+        }
+      ],
+      "work_notes": [],
+      "result": null,
+      "next_actions": [
+        "Await reviewed source reconciliation and engineering identity mapping.",
+        "Prepare the adjacent-sample transition register and obtain independent review of its observation boundaries."
+      ],
+      "related_ticket_ids": [
+        "M-0008:doc:workorder:0002",
+        "M-0008:doc:workorder:0006"
+      ]
+    },
+    {
+      "ticket_id": "M-0008:doc:workorder:0020",
+      "title": "Compare Serving Changes with Throughput Timing",
+      "category": "temporal_association_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:01:17.000000",
+      "updated_at": "2025-05-07 11:01:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0008:cell:0000570:38",
+        "M-0008:cell:0000570:39"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:49:33.000000",
+        "end": "2025-05-07 10:49:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a sample-aligned comparison of MAC downlink throughput and observed serving identity changes. Describe the timing relationship around the four below-600 Mbps samples while preserving the distinction between sampled association and causal evidence. In particular, account for the first low-throughput sample occurring before the first observed identity-change boundary.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 10:49:36.000000, serving PCI 501 reports 1040.42 Mbps. At 10:49:37.000000, serving PCI remains 501 while throughput is 424.2 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The next three samples have serving PCIs 133, 501 and 133 with throughput values 445.44, 471.39 and 466.41 Mbps at 10:49:38.000000, 10:49:39.000000 and 10:49:40.000000 respectively.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The sample at 2025-05-07 10:49:41.000000 retains serving PCI 133 and reports throughput 1091.35 Mbps. This is a later observation within the original source window, not a post-change validation measurement.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "The first supplied below-threshold sample is at 10:49:37.000000. The first adjacent pair showing different serving identities is bounded by 10:49:37.000000 and 10:49:38.000000; the data do not supply an exact protocol event time.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The concentration of observed serving identity changes around the low-throughput samples may indicate a mobility-related contribution. However, throughput is already below threshold before the first observed identity-change boundary, so a simple assertion that an observed change initiated the entire dip is not established.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0009"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Await review of the below-threshold sample register and serving identity-change register.",
+        "Prepare a timestamp-aligned table covering samples S-METRIC-0004 through S-METRIC-0009 with serving identity, throughput, below-600 Mbps classification and any adjacent-sample identity-change boundary.",
+        "Mark the first low-throughput sample separately from the first pair containing an observed serving identity change.",
+        "Describe the three identity-change boundaries and their association with the sampled low-throughput sequence without inventing protocol event times or interruption durations.",
+        "Retain the later 1091.35 Mbps source sample as descriptive context only; do not classify it as evidence of remediation.",
+        "Document the limits imposed by one-second sample spacing and the absence of supplied protocol events or throughput aggregation timing details.",
+        "Submit a temporal-association assessment containing supporting observations, counterevidence and pending evidence requirements rather than a definitive diagnosis."
+      ],
+      "dependencies": [
+        "M-0008:doc:workorder:0004",
+        "M-0008:doc:workorder:0019"
+      ],
+      "acceptance_criteria": [
+        "The comparison preserves the six throughput values 1040.42, 424.2, 445.44, 471.39, 466.41 and 1091.35 Mbps in timestamp order.",
+        "The four below-threshold samples are identified without extending them into an asserted continuous impairment interval.",
+        "The assessment explicitly states that the first low-throughput sample precedes the first observed identity-change boundary.",
+        "Observed transition bounds are distinguished from unknown protocol event times and unknown interruption durations.",
+        "The later high-throughput sample is not represented as a post-fix test or proof of completed remediation.",
+        "The conclusion remains a qualified temporal association and does not claim that alternative explanations have been excluded."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:01:17.000000",
+          "status": "open",
+          "note": "Temporal association review is proposed and awaits reviewed threshold and serving identity registers. No causal finding, remediation or validation result is recorded."
+        }
+      ],
+      "work_notes": [],
+      "result": null,
+      "next_actions": [
+        "Await the reviewed threshold and identity-change registers.",
+        "Prepare the sample-aligned comparison with explicit onset and timing limitations."
+      ],
+      "related_ticket_ids": [
+        "M-0008:doc:workorder:0004",
+        "M-0008:doc:workorder:0019"
+      ]
+    },
+    {
+      "ticket_id": "M-0008:doc:workorder:0021",
+      "title": "Define Protocol Evidence Needed for Mobility Confirmation",
+      "category": "protocol_evidence_requirements",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:01:37.000000",
+      "updated_at": "2025-05-07 11:01:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E06",
+      "responsible_team": "Operations engineer",
+      "affected_cell_keys": [
+        "M-0008:cell:0000570:38",
+        "M-0008:cell:0000570:39"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:49:33.000000",
+        "end": "2025-05-07 10:49:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Define the additional protocol evidence that would be needed to interpret the observed serving identity sequence and assess any mobility-related user-plane impact. This work package prepares evidence requirements only. No protocol trace, network log, request submission, procedure outcome or newly collected measurement is represented as available.",
+      "observed_facts": [
+        {
+          "text": "The supplied samples at 2025-05-07 10:49:38.000000, 10:49:39.000000 and 10:49:40.000000 report serving PCIs 133, 501 and 133 respectively, with MAC downlink throughput 445.44, 471.39 and 466.41 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The preceding sample at 2025-05-07 10:49:37.000000 reports serving PCI 501, providing the earlier bound for the first observed identity-change pair.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The supplied metric records contain sampled serving identities and radio or user-plane values, but do not contain protocol procedure identifiers, handover requests, completion messages, failure outcomes, timer values or cause codes.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Time-correlated protocol evidence, if independently supplied and reviewed, could determine whether the observed identity boundaries correspond to mobility procedures and clarify their outcomes. Such evidence could also test whether any user-plane interruption coincides with a procedure; neither relationship is established by the current samples.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "pending_verification"
+        }
+      ],
+      "requested_actions": [
+        "Await review of the observed serving identity-change register before finalizing the evidence requirements.",
+        "Prepare an evidence-requirements matrix for the three observed transition boundaries, retaining both source sample references for each boundary.",
+        "Specify the need for stable source and target cell identities, session correlation information, original event timestamps, timestamp resolution and clock alignment details.",
+        "Specify the protocol records needed to distinguish procedure initiation, execution, completion and failure where applicable, without assuming that any of these records exist.",
+        "Require any supplied cause code or timer information to retain its original value, units, provenance and authoritative interpretation context; do not populate missing values.",
+        "Define how prospective protocol evidence would be correlated with the original throughput samples while retaining uncertainty about sample aggregation timing.",
+        "Require explicit unavailable or inconclusive classifications where evidence cannot establish a procedure or outcome.",
+        "Submit the proposed evidence specification for review. Do not make deferred alerts, logs or extended metrics a prerequisite for drafting this specification, and do not claim that collection or submission has occurred."
+      ],
+      "dependencies": [
+        "M-0008:doc:workorder:0019"
+      ],
+      "acceptance_criteria": [
+        "The specification covers all three observed serving identity-change boundaries without treating them as confirmed protocol events.",
+        "Each requested evidence class has a stated purpose, correlation requirement and missing-evidence treatment.",
+        "Clock alignment, timestamp resolution, stable cell identity and session correlation requirements are explicit.",
+        "No protocol request, completion, failure, timer, cause code or interruption duration is invented.",
+        "No nonexistent trace, log or attachment is listed as available evidence.",
+        "The deliverable remains a proposed evidence specification; collection, receipt, interpretation and operational authorization are separate pending milestones."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:01:37.000000",
+          "status": "open",
+          "note": "Protocol evidence specification is proposed and awaits review of the serving identity-change register. No protocol acquisition, submitted request or confirmed procedure outcome is recorded."
+        }
+      ],
+      "work_notes": [],
+      "result": null,
+      "next_actions": [
+        "Await the reviewed serving identity-change register.",
+        "Prepare the protocol evidence-requirements matrix and obtain review before any separate acquisition request."
+      ],
+      "related_ticket_ids": [
+        "M-0008:doc:workorder:0019"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "approval_status": "Caller-accepted synthetic draft; human review remains pending.",
+    "batch_start": 19,
+    "batch_end": 21,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0008:doc:workorder:0019",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0001",
+          "S-CELL-0002"
+        ],
+        "description": "Preserve sampled serving PCIs, resolve them within the supplied inventory and compare adjacent samples. Three differing pairs are observation boundaries only.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0008:doc:workorder:0020",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009"
+        ],
+        "description": "Preserve throughput and serving identity values; compare each throughput with 600 Mbps and retain the ordering of sampled observations without assigning protocol event times.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0008:doc:workorder:0021",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008"
+        ],
+        "description": "Preserve sampled values and describe protocol fields absent from the supplied records, without asserting that such records do not exist elsewhere.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0008:doc:workorder:0019",
+          "M-0008:doc:workorder:0020",
+          "M-0008:doc:workorder:0021"
+        ],
+        "json_path": "$.created_at, $.updated_at, $.status_history",
+        "origin": "synthetic_authoring_metadata",
+        "source_ref": "accepted_plan.author_sidecar.timeline and previous_tail",
+        "description": "Continue the preceding batch's 20-second drafting cadence within the collaboration window. These timestamps describe proposed ticket drafting, not historical operational actions.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0008:doc:workorder:0019",
+          "M-0008:doc:workorder:0020",
+          "M-0008:doc:workorder:0021"
+        ],
+        "json_path": "$.requested_actions, $.acceptance_criteria, $.dependencies",
+        "origin": "authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan entries 19 through 21",
+        "description": "Expand accepted work packages into proposed tasks and workflow gates. Ticket dependencies are workflow references, not completed evidence.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "field": "Exact protocol event times and procedure outcomes",
+        "reason": "Only sampled serving identities are supplied; no protocol events are provided."
+      },
+      {
+        "field": "User-plane interruption duration and throughput aggregation timing",
+        "reason": "The supplied samples do not establish interruption durations or aggregation alignment."
+      },
+      {
+        "field": "Protocol timers, cause codes and session correlation identifiers",
+        "reason": "Not provided in the source records."
+      },
+      {
+        "field": "Timezone",
+        "reason": "The frozen manifest specifies null."
+      },
+      {
+        "field": "due_at, closed_at and result",
+        "reason": "No execution schedule, completion or verified result is asserted."
+      }
+    ],
+    "derived_rules": [
+      "Resolve PCI 501 and PCI 133 only within the supplied engineering inventory.",
+      "Compare all nine adjacent pairs of the ten ordered source samples; differing identities produce serving_cell_change_observed boundaries, not confirmed protocol events.",
+      "Use a strict throughput comparison below 600 Mbps without inferring continuous impairment between samples.",
+      "Keep the later high-throughput source observation separate from post-change validation.",
+      "Continue drafting timestamps at 20-second intervals after ticket 0018, without modifying prior ticket states."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "result": "Exactly tickets 0019 through 0021 are emitted; documents is empty and no earlier ticket is repeated."
+      },
+      {
+        "check": "Continuation",
+        "result": "IDs, titles, assignees and dependencies follow the accepted plan. Prior tickets remain unchanged."
+      },
+      {
+        "check": "Reference integrity",
+        "result": "Evidence references resolve to supplied metric or engineering records. Dependencies point to prior-batch tickets or earlier tickets in this batch and are not represented as completed evidence."
+      },
+      {
+        "check": "Time boundary",
+        "result": "Drafting timestamps fall within the collaboration window and precede the evidence cutoff. The measurement window remains unchanged."
+      },
+      {
+        "check": "Execution boundary",
+        "result": "All three tickets remain open with null results, empty work notes and no claimed acquisition, configuration change, validation or closure."
+      },
+      {
+        "check": "Deferred modalities",
+        "result": "No deferred alert, log or extended metric is treated as materialized evidence or required before synthetic drafting."
+      },
+      {
+        "check": "Language and diagnosis boundary",
+        "result": "All generated content is in English. No source answer label or definitive root-cause conclusion is included."
+      }
+    ],
+    "completed_ticket_ids": [
+      "M-0008:doc:workorder:0019",
+      "M-0008:doc:workorder:0020",
+      "M-0008:doc:workorder:0021"
+    ],
+    "next_ticket_number": 22,
+    "complete": false,
+    "issues": [
+      "completed_ticket_ids records draft artifacts emitted in this batch, not operationally completed work.",
+      "Tickets 0022 through 0035 remain outside this batch.",
+      "Human review remains pending; automatic acceptance authorizes synthetic drafting only."
+    ]
+  }
+}

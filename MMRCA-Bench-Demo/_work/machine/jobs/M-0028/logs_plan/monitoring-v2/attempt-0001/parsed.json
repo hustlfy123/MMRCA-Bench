@@ -1,0 +1,181 @@
+{
+  "solver_data": [],
+  "qc_sidecar": {
+    "status": "ok",
+    "plan_status": "ok",
+    "plan_type": "logs_plan",
+    "case_id": "M-0028",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "monitoring-v2",
+    "vendor_format_status": "Simulated Huawei-inspired format; no proprietary event-code claims",
+    "execution_mode": "plan",
+    "formal_records_generated": 0,
+    "target_record_count": 20,
+    "time_window": {
+      "start": "2025-05-07 10:34:29.000000",
+      "end": "2025-05-07 10:44:08.000000",
+      "timezone": null
+    },
+    "generation_rules": {
+      "record_origin": "synthetic",
+      "allowed_scope": "Low-severity monitoring assessments on registered cell entities only",
+      "forbidden_content": [
+        "new radio configuration values",
+        "PRB utilization inference",
+        "hardware or transport failures",
+        "operator acknowledgements",
+        "repairs",
+        "unobserved recovery",
+        "root-cause conclusions"
+      ],
+      "source_observation_policy": "Only explicitly supplied source references and canonical metric references may be used",
+      "timestamp_policy": "Use the frozen monitoring schedule and preserve the supplied timestamp precision",
+      "rendering_policy": "Huawei-inspired NE/Cell/Module/Event/Detail key-value text with SYN-prefixed event codes"
+    },
+    "processes": [
+      {
+        "component": "SnapshotMonitor",
+        "purpose": "Assess missing carrier snapshot fields",
+        "event_code_prefix": "SYN-CARRIER-SNAPSHOT-INCOMPLETE"
+      },
+      {
+        "component": "HandoverConfigMonitor",
+        "purpose": "Assess missing handover configuration fields without asserting invalid settings",
+        "event_code_prefix": "SYN-HANDOVER-SNAPSHOT-INCOMPLETE"
+      },
+      {
+        "component": "SourceCoverageMonitor",
+        "purpose": "Assess availability of registered source observations without describing radio coverage performance",
+        "event_code_prefix": "SYN-SOURCE-COVERAGE-LIMITED"
+      }
+    ],
+    "level_module_quotas": {
+      "INFO": {
+        "SnapshotMonitor": 7,
+        "HandoverConfigMonitor": 7,
+        "SourceCoverageMonitor": 6
+      },
+      "WARN": {},
+      "ERROR": {}
+    },
+    "assessment_quotas": {
+      "carrier_snapshot_availability": 7,
+      "handover_snapshot_availability": 7,
+      "source_sampling_coverage": 6
+    },
+    "background_ratio": 1.0,
+    "time_allocation": {
+      "schedule_source": "caller_monitoring_policy.monitor_scopes and frozen monitoring slots",
+      "ordering": "timestamp ascending, then tie_breaker ascending",
+      "window_usage": "Distribute 20 records across the approved machine window; do not imply continuous measured device logging",
+      "cadence": "Use the exact frozen schedule in the batch request; do not create additional timestamps"
+    },
+    "entity_space": {
+      "allowed_entity_ids": [
+        "M-0028:cell:0000277:17",
+        "M-0028:cell:0000277:0",
+        "M-0028:cell:0000258:24",
+        "M-0028:cell:0000277:27",
+        "M-0028:cell:0000570:15",
+        "M-0028:cell:0000277:12",
+        "M-0028:cell:0000277:24"
+      ],
+      "session_space": "No UE, IMSI, IMEI, telephone, or user-address identifiers; no synthetic session identifiers are required",
+      "monitor_scope_space": "Use only the registered M-0028:monitor:0001 through M-0028:monitor:0021 scopes"
+    },
+    "source_and_metric_anchors": {
+      "engineering_source_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007"
+      ],
+      "metric_policy": "No metric reference is required for background availability assessments; if a frozen slot supplies metric_refs, copy them exactly",
+      "event_refs": "No manifest events are registered, so event_refs must remain empty",
+      "alert_refs": "No alert reference is required or authorized for this log plan"
+    },
+    "supported_protocol_events": [],
+    "protocol_event_policy": "Do not generate RRC handover commands, A3 reports, Xn messages, handover failures, success counters, or configuration changes",
+    "sampling_and_aggregation": {
+      "mode": "Per-assessment monitoring records",
+      "aggregation": "None unless explicitly supplied by a frozen slot",
+      "measurements": "Do not invent throughput, SINR, RB, PRB, CPU, temperature, frequency, bandwidth, A3, hysteresis, or time-to-trigger values",
+      "source_coverage_semantics": "Information availability only; not RF coverage, network coverage, or service-quality evidence"
+    },
+    "lifecycle_policy": {
+      "initial_state": "No active alarm instances are required",
+      "raise_update_behavior": "Each registered monitoring scope may raise once and then update with a distinct assessment sequence and interval",
+      "clear_behavior": "No clear, acknowledgement, repair, or recovery record is authorized",
+      "record_semantics": "The 20 records are monitoring workflow records, not 20 independent network faults"
+    },
+    "stable_order_and_deduplication": {
+      "stable_order": "timestamp, tie_breaker, global record index",
+      "record_id_format": "M-0028:log:{global_index:06d}",
+      "global_index_range": "1 through 20",
+      "deduplication_key": "assessment_kind + monitor_scope_id + assessment_sequence + timestamp",
+      "duplicate_policy": "Reject duplicate keys and identical rendered_text for different assessment instances",
+      "batch_boundaries": [
+        {
+          "start": 1,
+          "end": 5
+        },
+        {
+          "start": 6,
+          "end": 10
+        },
+        {
+          "start": 11,
+          "end": 15
+        },
+        {
+          "start": 16,
+          "end": 20
+        }
+      ]
+    },
+    "checkpoint_requirements": {
+      "next_index": "Persist after each batch",
+      "last_record_id": "Persist after each batch",
+      "last_timestamp": "Persist after each batch",
+      "session_state": "Persist monitor scope and lifecycle state",
+      "counter_state": "Persist assessment sequence and tie-breaker state",
+      "required_versions": [
+        "manifest_version",
+        "canonical_version",
+        "plan_version"
+      ]
+    },
+    "validation_expectations": {
+      "planned_level_counts": {
+        "INFO": 20,
+        "WARN": 0,
+        "ERROR": 0
+      },
+      "planned_component_counts": {
+        "SnapshotMonitor": 7,
+        "HandoverConfigMonitor": 7,
+        "SourceCoverageMonitor": 6
+      },
+      "planned_background_ratio": 1.0,
+      "canonical_measurement_consistency": "not_applicable_for_plan",
+      "text_validation": "not_executed",
+      "reference_resolution": "not_executed",
+      "timestamp_order_validation": "not_executed",
+      "cutoff_validation": "not_executed",
+      "field_origin_validation": "not_executed",
+      "label_leakage_validation": "not_executed",
+      "human_review": "pending",
+      "release_status": "draft_only"
+    },
+    "generation_gate": {
+      "accepted_policy": "caller_monitoring_policy",
+      "policy_status": "executable_draft",
+      "approval_interpretation": "Automatic draft acceptance only; not human approval, real collection, or formal release",
+      "next_action": "Call generate_batch with exact monitoring_slots and a valid batch range after plan freezing"
+    }
+  }
+}

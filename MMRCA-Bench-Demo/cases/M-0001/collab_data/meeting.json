@@ -1,0 +1,859 @@
+{
+  "meeting_id": "M-0001:meeting:main",
+  "title": "Drive-test throughput incident review",
+  "start_time": "2025-05-07 11:27:17.000000",
+  "time_basis": null,
+  "speakers": [
+    {
+      "engineer_id": "E01",
+      "name": "Alex",
+      "role": "Drive-test engineer",
+      "gender": "male",
+      "voice_id": "S02",
+      "target_wpm": 132
+    },
+    {
+      "engineer_id": "E02",
+      "name": "Morgan",
+      "role": "Radio optimization engineer",
+      "gender": "male",
+      "voice_id": "S05",
+      "target_wpm": 140
+    },
+    {
+      "engineer_id": "E03",
+      "name": "Jordan",
+      "role": "Incident coordinator",
+      "gender": "female",
+      "voice_id": "S07",
+      "target_wpm": 132
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "M-0001:meeting:000001",
+      "sequence": 1,
+      "engineer_id": "E03",
+      "start_offset_ms": 0,
+      "end_offset_ms": 11818,
+      "pause_after_ms": 300,
+      "display_text": "Let's establish the affected interval first. Alex, separate what the drive test actually captured from anything we still need to investigate. What is the immediate impact?",
+      "spoken_text": "Let's establish the affected interval first. Alex, separate what the drive test actually captured from anything we still need to investigate. What is the immediate impact?"
+    },
+    {
+      "turn_id": "M-0001:meeting:000002",
+      "sequence": 2,
+      "engineer_id": "E01",
+      "start_offset_ms": 12118,
+      "end_offset_ms": 27118,
+      "pause_after_ms": 300,
+      "display_text": "The recorded downlink throughput falls below 600 Mbps from 11:21:55 through 11:21:58. That is four consecutive samples, not a sustained outage measurement.",
+      "spoken_text": "The recorded downlink throughput falls below six hundred megabits per second from eleven twenty one fifty five through eleven twenty one fifty eight. That is four consecutive samples, not a sustained outage measurement."
+    },
+    {
+      "turn_id": "M-0001:meeting:000003",
+      "sequence": 3,
+      "engineer_id": "E02",
+      "start_offset_ms": 27418,
+      "end_offset_ms": 42418,
+      "pause_after_ms": 300,
+      "display_text": "And the serving cell changes within that interval: PCI 434 initially, then PCI 591. We should call that an observed serving cell transition, not a confirmed handover.",
+      "spoken_text": "And the serving cell changes within that interval: P C I four three four initially, then P C I five nine one. We should call that an observed serving cell transition, not a confirmed handover."
+    },
+    {
+      "turn_id": "M-0001:meeting:000004",
+      "sequence": 4,
+      "engineer_id": "E03",
+      "start_offset_ms": 42718,
+      "end_offset_ms": 51354,
+      "pause_after_ms": 300,
+      "display_text": "Understood. Keep the impact limited to this test session; we cannot infer affected subscriber counts or wider service availability.",
+      "spoken_text": "Understood. Keep the impact limited to this test session; we cannot infer affected subscriber counts or wider service availability."
+    },
+    {
+      "turn_id": "M-0001:meeting:000005",
+      "sequence": 5,
+      "engineer_id": "E01",
+      "start_offset_ms": 51654,
+      "end_offset_ms": 64381,
+      "pause_after_ms": 300,
+      "display_text": "The next sample, at 11:21:59, is back above 600. But that recovery in the supplied sequence does not mean anyone repaired the network.",
+      "spoken_text": "The next sample, at eleven twenty one fifty nine, is back above six hundred. But that recovery in the supplied sequence does not mean anyone repaired the network."
+    },
+    {
+      "turn_id": "M-0001:meeting:000006",
+      "sequence": 6,
+      "engineer_id": "E02",
+      "start_offset_ms": 64681,
+      "end_offset_ms": 79681,
+      "pause_after_ms": 300,
+      "display_text": "One caution before comparing radio levels: serving SS-RSRP and neighbor filtered transmit BRSRP use different measurement definitions. Their numerical difference alone cannot establish a coverage defect.",
+      "spoken_text": "One caution before comparing radio levels: serving S S R S R P and neighbor filtered transmit B R S R P use different measurement definitions. Their numerical difference alone cannot establish a coverage defect."
+    },
+    {
+      "turn_id": "M-0001:meeting:000007",
+      "sequence": 7,
+      "engineer_id": "E03",
+      "start_offset_ms": 79981,
+      "end_offset_ms": 90436,
+      "pause_after_ms": 0,
+      "display_text": "Good. Next, align throughput and signal quality around that transition. Keep coverage and interference as hypotheses until we establish what these samples support.",
+      "spoken_text": "Good. Next, align throughput and signal quality around that transition. Keep coverage and interference as hypotheses until we establish what these samples support."
+    },
+    {
+      "turn_id": "M-0001:meeting:000008",
+      "sequence": 8,
+      "engineer_id": "E01",
+      "start_offset_ms": 90436,
+      "end_offset_ms": 104981,
+      "pause_after_ms": 400,
+      "display_text": "At 11:21:55, throughput is 286.92 Mbps, while serving SS-SINR is −2.71 dB.",
+      "spoken_text": "At eleven twenty one fifty five, throughput is two hundred eighty six point nine two megabits per second, while serving S S S I N R is minus two point seven one."
+    },
+    {
+      "turn_id": "M-0001:meeting:000009",
+      "sequence": 9,
+      "engineer_id": "E02",
+      "start_offset_ms": 105381,
+      "end_offset_ms": 118238,
+      "pause_after_ms": 400,
+      "display_text": "One second later, signal quality falls further to −5.23 dB. That supports investigating radio quality, but it does not identify whether interference or coverage dominates here.",
+      "spoken_text": "One second later, signal quality falls further to minus five point two three decibels. That supports investigating radio quality, but it does not identify whether interference or coverage dominates here."
+    },
+    {
+      "turn_id": "M-0001:meeting:000010",
+      "sequence": 10,
+      "engineer_id": "E03",
+      "start_offset_ms": 118638,
+      "end_offset_ms": 127729,
+      "pause_after_ms": 400,
+      "display_text": "Then separate those possibilities. Does the later low throughput sample still track poor signal quality, or does that relationship break?",
+      "spoken_text": "Then separate those possibilities. Does the later low throughput sample still track poor signal quality, or does that relationship break?"
+    },
+    {
+      "turn_id": "M-0001:meeting:000011",
+      "sequence": 11,
+      "engineer_id": "E01",
+      "start_offset_ms": 128129,
+      "end_offset_ms": 143129,
+      "pause_after_ms": 400,
+      "display_text": "It breaks at 11:21:58. Throughput is 209.76 Mbps despite serving SS-SINR reaching 20.66 dB.",
+      "spoken_text": "It breaks at eleven twenty one fifty eight. Throughput is two hundred nine point seven six megabits per second despite serving S S S I N R reaching twenty point six six decibels."
+    },
+    {
+      "turn_id": "M-0001:meeting:000012",
+      "sequence": 12,
+      "engineer_id": "E02",
+      "start_offset_ms": 143529,
+      "end_offset_ms": 155100,
+      "pause_after_ms": 400,
+      "display_text": "That is an important counterexample. A coverage explanation alone cannot account confidently for every low sample. We should check measurement alignment before interpreting an apparent recovery lag.",
+      "spoken_text": "That is an important counterexample. A coverage explanation alone cannot account confidently for every low sample. We should check measurement alignment before interpreting an apparent recovery lag."
+    },
+    {
+      "turn_id": "M-0001:meeting:000013",
+      "sequence": 13,
+      "engineer_id": "E03",
+      "start_offset_ms": 155500,
+      "end_offset_ms": 166409,
+      "pause_after_ms": 400,
+      "display_text": "Alex, propose an alignment check using the original timestamps and counter definitions. Keep any buffering or reporting delay explanation explicitly unverified until evidence arrives.",
+      "spoken_text": "Alex, propose an alignment check using the original timestamps and counter definitions. Keep any buffering or reporting delay explanation explicitly unverified until evidence arrives."
+    },
+    {
+      "turn_id": "M-0001:meeting:000014",
+      "sequence": 14,
+      "engineer_id": "E02",
+      "start_offset_ms": 166809,
+      "end_offset_ms": 177952,
+      "pause_after_ms": 0,
+      "display_text": "Meanwhile, I will compare the serving cells' antenna settings. Those parameters can motivate a coverage hypothesis, but they cannot establish the actual footprint without further checks.",
+      "spoken_text": "Meanwhile, I will compare the serving cells' antenna settings. Those parameters can motivate a coverage hypothesis, but they cannot establish the actual footprint without further checks."
+    },
+    {
+      "turn_id": "M-0001:meeting:000015",
+      "sequence": 15,
+      "engineer_id": "E02",
+      "start_offset_ms": 177952,
+      "end_offset_ms": 189952,
+      "pause_after_ms": 500,
+      "display_text": "For PCI 434, the table lists 5 degrees mechanical downtilt and 9 degrees digital tilt. Default beam scenario corresponds to 6 degrees vertical beamwidth.",
+      "spoken_text": "For P C I four three four, the table lists five degrees mechanical downtilt and nine degrees digital tilt. Default beam scenario corresponds to six degrees vertical beamwidth."
+    },
+    {
+      "turn_id": "M-0001:meeting:000016",
+      "sequence": 16,
+      "engineer_id": "E01",
+      "start_offset_ms": 190452,
+      "end_offset_ms": 201361,
+      "pause_after_ms": 500,
+      "display_text": "Does that establish excessive downtilt, or only a candidate explanation? We have no measured antenna pattern or verified coverage boundary in these supplied samples.",
+      "spoken_text": "Does that establish excessive downtilt, or only a candidate explanation? We have no measured antenna pattern or verified coverage boundary in these supplied samples."
+    },
+    {
+      "turn_id": "M-0001:meeting:000017",
+      "sequence": 17,
+      "engineer_id": "E02",
+      "start_offset_ms": 201861,
+      "end_offset_ms": 213432,
+      "pause_after_ms": 500,
+      "display_text": "Only a candidate. The settings could constrain coverage, but terrain and actual antenna alignment remain unverified. I would check the intended footprint before proposing any tilt adjustment.",
+      "spoken_text": "Only a candidate. The settings could constrain coverage, but terrain and actual antenna alignment remain unverified. I would check the intended footprint before proposing any tilt adjustment."
+    },
+    {
+      "turn_id": "M-0001:meeting:000018",
+      "sequence": 18,
+      "engineer_id": "E03",
+      "start_offset_ms": 213932,
+      "end_offset_ms": 224387,
+      "pause_after_ms": 500,
+      "display_text": "Keep those separate: documented configuration, inferred coverage concern, and a proposed inspection. Do not turn a plausible mechanism into an approved configuration change.",
+      "spoken_text": "Keep those separate: documented configuration, inferred coverage concern, and a proposed inspection. Do not turn a plausible mechanism into an approved configuration change."
+    },
+    {
+      "turn_id": "M-0001:meeting:000019",
+      "sequence": 19,
+      "engineer_id": "E01",
+      "start_offset_ms": 224887,
+      "end_offset_ms": 237614,
+      "pause_after_ms": 500,
+      "display_text": "For comparison, PCI 591 has 5 degrees mechanical downtilt and 10 degrees digital tilt. Its SCENARIO_2 also corresponds to 6 degrees vertical beamwidth.",
+      "spoken_text": "For comparison, P C I five nine one has five degrees mechanical downtilt and ten degrees digital tilt. Its scenario two also corresponds to six degrees vertical beamwidth."
+    },
+    {
+      "turn_id": "M-0001:meeting:000020",
+      "sequence": 20,
+      "engineer_id": "E02",
+      "start_offset_ms": 238114,
+      "end_offset_ms": 251828,
+      "pause_after_ms": 500,
+      "display_text": "Exactly. A larger digital tilt on that cell does not automatically explain the throughput contrast. Different heights and orientations matter; we should assess each footprint rather than rank cells by tilt alone.",
+      "spoken_text": "Exactly. A larger digital tilt on that cell does not automatically explain the throughput contrast. Different heights and orientations matter; we should assess each footprint rather than rank cells by tilt alone."
+    },
+    {
+      "turn_id": "M-0001:meeting:000021",
+      "sequence": 21,
+      "engineer_id": "E03",
+      "start_offset_ms": 252328,
+      "end_offset_ms": 265964,
+      "pause_after_ms": 0,
+      "display_text": "Morgan, propose a geometry and configuration review for the initial serving cell. Alex, retain the original measurement definitions so our next comparison does not equate serving and neighbor signal measurements.",
+      "spoken_text": "Morgan, propose a geometry and configuration review for the initial serving cell. Alex, retain the original measurement definitions so our next comparison does not equate serving and neighbor signal measurements."
+    },
+    {
+      "turn_id": "M-0001:meeting:000022",
+      "sequence": 22,
+      "engineer_id": "E02",
+      "start_offset_ms": 265964,
+      "end_offset_ms": 279250,
+      "pause_after_ms": 500,
+      "display_text": "I will check the initial serving cell against the intended footprint, including antenna height, orientation, and both tilt settings. That is a proposed review, not evidence that the configuration has changed.",
+      "spoken_text": "I will check the initial serving cell against the intended footprint, including antenna height, orientation, and both tilt settings. That is a proposed review, not evidence that the configuration has changed."
+    },
+    {
+      "turn_id": "M-0001:meeting:000023",
+      "sequence": 23,
+      "engineer_id": "E01",
+      "start_offset_ms": 279750,
+      "end_offset_ms": 292477,
+      "pause_after_ms": 500,
+      "display_text": "I also want to preserve the awkward sample at 11:21:58. Throughput remains below 600 Mbps despite substantially better serving signal quality.",
+      "spoken_text": "I also want to preserve the awkward sample at eleven twenty one fifty eight. Throughput remains below six hundred megabits per second despite substantially better serving signal quality."
+    },
+    {
+      "turn_id": "M-0001:meeting:000024",
+      "sequence": 24,
+      "engineer_id": "E03",
+      "start_offset_ms": 292977,
+      "end_offset_ms": 301159,
+      "pause_after_ms": 500,
+      "display_text": "Does that weaken the coverage explanation, or suggest we should separate the initial degradation from the subsequent recovery?",
+      "spoken_text": "Does that weaken the coverage explanation, or suggest we should separate the initial degradation from the subsequent recovery?"
+    },
+    {
+      "turn_id": "M-0001:meeting:000025",
+      "sequence": 25,
+      "engineer_id": "E02",
+      "start_offset_ms": 301659,
+      "end_offset_ms": 317088,
+      "pause_after_ms": 500,
+      "display_text": "It limits a simple coverage explanation. Improved radio quality does not guarantee immediate throughput recovery. We should check measurement alignment and traffic continuity before attributing that sample to a separate fault or to the serving transition.",
+      "spoken_text": "It limits a simple coverage explanation. Improved radio quality does not guarantee immediate throughput recovery. We should check measurement alignment and traffic continuity before attributing that sample to a separate fault or to the serving transition."
+    },
+    {
+      "turn_id": "M-0001:meeting:000026",
+      "sequence": 26,
+      "engineer_id": "E01",
+      "start_offset_ms": 317588,
+      "end_offset_ms": 330315,
+      "pause_after_ms": 500,
+      "display_text": "The scheduled resource count there is 181.34 RBs. That is not a utilization percentage, and it does not establish cell load.",
+      "spoken_text": "The scheduled resource count there is one hundred eighty one point three four R Bs. That is not a utilization percentage, and it does not establish cell load."
+    },
+    {
+      "turn_id": "M-0001:meeting:000027",
+      "sequence": 27,
+      "engineer_id": "E03",
+      "start_offset_ms": 330815,
+      "end_offset_ms": 341724,
+      "pause_after_ms": 500,
+      "display_text": "Then keep load unknown. Alex, propose a synchronized repeat capture; Morgan, define which radio and scheduling fields would distinguish coverage limitations from recovery timing.",
+      "spoken_text": "Then keep load unknown. Alex, propose a synchronized repeat capture; Morgan, define which radio and scheduling fields would distinguish coverage limitations from recovery timing."
+    },
+    {
+      "turn_id": "M-0001:meeting:000028",
+      "sequence": 28,
+      "engineer_id": "E02",
+      "start_offset_ms": 342224,
+      "end_offset_ms": 355081,
+      "pause_after_ms": 0,
+      "display_text": "I would request matching measurement intervals, retransmission counters, modulation, and layer information, if available. Let us examine what the recorded serving transition actually supports, without calling it a confirmed handover.",
+      "spoken_text": "I would request matching measurement intervals, retransmission counters, modulation, and layer information, if available. Let us examine what the recorded serving transition actually supports, without calling it a confirmed handover."
+    },
+    {
+      "turn_id": "M-0001:meeting:000029",
+      "sequence": 29,
+      "engineer_id": "E01",
+      "start_offset_ms": 355081,
+      "end_offset_ms": 361899,
+      "pause_after_ms": 500,
+      "display_text": "The serving identity changes once in these samples. That alone does not establish frequent handovers.",
+      "spoken_text": "The serving identity changes once in these samples. That alone does not establish frequent handovers."
+    },
+    {
+      "turn_id": "M-0001:meeting:000030",
+      "sequence": 30,
+      "engineer_id": "E02",
+      "start_offset_ms": 362399,
+      "end_offset_ms": 367970,
+      "pause_after_ms": 500,
+      "display_text": "Agreed. We need signaling evidence before attributing the throughput loss to mobility procedures.",
+      "spoken_text": "Agreed. We need signaling evidence before attributing the throughput loss to mobility procedures."
+    },
+    {
+      "turn_id": "M-0001:meeting:000031",
+      "sequence": 31,
+      "engineer_id": "E03",
+      "start_offset_ms": 368470,
+      "end_offset_ms": 373470,
+      "pause_after_ms": 500,
+      "display_text": "Could overlapping coverage explain the poor signal quality before that transition?",
+      "spoken_text": "Could overlapping coverage explain the poor signal quality before that transition?"
+    },
+    {
+      "turn_id": "M-0001:meeting:000032",
+      "sequence": 32,
+      "engineer_id": "E02",
+      "start_offset_ms": 373970,
+      "end_offset_ms": 380399,
+      "pause_after_ms": 500,
+      "display_text": "Possibly, but frequency information is unknown, and serving and neighbor power measurements use different definitions.",
+      "spoken_text": "Possibly, but frequency information is unknown, and serving and neighbor power measurements use different definitions."
+    },
+    {
+      "turn_id": "M-0001:meeting:000033",
+      "sequence": 33,
+      "engineer_id": "E01",
+      "start_offset_ms": 380899,
+      "end_offset_ms": 388172,
+      "pause_after_ms": 500,
+      "display_text": "So a stronger neighbor reading cannot, by itself, prove interference or establish the better serving choice.",
+      "spoken_text": "So a stronger neighbor reading cannot, by itself, prove interference or establish the better serving choice."
+    },
+    {
+      "turn_id": "M-0001:meeting:000034",
+      "sequence": 34,
+      "engineer_id": "E03",
+      "start_offset_ms": 388672,
+      "end_offset_ms": 399127,
+      "pause_after_ms": 0,
+      "display_text": "Morgan, prioritize checking coverage geometry against the engineering parameters, while keeping interference and transition timing as unverified alternatives, rather than authorizing a change.",
+      "spoken_text": "Morgan, prioritize checking coverage geometry against the engineering parameters, while keeping interference and transition timing as unverified alternatives, rather than authorizing a change."
+    },
+    {
+      "turn_id": "M-0001:meeting:000035",
+      "sequence": 35,
+      "engineer_id": "E02",
+      "start_offset_ms": 399127,
+      "end_offset_ms": 406413,
+      "pause_after_ms": 500,
+      "display_text": "Agreed. I would test whether the configured downtilt constrains coverage, rather than assume the angle is excessive.",
+      "spoken_text": "Agreed. I would test whether the configured downtilt constrains coverage, rather than assume the angle is excessive."
+    },
+    {
+      "turn_id": "M-0001:meeting:000036",
+      "sequence": 36,
+      "engineer_id": "E01",
+      "start_offset_ms": 406913,
+      "end_offset_ms": 413277,
+      "pause_after_ms": 500,
+      "display_text": "What would distinguish that from interference, without treating the neighbor power as directly comparable?",
+      "spoken_text": "What would distinguish that from interference, without treating the neighbor power as directly comparable?"
+    },
+    {
+      "turn_id": "M-0001:meeting:000037",
+      "sequence": 37,
+      "engineer_id": "E02",
+      "start_offset_ms": 413777,
+      "end_offset_ms": 419348,
+      "pause_after_ms": 500,
+      "display_text": "Check antenna geometry and obtain matched radio measurements before proposing any tilt adjustment.",
+      "spoken_text": "Check antenna geometry and obtain matched radio measurements before proposing any tilt adjustment."
+    },
+    {
+      "turn_id": "M-0001:meeting:000038",
+      "sequence": 38,
+      "engineer_id": "E03",
+      "start_offset_ms": 419848,
+      "end_offset_ms": 426666,
+      "pause_after_ms": 500,
+      "display_text": "Keep that as a proposed check. What challenges a coverage explanation in the existing samples?",
+      "spoken_text": "Keep that as a proposed check. What challenges a coverage explanation in the existing samples?"
+    },
+    {
+      "turn_id": "M-0001:meeting:000039",
+      "sequence": 39,
+      "engineer_id": "E01",
+      "start_offset_ms": 427166,
+      "end_offset_ms": 436257,
+      "pause_after_ms": 500,
+      "display_text": "The lowest throughput sample already has positive signal quality and much stronger serving power. Coverage alone may not explain it.",
+      "spoken_text": "The lowest throughput sample already has positive signal quality and much stronger serving power. Coverage alone may not explain it."
+    },
+    {
+      "turn_id": "M-0001:meeting:000040",
+      "sequence": 40,
+      "engineer_id": "E02",
+      "start_offset_ms": 436757,
+      "end_offset_ms": 442328,
+      "pause_after_ms": 0,
+      "display_text": "Then investigate measurement alignment and transition timing alongside geometry; neither mechanism is confirmed.",
+      "spoken_text": "Then investigate measurement alignment and transition timing alongside geometry; neither mechanism is confirmed."
+    },
+    {
+      "turn_id": "M-0001:meeting:000041",
+      "sequence": 41,
+      "engineer_id": "E03",
+      "start_offset_ms": 442328,
+      "end_offset_ms": 455510,
+      "pause_after_ms": 500,
+      "display_text": "Then let us separate the explanations that these samples can challenge from those they cannot resolve. Alex, does vehicle speed offer a credible explanation for the low throughput interval?",
+      "spoken_text": "Then let us separate the explanations that these samples can challenge from those they cannot resolve. Alex, does vehicle speed offer a credible explanation for the low throughput interval?"
+    },
+    {
+      "turn_id": "M-0001:meeting:000042",
+      "sequence": 42,
+      "engineer_id": "E01",
+      "start_offset_ms": 456010,
+      "end_offset_ms": 470555,
+      "pause_after_ms": 500,
+      "display_text": "No sampled speed exceeds 40 km/h. The slow samples also include poor throughput, so excessive speed is not supported here. That does not establish which radio mechanism caused the degradation.",
+      "spoken_text": "No sampled speed exceeds forty kilometers per hour. The slow samples also include poor throughput, so excessive speed is not supported here. That does not establish which radio mechanism caused the degradation."
+    },
+    {
+      "turn_id": "M-0001:meeting:000043",
+      "sequence": 43,
+      "engineer_id": "E02",
+      "start_offset_ms": 471055,
+      "end_offset_ms": 485626,
+      "pause_after_ms": 500,
+      "display_text": "Likewise, scheduled resource blocks remain above 160 throughout the supplied samples. Resource scarcity is not demonstrated by that count, and we cannot convert it into a utilization percentage without the missing denominator.",
+      "spoken_text": "Likewise, scheduled resource blocks remain above one hundred sixty throughout the supplied samples. Resource scarcity is not demonstrated by that count, and we cannot convert it into a utilization percentage without the missing denominator."
+    },
+    {
+      "turn_id": "M-0001:meeting:000044",
+      "sequence": 44,
+      "engineer_id": "E03",
+      "start_offset_ms": 486126,
+      "end_offset_ms": 499762,
+      "pause_after_ms": 500,
+      "display_text": "But neither observation clears the scheduler or mobility behavior completely. Morgan, what would distinguish a coverage geometry problem from a transition related delay without assuming either has already been confirmed?",
+      "spoken_text": "But neither observation clears the scheduler or mobility behavior completely. Morgan, what would distinguish a coverage geometry problem from a transition related delay without assuming either has already been confirmed?"
+    },
+    {
+      "turn_id": "M-0001:meeting:000045",
+      "sequence": 45,
+      "engineer_id": "E02",
+      "start_offset_ms": 500262,
+      "end_offset_ms": 515691,
+      "pause_after_ms": 500,
+      "display_text": "I would first compare the recorded antenna settings with the intended coverage design, then request synchronized serving cell and throughput timing. Keep excessive downtilt as a working hypothesis, not a reason to change the configuration immediately.",
+      "spoken_text": "I would first compare the recorded antenna settings with the intended coverage design, then request synchronized serving cell and throughput timing. Keep excessive downtilt as a working hypothesis, not a reason to change the configuration immediately."
+    },
+    {
+      "turn_id": "M-0001:meeting:000046",
+      "sequence": 46,
+      "engineer_id": "E01",
+      "start_offset_ms": 516191,
+      "end_offset_ms": 532555,
+      "pause_after_ms": 0,
+      "display_text": "I can propose a repeat route with consistent traffic conditions and aligned measurement intervals. We should compare the same locations before attributing improvement to antenna geometry, while keeping the strong signal, low throughput sample explicitly unresolved.",
+      "spoken_text": "I can propose a repeat route with consistent traffic conditions and aligned measurement intervals. We should compare the same locations before attributing improvement to antenna geometry, while keeping the strong signal, low throughput sample explicitly unresolved."
+    },
+    {
+      "turn_id": "M-0001:meeting:000047",
+      "sequence": 47,
+      "engineer_id": "E03",
+      "start_offset_ms": 532555,
+      "end_offset_ms": 547555,
+      "pause_after_ms": 500,
+      "display_text": "Then let us separate the proposed checks into two tracks. Morgan owns the antenna design review; Alex owns measurement alignment. Neither track authorizes a parameter change or establishes that coverage caused the drop.",
+      "spoken_text": "Then let us separate the proposed checks into two tracks. Morgan owns the antenna design review; Alex owns measurement alignment. Neither track authorizes a parameter change or establishes that coverage caused the drop."
+    },
+    {
+      "turn_id": "M-0001:meeting:000048",
+      "sequence": 48,
+      "engineer_id": "E02",
+      "start_offset_ms": 548055,
+      "end_offset_ms": 562198,
+      "pause_after_ms": 500,
+      "display_text": "For the design review, I will request the intended coverage footprint and compare it with the recorded tilt and beam settings. Any proposed adjustment must include predicted coverage benefits and neighboring sector risks.",
+      "spoken_text": "For the design review, I will request the intended coverage footprint and compare it with the recorded tilt and beam settings. Any proposed adjustment must include predicted coverage benefits and neighboring sector risks."
+    },
+    {
+      "turn_id": "M-0001:meeting:000049",
+      "sequence": 49,
+      "engineer_id": "E01",
+      "start_offset_ms": 562698,
+      "end_offset_ms": 577243,
+      "pause_after_ms": 500,
+      "display_text": "I will define a repeat test that preserves traffic demand and records synchronized radio and throughput intervals. The acceptance check should compare matched locations, not simply the best throughput after a transition.",
+      "spoken_text": "I will define a repeat test that preserves traffic demand and records synchronized radio and throughput intervals. The acceptance check should compare matched locations, not simply the best throughput after a transition."
+    },
+    {
+      "turn_id": "M-0001:meeting:000050",
+      "sequence": 50,
+      "engineer_id": "E03",
+      "start_offset_ms": 577743,
+      "end_offset_ms": 591834,
+      "pause_after_ms": 500,
+      "display_text": "Please also specify what would weaken our working hypothesis. A repeatable throughput deficit with strong radio conditions should trigger further investigation, rather than being dismissed because the antenna review looks plausible.",
+      "spoken_text": "Please also specify what would weaken our working hypothesis. A repeatable throughput deficit with strong radio conditions should trigger further investigation, rather than being dismissed because the antenna review looks plausible."
+    },
+    {
+      "turn_id": "M-0001:meeting:000051",
+      "sequence": 51,
+      "engineer_id": "E02",
+      "start_offset_ms": 592334,
+      "end_offset_ms": 606048,
+      "pause_after_ms": 500,
+      "display_text": "Agreed. I propose checking interval alignment, traffic continuity, and available scheduling diagnostics before interpreting that pattern. Those are requested checks, not evidence we already have, and missing diagnostics must remain explicitly unresolved.",
+      "spoken_text": "Agreed. I propose checking interval alignment, traffic continuity, and available scheduling diagnostics before interpreting that pattern. Those are requested checks, not evidence we already have, and missing diagnostics must remain explicitly unresolved."
+    },
+    {
+      "turn_id": "M-0001:meeting:000052",
+      "sequence": 52,
+      "engineer_id": "E01",
+      "start_offset_ms": 606548,
+      "end_offset_ms": 621548,
+      "pause_after_ms": 0,
+      "display_text": "I can document those gaps alongside the test proposal. Before we set a change window, let us agree who reviews the evidence and what result would justify proceeding to a controlled configuration trial.",
+      "spoken_text": "I can document those gaps alongside the test proposal. Before we set a change window, let us agree who reviews the evidence and what result would justify proceeding to a controlled configuration trial."
+    },
+    {
+      "turn_id": "M-0001:meeting:000053",
+      "sequence": 53,
+      "engineer_id": "E03",
+      "start_offset_ms": 621548,
+      "end_offset_ms": 636093,
+      "pause_after_ms": 500,
+      "display_text": "I will own the review gate. First priority is a joint evidence review by Alex and Morgan, before any configuration trial is proposed for approval. No change is authorized by this discussion.",
+      "spoken_text": "I will own the review gate. First priority is a joint evidence review by Alex and Morgan, before any configuration trial is proposed for approval. No change is authorized by this discussion."
+    },
+    {
+      "turn_id": "M-0001:meeting:000054",
+      "sequence": 54,
+      "engineer_id": "E02",
+      "start_offset_ms": 636593,
+      "end_offset_ms": 651164,
+      "pause_after_ms": 500,
+      "display_text": "I will compare the antenna settings with the intended coverage design and identify what additional geometry is needed. My recommendation must distinguish a plausible tilt concern from a demonstrated cause of the throughput deficit.",
+      "spoken_text": "I will compare the antenna settings with the intended coverage design and identify what additional geometry is needed. My recommendation must distinguish a plausible tilt concern from a demonstrated cause of the throughput deficit."
+    },
+    {
+      "turn_id": "M-0001:meeting:000055",
+      "sequence": 55,
+      "engineer_id": "E01",
+      "start_offset_ms": 651664,
+      "end_offset_ms": 666664,
+      "pause_after_ms": 500,
+      "display_text": "I will prepare a repeat test proposal using comparable traffic conditions and synchronized radio and throughput measurements. Acceptance requires a reproducible comparison, not one favorable sample or an unsupported claim of sustained recovery.",
+      "spoken_text": "I will prepare a repeat test proposal using comparable traffic conditions and synchronized radio and throughput measurements. Acceptance requires a reproducible comparison, not one favorable sample or an unsupported claim of sustained recovery."
+    },
+    {
+      "turn_id": "M-0001:meeting:000056",
+      "sequence": 56,
+      "engineer_id": "E02",
+      "start_offset_ms": 667164,
+      "end_offset_ms": 681735,
+      "pause_after_ms": 500,
+      "display_text": "For any approved trial, I propose preserving the baseline configuration and defining rollback criteria beforehand. We should compare the affected samples and adjacent coverage, while checking whether strong radio conditions still accompany low throughput.",
+      "spoken_text": "For any approved trial, I propose preserving the baseline configuration and defining rollback criteria beforehand. We should compare the affected samples and adjacent coverage, while checking whether strong radio conditions still accompany low throughput."
+    },
+    {
+      "turn_id": "M-0001:meeting:000057",
+      "sequence": 57,
+      "engineer_id": "E01",
+      "start_offset_ms": 682235,
+      "end_offset_ms": 695871,
+      "pause_after_ms": 500,
+      "display_text": "I will also flag missing diagnostics rather than infer their contents. If the repeat test contradicts the coverage hypothesis, I will return that result for review instead of recommending adjustment.",
+      "spoken_text": "I will also flag missing diagnostics rather than infer their contents. If the repeat test contradicts the coverage hypothesis, I will return that result for review instead of recommending adjustment."
+    },
+    {
+      "turn_id": "M-0001:meeting:000058",
+      "sequence": 58,
+      "engineer_id": "E03",
+      "start_offset_ms": 696371,
+      "end_offset_ms": 710462,
+      "pause_after_ms": 0,
+      "display_text": "Then the incident remains under investigation. Morgan owns configuration assessment; Alex owns test planning; I own approval coordination. We reconvene when those proposals are reviewable, with no repair or validation claimed.",
+      "spoken_text": "Then the incident remains under investigation. Morgan owns configuration assessment; Alex owns test planning; I own approval coordination. We reconvene when those proposals are reviewable, with no repair or validation claimed."
+    }
+  ],
+  "transcript_lines": [
+    "Engineer 3 (female): \"Let's establish the affected interval first. Alex, separate what the drive test actually captured from anything we still need to investigate. What is the immediate impact?\"",
+    "Engineer 1 (male): \"The recorded downlink throughput falls below 600 Mbps from 11:21:55 through 11:21:58. That is four consecutive samples, not a sustained outage measurement.\"",
+    "Engineer 2 (male): \"And the serving cell changes within that interval: PCI 434 initially, then PCI 591. We should call that an observed serving cell transition, not a confirmed handover.\"",
+    "Engineer 3 (female): \"Understood. Keep the impact limited to this test session; we cannot infer affected subscriber counts or wider service availability.\"",
+    "Engineer 1 (male): \"The next sample, at 11:21:59, is back above 600. But that recovery in the supplied sequence does not mean anyone repaired the network.\"",
+    "Engineer 2 (male): \"One caution before comparing radio levels: serving SS-RSRP and neighbor filtered transmit BRSRP use different measurement definitions. Their numerical difference alone cannot establish a coverage defect.\"",
+    "Engineer 3 (female): \"Good. Next, align throughput and signal quality around that transition. Keep coverage and interference as hypotheses until we establish what these samples support.\"",
+    "Engineer 1 (male): \"At 11:21:55, throughput is 286.92 Mbps, while serving SS-SINR is −2.71 dB.\"",
+    "Engineer 2 (male): \"One second later, signal quality falls further to −5.23 dB. That supports investigating radio quality, but it does not identify whether interference or coverage dominates here.\"",
+    "Engineer 3 (female): \"Then separate those possibilities. Does the later low throughput sample still track poor signal quality, or does that relationship break?\"",
+    "Engineer 1 (male): \"It breaks at 11:21:58. Throughput is 209.76 Mbps despite serving SS-SINR reaching 20.66 dB.\"",
+    "Engineer 2 (male): \"That is an important counterexample. A coverage explanation alone cannot account confidently for every low sample. We should check measurement alignment before interpreting an apparent recovery lag.\"",
+    "Engineer 3 (female): \"Alex, propose an alignment check using the original timestamps and counter definitions. Keep any buffering or reporting delay explanation explicitly unverified until evidence arrives.\"",
+    "Engineer 2 (male): \"Meanwhile, I will compare the serving cells' antenna settings. Those parameters can motivate a coverage hypothesis, but they cannot establish the actual footprint without further checks.\"",
+    "Engineer 2 (male): \"For PCI 434, the table lists 5 degrees mechanical downtilt and 9 degrees digital tilt. Default beam scenario corresponds to 6 degrees vertical beamwidth.\"",
+    "Engineer 1 (male): \"Does that establish excessive downtilt, or only a candidate explanation? We have no measured antenna pattern or verified coverage boundary in these supplied samples.\"",
+    "Engineer 2 (male): \"Only a candidate. The settings could constrain coverage, but terrain and actual antenna alignment remain unverified. I would check the intended footprint before proposing any tilt adjustment.\"",
+    "Engineer 3 (female): \"Keep those separate: documented configuration, inferred coverage concern, and a proposed inspection. Do not turn a plausible mechanism into an approved configuration change.\"",
+    "Engineer 1 (male): \"For comparison, PCI 591 has 5 degrees mechanical downtilt and 10 degrees digital tilt. Its SCENARIO_2 also corresponds to 6 degrees vertical beamwidth.\"",
+    "Engineer 2 (male): \"Exactly. A larger digital tilt on that cell does not automatically explain the throughput contrast. Different heights and orientations matter; we should assess each footprint rather than rank cells by tilt alone.\"",
+    "Engineer 3 (female): \"Morgan, propose a geometry and configuration review for the initial serving cell. Alex, retain the original measurement definitions so our next comparison does not equate serving and neighbor signal measurements.\"",
+    "Engineer 2 (male): \"I will check the initial serving cell against the intended footprint, including antenna height, orientation, and both tilt settings. That is a proposed review, not evidence that the configuration has changed.\"",
+    "Engineer 1 (male): \"I also want to preserve the awkward sample at 11:21:58. Throughput remains below 600 Mbps despite substantially better serving signal quality.\"",
+    "Engineer 3 (female): \"Does that weaken the coverage explanation, or suggest we should separate the initial degradation from the subsequent recovery?\"",
+    "Engineer 2 (male): \"It limits a simple coverage explanation. Improved radio quality does not guarantee immediate throughput recovery. We should check measurement alignment and traffic continuity before attributing that sample to a separate fault or to the serving transition.\"",
+    "Engineer 1 (male): \"The scheduled resource count there is 181.34 RBs. That is not a utilization percentage, and it does not establish cell load.\"",
+    "Engineer 3 (female): \"Then keep load unknown. Alex, propose a synchronized repeat capture; Morgan, define which radio and scheduling fields would distinguish coverage limitations from recovery timing.\"",
+    "Engineer 2 (male): \"I would request matching measurement intervals, retransmission counters, modulation, and layer information, if available. Let us examine what the recorded serving transition actually supports, without calling it a confirmed handover.\"",
+    "Engineer 1 (male): \"The serving identity changes once in these samples. That alone does not establish frequent handovers.\"",
+    "Engineer 2 (male): \"Agreed. We need signaling evidence before attributing the throughput loss to mobility procedures.\"",
+    "Engineer 3 (female): \"Could overlapping coverage explain the poor signal quality before that transition?\"",
+    "Engineer 2 (male): \"Possibly, but frequency information is unknown, and serving and neighbor power measurements use different definitions.\"",
+    "Engineer 1 (male): \"So a stronger neighbor reading cannot, by itself, prove interference or establish the better serving choice.\"",
+    "Engineer 3 (female): \"Morgan, prioritize checking coverage geometry against the engineering parameters, while keeping interference and transition timing as unverified alternatives, rather than authorizing a change.\"",
+    "Engineer 2 (male): \"Agreed. I would test whether the configured downtilt constrains coverage, rather than assume the angle is excessive.\"",
+    "Engineer 1 (male): \"What would distinguish that from interference, without treating the neighbor power as directly comparable?\"",
+    "Engineer 2 (male): \"Check antenna geometry and obtain matched radio measurements before proposing any tilt adjustment.\"",
+    "Engineer 3 (female): \"Keep that as a proposed check. What challenges a coverage explanation in the existing samples?\"",
+    "Engineer 1 (male): \"The lowest throughput sample already has positive signal quality and much stronger serving power. Coverage alone may not explain it.\"",
+    "Engineer 2 (male): \"Then investigate measurement alignment and transition timing alongside geometry; neither mechanism is confirmed.\"",
+    "Engineer 3 (female): \"Then let us separate the explanations that these samples can challenge from those they cannot resolve. Alex, does vehicle speed offer a credible explanation for the low throughput interval?\"",
+    "Engineer 1 (male): \"No sampled speed exceeds 40 km/h. The slow samples also include poor throughput, so excessive speed is not supported here. That does not establish which radio mechanism caused the degradation.\"",
+    "Engineer 2 (male): \"Likewise, scheduled resource blocks remain above 160 throughout the supplied samples. Resource scarcity is not demonstrated by that count, and we cannot convert it into a utilization percentage without the missing denominator.\"",
+    "Engineer 3 (female): \"But neither observation clears the scheduler or mobility behavior completely. Morgan, what would distinguish a coverage geometry problem from a transition related delay without assuming either has already been confirmed?\"",
+    "Engineer 2 (male): \"I would first compare the recorded antenna settings with the intended coverage design, then request synchronized serving cell and throughput timing. Keep excessive downtilt as a working hypothesis, not a reason to change the configuration immediately.\"",
+    "Engineer 1 (male): \"I can propose a repeat route with consistent traffic conditions and aligned measurement intervals. We should compare the same locations before attributing improvement to antenna geometry, while keeping the strong signal, low throughput sample explicitly unresolved.\"",
+    "Engineer 3 (female): \"Then let us separate the proposed checks into two tracks. Morgan owns the antenna design review; Alex owns measurement alignment. Neither track authorizes a parameter change or establishes that coverage caused the drop.\"",
+    "Engineer 2 (male): \"For the design review, I will request the intended coverage footprint and compare it with the recorded tilt and beam settings. Any proposed adjustment must include predicted coverage benefits and neighboring sector risks.\"",
+    "Engineer 1 (male): \"I will define a repeat test that preserves traffic demand and records synchronized radio and throughput intervals. The acceptance check should compare matched locations, not simply the best throughput after a transition.\"",
+    "Engineer 3 (female): \"Please also specify what would weaken our working hypothesis. A repeatable throughput deficit with strong radio conditions should trigger further investigation, rather than being dismissed because the antenna review looks plausible.\"",
+    "Engineer 2 (male): \"Agreed. I propose checking interval alignment, traffic continuity, and available scheduling diagnostics before interpreting that pattern. Those are requested checks, not evidence we already have, and missing diagnostics must remain explicitly unresolved.\"",
+    "Engineer 1 (male): \"I can document those gaps alongside the test proposal. Before we set a change window, let us agree who reviews the evidence and what result would justify proceeding to a controlled configuration trial.\"",
+    "Engineer 3 (female): \"I will own the review gate. First priority is a joint evidence review by Alex and Morgan, before any configuration trial is proposed for approval. No change is authorized by this discussion.\"",
+    "Engineer 2 (male): \"I will compare the antenna settings with the intended coverage design and identify what additional geometry is needed. My recommendation must distinguish a plausible tilt concern from a demonstrated cause of the throughput deficit.\"",
+    "Engineer 1 (male): \"I will prepare a repeat test proposal using comparable traffic conditions and synchronized radio and throughput measurements. Acceptance requires a reproducible comparison, not one favorable sample or an unsupported claim of sustained recovery.\"",
+    "Engineer 2 (male): \"For any approved trial, I propose preserving the baseline configuration and defining rollback criteria beforehand. We should compare the affected samples and adjacent coverage, while checking whether strong radio conditions still accompany low throughput.\"",
+    "Engineer 1 (male): \"I will also flag missing diagnostics rather than infer their contents. If the repeat test contradicts the coverage hypothesis, I will return that result for review instead of recommending adjustment.\"",
+    "Engineer 3 (female): \"Then the incident remains under investigation. Morgan owns configuration assessment; Alex owns test planning; I own approval coordination. We reconvene when those proposals are reviewable, with no repair or validation claimed.\""
+  ],
+  "action_items": [
+    {
+      "action_id": "M-0001:action:000001",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Compare the supplied throughput and serving signal-quality samples around the observed serving-cell transition, preserving the distinction between serving SS-RSRP and neighbor filtered Tx BRSRP.",
+      "acceptance_criterion": "Identify the timestamps and serving PCI associated with each below-threshold sample, distinguish observations from hypotheses, and leave the handover mechanism unconfirmed without signaling evidence.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000002",
+      "owner_id": "E01",
+      "priority": "high",
+      "task": "Propose a timestamp and counter-definition alignment check for the supplied throughput and serving SS-SINR samples, requesting measurement interval definitions where unavailable.",
+      "acceptance_criterion": "Document whether the counters represent aligned measurement intervals, or explicitly retain alignment as unknown. Do not shift samples or infer buffering delay without supporting evidence.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000003",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Compare the supplied antenna parameters for serving PCI 434 and PCI 591, identifying which additional checks would test a coverage hypothesis.",
+      "acceptance_criterion": "Produce a parameter comparison grounded in the two engineering records and distinguish configuration-based hypotheses from any actual footprint validation, which remains pending.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000004",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Propose a geometry and configuration review for PCI 434, comparing the documented antenna settings with the intended footprint and identifying required alignment checks.",
+      "acceptance_criterion": "A proposed review identifies the required geometry, antenna-pattern and alignment evidence, separates documented settings from assumptions, and makes no unverified coverage or change-approval claim.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000005",
+      "owner_id": "E01",
+      "priority": "high",
+      "task": "Preserve the serving SS-RSRP and neighbor filtered Tx BRSRP definitions in the proposed signal comparison.",
+      "acceptance_criterion": "The comparison labels both measurement types separately and does not treat their numerical difference as a calibrated like-for-like signal advantage.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000006",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Propose a footprint review for PCI 434 using the supplied engineering parameters; request the intended coverage design and verify geometry before recommending any tilt change.",
+      "acceptance_criterion": "Document the height, orientation and tilt assumptions, identify missing design information, and state whether the coverage hypothesis is supported or remains unresolved. No change is authorized by this review alone.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000007",
+      "owner_id": "E01",
+      "priority": "high",
+      "task": "Prepare a synchronized repeat-capture proposal preserving the original serving and neighbor measurement definitions.",
+      "acceptance_criterion": "The proposal specifies common timestamps, measurement intervals, traffic continuity checks and the original throughput threshold; any future results must be distinguished from the supplied source observations.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000008",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Define requested scheduling and radio diagnostics, including retransmissions, modulation and layer information where available.",
+      "acceptance_criterion": "Provide a field checklist with availability marked explicitly and a comparison method for the strong-signal, low-throughput sample. Keep utilization and load unknown unless suitable evidence is obtained.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000009",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Propose a coverage-geometry review using the supplied engineering parameters and source sampling coordinates. Check antenna orientation and downtilt against the sampled locations before proposing any change.",
+      "acceptance_criterion": "A documented review identifies verified geometry inputs, missing terrain or antenna information, and whether the coverage hypothesis is supported or remains unresolved. No configuration change is treated as authorized.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000010",
+      "owner_id": "E02",
+      "priority": "medium",
+      "task": "Request signaling evidence and frequency information to distinguish mobility-related interruption from possible interference.",
+      "acceptance_criterion": "Any subsequently available evidence is time-aligned with the source samples; absent evidence remains explicitly unknown, and a serving-identity transition is not reported as a confirmed handover.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000011",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Review antenna geometry for serving PCI 434 against the supplied engineering parameters and source sample coordinates; propose matched radio measurements before considering a tilt adjustment.",
+      "acceptance_criterion": "Document geometry assumptions, coordinate verification requirements, and a measurement comparison using consistent power definitions; retain the coverage hypothesis as unverified unless supported.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000012",
+      "owner_id": "E01",
+      "priority": "high",
+      "task": "Propose a check of throughput and radio measurement aggregation alignment around the observed serving-cell transition.",
+      "acceptance_criterion": "Specify the timing and aggregation information needed to assess the low-throughput sample with improved radio conditions, without classifying the transition as a confirmed handover.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000013",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Propose a comparison of the recorded antenna settings against the intended coverage design, and request synchronized serving-cell and throughput timing.",
+      "acceptance_criterion": "Document configuration agreement or discrepancies and timing alignment limitations; distinguish evidence supporting geometry from evidence supporting transition-related effects before proposing a configuration change.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000014",
+      "owner_id": "E01",
+      "priority": "high",
+      "task": "Prepare a repeat-route measurement proposal with consistent traffic conditions and aligned measurement intervals.",
+      "acceptance_criterion": "The proposed protocol specifies matched locations, comparable traffic conditions, timing alignment, and explicit examination of strong-signal samples with throughput below 600 Mbps.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000015",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Request the intended coverage design and compare it with the supplied engineering settings before proposing any antenna adjustment.",
+      "acceptance_criterion": "The proposed review identifies design assumptions, any setting discrepancies, predicted coverage effects, and neighboring sector risks; unavailable design information remains explicitly pending.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000016",
+      "owner_id": "E01",
+      "priority": "high",
+      "task": "Prepare a repeat-test proposal with controlled traffic demand, matched locations, and synchronized radio and throughput measurement intervals.",
+      "acceptance_criterion": "The proposal defines location matching, traffic controls, timestamp alignment, and comparison intervals before collection; no repeat measurements are represented as already available.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000017",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Specify checks for measurement interval alignment, traffic continuity, and scheduling diagnostics when investigating low throughput under strong radio conditions.",
+      "acceptance_criterion": "Each requested check has a stated purpose and an availability assessment; missing diagnostics remain unresolved rather than being treated as negative findings.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000018",
+      "owner_id": "E03",
+      "priority": "high",
+      "task": "Propose evidence reviewers and decision criteria before considering a controlled configuration trial.",
+      "acceptance_criterion": "Review ownership, supporting and contradictory evidence requirements, and trial authorization conditions are explicitly agreed before any change is scheduled.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000019",
+      "owner_id": "E02",
+      "priority": "P1",
+      "task": "Propose an assessment comparing the supplied antenna settings with the intended coverage design; request missing geometry and design information.",
+      "acceptance_criterion": "A reviewable assessment distinguishes supported observations, missing inputs, and the unverified tilt hypothesis without asserting a demonstrated cause.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000020",
+      "owner_id": "E01",
+      "priority": "P1",
+      "task": "Prepare a repeat-test proposal with comparable traffic conditions, synchronized radio and throughput measurements, and an explicit diagnostic-gap list.",
+      "acceptance_criterion": "The proposal specifies reproducible comparisons against the 600 Mbps threshold and a procedure for reporting results that contradict the coverage hypothesis.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000021",
+      "owner_id": "E02",
+      "priority": "P2",
+      "task": "Before seeking approval for a configuration trial, propose baseline preservation, adjacent-coverage checks, and rollback criteria.",
+      "acceptance_criterion": "A proposed trial plan identifies baseline settings, comparison measurements, and explicit rollback triggers; execution remains pending approval.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0001:action:000022",
+      "owner_id": "E03",
+      "priority": "P1",
+      "task": "Coordinate the joint evidence review and approval gate before any configuration trial.",
+      "acceptance_criterion": "Both engineering proposals are reviewable, unresolved evidence gaps are recorded, and an explicit approval decision is required before execution.",
+      "status": "planned"
+    }
+  ],
+  "duration_estimate": {
+    "spoken_words": 1548,
+    "speech_seconds": 687.7662337662337,
+    "pause_seconds": 22.7,
+    "estimated_total_seconds": 710.4662337662337,
+    "measurement_status": "estimated_before_tts"
+  }
+}

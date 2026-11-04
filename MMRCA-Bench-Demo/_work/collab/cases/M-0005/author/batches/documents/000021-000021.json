@@ -1,0 +1,293 @@
+{
+  "case_id": "M-0005",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0005:doc:workorder:0021",
+      "title": "Assess Limits of Neighbor Throughput Comparison",
+      "category": "performance_evidence_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:16:57.000000",
+      "updated_at": "2025-05-07 11:16:57.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0005:cell:0000277:13",
+        "M-0005:cell:0000277:12",
+        "M-0005:cell:0000570:13",
+        "M-0005:cell:0000570:40",
+        "M-0005:cell:0000285:15",
+        "M-0005:cell:0000570:27",
+        "M-0005:cell:0000255:17",
+        "M-0005:cell:0000570:15",
+        "M-0005:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:13.000000",
+        "end": "2025-05-07 11:08:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an evidence-limit assessment for comparing serving-cell throughput with potential neighbor performance. The source supplies PCell MAC downlink throughput and neighbor identity and signal observations, but no simultaneous neighbor throughput measurements. Distinguish measurements collected during different serving intervals from a controlled comparison of alternative serving cells.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 11:08:14.000000, PCI 650 is serving with MAC downlink throughput 876.65 Mbps and serving SS-RSRP -87.8 dBm. Neighbor PCI 433 is listed at rank 1 with filtered Tx BRSRP -84.12 dBm. No throughput value is supplied for that neighbor in this sample, and the two power fields have different measurement definitions.",
+          "evidence_refs": [
+            "S-METRIC-0002"
+          ]
+        },
+        {
+          "text": "The consecutive samples at 2025-05-07 11:08:18.000000 and 2025-05-07 11:08:19.000000 report serving PCI 650 with throughput 558.0 Mbps and serving PCI 433 with throughput 558.51 Mbps respectively. These are sequential PCell measurements, not simultaneous measurements of both cells under matched conditions.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "While PCI 433 is serving, the final three samples report throughputs of 553.29, 1349.64 and 1336.56 Mbps. PCI 650 appears as a neighbor in each sample, but no corresponding neighbor throughput values are supplied.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The supplied engineering snapshot maps PCI 650 to cell 0000277/13 and PCI 433 to cell 0000277/12. It provides identity and antenna attributes but no cell throughput capability measurements, carrier frequency or bandwidth.",
+          "evidence_refs": [
+            "S-CELL-0007",
+            "S-CELL-0002"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "An alternative serving cell might provide different throughput under controlled conditions, but the supplied observations cannot establish a neighbor throughput advantage. Later higher PCell throughput on PCI 433 is not a measurement of what that cell would have delivered while it was a neighbor in an earlier sample.",
+          "supporting_refs": [],
+          "counter_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the throughput measurement-context checklist and observed-pair inventory, prepare an availability matrix separating serving PCell throughput, neighbor identity, neighbor signal measurements and unavailable neighbor throughput.",
+        "Retain timestamp, stable serving key, serving PCI, PCell MAC downlink throughput, observed neighbor identity and contributing source reference for each comparison considered.",
+        "Label all supplied throughput values as serving PCell measurements. Leave simultaneous neighbor throughput null rather than copying a later serving measurement into an earlier neighbor observation.",
+        "Review the sequential PCI 650 and PCI 433 serving intervals as descriptive context only. Identify changes in sample time, route coordinates, reported speed, serving signal metrics and scheduled RB counts that prevent a matched-cell experiment interpretation.",
+        "List traffic setup, session continuity, terminal configuration, measurement averaging, applicable carrier metadata and contemporaneous load context as comparison requirements where unavailable.",
+        "Keep serving SS-RSRP and neighbor filtered Tx BRSRP separate. Do not infer throughput advantage from their displayed power values or supplied neighbor ranks.",
+        "Specify the evidence requirements for a possible future controlled alternative-serving comparison, subject to safe test design and approval. Do not execute a test, prescribe a cell-selection command or claim new measurements.",
+        "Submit an evidence-limit statement that distinguishes unavailable neighbor throughput from a measured absence of neighbor advantage."
+      ],
+      "dependencies": [
+        "M-0005:doc:workorder:0007",
+        "M-0005:doc:workorder:0011"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0002",
+        "S-CELL-0007"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "Every throughput value used in the assessment is traceable to a supplied sample and its serving entity.",
+        "The availability matrix explicitly records simultaneous neighbor throughput as unavailable and does not substitute later serving-cell measurements.",
+        "Sequential serving intervals are distinguished from controlled alternative-serving comparisons, with relevant changing conditions identified.",
+        "Neighbor rank and differently defined power measurements are not presented as evidence of higher neighbor throughput.",
+        "The assessment neither confirms nor rules out a neighbor throughput advantage beyond the available evidence.",
+        "Any follow-up comparison remains proposed and conditional; no cell-selection action, new measurement, implemented change or validation result is claimed."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:16:57.000000",
+          "status": "blocked",
+          "note": "Pending review of the throughput measurement-context checklist and observed-pair inventory; the neighbor throughput evidence-limit assessment remains proposed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:16:57.000000",
+          "author": "E04",
+          "text": "Proposed output: an availability matrix and comparison-limit statement. Higher throughput during a later serving interval will not be backfilled as a neighbor measurement or treated as proof of an alternative-cell advantage."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await review of the measurement-context checklist and observed-pair inventory.",
+        "Then prepare the availability matrix and qualified comparison-limit statement for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0005:doc:workorder:0007",
+        "M-0005:doc:workorder:0011"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "artifact_scope": "Work order 21 only; no base documents or other work orders are repeated.",
+    "approval_status": "Automatically accepted synthetic draft; human review remains pending. No operational execution or acceptance is asserted.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0005:doc:workorder:0021",
+        "json_path": "$.title",
+        "origin": "accepted_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[number=21]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0021",
+        "json_path": "$.assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment[engineer_id=E04]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0021",
+        "json_path": "$.requester",
+        "origin": "controlled_synthetic",
+        "source_ref": "case_manifest_json.speaker_assignment[engineer_id=E03]; continuation of requester assignment in previous_tail",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0021",
+        "json_path": "$.data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window and timezone",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0021",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0002, S-METRIC-0006 through S-METRIC-0010; S-CELL-0002 and S-CELL-0007",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0021",
+        "json_path": "$.dependencies",
+        "origin": "accepted_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[number=21].dependencies; prior-batch continuation",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0021",
+        "json_path": "$.created_at",
+        "origin": "controlled_synthetic",
+        "source_ref": "case_manifest_json.timeline.collaboration_window; previous_tail ticket 0020 created_at plus ten-second authoring cadence",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0021",
+        "json_path": "$.requested_actions",
+        "origin": "controlled_synthetic",
+        "source_ref": "Accepted work-order plan 21 and shared_authoring_policy.work_order_policy",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "simultaneous_neighbor_throughput",
+          "matched_alternative_serving_performance",
+          "traffic_setup",
+          "session_continuity",
+          "measurement_averaging"
+        ],
+        "reason": "Not provided in the supplied source observations."
+      },
+      {
+        "fields": [
+          "frequency",
+          "bandwidth",
+          "configuration_effectivity"
+        ],
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "fields": [
+          "prb_utilization_pct",
+          "contemporaneous_network_load"
+        ],
+        "reason": "No utilization or load measurements are supplied; scheduled RB counts do not supply utilization percentages."
+      },
+      {
+        "fields": [
+          "responsible_team",
+          "due_at",
+          "data_window.timezone"
+        ],
+        "reason": "No approved team identity, due schedule or timezone is supplied."
+      }
+    ],
+    "derived_rules": [
+      "Use stable engineering keys rather than treating PCI as a globally unique identity.",
+      "Associate each PCell throughput value only with the serving identity in its own source sample.",
+      "Do not backfill neighbor throughput from a different sample in which that neighbor becomes serving.",
+      "Treat sequential serving intervals as uncontrolled descriptive comparisons, not simultaneous alternative-cell measurements.",
+      "Continue proposed-ticket authoring timestamps without extending the network observation window.",
+      "All ten metric rows and all ten engineering rows were considered; inventory-only entities are not introduced as observed neighbors."
+    ],
+    "synthetic_assumptions_used": [],
+    "synthetic_workflow_disclosure": "Ticket metadata, pending status, task wording and authoring timestamps are proposed workflow content authorized by the caller-accepted draft policy, not historical network observations or newly approved radio assumptions.",
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "result": "Exactly one work order is emitted: M-0005:doc:workorder:0021. Documents is empty."
+      },
+      {
+        "check": "Continuation",
+        "result": "The ticket follows checkpoint next_index 21 and preserves the accepted title, assignee and predecessor dependencies without updating earlier tickets."
+      },
+      {
+        "check": "Time boundaries",
+        "result": "Creation and update time follow ticket 0020 and remain within the collaboration window and evidence cutoff. Measurement references remain within the original source window."
+      },
+      {
+        "check": "Evidence integrity",
+        "result": "Evidence references resolve to supplied metric and engineering records. No parallel artifacts, deferred machine records or fictional attachments are cited."
+      },
+      {
+        "check": "Measurement interpretation",
+        "result": "No simultaneous neighbor throughput, equivalent serving-to-neighbor power margin, carrier relationship or controlled comparison result is invented."
+      },
+      {
+        "check": "Execution boundary",
+        "result": "The ticket is blocked pending prerequisite review. Result and closure remain null; no test, change, repair or validation is claimed."
+      }
+    ],
+    "completed_ticket_ids": [
+      "M-0005:doc:workorder:0021"
+    ],
+    "completed_ticket_ids_semantics": "IDs materialized in this generation batch, not operationally completed work orders.",
+    "next_ticket_number": 22,
+    "complete": false,
+    "issues": []
+  }
+}

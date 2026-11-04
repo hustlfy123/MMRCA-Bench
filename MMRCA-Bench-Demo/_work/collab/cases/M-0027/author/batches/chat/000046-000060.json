@@ -1,0 +1,622 @@
+{
+  "case_id": "M-0027",
+  "artifact_type": "engineer_group_chat",
+  "status": "batch_complete",
+  "batch_metadata": {
+    "start_sequence": 46,
+    "end_sequence": 60,
+    "expected_total": 150,
+    "next_sequence": 61
+  },
+  "chat": {
+    "chat_id": "M-0027:chat:main",
+    "group_name": "Drive-test throughput review",
+    "time_basis": null,
+    "participants": [
+      {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "gender": "male",
+        "role": "Drive-test engineer"
+      },
+      {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "gender": "female",
+        "role": "Radio optimization engineer"
+      },
+      {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "gender": "female",
+        "role": "Incident coordinator"
+      },
+      {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "gender": "female",
+        "role": "Performance analyst"
+      },
+      {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "gender": "male",
+        "role": "Configuration engineer"
+      },
+      {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "gender": "male",
+        "role": "Operations engineer"
+      }
+    ],
+    "messages": [
+      {
+        "message_id": "M-0027:chat:000046",
+        "sequence": 46,
+        "sent_at": "2025-05-07 11:11:55.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0027:chat:000045",
+        "message_type": "text",
+        "content": "Looking back at 11:02:43 through 11:02:52, serving PCI is 745 for the first three samples, then 980 for the remaining seven.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0027:chat:000047",
+        "sequence": 47,
+        "sent_at": "2025-05-07 11:12:00.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0027:chat:000046",
+        "message_type": "text",
+        "content": "That's one observed serving-PCI transition, not evidence of repeated handovers. I'd request signaling records before describing the procedure or its completion.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0027:chat:000048",
+        "sequence": 48,
+        "sent_at": "2025-05-07 11:12:05.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0027:chat:000046",
+        "message_type": "text",
+        "content": "And the throughput dip starts at 11:02:44, before that observed PCI change at 11:02:46. Mobility alone looks insufficient as an explanation.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0027:chat:000049",
+        "sequence": 49,
+        "sent_at": "2025-05-07 11:12:10.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0027:chat:000048",
+        "message_type": "text",
+        "content": "Another comparison: serving SS-SINR is 7.08 dB at both 11:02:45 and 11:02:50, while throughput is 249.4 and 700.15 Mbps respectively.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0027:chat:000050",
+        "sequence": 50,
+        "sent_at": "2025-05-07 11:12:15.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0027:chat:000049",
+        "message_type": "text_with_meme",
+        "content": "Useful, though those samples have different serving PCIs. Matching SINR doesn't make them a controlled comparison. <thinking hard meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0027:chat:000051",
+        "sequence": 51,
+        "sent_at": "2025-05-07 11:12:20.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0027:chat:000050",
+        "message_type": "text",
+        "content": "Fair correction: illustrative, not controlled. On PCI 980 alone, SINR changes from 7.02 to 6.7 dB as throughput rises from 252.23 to 707.48 Mbps.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0027:chat:000052",
+        "sequence": 52,
+        "sent_at": "2025-05-07 11:12:25.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0027:chat:000051",
+        "message_type": "text",
+        "content": "Let's keep the caveats with those comparisons. Casey, could you walk us through the serving-cell engineering rows next?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0027:chat:000053",
+        "sequence": 53,
+        "sent_at": "2025-05-07 11:12:30.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0027:chat:000052",
+        "message_type": "text",
+        "content": "PCI 745 maps to gNodeB 0000277, cell 29: mechanical downtilt 7 degrees, digital tilt 4 degrees, beam scenario DEFAULT.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0027:chat:000054",
+        "sequence": 54,
+        "sent_at": "2025-05-07 11:12:35.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0027:chat:000053",
+        "message_type": "text",
+        "content": "PCI 980 is cell 28 on that gNodeB: mechanical downtilt 2 degrees, digital tilt 9 degrees, also DEFAULT. Both heights are 21.0.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0027:chat:000055",
+        "sequence": 55,
+        "sent_at": "2025-05-07 11:12:40.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0027:chat:000054",
+        "message_type": "text",
+        "content": "Both DEFAULT entries correspond to 6-degree vertical beamwidth under the supplied mapping. Tilt values alone don't establish weak far-end coverage.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0027:chat:000056",
+        "sequence": 56,
+        "sent_at": "2025-05-07 11:12:45.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0027:chat:000055",
+        "message_type": "text",
+        "content": "What about overshooting? Could we check the sampled coordinates against each serving-cell location before invoking coverage beyond 1 km?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0027:chat:000057",
+        "sequence": 57,
+        "sent_at": "2025-05-07 11:12:50.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0027:chat:000056",
+        "message_type": "text",
+        "content": "The table puts PCI 745 at 128.147404, 32.624768, and PCI 980 at 128.147404, 32.624788. I'll retain those distinct coordinates for the proposed check.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0027:chat:000058",
+        "sequence": 58,
+        "sent_at": "2025-05-07 11:12:55.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0027:chat:000057",
+        "message_type": "text",
+        "content": "Please label any calculated separation as geometry, not a measured coverage radius. We should keep the two concepts separate.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0027:chat:000059",
+        "sequence": 59,
+        "sent_at": "2025-05-07 11:13:00.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0027:chat:000058",
+        "message_type": "text",
+        "content": "Agreed. Morgan, propose the geometry review; no tilt change yet. Let's challenge the neighbor explanation before picking an intervention.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0027:chat:000060",
+        "sequence": 60,
+        "sent_at": "2025-05-07 11:13:05.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0027:chat:000059",
+        "message_type": "text",
+        "content": "At 11:02:52, neighbor PCI 745 has filtered Tx BRSRP of -80.29 dBm. That field isn't neighbor throughput, or the same measurement as serving SS-RSRP.",
+        "attachments": []
+      }
+    ],
+    "plain_text_lines": [
+      "[2025-05-07 11:11:55.000000] Engineer 1 (male): \"Looking back at 11:02:43 through 11:02:52, serving PCI is 745 for the first three samples, then 980 for the remaining seven.\"",
+      "[2025-05-07 11:12:00.000000] Engineer 6 (male): \"That's one observed serving-PCI transition, not evidence of repeated handovers. I'd request signaling records before describing the procedure or its completion.\"",
+      "[2025-05-07 11:12:05.000000] Engineer 2 (female): \"And the throughput dip starts at 11:02:44, before that observed PCI change at 11:02:46. Mobility alone looks insufficient as an explanation.\"",
+      "[2025-05-07 11:12:10.000000] Engineer 4 (female): \"Another comparison: serving SS-SINR is 7.08 dB at both 11:02:45 and 11:02:50, while throughput is 249.4 and 700.15 Mbps respectively.\"",
+      "[2025-05-07 11:12:15.000000] Engineer 2 (female): \"Useful, though those samples have different serving PCIs. Matching SINR doesn't make them a controlled comparison. <thinking hard meme>\"",
+      "[2025-05-07 11:12:20.000000] Engineer 4 (female): \"Fair correction: illustrative, not controlled. On PCI 980 alone, SINR changes from 7.02 to 6.7 dB as throughput rises from 252.23 to 707.48 Mbps.\"",
+      "[2025-05-07 11:12:25.000000] Engineer 3 (female): \"Let's keep the caveats with those comparisons. Casey, could you walk us through the serving-cell engineering rows next?\"",
+      "[2025-05-07 11:12:30.000000] Engineer 5 (male): \"PCI 745 maps to gNodeB 0000277, cell 29: mechanical downtilt 7 degrees, digital tilt 4 degrees, beam scenario DEFAULT.\"",
+      "[2025-05-07 11:12:35.000000] Engineer 5 (male): \"PCI 980 is cell 28 on that gNodeB: mechanical downtilt 2 degrees, digital tilt 9 degrees, also DEFAULT. Both heights are 21.0.\"",
+      "[2025-05-07 11:12:40.000000] Engineer 2 (female): \"Both DEFAULT entries correspond to 6-degree vertical beamwidth under the supplied mapping. Tilt values alone don't establish weak far-end coverage.\"",
+      "[2025-05-07 11:12:45.000000] Engineer 1 (male): \"What about overshooting? Could we check the sampled coordinates against each serving-cell location before invoking coverage beyond 1 km?\"",
+      "[2025-05-07 11:12:50.000000] Engineer 5 (male): \"The table puts PCI 745 at 128.147404, 32.624768, and PCI 980 at 128.147404, 32.624788. I'll retain those distinct coordinates for the proposed check.\"",
+      "[2025-05-07 11:12:55.000000] Engineer 6 (male): \"Please label any calculated separation as geometry, not a measured coverage radius. We should keep the two concepts separate.\"",
+      "[2025-05-07 11:13:00.000000] Engineer 3 (female): \"Agreed. Morgan, propose the geometry review; no tilt change yet. Let's challenge the neighbor explanation before picking an intervention.\"",
+      "[2025-05-07 11:13:05.000000] Engineer 1 (male): \"At 11:02:52, neighbor PCI 745 has filtered Tx BRSRP of -80.29 dBm. That field isn't neighbor throughput, or the same measurement as serving SS-RSRP.\""
+    ],
+    "open_actions": [
+      {
+        "action_id": "M-0027:chat_action:000046",
+        "owner_id": "E06",
+        "description": "Propose a request for signaling records to investigate the observed serving-PCI transition without presuming handover completion.",
+        "validation_criterion": "Any future procedural claim is supported by obtained, time-aligned signaling evidence; otherwise completion remains unknown.",
+        "status": "planned"
+      },
+      {
+        "action_id": "M-0027:chat_action:000047",
+        "owner_id": "E02",
+        "description": "Review sampled positions against serving-cell coordinates before considering overshooting or tilt changes.",
+        "validation_criterion": "Derived point-to-point distances are explicitly labeled as geometry and are not presented as measured coverage radii.",
+        "status": "planned"
+      }
+    ]
+  },
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "message_alignment": [
+      {
+        "message_id": "M-0027:chat:000046",
+        "observed_event_times": [
+          "2025-05-07 11:02:43.000000",
+          "2025-05-07 11:02:44.000000",
+          "2025-05-07 11:02:45.000000",
+          "2025-05-07 11:02:46.000000",
+          "2025-05-07 11:02:47.000000",
+          "2025-05-07 11:02:48.000000",
+          "2025-05-07 11:02:49.000000",
+          "2025-05-07 11:02:50.000000",
+          "2025-05-07 11:02:51.000000",
+          "2025-05-07 11:02:52.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "timestamp",
+          "serving_pci"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:11:55.000000"
+      },
+      {
+        "message_id": "M-0027:chat:000047",
+        "observed_event_times": [
+          "2025-05-07 11:02:43.000000",
+          "2025-05-07 11:02:44.000000",
+          "2025-05-07 11:02:45.000000",
+          "2025-05-07 11:02:46.000000",
+          "2025-05-07 11:02:47.000000",
+          "2025-05-07 11:02:48.000000",
+          "2025-05-07 11:02:49.000000",
+          "2025-05-07 11:02:50.000000",
+          "2025-05-07 11:02:51.000000",
+          "2025-05-07 11:02:52.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "serving_pci"
+        ],
+        "claim_types": [
+          "observed",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The supplied sequence contains one serving-PCI transition; it does not establish repeated handovers.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Request signaling records before making procedural claims.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": "2025-05-07 11:12:00.000000"
+      },
+      {
+        "message_id": "M-0027:chat:000048",
+        "observed_event_times": [
+          "2025-05-07 11:02:43.000000",
+          "2025-05-07 11:02:44.000000",
+          "2025-05-07 11:02:45.000000",
+          "2025-05-07 11:02:46.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004"
+        ],
+        "field_paths": [
+          "timestamp",
+          "serving_pci",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "provenance": "derived",
+        "available_at": "2025-05-07 11:12:05.000000"
+      },
+      {
+        "message_id": "M-0027:chat:000049",
+        "observed_event_times": [
+          "2025-05-07 11:02:45.000000",
+          "2025-05-07 11:02:50.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003",
+          "S-METRIC-0008"
+        ],
+        "field_paths": [
+          "serving_ss_sinr_db",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:12:10.000000"
+      },
+      {
+        "message_id": "M-0027:chat:000050",
+        "observed_event_times": [
+          "2025-05-07 11:02:45.000000",
+          "2025-05-07 11:02:50.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003",
+          "S-METRIC-0008"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "serving_ss_sinr_db"
+        ],
+        "claim_types": [
+          "observed",
+          "coordination",
+          "emotive"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The samples have different serving PCIs and are not a controlled comparison.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Meme and conversational acknowledgment.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": "2025-05-07 11:12:15.000000"
+      },
+      {
+        "message_id": "M-0027:chat:000051",
+        "observed_event_times": [
+          "2025-05-07 11:02:47.000000",
+          "2025-05-07 11:02:48.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "serving_ss_sinr_db",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed",
+          "coordination"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "PCI, SINR, and throughput values for the two successive samples.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Correction to the framing of the previous comparison.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": "2025-05-07 11:12:20.000000"
+      },
+      {
+        "message_id": "M-0027:chat:000052",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:12:25.000000"
+      },
+      {
+        "message_id": "M-0027:chat:000053",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0001"
+        ],
+        "field_paths": [
+          "pci",
+          "gnodeb_id",
+          "cell_id",
+          "mechanical_downtilt",
+          "digital_tilt_raw",
+          "beam_scenario"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:12:30.000000"
+      },
+      {
+        "message_id": "M-0027:chat:000054",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002"
+        ],
+        "field_paths": [
+          "pci",
+          "gnodeb_id",
+          "cell_id",
+          "mechanical_downtilt",
+          "digital_tilt_raw",
+          "beam_scenario",
+          "height"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:12:35.000000"
+      },
+      {
+        "message_id": "M-0027:chat:000055",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002"
+        ],
+        "field_paths": [
+          "beam_scenario",
+          "vertical_beamwidth_deg",
+          "mechanical_downtilt",
+          "digital_tilt_deg"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Both DEFAULT entries map to 6-degree vertical beamwidth.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Tilt values alone do not establish the proposed far-end coverage defect.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": "2025-05-07 11:12:40.000000"
+      },
+      {
+        "message_id": "M-0027:chat:000056",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "hypothesis"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:12:45.000000"
+      },
+      {
+        "message_id": "M-0027:chat:000057",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002"
+        ],
+        "field_paths": [
+          "pci",
+          "longitude",
+          "latitude"
+        ],
+        "claim_types": [
+          "observed",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Serving-cell coordinates as listed in the engineering table.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Retain the distinct coordinates for the proposed geometry check.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": "2025-05-07 11:12:50.000000"
+      },
+      {
+        "message_id": "M-0027:chat:000058",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:12:55.000000"
+      },
+      {
+        "message_id": "M-0027:chat:000059",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:13:00.000000"
+      },
+      {
+        "message_id": "M-0027:chat:000060",
+        "observed_event_times": [
+          "2025-05-07 11:02:52.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "neighbors[0].pci",
+          "neighbors[0].filtered_tx_brsrp_dbm",
+          "serving_ss_rsrp_dbm"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:13:05.000000"
+      }
+    ],
+    "synthetic_elements": [
+      "Message wording, sending timestamps, reply structure, meme placement, and proposed task coordination are authored collaboration elements."
+    ],
+    "limitations": [
+      "This batch contains sequences 46 through 60 only; full-chat quotas require validation after merging all batches.",
+      "Only the ten original source samples support radio observations.",
+      "Engineering parameters have no supplied observation timestamps.",
+      "The available_at values identify when evidence is used in this authored conversation, not independently recorded evidence-delivery times.",
+      "No registered attachments are supplied; no attachments are generated.",
+      "No signaling completion, configuration change, repair, or validation capture is established.",
+      "The source height values are retained without adding an unspecified unit."
+    ],
+    "quality_checks": {
+      "english_only": true,
+      "total_messages": 15,
+      "expected_full_chat_messages": 150,
+      "participant_count": 6,
+      "all_participants_contribute_in_batch": true,
+      "meme_message_count": 1,
+      "all_refs_resolve": true,
+      "chronology_valid": true,
+      "no_future_evidence": true,
+      "no_answer_label_leakage": true,
+      "plain_text_matches_messages": true,
+      "alignment_count_matches_messages": true,
+      "registered_attachment_count": 0,
+      "full_chat_validation": "Pending batch merge"
+    }
+  }
+}

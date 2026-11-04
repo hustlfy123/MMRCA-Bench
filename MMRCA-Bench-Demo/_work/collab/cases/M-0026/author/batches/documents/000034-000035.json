@@ -1,0 +1,496 @@
+{
+  "case_id": "M-0026",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0026:doc:workorder:0034",
+      "title": "Define Conditional Validation Criteria",
+      "category": "conditional_validation_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:10:27.000000",
+      "updated_at": "2025-05-07 11:10:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "role": "Drive-test engineer"
+      },
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0026:cell:0000277:24",
+        "M-0026:unresolved_serving_pci:210"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:54:03.000000",
+        "end": "2025-05-07 10:54:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Define a conditional validation plan for any later authorized investigation or configuration change. Specify comparable measurements, interpretation rules, and acceptance gates without treating the historical samples as a pre-change baseline or claiming that a replay, implementation, or performance recovery has occurred.",
+      "observed_facts": [
+        {
+          "text": "Four source samples report MAC DL throughput below 600 Mbps: 383.32 Mbps at 2025-05-07 10:54:05.000000, 386.73 Mbps at 2025-05-07 10:54:06.000000, 431.36 Mbps at 2025-05-07 10:54:07.000000, and 436.8 Mbps at 2025-05-07 10:54:08.000000.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "Between 2025-05-07 10:54:08.000000 and 2025-05-07 10:54:09.000000, serving PCI remains 210 while throughput increases from 436.8 to 1070.15 Mbps and SS-SINR changes from 13.89 to 12.52 dB. The supplied records do not identify an intervening configuration action.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The samples provide serving SS-RSRP, serving SS-SINR, neighbor filtered Tx BRSRP, GPS speed, coordinates, MAC DL throughput, and DL RB Num (Including 0). Serving SS-RSRP and neighbor filtered Tx BRSRP have different measurement definitions; scheduled RB counts do not provide PRB utilization.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The six engineering rows do not provide frequency, bandwidth, configuration effective intervals, or an engineering mapping for observed serving PCI 210. They do not establish the configuration state for a future validation run.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Comparable repeated measurements could help distinguish reproducible performance differences from ordinary variation or changing test conditions. A single later high-throughput sample would not by itself demonstrate a successful mitigation, because the supplied sequence already contains high-throughput samples without a documented change.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Await the replay-precondition, technical-comparison, authorization-gate, and safeguard inputs. Their workflow links do not establish completion or permission to execute.",
+        "Prepare a validation matrix separating historical reference samples, any future authorized baseline collection, and any future authorized comparison collection. Do not relabel the current source window as verified pre-change evidence.",
+        "Require documented cell identity beyond PCI, carrier frequency, bandwidth, configuration state, device capability, traffic method and demand, metric aggregation, route context, mobility, and clock alignment before asserting measurement comparability.",
+        "Define how missing identity, configuration, traffic, location-quality, or clock information would make a comparison inconclusive rather than successful or failed.",
+        "Retain 600 Mbps as the supplied case review threshold only. Require technical review to establish any future operational acceptance limits, aggregation method, observation duration, repeat count, and allowable regression limits; leave those decisions pending.",
+        "Specify separate reporting of throughput distribution and below-threshold sample occurrence, serving radio quality, serving-context changes, and scheduling measurements. Keep serving SS-RSRP and neighbor filtered Tx BRSRP separately labeled and do not derive utilization from RB counts.",
+        "Require comparable sampling and documented exclusions before comparing sample proportions or summary statistics. Do not extrapolate the ten supplied samples into continuous route performance.",
+        "For any later configuration proposal, require separately documented authorization and implementation state before a comparison can be described as post-change. An authorization record alone must not establish implementation.",
+        "Define review dispositions for supported improvement, no demonstrated improvement, adverse effects, and inconclusive comparison. All future dispositions and measured outcomes remain unassigned.",
+        "Require any observed regression during a future authorized activity to be handled through the reviewed stop and reversion arrangements. Do not assign commands, implementation values, execution times, or expected results."
+      ],
+      "dependencies": [
+        "M-0026:doc:workorder:0026",
+        "M-0026:doc:workorder:0028",
+        "M-0026:doc:workorder:0032",
+        "M-0026:doc:workorder:0033"
+      ],
+      "acceptance_criteria": [
+        "The proposed plan distinguishes historical reference evidence, future baseline requirements, and future comparison requirements.",
+        "Identity, carrier, configuration, traffic, route, mobility, metric-definition, and time-alignment prerequisites are explicit.",
+        "The 600 Mbps review threshold is not presented as an approved service-level commitment or a sufficient standalone success criterion.",
+        "Unspecified numeric acceptance limits, observation durations, repeat counts, and regression tolerances remain pending review.",
+        "Unavailable inputs have an explicit inconclusive or hold disposition, and isolated high-throughput samples cannot establish mitigation success.",
+        "No additional measurement, completed replay, implemented change, throughput recovery, or validation outcome is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:10:27.000000",
+          "status": "open",
+          "note": "Conditional validation planning proposed; replay, comparison, authorization, and safeguard inputs remain pending. No validation activity is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:10:27.000000",
+          "author_id": "E01",
+          "text": "Proposed deliverable: a comparability checklist, validation matrix, and unfilled acceptance-decision template. The historical high-throughput observations are not evidence of a repair."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the four prerequisite planning inputs without assuming their completion.",
+        "Prepare the conditional validation plan and submit its unassigned acceptance limits for technical review before any execution proposal."
+      ],
+      "related_ticket_ids": [
+        "M-0026:doc:workorder:0026",
+        "M-0026:doc:workorder:0028",
+        "M-0026:doc:workorder:0032",
+        "M-0026:doc:workorder:0033"
+      ]
+    },
+    {
+      "ticket_id": "M-0026:doc:workorder:0035",
+      "title": "Prepare the Open-Investigation Handoff",
+      "category": "open_investigation_handoff",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:10:47.000000",
+      "updated_at": "2025-05-07 11:10:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "responsible_team": "Incident coordinator",
+      "affected_cell_keys": [
+        "M-0026:cell:0000277:24",
+        "M-0026:unresolved_serving_pci:210"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:54:03.000000",
+        "end": "2025-05-07 10:54:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a proposed handoff for the continuing investigation, preserving pending inputs, assigned responsibilities, authorization gates, and conditional validation requirements. This task does not close the incident, confirm a diagnosis, establish a receiving party's acceptance, or imply that preceding work packages have been executed.",
+      "observed_facts": [
+        {
+          "text": "The supplied source evidence contains ten measurement samples from 2025-05-07 10:54:03.000000 through 2025-05-07 10:54:12.000000. Four consecutive samples report throughput below 600 Mbps, spanning observations under serving PCI 990 and serving PCI 210.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The samples at 2025-05-07 10:54:06.000000 and 2025-05-07 10:54:07.000000 bound an observed serving PCI change from 990 to 210. They do not supply a protocol event classification, exact procedure time, or procedure outcome.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "PCI 210 serves the final six source samples but has no engineering mapping in the supplied six-row inventory. Neighbor PCI 676 appears in two samples and also lacks a matching engineering row.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "The supplied engineering snapshot does not provide carrier frequency, bandwidth, configured neighbor relations, handover permissions, mobility settings, or configuration effective dates. These absent fields cannot be treated as default values or verified historical settings.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A handoff that preserves evidence boundaries and unresolved prerequisites may support continued investigation without turning pending tasks into completed findings. The source observations alone do not establish readiness for a configuration change or incident closure.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-CELL-0001"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Await the proposed review agenda, authorization checklist, and conditional validation plan. Record each prerequisite as pending until an actual reviewed deliverable becomes available.",
+        "Prepare a handoff register separating supplied observations, deterministic derivations, tentative explanations, missing inputs, pending work packages, and future authorization requirements.",
+        "Retain the original ten-sample window, unspecified timezone, unresolved serving identity for PCI 210, unresolved neighbor identity for PCI 676, and unknown carrier and mobility configuration.",
+        "Assign proposed follow-up ownership using the existing personnel: Casey for identity and configuration requirements, Taylor for measurement comparisons, Morgan for radio hypotheses and conditional risks, Alex for test metadata and validation planning, Riley for source provenance and safeguards, and Jordan for coordination.",
+        "For each pending input, specify its purpose, current owner, prerequisite, acceptable provenance, unavailable-input disposition, and next review question. Do not invent delivery commitments or retrieval responses.",
+        "Keep workflow links separate from evidence citations. Do not describe an earlier task as completed merely because its ticket exists.",
+        "State that technical review, an authorized execution decision, verified safeguards, implementation records, and comparable validation evidence are separate gates. None is satisfied by preparation of this handoff.",
+        "Include an unfilled receiving-review section for later acknowledgment, unresolved questions, and responsibility confirmation. Leave recipient acceptance and transfer time unassigned.",
+        "Preserve an explicit open-investigation disposition. Do not report a confirmed remedy, approved parameter change, performance recovery, accepted validation, or closure."
+      ],
+      "dependencies": [
+        "M-0026:doc:workorder:0030",
+        "M-0026:doc:workorder:0032",
+        "M-0026:doc:workorder:0034"
+      ],
+      "acceptance_criteria": [
+        "The proposed handoff separates existing evidence from pending tasks and future conditional activities.",
+        "Every unresolved requirement has a proposed owner, purpose, prerequisite, provenance requirement, and unavailable-input path.",
+        "The original measurement window, stable entity keys, unresolved identities, and unknown configuration fields remain unchanged.",
+        "The handoff retains technical-review, authorization, safeguard, implementation-record, and validation gates without claiming they have been passed.",
+        "Receiving acknowledgment, transfer time, due dates, investigation findings, and operational outcomes remain unassigned.",
+        "All investigation work remains open unless a separately supplied status update supports otherwise; no incident closure is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:10:47.000000",
+          "status": "open",
+          "note": "Open-investigation handoff preparation proposed; review, authorization, and validation-planning inputs remain pending. No transfer acceptance or closure is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:10:47.000000",
+          "author_id": "E03",
+          "text": "Proposed deliverable: an open-item handoff register with named follow-up responsibilities and unfilled receiving-review fields. Document-package completion must not be interpreted as investigation completion."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the review-agenda, authorization-gate, and conditional validation-plan inputs.",
+        "Prepare the handoff register for later review while retaining pending responsibilities and the open-investigation disposition."
+      ],
+      "related_ticket_ids": [
+        "M-0026:doc:workorder:0030",
+        "M-0026:doc:workorder:0032",
+        "M-0026:doc:workorder:0034"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 34,
+    "batch_end": 35,
+    "human_review": "pending",
+    "approval_note": "Automatic acceptance permits continuation of this synthetic draft only. It does not constitute human approval, implementation authorization, or operational validation.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0026:doc:workorder:0034",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "assumption_id": null,
+        "note": "Measurements retain source values. Threshold classification, adjacent-sample comparison, and inventory-absence checks are reproducible from supplied records."
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0035",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "assumption_id": null,
+        "note": "Source-window bounds, observed serving change, unresolved identities, and unavailable configuration fields are retained without new network observations."
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0034",
+        "json_path": "$.created_at",
+        "origin": "controlled_synthetic_authoring",
+        "source_refs": [],
+        "assumption_id": null,
+        "note": "Proposal timestamp continues the supplied 20-second authoring cadence within the frozen collaboration window; it is not a historical operational event."
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0035",
+        "json_path": "$.created_at",
+        "origin": "controlled_synthetic_authoring",
+        "source_refs": [],
+        "assumption_id": null,
+        "note": "Proposal timestamp continues the supplied authoring cadence. Matching update, status-history, and work-note times are authoring metadata only."
+      }
+    ],
+    "unknown_fields": [
+      {
+        "json_path": "$.work_orders[*].data_window.timezone",
+        "reason": "The frozen timeline does not specify a timezone."
+      },
+      {
+        "json_path": "$.work_orders[*].due_at",
+        "reason": "No approved delivery commitment is supplied."
+      },
+      {
+        "json_path": "$.work_orders[*].closed_at",
+        "reason": "Both proposed tasks remain open."
+      },
+      {
+        "json_path": "$.work_orders[*].result",
+        "reason": "Neither requested deliverable nor an operational outcome is available."
+      },
+      {
+        "json_path": "$.work_orders[0].requested_actions",
+        "fields": [
+          "future_acceptance_limits",
+          "observation_duration",
+          "repeat_count",
+          "regression_tolerances",
+          "future_execution_time"
+        ],
+        "reason": "These require later technical review and authorization; no values are assigned."
+      },
+      {
+        "json_path": "$.work_orders[1].requested_actions",
+        "fields": [
+          "receiving_acknowledgment",
+          "transfer_time",
+          "retrieval_dispositions"
+        ],
+        "reason": "No handoff acceptance or retrieval response is supplied."
+      }
+    ],
+    "derived_rules": [
+      "Classify throughput below 600 Mbps using only the ten supplied samples.",
+      "Treat an adjacent serving PCI change as an observed serving-context change, not a protocol-confirmed handover.",
+      "Do not infer mitigation success from historical high-throughput samples or a single future observation.",
+      "Preserve the distinction between serving SS-RSRP and neighbor filtered Tx BRSRP.",
+      "Do not convert scheduled RB counts into utilization or network load.",
+      "Workflow dependencies indicate prerequisites, not completed work or technical evidence."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "result": "Exactly work orders 0034 and 0035 are returned; no base documents or earlier work orders are repeated."
+      },
+      {
+        "check": "Continuation",
+        "result": "Identifiers continue after checkpoint 0033. Proposal times follow the supplied 20-second cadence and precede the evidence cutoff."
+      },
+      {
+        "check": "Dependency integrity",
+        "result": "Dependencies resolve to supplied earlier work orders or work order 0034 in this batch. No dependency is cited as radio evidence or treated as completed."
+      },
+      {
+        "check": "Evidence coverage",
+        "result": "All ten metric rows and six engineering rows were considered. Evidence citations use only supplied source records."
+      },
+      {
+        "check": "Operational state",
+        "result": "Both tickets remain open with null results and closing times. No execution, approval, validation, transfer acceptance, or incident closure is claimed."
+      },
+      {
+        "check": "Completion semantics",
+        "result": "The requested final batch completes the 35-ticket drafting sequence under the supplied continuation checkpoint. Completion does not indicate operational task completion."
+      },
+      {
+        "check": "Language and disclosure",
+        "result": "All generated keys and text are English. No source answer labels or answer-derived diagnostic conclusions are included."
+      }
+    ],
+    "completed_ticket_ids": [
+      "M-0026:doc:workorder:0034",
+      "M-0026:doc:workorder:0035"
+    ],
+    "next_ticket_number": null,
+    "complete": true,
+    "issues": [
+      "completed_ticket_ids records drafting completion for this batch only; both operational tickets remain open.",
+      "Human review remains pending. No change is authorized and the investigation remains unresolved.",
+      "Earlier drafting progress is accepted from the supplied checkpoint; earlier work orders are not regenerated or operationally revalidated."
+    ]
+  }
+}

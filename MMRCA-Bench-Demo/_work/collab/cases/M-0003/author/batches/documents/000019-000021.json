@@ -1,0 +1,505 @@
+{
+  "case_id": "M-0003",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0003:doc:workorder:0019",
+      "title": "Request Mobility Event and Offset Configuration",
+      "category": "configuration_retrieval",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:51:18.000000",
+      "updated_at": "2025-05-07 10:51:18.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E05 — Casey, Configuration engineer",
+      "responsible_team": "Configuration engineering role",
+      "affected_cell_keys": [
+        "M-0003:cell:0000277:12",
+        "M-0003:cell:0000570:13",
+        "M-0003:cell:0000277:25"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:54.000000",
+        "end": "2025-05-07 10:40:03.000000"
+      },
+      "issue_description": "Prepare a scoped request for the mobility measurement events, offsets, hysteresis and trigger timing potentially applicable to the two observed serving-cell changes. These parameters are not provided in the available configuration snapshot. The request must establish actual configuration and temporal applicability before any parameter interpretation; neither an event type nor a parameter fault is established by the supplied samples.",
+      "observed_facts": [
+        {
+          "text": "The serving entity changes from M-0003:cell:0000277:12 to M-0003:cell:0000570:13 between samples at 2025-05-07 10:39:56.000000 and 2025-05-07 10:39:57.000000.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-CELL-0001",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "The serving entity changes from M-0003:cell:0000570:13 to M-0003:cell:0000277:25 between samples at 2025-05-07 10:40:00.000000 and 2025-05-07 10:40:01.000000.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "The engineering rows for the three serving entities contain antenna and radio inventory attributes but no measurement event, mobility offset, hysteresis, time to trigger or configuration effective interval.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Temporally applicable mobility configuration may help frame a later review of the observed serving-cell changes. The supplied records do not establish inappropriate trigger settings.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified",
+          "limitations": "Serving-cell changes do not identify the triggering measurement event, protocol procedure, configured relation or interruption duration. No applicable mobility configuration export is supplied."
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed serving-cell transition register before preparing the configuration query.",
+        "Scope the query to the two observed directions using stable source and target entity keys; do not presume that corresponding configured relation objects exist.",
+        "Request the actual measurement event and its applicable configuration scope, any event-specific offsets, hysteresis, time to trigger and other relevant mobility offsets, including units and field definitions.",
+        "Request configuration capture time, timezone, revision and evidence of applicability to the supplied measurement window.",
+        "Keep measurement_event, a3_offset_db, hysteresis_db, time_to_trigger_ms and other_offsets null until reviewed configuration is available; request an A3 offset only if the returned event configuration makes that field applicable.",
+        "Separate unavailable fields from explicitly inapplicable fields. Do not insert vendor defaults, infer reciprocal settings or propose numerical changes before configuration and evidence review."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0003:doc:workorder:0018",
+          "required_input": "Reviewed two-entry serving-cell-change register with stable identities, bounding samples and protocol limitations.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The proposed query identifies both observed directions with supplied stable entity keys.",
+        "Measurement event, offsets, hysteresis and trigger timing are requested as separate fields with units and applicability definitions.",
+        "Configuration revision, capture time and applicability to the measurement window are explicitly requested.",
+        "Unavailable mobility parameters remain null and are described as not provided in the available configuration snapshot.",
+        "No event type, parameter value, configuration fault, request dispatch, received export or completed change is invented."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-CELL-0001",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:51:18.000000",
+          "status": "open",
+          "note": "Mobility configuration request preparation is proposed; transition-register review, authorized submission and retrieval remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:51:18.000000",
+          "author": "E05",
+          "text": "Requested deliverable is an event-aware configuration query. No dispatched request, received configuration or parameter assessment is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed serving-cell-change register.",
+        "Prepare the scoped mobility configuration query for review and authorized submission."
+      ],
+      "related_ticket_ids": [
+        "M-0003:doc:workorder:0018"
+      ]
+    },
+    {
+      "ticket_id": "M-0003:doc:workorder:0020",
+      "title": "Define Protocol Evidence Needed for Transition Review",
+      "category": "investigation_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:51:38.000000",
+      "updated_at": "2025-05-07 10:51:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E06 — Riley, Operations engineer",
+      "responsible_team": "Operations engineering role",
+      "affected_cell_keys": [
+        "M-0003:cell:0000277:12",
+        "M-0003:cell:0000570:13",
+        "M-0003:cell:0000277:25"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:54.000000",
+        "end": "2025-05-07 10:40:03.000000"
+      },
+      "issue_description": "Define a prospective evidence specification for determining the procedure type, timing and possible user-plane impact associated with the two observed serving-cell changes. This is an investigation plan, not a claim that protocol traces exist or have been reviewed. Existing source samples remain sufficient to document the bounded changes without waiting for deferred machine-data generation.",
+      "observed_facts": [
+        {
+          "text": "Across the first observed change, serving PCI changes from 433 to 818 and sampled MAC DL throughput changes from 1093.7 Mbps at 2025-05-07 10:39:56.000000 to 424.65 Mbps at 2025-05-07 10:39:57.000000.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "Across the second observed change, serving PCI changes from 818 to 977 and sampled MAC DL throughput changes from 484.21 Mbps at 2025-05-07 10:40:00.000000 to 1412.21 Mbps at 2025-05-07 10:40:01.000000.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The four supplied samples with serving PCI 818 report throughput below 600 Mbps. The samples contain RF, throughput, resource-count and neighbor measurements, not protocol request, completion or failure records.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Procedure-level evidence, if independently available and authorized for review, may help distinguish a transition-related interruption from other explanations for the sampled throughput differences.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "confidence": "unverified",
+          "limitations": "Low throughput is also sampled between the two observed change boundaries. One-second measurement samples do not resolve protocol timing, establish interruption duration or prove that a transition caused the throughput differences."
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed transition register and preserve its adjacent-sample observation bounds as the starting scope.",
+        "Specify the evidence fields needed for a future review: procedure type, correlated source and target identities, relevant event timestamps, request and completion or failure indications where available, and timestamp-resolution metadata.",
+        "Require documented clock alignment, timezone, capture coverage and correlation methodology before relating any protocol evidence to throughput samples.",
+        "Define how an interruption assessment would distinguish protocol procedure duration from user-plane delivery interruption; leave both durations unknown unless supporting evidence is received.",
+        "Specify explicit handling for unavailable records, incomplete capture and ambiguous correlation. Absence of a record in an incomplete capture must not be treated as proof that no procedure occurred.",
+        "Keep future evidence acquisition conditional on availability and authorization. Do not generate protocol events, reference deferred logs as existing evidence or make additional machine data a prerequisite for the present source-only draft."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0003:doc:workorder:0018",
+          "required_input": "Reviewed transition register identifying both bounded serving-cell changes without protocol conclusions.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The specification covers both observed change boundaries and retains their original source references.",
+        "Required identity, event-timing, clock-alignment and capture-completeness metadata are listed.",
+        "Procedure duration and user-plane interruption are treated as distinct quantities requiring evidence.",
+        "Unavailable evidence and ambiguous correlation have explicit handling without an inferred success or failure.",
+        "No trace availability, protocol message, cause code, interruption duration, retrieval completion or performance impact is asserted as observed."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:51:38.000000",
+          "status": "open",
+          "note": "Protocol-evidence specification is proposed; transition-register review and specification preparation remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:51:38.000000",
+          "author": "E06",
+          "text": "Requested output is a future evidence specification, not a trace retrieval result. No protocol records or additional radio observations are introduced."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed transition register.",
+        "Prepare the evidence-field and correlation checklist for review."
+      ],
+      "related_ticket_ids": [
+        "M-0003:doc:workorder:0018"
+      ]
+    },
+    {
+      "ticket_id": "M-0003:doc:workorder:0021",
+      "title": "Request an Approved Coverage Geometry Method",
+      "category": "coverage_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:51:58.000000",
+      "updated_at": "2025-05-07 10:51:58.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E02 — Morgan, Radio optimization engineer",
+      "responsible_team": "Radio optimization engineering role",
+      "affected_cell_keys": [
+        "M-0003:cell:0000277:12",
+        "M-0003:cell:0000570:13",
+        "M-0003:cell:0000277:25"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:54.000000",
+        "end": "2025-05-07 10:40:03.000000"
+      },
+      "issue_description": "Prepare a proposed method and input specification for a later sample-to-serving-cell distance and bearing review. Source coordinates are available, but an approved calculation method, coordinate-reference interpretation and calculation results are not supplied. No distance or bearing is to be calculated or reported under this task before method approval.",
+      "observed_facts": [
+        {
+          "text": "The ten source samples each contain longitude, latitude and a serving entity mapping. Their timestamps span 2025-05-07 10:39:54.000000 through 2025-05-07 10:40:03.000000.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The engineering coordinates for the three serving entities are longitude 128.144648 and latitude 32.622204 for M-0003:cell:0000277:12; longitude 128.171968 and latitude 32.619852 for M-0003:cell:0000570:13; and longitude 128.144912 and latitude 32.628326 for M-0003:cell:0000277:25.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "The engineering rows preserve mechanical azimuth, digital azimuth, mechanical downtilt and digital tilt as separate fields. They do not define a combined orientation formula or provide terrain and route-elevation data.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "An approved geometry review may provide useful context for interpreting the serving segments, provided coordinate semantics and calculation conventions are established first.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0004",
+            "S-METRIC-0008",
+            "S-CELL-0001",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified",
+          "limitations": "No approved distance or bearing result is available. Geometry alone would not establish propagation conditions, beam association, coverage adequacy or the cause of the throughput differences."
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed coordinate worksheet and engineering identity crosswalk before drafting the method request.",
+        "Specify a proposed input schema pairing each original sample coordinate with its supplied serving entity coordinate and retaining source references, canonical record IDs and timestamps.",
+        "Request confirmation of coordinate reference system, datum, coordinate meaning and available position-accuracy metadata; do not silently assume these details.",
+        "Submit a method specification for approval covering distance definition, calculation model, units, bearing direction, angular reference, rounding and uncertainty handling. Leave the method decision pending.",
+        "State that any future approved calculation must retain its exact inputs, method version, approval reference and reproducible result reference. Do not calculate distance, bearing or geometric speed in this work package.",
+        "Keep antenna orientation interpretation separate from the geometry method. Do not add mechanical and digital angles or infer terrain clearance, antenna footprint or a coverage fault."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0003:doc:workorder:0003",
+          "required_input": "Reviewed source-only coordinate and recorded-speed worksheet preserving original sample positions and unresolved metadata.",
+          "satisfaction_status": "pending"
+        },
+        {
+          "ticket_id": "M-0003:doc:workorder:0005",
+          "required_input": "Reviewed engineering identity crosswalk preserving stable serving keys and original engineering coordinates.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The proposed input schema covers all ten supplied sample-to-serving-entity mappings without interpolation or coordinate correction.",
+        "Coordinate-reference interpretation and missing accuracy metadata are explicit approval inputs.",
+        "The proposed method specification distinguishes distance definition, bearing direction, units, angular reference and uncertainty handling.",
+        "Approval remains pending and no numerical distance, bearing or geometric speed is reported.",
+        "No city, road name, terrain profile, combined antenna-angle formula or coverage conclusion is invented."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:51:58.000000",
+          "status": "open",
+          "note": "Geometry method request preparation is proposed; input reviews, method selection and approval remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:51:58.000000",
+          "author": "E02",
+          "text": "Requested output is a method-approval package and input specification. No geometry calculation, approved method or coverage finding is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed coordinate worksheet and engineering crosswalk.",
+        "Prepare the geometry method specification and unresolved metadata questions for review."
+      ],
+      "related_ticket_ids": [
+        "M-0003:doc:workorder:0003",
+        "M-0003:doc:workorder:0005"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "approval_status": "Caller-accepted synthetic draft; human review pending.",
+    "batch_start": 19,
+    "batch_end": 21,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0003:doc:workorder:0019",
+        "json_path": "observed_facts; evidence_refs; affected_cell_keys",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0003, S-METRIC-0004, S-METRIC-0007, S-METRIC-0008; S-CELL-0001, S-CELL-0005, S-CELL-0006; adjacent serving-entity comparison",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0020",
+        "json_path": "observed_facts; evidence_refs",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0003 through S-METRIC-0008; direct throughput transcription and adjacent serving-PCI comparison",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0021",
+        "json_path": "observed_facts; evidence_refs; affected_cell_keys",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0001, S-CELL-0005, S-CELL-0006",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0019",
+        "json_path": "title; category; assignee; dependencies",
+        "origin": "accepted_synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=19]; previous_tail ticket 0018; case_manifest_json.speaker_assignment",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0020",
+        "json_path": "title; category; assignee; dependencies",
+        "origin": "accepted_synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=20]; previous_tail ticket 0018; case_manifest_json.speaker_assignment",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0021",
+        "json_path": "title; category; assignee; dependencies",
+        "origin": "accepted_synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=21]; case_manifest_json.speaker_assignment",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003",
+        "json_path": "work_orders[*].created_at; work_orders[*].updated_at; work_orders[*].status_history; work_orders[*].work_notes",
+        "origin": "synthetic_coordination_metadata",
+        "source_ref": "accepted_plan.author_sidecar.timeline; previous_tail ticket 0018; shared_authoring_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003",
+        "json_path": "work_orders[*].requested_actions; work_orders[*].acceptance_criteria; work_orders[*].next_actions; work_orders[*].working_hypotheses",
+        "origin": "synthetic_proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=19 through number=21]; shared_authoring_policy.work_order_policy",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Actual mobility measurement events, offsets, hysteresis and time to trigger",
+      "Configured neighbor relations and handover permissions",
+      "Configuration capture time, revision and effective interval",
+      "Protocol procedure types, exact event times, outcomes and interruption durations",
+      "Availability and completeness of any future protocol capture",
+      "Coordinate reference system, datum, position accuracy and engineering coordinate interpretation",
+      "Approved geometry calculation method, approval reference and results",
+      "Timezone",
+      "Frequency, bandwidth, PRB utilization and network load"
+    ],
+    "derived_rules": [
+      "Compare adjacent supplied serving entity identifiers only to identify bounded serving_cell_change_observed entries.",
+      "Retain original throughput values and measurement units without inferring protocol timing or causal impact.",
+      "Pair source coordinates with supplied serving entity keys only as a proposed input schema; do not calculate geometry.",
+      "Continue the prior batch's 20-second synthetic authoring cadence at 10:51:18.000000, 10:51:38.000000 and 10:51:58.000000 on 2025-05-07.",
+      "Treat coordination timestamps as draft-authoring metadata, not network observations or completed operational actions.",
+      "Use dependencies as pending workflow requirements rather than evidence of completed work."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Generated exactly tickets 0019 through 0021 and no baseline documents.",
+      "Preserved global numbering and continued from checkpoint next_index 19.",
+      "Reviewed the ten supplied metric rows and eight engineering rows for source scope; no extended measurements were introduced.",
+      "All evidence references resolve to supplied source metric or engineering records.",
+      "Dependencies point only to earlier tickets represented in the supplied continuation context; no future ticket is cited as evidence.",
+      "All three tickets remain open with pending dependencies, null results, null due dates and null closure times.",
+      "All authoring timestamps fall within the collaboration window and before the evidence cutoff.",
+      "No mobility defaults, geometry results, protocol events, completed changes or validation results were invented.",
+      "No parallel chat, meeting, screenshot, alert or log artifact is referenced.",
+      "No source answer label or answer-derived conclusion is included."
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0003:doc:workorder:0019",
+      "M-0003:doc:workorder:0020",
+      "M-0003:doc:workorder:0021"
+    ],
+    "next_ticket_number": 22,
+    "complete": false,
+    "issues": [
+      {
+        "type": "review_pending",
+        "reference": "case_manifest_json.validation.human_review",
+        "detail": "Automatic acceptance permits synthetic drafting only; it does not establish human approval or permission to implement network changes."
+      },
+      {
+        "type": "previous_plan_discrepancy",
+        "reference": "accepted_plan.author_sidecar.base_document_plan[1].planned_rows",
+        "detail": "The accepted plan lists twelve directed neighbor pairs, while the supplied source-derived document and prior ticket 0011 preserve eleven. This batch does not modify the frozen plan or create an additional pair."
+      }
+    ]
+  }
+}

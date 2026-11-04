@@ -1,0 +1,496 @@
+{
+  "case_id": "M-0015",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0015:doc:workorder:0019",
+      "title": "Assess Speed-Related Interpretation",
+      "category": "measurement_validation",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:51:08.000000",
+      "updated_at": "2025-05-07 10:51:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E01 — Alex, Drive-test engineer",
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0015:cell:0000277:27",
+        "M-0015:cell:0000277:17"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:36:44.000000",
+        "end": "2025-05-07 10:36:53.000000"
+      },
+      "issue_description": "Prepare a sample-level assessment of whether reported vehicle speed helps explain the supplied throughput variation. Preserve the distinction between reported speed and the identical supplied coordinates. Execution awaits reviewed coordinate interpretation and threshold classification; no reconstructed route, acceleration profile, or speed-induced radio impairment is established.",
+      "observed_facts": [
+        {
+          "text": "The four below-600 Mbps samples report speeds of 20, 20, 18, and 24 km/h, with throughput of 352.87, 352.06, 377.31, and 362.81 Mbps respectively.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The four earlier higher-throughput samples report speeds of 17, 23, 32, and 22 km/h, with throughput of 910.29, 985.17, 1011.44, and 924.21 Mbps respectively. The two later higher-throughput samples report 10 and 32 km/h, with throughput of 914.32 and 913.44 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "All ten supplied metric rows retain longitude 128.142657 and latitude 32.623854 despite their nonzero reported speeds. The supplied rows do not explain this coordinate repetition.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Vehicle motion could affect radio performance, but the available speed values do not independently demonstrate such an effect. Lower-throughput speeds overlap those of higher-throughput samples, and the short sequence with repeated coordinates cannot establish a speed-response relationship or route-dependent effect.",
+          "supporting_refs": [],
+          "counter_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After dependency review, prepare a ten-row comparison retaining full timestamp, source reference, reported speed, coordinates, serving identity, throughput, and reviewed threshold classification.",
+        "Compare speeds within each serving context and across the supplied throughput groups. Identify overlapping reported speeds without treating the samples as a controlled speed experiment.",
+        "Document the supplied speed range and whether any supplied sample exceeds 40 km/h. Treat this as an arithmetic check of the supplied rows, not a universal radio-performance criterion.",
+        "Retain identical coordinates and nonzero speeds exactly as supplied. Do not infer standstill, invent a trajectory, calculate traveled distance, or silently repair the coordinates.",
+        "List speed-field timing, coordinate update behavior, and positioning provenance as prospective clarification needs. Do not claim those details have been retrieved.",
+        "Submit the comparison and qualified interpretation for review. Keep any speed-related contribution unresolved unless supported by additional approved evidence."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0015:doc:workorder:0004",
+          "required_condition": "The coordinate and speed interpretation, including repeated-coordinate limitations, has been documented and reviewed.",
+          "state": "pending"
+        },
+        {
+          "ticket_id": "M-0015:doc:workorder:0005",
+          "required_condition": "The ten-sample threshold classification and sample-boundary caveats have been documented and reviewed.",
+          "state": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "acceptance_criteria": [
+        "All ten supplied speed values retain their correct timestamp, throughput, serving identity, and source reference.",
+        "The comparison includes all four below-threshold and all six higher-throughput samples.",
+        "Any reported speed range or threshold comparison is reproducible from the ten supplied rows.",
+        "Repeated coordinates and nonzero speeds are preserved without a reconstructed route, invented distance, or unsupported positioning explanation.",
+        "The assessment does not infer a causal speed effect, a universal safe-speed threshold, or absence of all mobility effects from this short sequence."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:51:08.000000",
+          "status": "blocked",
+          "note": "Awaiting reviewed coordinate interpretation and threshold classification. The speed comparison and its technical review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:51:08.000000",
+          "author": "E01 — Alex, Drive-test engineer",
+          "text": "Use reported speeds as supplied rather than deriving motion from the repeated coordinates. The available samples permit a bounded comparison, not a controlled assessment of vehicle-speed effects."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm both dependency review gates.",
+        "Prepare the speed-throughput comparison and submit the qualified interpretation for review."
+      ],
+      "related_ticket_ids": [
+        "M-0015:doc:workorder:0004",
+        "M-0015:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0015:doc:workorder:0020",
+      "title": "Verify Electronic Tilt Decoding",
+      "category": "configuration_validation",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:51:38.000000",
+      "updated_at": "2025-05-07 10:51:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E05 — Casey, Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0015:cell:0000277:17",
+        "M-0015:cell:0000258:1",
+        "M-0015:cell:0000277:27",
+        "M-0015:cell:0000277:4",
+        "M-0015:cell:0000277:0",
+        "M-0015:cell:0000277:28",
+        "M-0015:cell:0000660:3"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:36:44.000000",
+        "end": "2025-05-07 10:36:53.000000"
+      },
+      "issue_description": "Prepare a seven-cell validation of raw and decoded electronic tilt values using the supplied case-specific decoding rule. Preserve mechanical downtilt separately. Execution awaits reviewed engineering identity reconciliation. The measurement window provides investigation context only; the configuration snapshot has no supplied effective interval, and decoding does not establish the physical suitability of any setting.",
+      "observed_facts": [
+        {
+          "text": "The supplied engineering records retain digital_tilt_raw 255 and digital_tilt_deg 6 for gNodeB 0000277 cells 27 and 4 and gNodeB 0000660 cell 3.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "The remaining raw and decoded electronic tilt values are 6 and 6 degrees for gNodeB 0000277 cell 17, 7 and 7 degrees for gNodeB 0000258 cell 1, 13 and 13 degrees for gNodeB 0000277 cell 0, and 9 and 9 degrees for gNodeB 0000277 cell 28.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "The three entries with raw electronic tilt 255 have mechanical downtilt values of 0, 10, and 20 degrees respectively. Their separate mechanical values do not alter the supplied decoding of electronic tilt.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "If a downstream interpretation treats raw value 255 as a physical angle or overwrites the raw value with its decoded angle, the configuration may be misread. This is a preventive data-interpretation check; no such downstream defect or incorrect live setting has been demonstrated.",
+          "supporting_refs": [
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After engineering identity review, prepare a seven-row validation matrix retaining stable cell key, original gNodeB and Cell ID strings, engineering source reference, digital_tilt_raw, digital_tilt_deg, and mechanical_downtilt.",
+        "Apply the supplied rule: raw electronic tilt 255 decodes to 6 degrees; every other supplied raw value denotes its actual angle in degrees. Record the rule as a derivation, not a new field measurement.",
+        "Check every matrix row against its frozen engineering entity. Preserve raw 255 values alongside the decoded 6-degree values rather than replacing one representation with the other.",
+        "Keep mechanical downtilt and electronic tilt in separate fields. Do not calculate an undocumented total tilt or combine azimuth fields.",
+        "Retain configuration version, effective dates, and change reference as unavailable. Do not infer a historical adjustment or applicability interval from the metric timestamps.",
+        "Submit the decoding matrix and any discrepancies for review. Do not recommend numerical tuning, classify any angle as excessive, or claim a configuration correction has been implemented."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0015:doc:workorder:0003",
+          "required_condition": "The seven-row engineering identity crosswalk, including original identifiers and stable keys, has been documented and reviewed.",
+          "state": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007"
+      ],
+      "acceptance_criteria": [
+        "All seven engineering entities appear once with their original identifiers and engineering source references.",
+        "Raw electronic tilt values remain 6, 7, 255, 255, 13, 9, and 255 in engineering source order.",
+        "Decoded electronic tilt values are 6, 7, 6, 6, 13, 9, and 6 degrees in engineering source order.",
+        "Mechanical downtilt remains separate, with no undocumented total-angle calculation.",
+        "Decoding is distinguished from configuration suitability, historical applicability, live verification, and executed change."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:51:38.000000",
+          "status": "blocked",
+          "note": "Awaiting reviewed engineering identities. The electronic tilt validation matrix and its review remain pending; no configuration change is authorized."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:51:38.000000",
+          "author": "E05 — Casey, Configuration engineer",
+          "text": "The 255-to-6-degree interpretation is supplied for this case, not inferred from vendor defaults. Preserve both representations and avoid treating successful decoding as proof of antenna-setting suitability."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm the engineering identity review gate.",
+        "Prepare the seven-cell raw-to-decoded tilt matrix and submit it for review."
+      ],
+      "related_ticket_ids": [
+        "M-0015:doc:workorder:0003"
+      ]
+    },
+    {
+      "ticket_id": "M-0015:doc:workorder:0021",
+      "title": "Verify Beam Scenario Decoding",
+      "category": "configuration_validation",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:52:08.000000",
+      "updated_at": "2025-05-07 10:52:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E05 — Casey, Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0015:cell:0000277:17",
+        "M-0015:cell:0000258:1",
+        "M-0015:cell:0000277:27",
+        "M-0015:cell:0000277:4",
+        "M-0015:cell:0000277:0",
+        "M-0015:cell:0000277:28",
+        "M-0015:cell:0000660:3"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:36:44.000000",
+        "end": "2025-05-07 10:36:53.000000"
+      },
+      "issue_description": "Prepare a seven-cell validation of the vertical beamwidth derived from each supplied Beam Scenario. Execution awaits reviewed engineering identity reconciliation. Preserve scenario strings and identify the case-specific mapping separately from physical beam measurements. The task does not establish coverage contours, antenna suitability, or a scenario change.",
+      "observed_facts": [
+        {
+          "text": "gNodeB 0000277 cells 17, 27, 4, and 28 and gNodeB 0000660 cell 3 have Beam Scenario DEFAULT. Their frozen engineering entities carry a derived vertical beamwidth of 6 degrees.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "gNodeB 0000258 cell 1 has Beam Scenario SCENARIO_7 and a derived vertical beamwidth of 12 degrees. gNodeB 0000277 cell 0 has SCENARIO_3 and a derived vertical beamwidth of 6 degrees.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A scenario-derived beamwidth can provide context for a later antenna review, but beamwidth alone cannot demonstrate a coverage footprint, interference mechanism, or unsuitable setting. The supplied mapping is sufficient for a bounded decoding check, not a physical beam verification.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After engineering identity review, prepare a seven-row matrix containing stable cell key, original identifiers, engineering source reference, original Beam Scenario string, derived vertical_beamwidth_deg, and derivation rule.",
+        "Apply the supplied mapping: DEFAULT and SCENARIO_1 through SCENARIO_5 map to 6 degrees; SCENARIO_6 through SCENARIO_11 map to 12 degrees; SCENARIO_12 and above map to 25 degrees.",
+        "Compare the derived values with the frozen engineering entities without modifying the source scenario strings. Mark any unsupported or unrecognized scenario unresolved rather than guessing.",
+        "Distinguish vertical beamwidth from electronic tilt, mechanical downtilt, and azimuth. Do not use a scenario name to infer undocumented steering formulas or a coverage contour.",
+        "Identify the lack of physical beam-pattern measurements and configuration-effective-time records as interpretation limits, not prerequisites for preparing this source-based matrix.",
+        "Submit the matrix for review. Any subsequent proposal to change a scenario requires separate analysis and approval; this task does not authorize implementation or validation testing."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0015:doc:workorder:0003",
+          "required_condition": "The seven-row engineering identity crosswalk has been documented and reviewed.",
+          "state": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007"
+      ],
+      "acceptance_criteria": [
+        "All seven engineering entities retain their original Beam Scenario strings and stable identifiers.",
+        "Derived vertical beamwidths are 6, 12, 6, 6, 6, 6, and 6 degrees in engineering source order.",
+        "Every derived width is traceable to the supplied case-specific rule and its source scenario.",
+        "No supplied cell is assigned a 25-degree beamwidth; that rule branch is documented without inventing an additional cell or scenario.",
+        "The review distinguishes scenario decoding from physical beam measurement, coverage modeling, configuration suitability, and executed change."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:52:08.000000",
+          "status": "blocked",
+          "note": "Awaiting reviewed engineering identities. The beam scenario validation matrix and its review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:52:08.000000",
+          "author": "E05 — Casey, Configuration engineer",
+          "text": "Use the supplied scenario-to-width mapping only. A derived vertical beamwidth is not a measured footprint and does not independently justify a beam scenario change."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm the engineering identity review gate.",
+        "Prepare the seven-cell scenario decoding matrix and submit it for review."
+      ],
+      "related_ticket_ids": [
+        "M-0015:doc:workorder:0003"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "scope": "Work orders 19 through 21 only.",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "vendor_style": "Nokia",
+    "approval_status": "Automatically accepted synthetic draft; not a formally approved operational record.",
+    "human_review": "pending",
+    "evidence_cutoff": "2025-05-07 10:56:08.000000",
+    "timezone": null,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0015:doc:workorder:0019",
+        "json_path": "$.work_orders[0].observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: timestamps, coordinates, GPS speed, serving identity and MAC DL throughput.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:doc:workorder:0019",
+        "json_path": "$.work_orders[0].working_hypotheses",
+        "origin": "qualified_interpretation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: comparison of supplied speed and throughput values; no causal result asserted.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:doc:workorder:0020",
+        "json_path": "$.work_orders[1].observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0007; source_case_json.question electronic tilt decoding rule; case_manifest_json.entities digital_tilt_raw and digital_tilt_deg.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:doc:workorder:0021",
+        "json_path": "$.work_orders[2].observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0007; source_case_json.question beam scenario mapping; case_manifest_json.entities vertical_beamwidth_deg.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:documents:workorders:0019-0021",
+        "json_path": "$.work_orders[*].affected_cell_keys",
+        "origin": "source",
+        "source_ref": "case_manifest_json.entities; canonical_metrics_jsonl serving entity identities.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:documents:workorders:0019-0021",
+        "json_path": "$.work_orders[*].dependencies",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan entries 19 through 21; checkpoint.next_index 19; prior ticket sequence retained without status updates.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:documents:workorders:0019-0021",
+        "json_path": "$.work_orders[*]",
+        "origin": "proposed_workflow",
+        "source_ref": "Accepted work-order plan, assigned personnel, ticket generation contract and shared_authoring_policy. Titles, assignments, pending gates, requested outputs, acceptance criteria and coordination timestamps are synthetic workflow content, not observed operational history.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Timezone",
+      "Coordinate repetition mechanism and speed-field timing provenance",
+      "Configuration version, effective interval and change history",
+      "Physical beam patterns and coverage contours",
+      "Physical suitability of antenna settings",
+      "Carrier frequency and bandwidth",
+      "Results and review outcomes for all three proposed work packages"
+    ],
+    "derived_rules": [
+      "Classify only supplied MAC DL throughput samples below 600 Mbps as below threshold; do not infer continuous event boundaries.",
+      "Preserve supplied speeds independently of the repeated coordinates; no trajectory or distance is derived.",
+      "Decode raw electronic tilt 255 as 6 degrees and retain both raw and decoded representations; other supplied raw values denote actual degrees.",
+      "Keep mechanical and electronic tilt separate without an undocumented total-angle formula.",
+      "Map DEFAULT and SCENARIO_1 through SCENARIO_5 to 6-degree vertical beamwidth, SCENARIO_6 through SCENARIO_11 to 12 degrees, and SCENARIO_12 and above to 25 degrees.",
+      "Scenario-derived beamwidth is not a new physical measurement or a coverage-model result."
+    ],
+    "synthetic_assumptions_used": [],
+    "synthetic_workflow_metadata": {
+      "basis": "Caller-accepted synthetic draft policy and accepted ticket generation contract.",
+      "coordination_timestamps": "Continue the preceding 30-second authoring cadence within the collaboration window. These timestamps do not represent measured network events.",
+      "status_basis": "Blocked means the proposed work package awaits its stated review gates; no prior ticket is advanced or closed.",
+      "work_notes_basis": "Draft planning notes attributed to the assigned roles, not transcripts of supplied communications."
+    },
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly three work orders are emitted, numbered 0019 through 0021; documents is empty.",
+      "The batch continues after checkpoint ticket 0018 without reissuing or changing preceding tickets.",
+      "Titles, owners, categories and dependencies follow the accepted work-order plan.",
+      "All coordination timestamps fall within the collaboration window and before the evidence cutoff.",
+      "The measurement window remains limited to the ten original samples.",
+      "All seven engineering rows were considered for tilt and beam scenario decoding; original identifier strings are preserved.",
+      "Evidence references resolve only to supplied source records; no parallel artifacts or nonexistent attachments are referenced.",
+      "All results remain null, all dependencies remain pending, and no completed export, live configuration verification, change, repair or validation is asserted.",
+      "No source-answer labels or diagnosis conclusions appear in the work orders.",
+      "Automatic draft acceptance is distinguished from human operational approval."
+    ],
+    "generated_ticket_ids": [
+      "M-0015:doc:workorder:0019",
+      "M-0015:doc:workorder:0020",
+      "M-0015:doc:workorder:0021"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 22,
+    "complete": false,
+    "issues": [
+      "Human review remains pending; these are proposed work packages, not historical completed operations.",
+      "Tickets 22 through 35 remain outside this batch.",
+      "completed_ticket_ids denotes operationally completed tickets and is empty; generated_ticket_ids records this batch's authored drafts."
+    ]
+  }
+}

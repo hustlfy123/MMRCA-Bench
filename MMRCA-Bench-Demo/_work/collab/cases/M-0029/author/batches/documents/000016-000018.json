@@ -1,0 +1,596 @@
+{
+  "case_id": "M-0029",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0029:doc:workorder:0016",
+      "title": "Review Throughput Around the Transition",
+      "category": "temporal_performance_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:13:57.000000",
+      "updated_at": "2025-05-07 11:13:57.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0029:cell:0000277:29",
+        "M-0029:cell:0000277:28"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:03:33.000000",
+        "end": "2025-05-07 11:03:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a sample-bounded comparison of MAC DL throughput before and after the observed serving-cell identity change. Distinguish temporal association from a protocol interruption or mobility-related cause, and retain all below-threshold observations rather than focusing only on the first sample with the new serving identity.",
+      "observed_facts": [
+        {
+          "text": "The three samples with serving PCI 745 report MAC DL throughput of 1007.21, 188.79, and 354.28 Mbps in timestamp order.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "The first two samples with serving PCI 980 report 99.24 Mbps at 2025-05-07 11:03:36.000000 and 347.59 Mbps at 2025-05-07 11:03:37.000000.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The remaining five samples, all with serving PCI 980, report 1350.08, 1262.34, 1383.95, 1251.03, and 1186.12 Mbps. These are later observations within the original extract, not post-change validation results.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Adjacent samples bound the observed serving identity change between 2025-05-07 11:03:35.000000 and 2025-05-07 11:03:36.000000. The source provides no protocol event timestamp or measured interruption duration.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Transition-related behavior may contribute to the low throughput around the identity change, but the extract cannot establish that mechanism. Throughput is already below 600 Mbps in two preceding samples, and low throughput persists in the following sample despite substantially stronger serving RF measurements.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ],
+          "counter_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0005"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the below-threshold sample register and bounded serving-transition note required by the dependencies.",
+        "Prepare a ten-row chronological matrix containing timestamp, source_ref, serving cell key, MAC DL throughput, serving SS-RSRP, serving SS-SINR, and reported DL RB Num (Including 0).",
+        "Mark samples below 600 Mbps and distinguish the last cell 29 sample, first cell 28 sample, and subsequent cell 28 samples.",
+        "Compare the temporal pattern descriptively without interpolating between samples or calculating a continuous outage duration.",
+        "Keep protocol procedure, event timestamp, interruption duration, and procedure outcome unknown; identify the additional evidence needed for any later causal assessment.",
+        "Submit the comparison for technical review without describing the later high-throughput samples as the result of an implemented fix."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0029:doc:workorder:0004",
+          "required_input": "Source-linked below-600-Mbps sample register",
+          "fulfillment_status": "pending"
+        },
+        {
+          "ticket_id": "M-0029:doc:workorder:0014",
+          "required_input": "Bounded transition note with stable source and target identities and explicit protocol-evidence limitations",
+          "fulfillment_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The comparison covers exactly the ten supplied samples without interpolation.",
+        "Below-threshold samples are S-METRIC-0002, S-METRIC-0003, S-METRIC-0004, and S-METRIC-0005, preserving their original throughput values.",
+        "The observed identity-change bounds remain 11:03:35.000000 and 11:03:36.000000 on 2025-05-07, not a measured interruption interval.",
+        "The deliverable explicitly retains low throughput both before and after the observed identity change.",
+        "Temporal coincidence is not presented as proof of handover causation, and the later high-throughput observations are not presented as repair validation.",
+        "No new measurements, protocol outcomes, completed changes, or continuous outage duration are asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:13:57.000000",
+          "status": "open",
+          "note": "Temporal comparison is proposed; dependency work products and technical review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:13:57.000000",
+          "author": "E04",
+          "text": "The planned comparison will preserve all ten observations. Changes in serving identity, RF conditions, and throughput will be aligned descriptively without assigning a protocol cause."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the threshold register and transition note.",
+        "Prepare the chronological comparison and submit its interpretation limits for review."
+      ],
+      "related_ticket_ids": [
+        "M-0029:doc:workorder:0004",
+        "M-0029:doc:workorder:0014"
+      ]
+    },
+    {
+      "ticket_id": "M-0029:doc:workorder:0017",
+      "title": "Review Cell 29 Coverage Geometry Inputs",
+      "category": "coverage_geometry_input_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:14:17.000000",
+      "updated_at": "2025-05-07 11:14:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0029:cell:0000277:29"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:03:33.000000",
+        "end": "2025-05-07 11:03:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Review whether the available cell 29 antenna configuration and serving RF observations justify further coverage-geometry investigation. Prepare a qualified hypothesis and missing-input list, not a calculated footprint, confirmed configuration defect, or tuning instruction.",
+      "observed_facts": [
+        {
+          "text": "gNodeB 0000277 cell 29 has PCI 745, longitude 128.147378, latitude 32.624764, mechanical azimuth 100, mechanical downtilt 15, digital tilt raw 9, and digital azimuth 0.",
+          "evidence_refs": [
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "Cell 29 has beam scenario DEFAULT, which maps under the supplied case rule to vertical beamwidth 6 degrees. Digital tilt raw 9 maps to 9 degrees. Height is 21 with unit_not_specified, and the antenna model is NR AAU 1.",
+          "evidence_refs": [
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "While cell 29 is serving, SS-RSRP is -90.82, -90.61, and -90.85 dBm, while SS-SINR is 6.95, 5.69, and 3.95 dB in timestamp order.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "Those same three samples report throughput of 1007.21, 188.79, and 354.28 Mbps. The first sample exceeds 600 Mbps despite SS-RSRP close to the values in the following two samples.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Cell 29 antenna orientation and vertical coverage may warrant investigation alongside the declining serving SS-SINR. The supplied configuration does not independently establish an unsuitable setting or the vehicle's position within the vertical pattern, and similar serving SS-RSRP accompanies substantially different throughput.",
+          "supporting_refs": [
+            "S-CELL-0002",
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the serving RF summary and verified tilt and beam decoding required by the dependencies.",
+        "Prepare a cell 29 input sheet preserving its engineering coordinates, separate mechanical and digital orientation fields, raw beam scenario, derived beamwidth, and source references.",
+        "Align the three cell 29 serving samples with their original vehicle coordinates, RF measurements, and throughput without deriving distance, bearing, or coverage boundaries.",
+        "List missing height-unit definition, antenna reference conventions, antenna pattern, mounting verification, terrain and elevation context, and approved geometry method.",
+        "Keep mechanical downtilt and digital tilt separate; do not add them into an asserted total angle or use a simplified ground-intercept formula.",
+        "Prepare a bounded coverage hypothesis with the higher-throughput first sample retained as a constraint, and submit the input gaps for technical review.",
+        "Do not propose a numerical target setting or imply that site inspection or configuration verification has already occurred."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0029:doc:workorder:0005",
+          "required_input": "Source-linked serving SS-RSRP and SS-SINR summary by observed serving cell",
+          "fulfillment_status": "pending"
+        },
+        {
+          "ticket_id": "M-0029:doc:workorder:0009",
+          "required_input": "Verified raw-to-derived digital tilt and vertical beamwidth mapping",
+          "fulfillment_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0002",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The input sheet identifies M-0029:cell:0000277:29 and preserves its exact source coordinates and engineering values.",
+        "Digital tilt remains 9 degrees and vertical beamwidth remains 6 degrees under the supplied case rules.",
+        "Height remains 21 with unit_not_specified; no physical distance calculation uses an assumed height unit.",
+        "Mechanical and digital tilt and azimuth fields remain separate, without an invented combination formula.",
+        "The review preserves all three serving observations, including the 1007.21 Mbps sample as a limitation on a simple RF-only explanation.",
+        "Missing geometry inputs are explicit, and no calculated coverage footprint, confirmed defect, target tilt, completed inspection, or implemented change is reported."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:14:17.000000",
+          "status": "open",
+          "note": "Coverage-input review is proposed; the RF summary, decoding review, and geometry inputs remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:14:17.000000",
+          "author": "E02",
+          "text": "The planned review will distinguish available orientation inputs from a validated antenna footprint. A parameter value alone will not be labeled defective."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the serving RF summary and verified decoding.",
+        "Prepare the cell 29 input sheet, qualified hypothesis, and missing-geometry register for review."
+      ],
+      "related_ticket_ids": [
+        "M-0029:doc:workorder:0005",
+        "M-0029:doc:workorder:0009"
+      ]
+    },
+    {
+      "ticket_id": "M-0029:doc:workorder:0018",
+      "title": "Review Cell 28 Coverage Context",
+      "category": "comparative_coverage_context_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:14:37.000000",
+      "updated_at": "2025-05-07 11:14:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0029:cell:0000277:28",
+        "M-0029:cell:0000277:29"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:03:33.000000",
+        "end": "2025-05-07 11:03:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a comparative coverage-context review for cell 28 using its engineering configuration and seven serving observations. Keep earlier neighbor measurements distinct from later serving measurements and do not infer what throughput cell 28 would have provided before it became the reported serving cell.",
+      "observed_facts": [
+        {
+          "text": "gNodeB 0000277 cell 28 has PCI 980, longitude 128.147378, latitude 32.624784, mechanical azimuth 300, mechanical downtilt 2, digital tilt raw 9, digital azimuth 0, and beam scenario DEFAULT. The supplied rules map digital tilt to 9 degrees and vertical beamwidth to 6 degrees.",
+          "evidence_refs": [
+            "S-CELL-0001"
+          ]
+        },
+        {
+          "text": "Cells 28 and 29 share gNodeB 0000277 and longitude 128.147378, but their supplied latitudes are 32.624784 and 32.624764 respectively. Their mechanical azimuth and mechanical downtilt values differ; both have digital tilt raw 9 and beam scenario DEFAULT.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "Before PCI 980 is reported as serving, it appears as rank-1 neighbor with filtered Tx BRSRP of -95.02, -91.24, and -89.39 dBm. These neighbor measurements are not serving SS-RSRP or neighbor throughput measurements.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "The first cell 28 serving sample reports SS-RSRP -89.49 dBm, SS-SINR 20.02 dB, and throughput 99.24 Mbps. The following sample reports SS-RSRP -62.7 dBm, SS-SINR 28.7 dB, and throughput 347.59 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The final five cell 28 serving samples report throughput between 1186.12 and 1383.95 Mbps. Across all seven cell 28 serving samples, SS-RSRP ranges from -89.49 to -59.75 dBm and SS-SINR ranges from 9.31 to 29.09 dB.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The later cell 28 serving observations provide useful context for changing RF conditions and throughput along the sampled route. They do not establish a same-time throughput advantage over cell 29 or a causal effect of configuration differences. The strong-RF, low-throughput sample at 11:03:37 limits a simple explanation based solely on weak serving RF.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the serving RF summary, verified decoding, and bounded transition note required by the dependencies.",
+        "Prepare a side-by-side configuration input comparison for cells 28 and 29, preserving exact coordinates and independent mechanical and digital orientation fields.",
+        "Prepare a seven-row cell 28 serving measurement summary with timestamps, serving SS-RSRP, serving SS-SINR, throughput, and source references.",
+        "Place the three earlier PCI 980 neighbor observations in a separate section labeled filtered Tx BRSRP; do not merge them into a continuous serving SS-RSRP series.",
+        "Document that comparisons across the two serving periods are time- and location-dependent, not simultaneous controlled cell-performance measurements.",
+        "Retain the first two low-throughput cell 28 observations and identify the strong-RF sample as requiring additional context rather than inventing a non-RF fault.",
+        "Submit the comparative context and evidence limitations for review without calculating a footprint or proposing a configuration change."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0029:doc:workorder:0005",
+          "required_input": "Source-linked serving RF summary for both observed serving cells",
+          "fulfillment_status": "pending"
+        },
+        {
+          "ticket_id": "M-0029:doc:workorder:0009",
+          "required_input": "Verified digital tilt and vertical beamwidth mapping",
+          "fulfillment_status": "pending"
+        },
+        {
+          "ticket_id": "M-0029:doc:workorder:0014",
+          "required_input": "Bounded serving-cell transition note with stable identity mapping",
+          "fulfillment_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The serving summary contains exactly seven cell 28 samples and preserves both initial below-600-Mbps observations.",
+        "The three earlier neighbor observations are separately labeled filtered Tx BRSRP and are not treated as serving SS-RSRP or throughput measurements.",
+        "The configuration comparison preserves distinct cell keys and exact antenna coordinates without equating shared gNodeB identity with identical antenna location.",
+        "Digital tilt and beamwidth derivations follow the supplied case rules; height and transmit-power units remain unit_not_specified.",
+        "No same-time neighbor-throughput advantage, controlled performance comparison, confirmed interference mechanism, or repair outcome is asserted.",
+        "The review includes the strong-RF, low-throughput observation as an interpretive constraint and leaves its explanation unresolved."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:14:37.000000",
+          "status": "open",
+          "note": "Comparative coverage-context preparation is proposed; dependency work products and technical review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:14:37.000000",
+          "author": "E02",
+          "text": "The planned comparison will separate neighbor and serving measurement definitions. Later serving throughput will not be assigned retrospectively to earlier neighbor observations."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the RF summary, decoding review, and transition note.",
+        "Prepare the separated measurement summaries and comparative configuration context for review."
+      ],
+      "related_ticket_ids": [
+        "M-0029:doc:workorder:0005",
+        "M-0029:doc:workorder:0009",
+        "M-0029:doc:workorder:0014"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 16,
+    "batch_end": 18,
+    "target_work_order_count": 35,
+    "approval_status": "Automatically accepted synthetic draft; human review remains pending.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0029:doc:workorder:0016",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0001 and S-CELL-0002",
+        "description": "Preserve source measurements and group samples by reported serving identity. Adjacent samples establish observation bounds only.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0017",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0002; S-METRIC-0001 through S-METRIC-0003; source question tilt and beamwidth rules",
+        "description": "Preserve configuration and measurements; decode digital tilt and DEFAULT beamwidth using the supplied rules.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0018",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001 and S-CELL-0002; S-METRIC-0001 through S-METRIC-0010; source question tilt and beamwidth rules",
+        "description": "Separate neighbor and serving observations, compare exact engineering fields, and calculate extrema only across the stated source subsets.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0016",
+        "json_path": "$.created_at, $.updated_at, $.status_history[*].time, $.work_notes[*].time",
+        "origin": "synthetic_coordination_metadata",
+        "source_ref": "accepted_plan.author_sidecar.execution_contract.timestamp_policy; previous_tail ticket 0015",
+        "description": "Draft timestamp continues the preceding 20-second authoring cadence within the collaboration window. It is not an operational action time.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0017",
+        "json_path": "$.created_at, $.updated_at, $.status_history[*].time, $.work_notes[*].time",
+        "origin": "synthetic_coordination_metadata",
+        "source_ref": "accepted_plan.author_sidecar.execution_contract.timestamp_policy",
+        "description": "Synthetic draft coordination time within the collaboration window; no inspection or analysis completion is asserted.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0018",
+        "json_path": "$.created_at, $.updated_at, $.status_history[*].time, $.work_notes[*].time",
+        "origin": "synthetic_coordination_metadata",
+        "source_ref": "accepted_plan.author_sidecar.execution_contract.timestamp_policy",
+        "description": "Synthetic draft coordination time within the collaboration window; no operational execution is asserted.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0016",
+        "json_path": "$.requested_actions, $.dependencies, $.acceptance_criteria",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan number 16",
+        "description": "Expand the accepted work package without treating dependency deliverables as completed.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0017",
+        "json_path": "$.requested_actions, $.dependencies, $.acceptance_criteria",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan number 17",
+        "description": "Proposed input review only; no approved geometry method, distance result, or target setting is introduced.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0018",
+        "json_path": "$.requested_actions, $.dependencies, $.acceptance_criteria",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan number 18",
+        "description": "Proposed comparative review only; no simultaneous cell-performance measurement is inferred.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "field": "Timezone",
+        "reason": "The supplied timeline does not specify a timezone."
+      },
+      {
+        "field": "Carrier frequency, bandwidth, configured neighbor relations, and handover permissions",
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "field": "Mobility event, offsets, hysteresis, trigger timing, configuration version, effective dates, and change references",
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "field": "Height and maximum transmit-power units",
+        "reason": "The source engineering headers do not specify these units."
+      },
+      {
+        "field": "Coverage geometry and footprint",
+        "reason": "Approved calculation method, antenna pattern, reference conventions, terrain context, and validated height units are unavailable."
+      },
+      {
+        "field": "Protocol transition event, outcome, cause, and interruption duration",
+        "reason": "The supplied samples establish a serving identity change but contain no protocol trace."
+      },
+      {
+        "field": "PRB utilization, network load, and test-session context",
+        "reason": "These are not established by the supplied measurements."
+      }
+    ],
+    "derived_rules": [
+      "Compare reported throughput directly with 600 Mbps; do not infer continuous outage duration.",
+      "Adjacent serving identities establish a sampled identity change, not a confirmed protocol handover.",
+      "Digital tilt raw 255 maps to 6 degrees; other supplied values represent degrees.",
+      "DEFAULT maps to 6-degree vertical beamwidth under the supplied case rule.",
+      "Keep mechanical and digital orientation fields separate; no combined-angle formula is introduced.",
+      "Keep serving SS-RSRP separate from neighbor filtered Tx BRSRP.",
+      "Compute stated extrema only over the explicitly identified supplied sample subset.",
+      "Later serving throughput does not establish earlier neighbor throughput or post-repair performance."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly three work orders are returned, numbered 0016 through 0018; no foundational documents or prior tickets are repeated.",
+      "Titles, assignees, and dependency numbers follow the accepted plan.",
+      "All ten metric rows and all five engineering entities were considered; only relevant evidence is reproduced.",
+      "Measurement references resolve to supplied source records, and entity keys preserve leading-zero gNodeB identifiers.",
+      "Dependency links express pending work products, not evidence attachments or completed actions.",
+      "All tickets remain open with null results, due dates, and closure dates.",
+      "Synthetic draft timestamps follow ticket 0015 and remain within the collaboration window and evidence cutoff.",
+      "No distances, new radio observations, configuration changes, protocol outcomes, or validation results are invented.",
+      "No parallel artifact IDs, unavailable attachments, answer labels, or confirmed root-cause conclusions are included.",
+      "Deferred metrics, alerts, and logs are not prerequisites for preparing this batch."
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0029:doc:workorder:0016",
+      "M-0029:doc:workorder:0017",
+      "M-0029:doc:workorder:0018"
+    ],
+    "next_ticket_number": 19,
+    "complete": false,
+    "issues": []
+  }
+}

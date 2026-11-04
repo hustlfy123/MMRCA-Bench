@@ -1,0 +1,675 @@
+{
+  "case_id": "M-0018",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0018:doc:workorder:0031",
+      "title": "Assemble the Source Evidence Index",
+      "category": "source_evidence_management",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:52:07.000000",
+      "updated_at": "2025-05-07 10:52:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "role": "Operations engineer"
+      },
+      "responsible_team": "Operations",
+      "affected_cell_keys": [
+        "M-0018:cell:0000570:52",
+        "M-0018:cell:0000570:15",
+        "M-0018:cell:0000285:15",
+        "M-0018:cell:0000255:17",
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000570:49"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a resolvable index of the supplied measurement and engineering records for technical review. Preserve source-to-canonical mappings, stable entity identifiers, measurement semantics, and unresolved neighbor identities. The index must distinguish existing source evidence from pending work-package outputs and proposed retrievals.",
+      "observed_facts": [
+        {
+          "text": "The supplied measurement sequence contains ten samples from 2025-05-07 10:46:13.000000 through 2025-05-07 10:46:22.000000. Source references S-METRIC-0001 through S-METRIC-0010 map in order to canonical record IDs M-0018:metric:000286 through M-0018:metric:000295.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The engineering inventory contains six entities with PCIs 65, 454, 236, 240, 697, and 208 in source order. Composite gNodeB and Cell ID keys distinguish the two entries with Cell ID 15 and the two entries with Cell ID 17.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "Neighbor PCI 794 occurs in three supplied samples and PCI 618 in one. Neither PCI matches an entry in the supplied six-entity engineering inventory; their engineering cell keys remain unresolved.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0004",
+            "S-METRIC-0007",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A source-level index may reduce identity and metric interpretation errors during the joint review. It cannot resolve missing configuration, establish globally unique PCI identities, or turn proposed retrievals into evidence.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0007",
+            "S-CELL-0003",
+            "S-CELL-0005"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed source-to-canonical reconciliation, engineering identity register, and directed neighbor observation inventory.",
+        "Prepare a ten-row measurement index retaining source reference, canonical record ID, original timestamp, stable serving cell key, field names, and source location.",
+        "Prepare a six-row engineering index retaining source reference, composite cell key, gNodeB ID and Cell ID strings with leading zeros, PCI, and raw engineering field names.",
+        "Add a directed-neighbor lookup covering nine observed pairs. Retain null neighbor cell keys for PCI 794 and PCI 618 and distinguish inventory-local matching from global identity resolution.",
+        "Record serving SS-RSRP and neighbor filtered Tx BRSRP as different fields. Keep raw electronic tilt separate from decoded tilt and keep RB counts separate from unavailable PRB utilization.",
+        "Check each index entry against the supplied record. Record unresolved references explicitly rather than replacing them with guessed identifiers.",
+        "Keep pending analyses, requests, future measurements, and unprovided records out of the existing-evidence inventory. Do not require extended metrics, alerts, or logs to complete the source-only index.",
+        "Submit the index and reference-resolution checklist for review. Leave attachment references empty until an identifiable deliverable has actually been prepared and reviewed."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 2,
+          "required_output": "Reviewed reconciliation of the ten supplied source samples and their canonical anchors.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 7,
+          "required_output": "Reviewed six-entity engineering identity register preserving identifier strings.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 13,
+          "required_output": "Reviewed nine-pair directed neighbor inventory with source references and unresolved identities.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The measurement index contains exactly ten source records with one-to-one canonical mappings and unchanged timestamps.",
+        "The engineering index contains exactly six stable entity keys and preserves identifier leading zeros.",
+        "The directed-neighbor lookup covers nine observed pairs without asserting configured relations.",
+        "PCI 794 and PCI 618 remain unresolved; inventory PCI 65 is not added as an observed neighbor.",
+        "Every existing-evidence reference resolves to a supplied source or canonical record.",
+        "Pending work-package outputs and proposed retrievals are not represented as existing evidence.",
+        "No new measurement, completed retrieval, network change, or operational closure is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:52:07.000000",
+          "status": "open",
+          "note": "Evidence-index work package registered; prerequisite review, index preparation, and reference checks remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:52:07.000000",
+          "author": "E06",
+          "text": "The proposed index will organize supplied records only. Canonical anchor numbering does not require additional measurements, and a dependency reference is not evidence that its deliverable is complete."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the three reviewed prerequisite outputs.",
+        "Prepare the measurement, engineering, and directed-neighbor index sections.",
+        "Submit the reference-resolution checklist for review."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0002",
+        "M-0018:doc:workorder:0007",
+        "M-0018:doc:workorder:0013"
+      ]
+    },
+    {
+      "ticket_id": "M-0018:doc:workorder:0032",
+      "title": "Prepare the Joint Technical Hypothesis Review",
+      "category": "joint_technical_review_preparation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:52:08.000000",
+      "updated_at": "2025-05-07 10:52:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "responsible_team": "Incident coordination",
+      "affected_cell_keys": [
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000285:15",
+        "M-0018:cell:0000255:17",
+        "M-0018:cell:0000570:15",
+        "M-0018:cell:0000570:49"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a balanced technical review agenda and evidence matrix for the observed low-throughput sequence. Separate source observations, deterministic calculations, tentative interpretations, and missing evidence. The work package prepares a review; it does not record a meeting, an agreed diagnosis, an approval, or a resolved incident.",
+      "observed_facts": [
+        {
+          "text": "Four consecutive supplied samples report MAC DL throughput below 600 Mbps: 403.4, 376.99, 563.13, and 547.59 Mbps at 10:46:17.000000 through 10:46:20.000000 on 2025-05-07. The first two identify serving PCI 697 and the next two PCI 236.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "Across those four samples, serving SS-SINR values are 3.35, -2.45, 3.09, and 6.84 dB; supplied GPS speeds are 37, 20, 7, and 23 km/h; and RB field values are 182.88, 199.0, 177.2, and 199.0.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The first four supplied throughput observations exceed 1000 Mbps with PCI 697 serving. The final two report 849.07 and 813.46 Mbps with PCI 236 serving. These sequential observations do not establish matched test conditions or a corrective action.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The engineering rows for the two observed serving identities provide antenna parameters but no carrier frequency, bandwidth, mobility thresholds, configuration effective intervals, or test-session context.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Radio conditions may contribute to the observed variation, particularly the negative SINR sample, but low throughput also occurs with positive SINR. A radio-quality-only explanation therefore requires additional qualification.",
+          "supporting_refs": [
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0008"
+          ],
+          "confidence": "tentative"
+        },
+        {
+          "description": "Serving identity and mobility context warrant review because the low-rate sequence spans a sampled identity change. The low rate begins before that boundary and persists after it, so the samples do not establish a protocol interruption as the cause.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0008"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed source-limited input packages listed in the dependencies. Where an input is unavailable, record its status and owner without inventing a conclusion.",
+        "Prepare a sample-level chronology covering all ten observations and mark the four below-threshold samples and the bracketing serving identity observations.",
+        "Prepare an evidence matrix for radio quality, antenna geometry, neighbor visibility, mobility context, scheduling resources, supplied speed, and test setup. For each topic identify supporting evidence, contrary observations, unknown fields, and the next discriminating question.",
+        "Keep serving SS-RSRP and neighbor filtered Tx BRSRP distinct. Do not infer neighbor throughput, co-frequency operation, physical colocation, or configured relations from neighbor rank.",
+        "Keep resource-count interpretation separate from load, and distinguish sampled serving identity changes from verified protocol events.",
+        "Assign proposed discussion topics to the existing engineering roles. Prepare a decision-record template with fields for evidence basis, limitations, dissent, outstanding request owner, and review status.",
+        "Allow unresolved hypotheses and inconclusive findings. Do not force a single diagnosis or treat absence of evidence as exclusion of a mechanism.",
+        "Submit the agenda and evidence matrix for technical review. Any later change recommendation must pass separate configuration, risk, approval, and validation gates."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 17,
+          "required_output": "Reviewed serving SS-RSRP assessment with tentative coverage interpretations.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 18,
+          "required_output": "Reviewed source-limited SINR and throughput comparison.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 20,
+          "required_output": "Reviewed antenna geometry evidence gaps and investigation prerequisites.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 22,
+          "required_output": "Reviewed overlap prerequisite matrix separating visibility from verified relationships.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 23,
+          "required_output": "Reviewed source-bounded serving identity transition record.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 26,
+          "required_output": "Reviewed RB ledger and resource interpretation limits.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 28,
+          "required_output": "Reviewed supplied-speed comparison and observation limits.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 30,
+          "required_output": "Reviewed test-context request scope and explicit register of unavailable information; a retrieval response is not required.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 31,
+          "required_output": "Reviewed source evidence index with resolvable references.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The chronology preserves all ten samples and correctly identifies the four observations below 600 Mbps.",
+        "Each review topic separates observations, calculations, interpretations, contrary evidence, and unknowns.",
+        "Missing configuration and test context remain explicit rather than being replaced with defaults.",
+        "Every technical assertion is traceable to supplied source records; dependency outputs are not assumed complete.",
+        "The agenda permits inconclusive outcomes and does not assert that unverified mechanisms have been excluded.",
+        "The decision-record template is unfilled with respect to meeting outcomes, approvals, and final conclusions.",
+        "No meeting completion, agreed diagnosis, implementation, or post-change validation is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0003",
+        "S-CELL-0005"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:52:08.000000",
+          "status": "open",
+          "note": "Joint review preparation registered; input review, agenda preparation, and technical assessment remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:52:08.000000",
+          "author": "E03",
+          "text": "This work package prepares review materials only. A pending request may be documented as a limitation without waiting for new machine records, and no review decision or operational approval is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed source-only inputs and record outstanding limitations.",
+        "Prepare the chronology, hypothesis matrix, agenda, and decision-record template.",
+        "Submit the materials for review without preassigning an outcome."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0017",
+        "M-0018:doc:workorder:0018",
+        "M-0018:doc:workorder:0020",
+        "M-0018:doc:workorder:0022",
+        "M-0018:doc:workorder:0023",
+        "M-0018:doc:workorder:0026",
+        "M-0018:doc:workorder:0028",
+        "M-0018:doc:workorder:0030",
+        "M-0018:doc:workorder:0031"
+      ]
+    },
+    {
+      "ticket_id": "M-0018:doc:workorder:0033",
+      "title": "Define Conditional Change Risk and Approval Gates",
+      "category": "conditional_change_governance",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:52:09.000000",
+      "updated_at": "2025-05-07 10:52:09.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "role": "Operations engineer"
+      },
+      "responsible_team": "Operations",
+      "affected_cell_keys": [
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare conditional risk and approval requirements for any future change proposal arising from the investigation. No change is selected or authorized. Establish the evidence, configuration provenance, impact assessment, rollback preparation, and validation planning required before implementation could be considered.",
+      "observed_facts": [
+        {
+          "text": "The supplied engineering entries for the observed serving cells contain raw antenna parameters but no configuration revision, effective interval, or change reference. They cannot by themselves establish a verified rollback baseline for a future operation.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "Cell 17 on gNodeB 0000285 has raw digital tilt 255. Under the supplied decoding rule this represents 6 degrees, not a physical angle of 255 degrees. Cell 15 has raw digital tilt 6. These values do not establish that either setting requires adjustment.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "text": "The samples at 2025-05-07 10:46:18.000000 and 2025-05-07 10:46:19.000000 show different serving PCIs. They provide no mobility event configuration, authorization record, implementation event, or protocol outcome.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A later evidence-supported recommendation might require a configuration or test-method change. Its scope, benefit, risks, and reversibility cannot yet be assessed from the supplied snapshot and samples. A no-change decision remains a valid review outcome.",
+          "supporting_refs": [
+            "S-CELL-0003",
+            "S-CELL-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed bidirectional mobility retrieval scope and technical review preparation package. Do not treat either work package as a completed retrieval or an agreed recommendation.",
+        "Prepare a gate checklist requiring a specific evidence-supported proposal before selecting any parameter, target value, or implementation method.",
+        "Require verified endpoint identities, applicable configuration records, revision and effective-time information, current baseline confirmation, and a precise proposed change scope before technical approval.",
+        "Define a risk assessment template covering service impact, neighboring-cell effects, mobility behavior, operational dependencies, monitoring availability, and uncertainty. Leave risk rating and impact estimates pending until a specific proposal exists.",
+        "Require a separately reviewed rollback method, verified baseline values, rollback triggers, responsible owner, and evidence that rollback feasibility has been assessed. Do not invent commands or a vendor procedure.",
+        "Separate technical review, operational authorization, implementation readiness, execution, and validation gates. Record approval identity, scope, and time only if identifiable authorization is subsequently supplied.",
+        "Require an approved validation procedure and agreed acceptance and stop criteria before any implementation. Do not assign numerical success thresholds beyond those supported by a reviewed proposal.",
+        "Define hold conditions for missing configuration provenance, uncertain identity, unresolved material risk, unavailable rollback preparation, or absent authorization.",
+        "Submit the checklist and unfilled risk template for review. Keep implementation timing, target settings, authorization, execution, rollback, and validation outcomes null or pending."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 25,
+          "required_output": "Reviewed directional mobility configuration request and null-preserving comparison template; any absent response remains explicitly unavailable.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 32,
+          "required_output": "Reviewed technical agenda and evidence matrix identifying unresolved hypotheses and questions without presuming a change recommendation.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The checklist permits a no-change outcome and does not select target values or an implementation method.",
+        "Configuration identity, provenance, temporal applicability, and baseline verification are required before a change can be assessed.",
+        "Technical review and operational authorization are distinct gates, neither represented as granted.",
+        "Rollback preparation has explicit prerequisites, owner requirements, triggers, and feasibility review without fabricated commands.",
+        "Validation planning and agreed criteria are required before execution.",
+        "Missing evidence, unresolved material risk, or absent authorization results in a hold rather than inferred permission.",
+        "No risk rating, implementation date, completed change, rollback, performance improvement, or closure is invented."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-CELL-0003",
+        "S-CELL-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:52:09.000000",
+          "status": "open",
+          "note": "Conditional change-governance work package registered; checklist preparation and review remain pending. No implementation is authorized."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:52:09.000000",
+          "author": "E06",
+          "text": "This task defines prerequisites rather than a change order. The source snapshot is not a verified operational rollback baseline, and unavailable mobility settings must not be replaced with defaults."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the two reviewed prerequisite packages.",
+        "Prepare the conditional gate checklist and unfilled risk and rollback templates.",
+        "Submit the governance requirements for review while withholding implementation."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0025",
+        "M-0018:doc:workorder:0032"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "plan_version": "v1",
+    "approval_status": "caller_accepted_synthetic_draft",
+    "human_review": "pending",
+    "batch_start": 31,
+    "batch_end": 33,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0018:doc:workorder:0031",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; canonical record_id mappings; S-CELL-0001 through S-CELL-0006",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0032",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0003 and S-CELL-0005",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0033",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0003 and S-CELL-0005; S-METRIC-0006 and S-METRIC-0007; supplied digital tilt decoding rule",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0031",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.tickets[number=31]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0032",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.tickets[number=32]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0033",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.tickets[number=33]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0031",
+        "json_path": "$.created_at",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "Accepted work-order timing rule; collaboration window; continuation after previous_tail ticket 0030",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0032",
+        "json_path": "$.created_at",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "Accepted work-order timing rule; collaboration window; consecutive authoring sequence",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0033",
+        "json_path": "$.created_at",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "Accepted work-order timing rule; collaboration window; consecutive authoring sequence",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Source timezone",
+      "Carrier frequencies and bandwidths",
+      "Configured neighbor relations and handover permissions",
+      "Mobility measurement events, offsets, hysteresis, and trigger timing",
+      "Network configuration revisions, effective intervals, and change references",
+      "Engineering identities for neighbor PCI 794 and PCI 618",
+      "PRB utilization and cell-wide network load",
+      "Test-session and application context",
+      "Protocol procedure, exact transition time, and outcome",
+      "Operational authorization, implementation settings, verified rollback baseline, and validation results"
+    ],
+    "derived_rules": [
+      "Match each of the ten source metric references to its supplied canonical record ID without interpolation.",
+      "Resolve neighbor identities only within the supplied six-entity inventory; retain unmatched identities as null.",
+      "Group non-null neighbor observations into nine distinct directed serving-neighbor pairs.",
+      "Apply a strict throughput comparison below 600 Mbps to identify S-METRIC-0005 through S-METRIC-0008.",
+      "Decode raw digital tilt 255 as 6 degrees using the supplied rule, without adding mechanical and electronic angles.",
+      "Treat adjacent-sample serving identity differences as observed serving-cell changes, not verified protocol events."
+    ],
+    "synthetic_assumptions_used": [],
+    "synthetic_workflow_metadata": {
+      "basis": "Caller-accepted proposed-work-order policy and accepted plan",
+      "scope": "Titles, categories, priorities, proposed tasks, pending dependencies, and registration timestamps are authored workflow metadata, not historical operational facts.",
+      "registration_times": [
+        "2025-05-07 10:52:07.000000",
+        "2025-05-07 10:52:08.000000",
+        "2025-05-07 10:52:09.000000"
+      ],
+      "radio_or_configuration_values_added": false
+    },
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope and continuity",
+        "status": "passed",
+        "note": "Exactly tickets 0031 through 0033 are emitted. No base documents or earlier tickets are repeated; the next global ticket number is 34."
+      },
+      {
+        "check": "Dependency integrity",
+        "status": "passed",
+        "note": "Dependencies retain the accepted plan's ticket numbers. Earlier unavailable deliverables remain pending; related ticket IDs are workflow links, not evidence or attachments."
+      },
+      {
+        "check": "Source coverage",
+        "status": "passed",
+        "note": "All ten measurement rows and all six engineering entities were considered. No additional measurements or entities are introduced."
+      },
+      {
+        "check": "Time boundaries",
+        "status": "passed",
+        "note": "Registration times follow ticket 0030, fall within the collaboration window, and precede the evidence cutoff. Measurement scope remains the original ten-sample window."
+      },
+      {
+        "check": "Evidence and execution boundaries",
+        "status": "passed",
+        "note": "Evidence references resolve only to supplied source records. Attachments are empty, results and closure times are null, and all substantive work remains pending."
+      },
+      {
+        "check": "Review and authorization boundaries",
+        "status": "passed",
+        "note": "Automatic acceptance is treated as permission to author a synthetic draft, not human acceptance or authorization to implement changes."
+      },
+      {
+        "check": "Disclosure and language",
+        "status": "passed",
+        "note": "All generated natural language is English. No source answer, diagnosis label, invented vendor command, or parallel collaboration artifact is included."
+      }
+    ],
+    "materialized_ticket_ids": [
+      "M-0018:doc:workorder:0031",
+      "M-0018:doc:workorder:0032",
+      "M-0018:doc:workorder:0033"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 34,
+    "complete": false,
+    "issues": [
+      "Human review remains pending.",
+      "Materialized ticket IDs identify authored records, not completed operational tasks.",
+      "Tickets 34 and 35 remain outside this requested batch.",
+      "Pending prerequisite outputs are not assumed to exist or to have passed review."
+    ]
+  }
+}

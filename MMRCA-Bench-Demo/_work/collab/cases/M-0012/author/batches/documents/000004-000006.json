@@ -1,0 +1,547 @@
+{
+  "case_id": "M-0012",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0012:doc:workorder:0004",
+      "title": "Review Timestamp and Clock Metadata",
+      "category": "measurement_validation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:09:07.000000",
+      "updated_at": "2025-05-07 11:09:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 | Jordan | Incident coordinator",
+      "assignee": "E01 | Alex | Drive-test engineer",
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0012:cell:0000277:29",
+        "M-0012:cell:0000277:28"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:43.000000",
+        "end": "2025-05-07 11:02:52.000000"
+      },
+      "issue_description": "Prepare a timestamp interpretation checklist before comparing the recorded position, speed and radio channels. Establish which timing properties are directly visible and which require clarification, without assigning an unsupported timezone or assuming synchronized channel acquisition.",
+      "observed_facts": [
+        {
+          "text": "The ten supplied measurement timestamps run from 2025-05-07 11:02:43.000000 through 2025-05-07 11:02:52.000000 in consecutive one-second label increments. The first-to-last timestamp difference is nine seconds.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The timestamp strings contain six fractional-second digits but no timezone designator. Their formatting does not establish acquisition accuracy, clock synchronization or the integration period of each KPI.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Each source row associates one timestamp with GPS speed, coordinates, serving-cell measurements, throughput and scheduled RB count. No separate per-channel acquisition times or clock-offset fields are supplied.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Unknown acquisition timing or channel aggregation could limit interpretation of same-row and adjacent-row comparisons. The source does not demonstrate a clock defect or a specific channel delay.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the source-to-canonical reconciliation is reviewed, prepare a ten-row timestamp checklist recording source_ref, exact timestamp string, ordering, duplicate status and adjacent label difference.",
+        "Retain the unknown timezone and request clarification of the timestamp clock domain and any timezone or UTC-offset convention.",
+        "Request the acquisition and aggregation definitions for GPS speed, position, radio measurements, MAC DL throughput and scheduled RB count.",
+        "Ask whether any channel buffering, smoothing, resampling or time alignment was applied before the supplied table was produced.",
+        "Separate directly observed timestamp spacing from unknown sampling accuracy and KPI integration intervals.",
+        "Do not shift timestamps, infer missing samples or extend the measurement window to match administrative discussion times."
+      ],
+      "dependencies": [
+        "M-0012:doc:workorder:0002"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed checklist accounts for all ten timestamps without altering their strings or adding observations.",
+        "Timestamp spacing, displayed precision and actual timing accuracy are treated as separate properties.",
+        "Timezone, clock synchronization and channel integration intervals remain explicitly unknown unless independently supplied for later review.",
+        "Any requested metadata is listed as pending rather than represented as an existing attachment or confirmed timing defect.",
+        "Measurement times remain distinct from ticket creation and update times."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:09:07.000000",
+          "status": "open",
+          "note": "Timestamp-review work package registered; checklist preparation and metadata clarification remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:09:07.000000",
+          "author": "E01 | Alex",
+          "text": "Pending: review timestamp representation after source reconciliation and prepare clock-domain questions. No synchronization check, external metadata retrieval or timestamp correction is claimed."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm readiness of the source-reconciliation input without assuming its ticket is complete.",
+        "Prepare the timestamp checklist and submit unresolved timing questions for review."
+      ],
+      "related_ticket_ids": [
+        "M-0012:doc:workorder:0002"
+      ]
+    },
+    {
+      "ticket_id": "M-0012:doc:workorder:0005",
+      "title": "Check Location and Speed Channel Consistency",
+      "category": "drive_test_data_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:09:27.000000",
+      "updated_at": "2025-05-07 11:09:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 | Jordan | Incident coordinator",
+      "assignee": "E01 | Alex | Drive-test engineer",
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0012:cell:0000277:29",
+        "M-0012:cell:0000277:28"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:43.000000",
+        "end": "2025-05-07 11:02:52.000000"
+      },
+      "issue_description": "Prepare a consistency review of the recorded GPS speed and coordinate channels using the supplied rows and pending timing clarification. Preserve all values and identify interpretation questions without calculating unapproved distances, replacing the speed channel or declaring a positioning fault.",
+      "observed_facts": [
+        {
+          "text": "The recorded GPS speeds in timestamp order are 25, 62, 47, 48, 74, 20, 22, 0, 19 and 16 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 11:02:50.000000, the source records speed 0 km/h at longitude 128.147116 and latitude 32.624113. The preceding row records speed 22 km/h at longitude 128.147115 and latitude 32.624071; the following row records speed 19 km/h at longitude 128.147116 and latitude 32.624151.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "Recorded speed changes from 74 km/h at 2025-05-07 11:02:47.000000 to 20 km/h at 2025-05-07 11:02:48.000000. These are source channel values, not independently verified vehicle-motion measurements.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The supplied rows contain coordinates and GPS speed but no positioning accuracy, fix-quality, speed-estimator definition or channel-latency fields.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0008",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Different update, smoothing or aggregation behavior between position and speed channels could affect their interpretation. Actual vehicle motion and channel behavior cannot be distinguished from the supplied fields alone; no specific data fault is established.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the reconciliation and timestamp-review inputs are available, assemble a ten-row side-by-side checklist of source_ref, timestamp, longitude, latitude and recorded GPS speed.",
+        "Describe adjacent coordinate and speed entries without converting coordinate differences into distance, inferred speed or acceleration.",
+        "Request clarification of GPS fix quality, speed-estimation method, update intervals, smoothing and any channel-specific buffering.",
+        "Flag the zero-speed row and abrupt recorded speed changes as interpretation questions, not confirmed sensor errors or proof of actual stopping.",
+        "Retain the original GPS speed values for subsequent descriptive comparisons and keep any quality caveats separate.",
+        "If a distance-based assessment is later proposed, require an explicitly approved method and inputs before performing it."
+      ],
+      "dependencies": [
+        "M-0012:doc:workorder:0002",
+        "M-0012:doc:workorder:0004"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed checklist retains all ten original coordinate pairs and recorded GPS speeds with exact source references.",
+        "No coordinate-derived distance, replacement speed, acceleration estimate or inferred road geometry is introduced.",
+        "The zero-speed row and adjacent entries are described without claiming a verified stop, timing defect or positioning failure.",
+        "Missing quality and timing metadata are listed as pending questions, not supplied findings.",
+        "No source field is corrected, suppressed or substituted based on an unverified consistency concern."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:09:27.000000",
+          "status": "open",
+          "note": "Location-and-speed review work package registered; execution remains pending reconciliation and timestamp-review inputs."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:09:27.000000",
+          "author": "E01 | Alex",
+          "text": "Pending: prepare the channel-consistency checklist and metadata questions. Recorded speed values remain unchanged; no distance calculation, field verification or sensor-fault finding is claimed."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm availability of the reconciliation and timestamp-review inputs.",
+        "Prepare the source-channel checklist and identify unresolved metadata needed for interpretation."
+      ],
+      "related_ticket_ids": [
+        "M-0012:doc:workorder:0002",
+        "M-0012:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0012:doc:workorder:0006",
+      "title": "Identify Samples Below the Throughput Threshold",
+      "category": "performance_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:09:47.000000",
+      "updated_at": "2025-05-07 11:09:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 | Jordan | Incident coordinator",
+      "assignee": "E04 | Taylor | Performance analyst",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0012:cell:0000277:29",
+        "M-0012:cell:0000277:28"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:43.000000",
+        "end": "2025-05-07 11:02:52.000000"
+      },
+      "issue_description": "Prepare a reproducible sample-level classification against the 600 Mbps MAC DL throughput review threshold. Identify exact source rows and boundary samples while avoiding claims about continuous outage duration, service-level breach or the cause of the lower values.",
+      "observed_facts": [
+        {
+          "text": "Four supplied rows have MAC DL throughput below 600 Mbps: 261.76 Mbps at 2025-05-07 11:02:44.000000, 249.4 Mbps at 2025-05-07 11:02:45.000000, 250.94 Mbps at 2025-05-07 11:02:46.000000 and 252.23 Mbps at 2025-05-07 11:02:47.000000.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The immediately preceding supplied sample records 671.26 Mbps at 2025-05-07 11:02:43.000000. The immediately following supplied sample records 707.48 Mbps at 2025-05-07 11:02:48.000000.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The remaining four supplied samples record 739.08, 700.15, 743.36 and 709.82 Mbps at 2025-05-07 11:02:49.000000 through 2025-05-07 11:02:52.000000, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The four below-threshold rows include two samples with serving PCI 745 followed by two with serving PCI 980. This classification describes sampled throughput and serving identity only.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The four consecutive below-threshold sample labels provide a bounded segment for further analysis. Their placement does not establish continuous impairment between labels or persistence beyond the supplied window.",
+          "supporting_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0006"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After source-to-canonical reconciliation is reviewed, classify each of the ten supplied rows using the strict comparison mac_dl_throughput_mbps < 600.",
+        "Prepare a sample register with source_ref, canonical record_id, exact timestamp, serving entity key, throughput value and threshold classification.",
+        "Identify the first and last below-threshold sample labels and retain the adjacent supplied above-threshold samples as boundary context.",
+        "Report sample counts separately from elapsed-time or continuous-duration claims; do not interpolate between samples.",
+        "Use MAC DL throughput terminology rather than substituting application throughput, advertised peak rate or a contractual service target.",
+        "Submit the register for review as an input to later serving-cell and temporal comparisons without assigning a cause."
+      ],
+      "dependencies": [
+        "M-0012:doc:workorder:0002"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed register includes exactly ten source samples, each linked to its supplied canonical anchor.",
+        "Strict comparison against 600 Mbps identifies exactly S-METRIC-0002 through S-METRIC-0005 as below threshold, with six other samples above threshold.",
+        "All throughput values, timestamps and serving identities are preserved without rounding that changes classification.",
+        "Boundary labels are distinguished from the unknown onset, end and continuous duration of any actual impairment.",
+        "The register makes no service-level, causal, corrective-action or post-action validation claim."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:09:47.000000",
+          "status": "open",
+          "note": "Threshold-classification work package registered; preparation and review of the sample register remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:09:47.000000",
+          "author": "E04 | Taylor",
+          "text": "Pending: prepare the reproducible ten-row classification after reconciliation review. Source values are cited for task scope; no completed analytical deliverable or incident-duration finding is claimed."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm readiness of the source-reconciliation input.",
+        "Prepare and submit the threshold register with explicit sample-boundary limitations."
+      ],
+      "related_ticket_ids": [
+        "M-0012:doc:workorder:0002"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "approval_mode": "automatic",
+    "human_review": "pending",
+    "batch_start": 4,
+    "batch_end": 6,
+    "timezone": null,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0012:doc:workorder:0004",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "detail": "Timestamp strings are source values. Consecutive one-second label spacing and the nine-second first-to-last difference are deterministic string-time comparisons, not clock-accuracy findings.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0012:doc:workorder:0005",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "detail": "Recorded speeds and coordinates are preserved. No coordinate-derived motion quantities are calculated.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0012:doc:workorder:0006",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "detail": "Throughput values and serving PCIs are source fields. Four below-threshold samples and six above-threshold samples follow from strict comparison with 600 Mbps.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0012:doc:workorder:0004",
+          "M-0012:doc:workorder:0005",
+          "M-0012:doc:workorder:0006"
+        ],
+        "json_path": "$.affected_cell_keys",
+        "origin": "source",
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002"
+        ],
+        "detail": "Frozen keys preserve the supplied serving-entity identities and leading-zero gNodeB identifier.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0012:doc:workorder:0004",
+          "M-0012:doc:workorder:0005",
+          "M-0012:doc:workorder:0006"
+        ],
+        "json_path": "$",
+        "origin": "synthetic_administrative_metadata",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan",
+        "detail": "Titles, ownership and dependencies follow accepted plan items 4–6. Requested actions, hypotheses and acceptance criteria are proposed planning content. Creation, update and initial-note timestamps continue the prior batch's twenty-second registration spacing within the collaboration window; they are not historical operational observations.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Measurement timezone, clock domain and clock synchronization accuracy.",
+      "Per-channel acquisition timestamps, buffering, smoothing and integration intervals.",
+      "Positioning accuracy, GPS fix quality and speed-estimator definition.",
+      "Actual continuous impairment onset, end and duration.",
+      "Task execution, reviewed deliverables and operational approval.",
+      "Due dates and closure dates."
+    ],
+    "derived_rules": [
+      "Preserve all ten original sample timestamps and canonical source anchors without interpolation.",
+      "Treat displayed timestamp precision separately from acquisition accuracy.",
+      "Classify throughput using the strict predicate mac_dl_throughput_mbps < 600.",
+      "Use first and last below-threshold labels as sample bounds only, not continuous incident boundaries.",
+      "Perform no distance calculation or coordinate-derived speed substitution.",
+      "Resolve dependencies to existing prior-batch tickets or tickets materialized in this batch; existence does not imply completion."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0004, 0005 and 0006 are emitted; no foundational documents or earlier tickets are repeated."
+      },
+      {
+        "check": "Continuation",
+        "status": "passed",
+        "detail": "IDs continue after checkpoint 0003. Dependencies match accepted plan items 4–6 and reference materialized tickets."
+      },
+      {
+        "check": "Timeline",
+        "status": "passed",
+        "detail": "Administrative timestamps are within the collaboration window and before the evidence cutoff. Measurement scope remains the original ten-row source window."
+      },
+      {
+        "check": "Evidence boundaries",
+        "status": "passed",
+        "detail": "Facts use supplied source observations only. No deferred machine data, parallel artifacts, retrieved metadata or new measurements are asserted."
+      },
+      {
+        "check": "Operational state",
+        "status": "passed",
+        "detail": "All three tickets remain open with null results and closure dates. No dependency completion, investigation completion, change or validation outcome is invented."
+      },
+      {
+        "check": "Source review",
+        "status": "passed",
+        "detail": "All ten measurement rows and nine engineering entries were considered; this batch uses the two observed serving entities and introduces no additional engineering claims."
+      },
+      {
+        "check": "Draft approval boundary",
+        "status": "passed",
+        "detail": "Automatic acceptance permits synthetic draft authoring only; human review and operational approval remain pending."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0012:doc:workorder:0004",
+      "M-0012:doc:workorder:0005",
+      "M-0012:doc:workorder:0006"
+    ],
+    "next_ticket_number": 7,
+    "complete": false,
+    "issues": []
+  }
+}

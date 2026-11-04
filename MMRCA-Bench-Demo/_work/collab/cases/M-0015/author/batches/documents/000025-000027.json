@@ -1,0 +1,534 @@
+{
+  "case_id": "M-0015",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0015:doc:workorder:0025",
+      "title": "Review PCI Remainder Relationships",
+      "category": "identity_analysis",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:54:08.000000",
+      "updated_at": "2025-07-07 10:54:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E04 — Taylor, Performance analyst",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0015:cell:0000277:17",
+        "M-0015:cell:0000258:1",
+        "M-0015:cell:0000277:27",
+        "M-0015:cell:0000277:4",
+        "M-0015:cell:0000277:0",
+        "M-0015:cell:0000277:28",
+        "M-0015:cell:0000660:3"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:36:44.000000",
+        "end": "2025-05-07 10:36:53.000000"
+      },
+      "issue_description": "Prepare a reproducible PCI modulo-30 comparison for the supplied engineering identities and observed serving-neighbor pairs. Execution awaits reviewed neighbor identity mapping. Arithmetic equality must remain separate from evidence of interference, carrier applicability, or a need to change PCI.",
+      "observed_facts": [
+        {
+          "text": "The engineering snapshot lists PCIs 971, 737, 455, 905, 530, 980, and 218 in engineering source order. Their deterministic modulo-30 remainders are 11, 17, 5, 5, 20, 20, and 8 respectively.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "PCI 455 and measured neighbor PCI 905 share remainder 5. PCI 905 appears in the first four supplied samples while PCI 455 is serving; those samples report throughput of 910.29, 985.17, 1011.44, and 924.21 Mbps.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "PCI 737 is the highest-ranked reported neighbor in all four below-600 Mbps samples. Its remainder 17 differs from serving PCI 455 remainder 5 and serving PCI 971 remainder 11.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Remainder equality may identify an arithmetic relationship worth recording, but it does not demonstrate interference. The observed equal-remainder serving-neighbor pair occurs in higher-throughput samples, while the strongest reported neighbor during the lower-throughput samples has a different remainder. These comparisons constrain a simple remainder-based explanation without excluding unmeasured effects.",
+          "supporting_refs": [
+            "S-CELL-0003",
+            "S-CELL-0004"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After neighbor identity review, prepare a seven-row arithmetic register retaining stable cell key, original identifiers, PCI, remainder, and engineering source reference.",
+        "Use remainder = PCI - 30 × floor(PCI / 30), and label each result as a deterministic calculation rather than a radio measurement.",
+        "Prepare a directional comparison for all twelve observed serving-neighbor pairs, retaining the supporting sample references and whether their remainders match.",
+        "Separate equality among any two engineering entries from equality in an observed serving-neighbor pair. In particular, do not present the PCI 530 and PCI 980 equality as an observed serving relationship.",
+        "Compare observed matching pairs with their throughput context. An omitted neighbor must not be described as physically absent.",
+        "Submit the register for technical review with carrier relationship and interference mechanism unresolved. Do not recommend or implement a PCI change on arithmetic equality alone."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0015:doc:workorder:0009",
+          "required_condition": "The observed neighbor identity mapping and snapshot-limited PCI resolution have been documented and reviewed.",
+          "state": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "acceptance_criteria": [
+        "All seven PCIs retain their engineering identities and have reproducible modulo-30 results.",
+        "The twelve observed directed pairs are distinguished from arbitrary engineering-entry combinations.",
+        "The PCI 455 and PCI 905 match retains its higher-throughput sample context.",
+        "The PCI 737 comparison retains both serving contexts and their differing remainders.",
+        "No remainder equality is presented as demonstrated interference, a confirmed carrier relationship, or authorization for a PCI change."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:54:08.000000",
+          "status": "blocked",
+          "note": "Awaiting reviewed neighbor identity mapping. The pairwise arithmetic register and technical review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:54:08.000000",
+          "author": "E04 — Taylor, Performance analyst",
+          "text": "Arithmetic remainders are reproducible from the supplied PCIs. Their operational significance requires separate evidence; matching values alone do not establish impairment."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm the neighbor identity review gate.",
+        "Prepare the cell and directed-pair remainder registers and submit them for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0015:doc:workorder:0009"
+      ]
+    },
+    {
+      "ticket_id": "M-0015:doc:workorder:0026",
+      "title": "Assess Neighbor Throughput Evidence",
+      "category": "evidence_gap_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:54:38.000000",
+      "updated_at": "2025-05-07 10:54:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E04 — Taylor, Performance analyst",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0015:cell:0000277:27",
+        "M-0015:cell:0000277:17",
+        "M-0015:cell:0000258:1"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:36:44.000000",
+        "end": "2025-05-07 10:36:53.000000"
+      },
+      "issue_description": "Prepare an evidence-availability assessment separating serving-cell MAC DL throughput from neighbor signal measurements. Execution awaits reviewed comparison samples and neighbor measurement history. The supplied data do not provide concurrent neighbor-specific throughput measurements or demonstrate that selecting a reported neighbor would deliver higher throughput.",
+      "observed_facts": [
+        {
+          "text": "Each supplied sample has one PCell MAC DL throughput value associated with its reported serving identity. The neighbor Top 1–5 fields contain PCI and filtered Tx BRSRP, not neighbor-specific throughput.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "PCI 737 is neighbor rank 1 in the four below-600 Mbps samples, with filtered Tx BRSRP values of -89.75, -90.28, -87.6, and -87.87 dBm. PCI 737 is not the reported serving identity in any supplied sample.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "PCI 971 is reported as a neighbor in the first six samples and as serving in the final four. Its serving samples report throughput of 377.31, 362.81, 914.32, and 913.44 Mbps at different timestamps from its neighbor observations.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A different serving choice might provide a different user-plane outcome, but the supplied neighbor signal measurements cannot establish that outcome. Later throughput while PCI 971 is serving does not measure its hypothetical throughput at earlier timestamps or demonstrate a benefit from selecting PCI 737.",
+          "supporting_refs": [],
+          "counter_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After dependency review, prepare an availability matrix separating serving throughput, serving RF metrics, neighbor identity and rank, and neighbor filtered Tx BRSRP.",
+        "Mark neighbor-specific throughput as unavailable rather than copying the serving throughput into neighbor rows.",
+        "Retain PCI 971 observations in their timestamp-specific roles. Do not backfill throughput from later serving samples into earlier neighbor observations.",
+        "Explain why neighbor rank and filtered Tx BRSRP do not establish achievable throughput, scheduler allocation, load, or permitted mobility paths.",
+        "Define prospective comparison requirements covering identified serving cells, comparable test traffic, device and session context, time alignment, carrier configuration, and resource conditions. Do not claim that a comparison test has occurred.",
+        "Submit the evidence-gap assessment for technical review. Any cell-selection experiment or repeat test requires a separate reviewed plan and applicable operational approval."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0015:doc:workorder:0006",
+          "required_condition": "The supplied higher-throughput comparison samples and their serving-context limitations have been documented and reviewed.",
+          "state": "pending"
+        },
+        {
+          "ticket_id": "M-0015:doc:workorder:0010",
+          "required_condition": "The neighbor rank and filtered Tx BRSRP history has been documented and reviewed.",
+          "state": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003"
+      ],
+      "acceptance_criteria": [
+        "Every throughput value remains associated with its original timestamp and serving identity.",
+        "Neighbor-specific throughput remains unavailable for neighbor observations.",
+        "PCI 971's changing measurement role is explicit, without retrospective throughput assignment.",
+        "Serving SS-RSRP and neighbor filtered Tx BRSRP remain distinct measurement definitions.",
+        "Prospective comparison requirements do not imply a completed test, superior neighbor throughput, or an approved cell-selection change."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:54:38.000000",
+          "status": "blocked",
+          "note": "Awaiting reviewed comparison samples and neighbor measurement history. The throughput evidence-gap assessment remains pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:54:38.000000",
+          "author": "E04 — Taylor, Performance analyst",
+          "text": "A reported neighbor signal is not a neighbor throughput test. Preserve timestamp-specific serving context and leave counterfactual throughput unknown."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm both dependency review gates.",
+        "Prepare the measurement-availability matrix and prospective comparison requirements for review."
+      ],
+      "related_ticket_ids": [
+        "M-0015:doc:workorder:0006",
+        "M-0015:doc:workorder:0010"
+      ]
+    },
+    {
+      "ticket_id": "M-0015:doc:workorder:0027",
+      "title": "Review Power and Height Metadata",
+      "category": "configuration_validation",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:55:08.000000",
+      "updated_at": "2025-05-07 10:55:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E05 — Casey, Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0015:cell:0000277:17",
+        "M-0015:cell:0000258:1",
+        "M-0015:cell:0000277:27",
+        "M-0015:cell:0000277:4",
+        "M-0015:cell:0000277:0",
+        "M-0015:cell:0000277:28",
+        "M-0015:cell:0000660:3"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:36:44.000000",
+        "end": "2025-05-07 10:36:53.000000"
+      },
+      "issue_description": "Prepare a seven-cell metadata review preserving the supplied Height and Max Transmit Power values while identifying their unspecified units and definitions. Execution awaits reviewed engineering identities. The source snapshot does not support power conversion, physical height interpretation, coverage modeling, or a finding that any value is unsuitable.",
+      "observed_facts": [
+        {
+          "text": "All seven engineering rows list Max Transmit Power as 34.9. The source column header does not specify a unit or power-reference definition.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "Height values are 7.8, 9.0, 13.0, 15.0, 18.0, 21.0, and 41.0 in engineering source order. The source header does not specify a unit or reference datum.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "The snapshot contains both 32T32R and 64T64R entries and antenna models NR AAU 1 and NR AAU 2. Those labels do not supply the missing power units, aggregation scope, or height definition.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Unstated units or reference definitions could lead to misinterpretation in a later engineering calculation. This is a metadata risk, not evidence of incorrect live power, antenna height, or a performance fault.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After engineering identity review, prepare a seven-row register containing stable cell key, original identifiers, engineering source reference, unchanged Height, unchanged Max Transmit Power, TxRx Mode, and Antenna Model.",
+        "Set the unit-status fields for Height and Max Transmit Power to unit_not_specified. Leave explicit physical units and reference definitions null until supported metadata is supplied.",
+        "Prepare prospective clarification questions for the power unit, reference point, aggregation scope, and whether the value denotes configured maximum rather than measured instantaneous output.",
+        "Prepare prospective clarification questions for height unit, reference datum, physical object represented, and provenance. Do not assume height above ground or use an antenna model label to fill missing definitions.",
+        "Retain configuration version, effective interval, and change reference as unavailable. Do not infer measurement-time applicability from this snapshot alone.",
+        "Submit the metadata register and clarification requirements for review. Do not convert 34.9 to another power unit, derive radiated power, calculate a coverage contour, or propose a power or height adjustment."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0015:doc:workorder:0003",
+          "required_condition": "The seven-row engineering identity crosswalk and original identifiers have been documented and reviewed.",
+          "state": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007"
+      ],
+      "acceptance_criteria": [
+        "All seven engineering entities appear once with unchanged source values.",
+        "Every maximum transmit power value remains 34.9, without an assumed W or dBm unit.",
+        "Height values retain their source order and identity associations without an assumed unit or datum.",
+        "Unit-status fields explicitly read unit_not_specified, and unsupported physical definitions remain null.",
+        "Clarification requests remain prospective, with no claimed export, physical verification, conversion, configuration change, or suitability finding."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:55:08.000000",
+          "status": "blocked",
+          "note": "Awaiting reviewed engineering identities. Power and height metadata review and clarification requirements remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:55:08.000000",
+          "author": "E05 — Casey, Configuration engineer",
+          "text": "Preserve the source numbers without silently attaching familiar units. Antenna model and TxRx labels do not resolve the missing metadata."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm the engineering identity review gate.",
+        "Prepare the seven-cell metadata register and submit the prospective clarification requirements for review."
+      ],
+      "related_ticket_ids": [
+        "M-0015:doc:workorder:0003"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "scope": "Work orders 25 through 27 only.",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "approval_status": "Automatically accepted synthetic draft; not a formally approved operational record.",
+    "human_review": "pending",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0015:doc:workorder:0025",
+        "json_path": "$.work_orders[0].observed_facts",
+        "origin": "deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0007: PCI modulo 30; S-METRIC-0001 through S-METRIC-0010: observed serving-neighbor and throughput context",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:doc:workorder:0026",
+        "json_path": "$.work_orders[1].observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: serving PCI, MAC DL throughput, neighbor PCI, rank and filtered Tx BRSRP",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:doc:workorder:0027",
+        "json_path": "$.work_orders[2].observed_facts",
+        "origin": "source",
+        "source_ref": "S-CELL-0001 through S-CELL-0007: Height, Max Transmit Power, TxRx Mode, Antenna Model and source headers",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:doc:workorder:0027",
+        "json_path": "$.work_orders[2].requested_actions",
+        "origin": "proposed_workflow",
+        "source_ref": "Accepted work_order_plan number 27; missing unit and definition metadata in supplied engineering headers",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:documents:batch:0025-0027",
+        "json_path": "$.work_orders[*]",
+        "origin": "proposed_workflow",
+        "source_ref": "Accepted work_order_plan numbers 25 through 27; ticket_generation_contract; shared_authoring_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:documents:batch:0025-0027",
+        "json_path": "$.work_orders[*].created_at",
+        "origin": "synthetic_coordination",
+        "source_ref": "Accepted collaboration timeline and previous_tail continuation; timestamps describe draft coordination, not network observations",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Carrier frequency, bandwidth and frequency relationships",
+      "Demonstrated interference mechanism",
+      "Neighbor-specific throughput during neighbor observations",
+      "Power and height units and reference definitions",
+      "Configuration version, effective interval and change reference",
+      "Physical colocation",
+      "Timezone",
+      "Dependency review completion",
+      "Investigation results"
+    ],
+    "derived_rules": [
+      "For each supplied PCI, remainder = PCI - 30 × floor(PCI / 30).",
+      "Modulo-30 remainders in engineering source order are 11, 17, 5, 5, 20, 20, and 8.",
+      "Arithmetic equality does not establish interference or carrier applicability.",
+      "A throughput value remains associated with its original sample timestamp and serving identity.",
+      "Neighbor signal observations do not establish neighbor-specific throughput.",
+      "Unspecified Height and Max Transmit Power units remain unit_not_specified without conversion."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly three work orders are emitted, with global identifiers 0025 through 0027; no base documents or earlier tickets are repeated.",
+      "All ten source metric rows and all seven engineering rows were considered.",
+      "Original stable cell keys and leading zeros are preserved.",
+      "Operational evidence references point only to supplied metric and engineering records.",
+      "Dependency references follow the accepted current-task continuation plan; no dependency is marked complete.",
+      "All creation, status-history and work-note timestamps are inside the collaboration window and before the evidence cutoff.",
+      "No new radio measurements, attachments, configuration exports, implemented changes, validation results or closed investigations are introduced.",
+      "No answer labels or source-answer conclusions are included.",
+      "Deferred machine modalities are not prerequisites for draft authoring."
+    ],
+    "completed_ticket_ids": [
+      "M-0015:doc:workorder:0025",
+      "M-0015:doc:workorder:0026",
+      "M-0015:doc:workorder:0027"
+    ],
+    "next_ticket_number": 28,
+    "complete": false,
+    "issues": [
+      "completed_ticket_ids identifies records materialized in this authoring batch, not operationally completed work orders.",
+      "All three operational tasks remain blocked pending their stated review gates; results remain null.",
+      "Human review remains pending.",
+      "Overall package generation is incomplete; the next requested continuation starts at work order 28."
+    ]
+  }
+}

@@ -1,0 +1,605 @@
+{
+  "case_id": "M-0029",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0029:doc:workorder:0022",
+      "title": "Review Overlap and Interference Evidence",
+      "category": "overlap_and_interference_evidence_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:15:57.000000",
+      "updated_at": "2025-05-07 11:15:57.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0029:cell:0000277:29",
+        "M-0029:cell:0000277:28",
+        "M-0029:cell:0000659:49",
+        "M-0029:cell:0000659:51",
+        "M-0029:cell:0000570:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:03:33.000000",
+        "end": "2025-05-07 11:03:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a bounded assessment of whether the supplied neighbor visibility and serving RF observations justify further overlap or interference investigation. Carrier relationships, configured relations, and interference attribution remain unknown. Do not treat simultaneous neighbor visibility as evidence of severe co-frequency overlap.",
+      "observed_facts": [
+        {
+          "text": "The three samples with serving PCI 745 report serving SS-SINR of 6.95, 5.69, and 3.95 dB. Rank-1 neighbor PCI 980 has filtered Tx BRSRP of -95.02, -91.24, and -89.39 dBm. Serving and neighbor signal fields have different measurement definitions.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "S-METRIC-0002 reports neighbor PCIs 980, 491, 984, and 676 at ranks 1 through 4. Their filtered Tx BRSRP values are -91.24, -106.87, -112.06, and -122.04 dBm respectively. These observations do not identify carrier frequency or an interference contribution.",
+          "evidence_refs": [
+            "S-METRIC-0002"
+          ]
+        },
+        {
+          "text": "The engineering inventory provides no carrier frequency or bandwidth. Cells 28 and 29 share gNodeB 0000277 but have distinct supplied latitude values. Other supplied cells have different gNodeB identifiers and coordinates; physical site arrangements are not explicitly established.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 11:03:37.000000, serving PCI 980 reports SS-RSRP -62.7 dBm, SS-SINR 28.7 dB, and throughput 347.59 Mbps. This below-threshold sample does not exhibit the low serving SS-SINR seen in the earlier cell 29 samples.",
+          "evidence_refs": [
+            "S-METRIC-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The declining serving SS-SINR during the cell 29 samples warrants a qualified review of possible interference alongside other explanations. Neighbor visibility does not establish carrier equality or identify an interferer, and the strong-RF low-throughput cell 28 sample limits a single low-SINR explanation for all affected samples.",
+          "supporting_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the directed neighbor inventory and measurement-comparability note required by the dependencies.",
+        "Prepare a source-linked matrix of serving SS-SINR, independently labeled serving SS-RSRP and neighbor filtered Tx BRSRP, neighbor identities, ranks, and throughput.",
+        "Separate observed neighbor visibility, inventory-local identity resolution, configured relations, carrier relationships, and physical site membership into distinct evidence categories.",
+        "Identify which overlap or interference interpretations require applicable carrier configuration, measurement definitions, or additional interference evidence.",
+        "Retain PCI 676 as unresolved and retain missing PCI 491 signal values without interpolation.",
+        "Prepare a tentative assessment that includes contrary observations and leaves severity, carrier equality, and interference attribution unresolved.",
+        "Submit the assessment for technical review without proposing executable parameter changes or claiming any investigation has been completed."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0029:doc:workorder:0010",
+          "required_input": "Directed observed-neighbor inventory with inventory-local identities and unresolved PCI 676",
+          "fulfillment_status": "pending"
+        },
+        {
+          "ticket_id": "M-0029:doc:workorder:0021",
+          "required_input": "Measurement-comparability note separating serving SS-RSRP from neighbor filtered Tx BRSRP",
+          "fulfillment_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0005",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "Serving and neighbor measurement definitions remain distinct throughout the assessment.",
+        "Carrier relationships remain unknown because frequency is not provided in the available configuration snapshot.",
+        "Observed pairs are not presented as configured relations or proof of severe overlapping coverage.",
+        "Shared gNodeB identity and exact coordinate equality are assessed separately; unsupported physical site membership is not asserted.",
+        "PCI 676 remains unresolved, and missing neighbor signal values remain null.",
+        "The assessment retains the strong-RF low-throughput observation as a limitation and does not identify a confirmed interferer.",
+        "No new observations, completed retrievals, configuration changes, or repair results are asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:15:57.000000",
+          "status": "open",
+          "note": "Overlap and interference review is proposed; dependency work products and technical review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:15:57.000000",
+          "author": "E02",
+          "text": "The planned assessment will distinguish neighbor visibility from interference attribution. Missing carrier information will not be replaced by an assumption of co-frequency operation."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the directed neighbor inventory and comparability note.",
+        "Prepare the qualified evidence matrix and submit its interpretation limits for review."
+      ],
+      "related_ticket_ids": [
+        "M-0029:doc:workorder:0010",
+        "M-0029:doc:workorder:0021"
+      ]
+    },
+    {
+      "ticket_id": "M-0029:doc:workorder:0023",
+      "title": "Review PCI Residue Relationships",
+      "category": "pci_residue_relationship_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:16:17.000000",
+      "updated_at": "2025-05-07 11:16:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0029:cell:0000277:29",
+        "M-0029:cell:0000277:28",
+        "M-0029:cell:0000659:49",
+        "M-0029:cell:0000659:51",
+        "M-0029:cell:0000570:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:03:33.000000",
+        "end": "2025-05-07 11:03:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a deterministic modulo-30 comparison for the source-supported directed serving-neighbor pairs. Keep arithmetic results separate from radio interference claims and preserve the unresolved engineering identity of PCI 676. This review does not authorize PCI changes.",
+      "observed_facts": [
+        {
+          "text": "The five supplied engineering entities have PCIs 980, 745, 984, 491, and 9 in source row order. PCI is not a globally unique cell identity.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "The supplied samples support seven directed serving-neighbor pairs: 745 to 980, 491, 984, and 676; and 980 to 745, 491, and 9.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0004",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Deterministic modulo-30 residues are 25 for PCI 745, 20 for PCI 980, 11 for PCI 491, 24 for PCI 984, 16 for PCI 676, and 9 for PCI 9. None of the seven observed directed pairs has matching residues. This is an arithmetic result for the supplied observations, not an interference measurement.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0004",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "An explicit residue worksheet may help prevent unsupported PCI-pattern explanations. The supplied directed pairs have no modulo-30 equality, but that limited result does not establish the absence of other interference mechanisms or characterize unobserved cells.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0004",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the stable identity crosswalk and directed observed-neighbor inventory required by the dependencies.",
+        "Prepare a worksheet containing serving cell key, serving PCI, neighbor cell key where resolved, neighbor PCI, both modulo-30 residues, equality flag, and source references.",
+        "Verify each residue using the integer remainder after division by 30 and independently check the seven directed-pair comparisons.",
+        "Keep reciprocal observations separate and retain PCI 676 with a null neighbor cell key while allowing arithmetic on its observed PCI value.",
+        "Limit the interpretation to the supplied pairs; do not infer carrier equality, configured relations, interference power, or behavior outside the source window.",
+        "Submit the worksheet for technical review without recommending a PCI reassignment or claiming an interference mechanism has been excluded globally."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0029:doc:workorder:0003",
+          "required_input": "Stable-key crosswalk for all five engineering entities with leading zeros preserved",
+          "fulfillment_status": "pending"
+        },
+        {
+          "ticket_id": "M-0029:doc:workorder:0010",
+          "required_input": "Seven source-supported directed neighbor pairs with unresolved PCI 676 retained",
+          "fulfillment_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0004",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The worksheet contains exactly seven directed pairs supported by the source observations.",
+        "Residues are 745:25, 980:20, 491:11, 984:24, 676:16, and 9:9.",
+        "All seven pairwise equality flags are false, with interpretation limited to those pairs.",
+        "PCI 676 receives no invented engineering identity or stable cell key.",
+        "Arithmetic results are explicitly distinguished from interference measurements and do not establish carrier relationships.",
+        "No PCI change, confirmed interference diagnosis, global exclusion, or completed operational review is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:16:17.000000",
+          "status": "open",
+          "note": "Residue worksheet preparation and independent review are proposed; dependency work products remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:16:17.000000",
+          "author": "E02",
+          "text": "The proposed worksheet will document reproducible arithmetic only. A residue comparison will not be treated as a measurement of interference or a reason to change PCI."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the stable identity crosswalk and directed neighbor inventory.",
+        "Prepare and independently check the seven-pair residue worksheet for review."
+      ],
+      "related_ticket_ids": [
+        "M-0029:doc:workorder:0003",
+        "M-0029:doc:workorder:0010"
+      ]
+    },
+    {
+      "ticket_id": "M-0029:doc:workorder:0024",
+      "title": "Review Strong-RF Low-Throughput Samples",
+      "category": "rf_and_throughput_consistency_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:16:37.000000",
+      "updated_at": "2025-05-07 11:16:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0029:cell:0000277:29",
+        "M-0029:cell:0000277:28"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:03:33.000000",
+        "end": "2025-05-07 11:03:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a focused review of below-600-Mbps observations whose serving RF context does not support a simple weak-signal explanation. Use the 11:03:37 sample as the primary strong-RF example, retain transition and scheduling context, and define missing test-session information without inventing transport, terminal, application, or scheduler faults.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 11:03:37.000000, serving PCI 980 has SS-RSRP -62.7 dBm, SS-SINR 28.7 dB, MAC DL throughput 347.59 Mbps, and DL RB Num (Including 0) 209.64.",
+          "evidence_refs": [
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The following sample at 2025-05-07 11:03:38.000000 has the same serving PCI, SS-RSRP -65.95 dBm, SS-SINR 28.0 dB, throughput 1350.08 Mbps, and DL RB Num (Including 0) 181.5. The samples occur at different coordinates and are not a controlled comparison.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The preceding sample at 2025-05-07 11:03:36.000000 reports serving PCI 980, SS-RSRP -89.49 dBm, SS-SINR 20.02 dB, throughput 99.24 Mbps, and DL RB Num (Including 0) 177.0. It is the first supplied sample with serving PCI 980 after the adjacent serving-identity change.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "Below-600-Mbps samples are S-METRIC-0002 through S-METRIC-0005. Their reported DL RB Num (Including 0) values are 202.37, 210.4, 177.0, and 209.64 respectively. These counts are not PRB utilization percentages and do not establish network load.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The strong serving RF values and reported RB count in S-METRIC-0005 indicate that additional context is needed to explain its low throughput. Traffic demand, terminal context, measurement aggregation, or transition-related timing could be relevant investigation topics, but none is established as a fault by the supplied records.",
+          "supporting_refs": [
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [
+            "S-METRIC-0006"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the threshold register, serving RF summary, scheduled-RB review, and transition throughput comparison required by the dependencies.",
+        "Prepare a focused comparison of S-METRIC-0004, S-METRIC-0005, and S-METRIC-0006 using original timestamps, coordinates, serving identities, RF measurements, throughput, and reported RB counts.",
+        "Retain the earlier below-threshold samples as context rather than treating all low-throughput observations as having one demonstrated mechanism.",
+        "Identify missing traffic profile, offered-load context, terminal capability and state, session continuity, counter definitions, aggregation intervals, and measurement alignment information.",
+        "Distinguish questions for later metadata retrieval from observed faults. Do not attribute the sample to a server, transport, terminal, application, or scheduler defect without evidence.",
+        "Keep PRB utilization, network-load percentage, exact protocol timing, and procedure outcome unknown.",
+        "Submit the focused note and metadata questions for technical review without claiming a completed diagnosis or using the later high-throughput sample as repair validation."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0029:doc:workorder:0004",
+          "required_input": "Source-linked below-600-Mbps sample register",
+          "fulfillment_status": "pending"
+        },
+        {
+          "ticket_id": "M-0029:doc:workorder:0005",
+          "required_input": "Serving RF summary retaining original measurement definitions",
+          "fulfillment_status": "pending"
+        },
+        {
+          "ticket_id": "M-0029:doc:workorder:0007",
+          "required_input": "Scheduled-RB summary with PRB utilization and network load left unknown",
+          "fulfillment_status": "pending"
+        },
+        {
+          "ticket_id": "M-0029:doc:workorder:0016",
+          "required_input": "Sample-bounded throughput comparison around the serving-identity change",
+          "fulfillment_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-CELL-0001",
+        "S-CELL-0002"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The focused comparison preserves the original values and coordinates for S-METRIC-0004 through S-METRIC-0006.",
+        "S-METRIC-0005 is explicitly retained as low throughput with SS-RSRP -62.7 dBm, SS-SINR 28.7 dB, and reported RB count 209.64.",
+        "The later 1350.08 Mbps observation is identified as an original source sample, not a controlled comparison or post-repair validation.",
+        "All four below-threshold observations remain within the context of the review.",
+        "Missing session and aggregation metadata is listed as unknown rather than filled with assumed values.",
+        "Reported RB counts are not converted into utilization, offered load, or network-load percentages.",
+        "No non-RF fault, protocol interruption, implemented fix, or completed diagnosis is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:16:37.000000",
+          "status": "open",
+          "note": "Focused RF and throughput consistency review is proposed; dependency work products and session metadata remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:16:37.000000",
+          "author": "E04",
+          "text": "The planned review will preserve the strong-RF low-throughput observation without assigning an unsupported non-RF cause. Metadata questions will remain separate from measured facts."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the four dependency work products.",
+        "Prepare the focused comparison and missing-session-metadata questions for review."
+      ],
+      "related_ticket_ids": [
+        "M-0029:doc:workorder:0004",
+        "M-0029:doc:workorder:0005",
+        "M-0029:doc:workorder:0007",
+        "M-0029:doc:workorder:0016"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 22,
+    "batch_end": 24,
+    "approval_status": "Automatically accepted synthetic draft; human review remains pending.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0029:doc:workorder:0022",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0005",
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0023",
+        "json_path": "$.observed_facts[2]",
+        "origin": "deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0004",
+          "S-METRIC-0010"
+        ],
+        "description": "Compute each observed PCI modulo 30 and compare residues for the seven source-supported directed pairs. No radio inference follows from the arithmetic alone.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0024",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "description": "Copy original measurements; identify below-threshold samples by throughput strictly below 600 Mbps and the adjacent serving-identity change without inferring protocol events.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0029:doc:workorder:0022",
+          "M-0029:doc:workorder:0023",
+          "M-0029:doc:workorder:0024"
+        ],
+        "json_path": "$.created_at,$.updated_at,$.status_history[*].time,$.work_notes[*].time",
+        "origin": "synthetic_coordination_metadata",
+        "source_ref": "accepted_plan.author_sidecar.execution_contract.timestamp_policy",
+        "description": "Draft authoring timestamps continue the preceding batch at 20-second intervals within the collaboration window. They are not action execution or network event times.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0029:doc:workorder:0022",
+          "M-0029:doc:workorder:0023",
+          "M-0029:doc:workorder:0024"
+        ],
+        "json_path": "$.requester,$.assignee,$.responsible_team",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment and accepted_plan.author_sidecar.work_order_plan entries 22 through 24",
+        "description": "Use assigned personnel and role names without inventing organizational teams.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0029:doc:workorder:0022",
+          "M-0029:doc:workorder:0023",
+          "M-0029:doc:workorder:0024"
+        ],
+        "json_path": "$.requested_actions,$.dependencies,$.acceptance_criteria,$.next_actions",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan entries 22 through 24",
+        "description": "Materialize proposed work packages and pending dependencies only; no work product receipt, operational execution, or approval is represented.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "field": "Carrier frequency, bandwidth, and frequency relationships",
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "field": "Configured neighbor relations and handover permissions",
+        "reason": "Observed neighbor measurements do not establish configuration."
+      },
+      {
+        "field": "Engineering identity for PCI 676",
+        "reason": "No supplied engineering entity matches this observed PCI."
+      },
+      {
+        "field": "Physical site membership and validated antenna footprints",
+        "reason": "Identifiers and coordinates do not independently establish physical site arrangements or coverage boundaries."
+      },
+      {
+        "field": "Interference source, contribution, and overlap severity",
+        "reason": "No applicable carrier configuration or direct interference attribution evidence is supplied."
+      },
+      {
+        "field": "PRB utilization and network-load percentage",
+        "reason": "Reported scheduled RB counts do not establish utilization or load."
+      },
+      {
+        "field": "Protocol event timing, outcome, and interruption duration",
+        "reason": "The supplied samples establish only an adjacent serving-identity change."
+      },
+      {
+        "field": "Test-session metadata and detailed measurement definitions",
+        "reason": "Traffic profile, terminal context, aggregation intervals, and alignment definitions are not supplied."
+      },
+      {
+        "field": "Timezone, due dates, and closure dates",
+        "reason": "Timezone and operational scheduling are not supplied; no closure is asserted."
+      }
+    ],
+    "derived_rules": [
+      "Group non-null neighbor PCIs by serving identity to obtain seven directed observed pairs; retain reciprocal pairs separately.",
+      "Compute PCI residue as the integer remainder after division by 30; equality or inequality alone is not an interference measurement.",
+      "Identify below-threshold samples using MAC DL throughput strictly below 600 Mbps without interpolating outage duration.",
+      "Keep serving SS-RSRP distinct from neighbor filtered Tx BRSRP.",
+      "Treat adjacent serving PCI changes as observed identity changes, not confirmed protocol handovers.",
+      "Keep missing signal measurements null even when neighbor PCI remains reported."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly three work orders, numbered 0022 through 0024, and zero foundational documents are returned.",
+      "Titles, assignees, and dependency numbers match the accepted plan.",
+      "All ten metric samples and five engineering entities were considered; only relevant source records are reproduced.",
+      "All evidence references resolve to supplied source or engineering records.",
+      "Dependency references identify earlier work packages and remain pending; no prior completion is invented.",
+      "No parallel artifact, nonexistent attachment, deferred alert, deferred log, or extended metric is cited.",
+      "All authoring timestamps follow the preceding batch and remain before the evidence cutoff.",
+      "No distance, footprint, utilization percentage, new measurement, implemented change, or validation result is invented.",
+      "No source answer label or confirmed root-cause conclusion appears in the work orders.",
+      "All three tickets remain open with null results, due dates, and closure dates."
+    ],
+    "materialized_ticket_ids": [
+      "M-0029:doc:workorder:0022",
+      "M-0029:doc:workorder:0023",
+      "M-0029:doc:workorder:0024"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 25,
+    "complete": false,
+    "issues": []
+  }
+}

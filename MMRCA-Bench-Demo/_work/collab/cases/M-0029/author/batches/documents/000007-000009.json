@@ -1,0 +1,565 @@
+{
+  "case_id": "M-0029",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0029:doc:workorder:0007",
+      "title": "Review Scheduled Resource Blocks",
+      "category": "resource_scheduling_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:10:57.000000",
+      "updated_at": "2025-05-07 11:10:57.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0029:cell:0000277:29",
+        "M-0029:cell:0000277:28"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:03:33.000000",
+        "end": "2025-05-07 11:03:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a source-bounded review of the reported DL RB Num (Including 0) values and their association with MAC DL throughput. Compare the supplied RB observations with 160 without interpreting them as PRB utilization, network load, or proof of a scheduling fault.",
+      "observed_facts": [
+        {
+          "text": "The ten reported DL RB values range from 160.34 to 210.4. Their arithmetic mean across the supplied samples is 194.038. No supplied value is below 160.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The four below-600-Mbps samples report DL RB values of 202.37, 210.4, 177.0, and 209.64 in timestamp order.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The sample with DL RB value 160.34 reports MAC DL throughput of 1262.34 Mbps. PRB utilization is null in all ten canonical samples.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The supplied RB observations do not support an observed sample mean below 160. Scheduling context may still affect throughput, but these values alone cannot establish scheduler limitations, available capacity, or network congestion.",
+          "supporting_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [
+            "S-METRIC-0007"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the source sampling reconciliation and below-threshold throughput register required by the dependencies.",
+        "Prepare a ten-row comparison containing source_ref, canonical record_id, timestamp, serving cell key, DL RB Num (Including 0), and MAC DL throughput in Mbps.",
+        "Reproduce the minimum, maximum, and arithmetic mean of the ten reported RB values and compare each value and the mean with 160.",
+        "Separate below-threshold throughput samples from other samples while retaining all source references and measurement definitions.",
+        "Document that the arithmetic mean is a summary of the supplied rows, not a reconstructed slot-level scheduling average.",
+        "List missing aggregation definitions and capacity context as pending inputs; leave PRB utilization and network-load percentage unknown."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0029:doc:workorder:0002",
+          "required_input": "Ten-row source sampling reconciliation, including the DL RB field and its original measurement definition",
+          "fulfillment_status": "pending"
+        },
+        {
+          "ticket_id": "M-0029:doc:workorder:0004",
+          "required_input": "Source-linked below-600-Mbps sample register",
+          "fulfillment_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The comparison covers exactly the ten supplied samples without interpolation.",
+        "The summary reproduces a minimum of 160.34, maximum of 210.4, and arithmetic mean of 194.038.",
+        "The four below-threshold throughput samples retain RB values 202.37, 210.4, 177.0, and 209.64 in timestamp order.",
+        "The original Including 0 field qualifier is preserved.",
+        "No RB value is converted into PRB utilization, bandwidth, capacity, or network-load percentage.",
+        "The deliverable does not claim that all scheduling effects have been excluded."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:10:57.000000",
+          "status": "open",
+          "note": "Resource-review preparation is proposed; dependency work products and technical review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:10:57.000000",
+          "author": "E04",
+          "text": "Planned output will distinguish reported RB observations from utilization. The source extract does not provide a denominator or aggregation definition sufficient to calculate network load."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the sampling reconciliation and threshold register.",
+        "Prepare the RB comparison and missing-context list for review."
+      ],
+      "related_ticket_ids": [
+        "M-0029:doc:workorder:0002",
+        "M-0029:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0029:doc:workorder:0008",
+      "title": "Inventory Available Configuration Fields",
+      "category": "configuration_inventory",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:11:17.000000",
+      "updated_at": "2025-05-07 11:11:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0029:cell:0000277:28",
+        "M-0029:cell:0000277:29",
+        "M-0029:cell:0000659:49",
+        "M-0029:cell:0000659:51",
+        "M-0029:cell:0000570:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:03:33.000000",
+        "end": "2025-05-07 11:03:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a field-availability inventory for the five supplied engineering records. Distinguish source values, case-rule derivations, unspecified units, and unavailable configuration history before any configuration retrieval or optimization proposal.",
+      "observed_facts": [
+        {
+          "text": "All five engineering rows supply gNodeB ID, Cell ID, coordinates, mechanical azimuth, mechanical downtilt, digital tilt, digital azimuth, beam scenario, height, PCI, TxRx mode, maximum transmit power, and antenna model.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "Maximum transmit power is 34.9 in each engineering row. Height values are 21, 21, 18, 16, and 36 in source row order. The source headers do not specify units for either field.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "Carrier frequency, bandwidth, configuration version, effective dates, and change references are not provided in the available configuration snapshot.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The engineering snapshot can support a source-value inventory and case-rule decoding, but its missing units and applicability history limit physical and temporal interpretation. Missing fields do not establish a configuration fault.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the stable identity crosswalk required by the dependency.",
+        "Prepare a five-entity field matrix preserving every source engineering value, original identifier, and source_ref.",
+        "Classify fields as supplied, deterministically derived under the case rules, unavailable, or unit_not_specified.",
+        "Keep frequency, bandwidth, configuration version, effective dates, and change reference null; record the reason as not provided in the available configuration snapshot.",
+        "Prepare a pending retrieval list for missing configuration fields, unit definitions, and configuration applicability to the source measurement window.",
+        "Preserve the single-snapshot interpretation; do not construct historical versions or infer that any parameter recently changed."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0029:doc:workorder:0003",
+          "required_input": "Stable-key crosswalk covering all five supplied engineering entities",
+          "fulfillment_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "All five supplied engineering entities and all original engineering columns are represented.",
+        "gNodeB identifiers retain their leading zeros and cells are not merged by PCI or shared gNodeB.",
+        "Height and maximum transmit-power units remain unit_not_specified.",
+        "Unavailable frequency, bandwidth, effective dates, configuration version, and change reference remain null.",
+        "The retrieval list is explicitly pending and contains no invented export identifiers or received configuration values.",
+        "No historical change, configuration fault, or verified applicability interval is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:11:17.000000",
+          "status": "open",
+          "note": "Field-inventory preparation is pending and awaits the stable identity crosswalk."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:11:17.000000",
+          "author": "E05",
+          "text": "The proposed inventory will preserve unspecified units rather than interpreting 34.9 as a particular power unit. Document revision metadata will remain separate from network configuration version."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the identity crosswalk.",
+        "Prepare the field-availability matrix and pending retrieval list for review."
+      ],
+      "related_ticket_ids": [
+        "M-0029:doc:workorder:0003"
+      ]
+    },
+    {
+      "ticket_id": "M-0029:doc:workorder:0009",
+      "title": "Verify Tilt and Beam Decoding",
+      "category": "configuration_rule_validation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:11:37.000000",
+      "updated_at": "2025-05-07 11:11:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0029:cell:0000277:28",
+        "M-0029:cell:0000277:29",
+        "M-0029:cell:0000659:49",
+        "M-0029:cell:0000659:51",
+        "M-0029:cell:0000570:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:03:33.000000",
+        "end": "2025-05-07 11:03:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a reproducible raw-to-derived mapping for digital tilt and vertical beamwidth using only the supplied case rules. Keep mechanical downtilt, digital tilt, and both azimuth fields separate; this task does not assess whether a setting is appropriate or authorize a change.",
+      "observed_facts": [
+        {
+          "text": "Digital tilt raw values are 9, 9, 13, 8, and 9 in engineering source row order. Under the supplied case rule, these correspond to 9, 9, 13, 8, and 9 degrees. None of the five supplied raw values is 255.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "Cells 28 and 29 of gNodeB 0000277 and cell 24 of gNodeB 0000570 have beam scenario DEFAULT. Cell 49 of gNodeB 0000659 has SCENARIO_3, and cell 51 has SCENARIO_8. The supplied case mapping gives vertical beamwidths of 6, 6, 6, 12, and 6 degrees in source row order.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "Mechanical downtilt values are 2, 15, 4, 4, and 18 in source row order. Digital azimuth is 5 for gNodeB 0000659 cell 51 and 0 for the other four rows. These fields remain distinct from digital tilt.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Consistent case-rule decoding should permit configuration comparisons without confusing raw encoding with physical angles. Correct decoding alone does not establish coverage footprint, parameter suitability, or a cause of throughput variation.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the configuration field inventory required by the dependency.",
+        "Prepare a five-row mapping containing stable cell key, source_ref, digital_tilt_raw, digital_tilt_deg, beam_scenario, and vertical_beamwidth_deg.",
+        "Apply the supplied digital-tilt rule: raw 255 represents 6 degrees; other values represent the angle in degrees. Do not introduce a 255-valued configuration row.",
+        "Apply the supplied beamwidth rule: DEFAULT and SCENARIO_1 through SCENARIO_5 map to 6 degrees; SCENARIO_6 through SCENARIO_11 map to 12 degrees; SCENARIO_12 and above map to 25 degrees.",
+        "Retain raw scenario values and record each derived value separately. Leave any unrecognized scenario unresolved rather than guessing.",
+        "Confirm that mechanical and digital downtilt are not added into an asserted total angle and that mechanical and digital azimuth are not combined using an invented formula.",
+        "Submit the mapping for review without proposing target settings or claiming a coverage result."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0029:doc:workorder:0008",
+          "required_input": "Five-entity configuration field inventory separating source values, derived fields, missing fields, and unspecified units",
+          "fulfillment_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The mapping covers all five supplied engineering rows with unchanged stable keys and raw values.",
+        "Derived digital tilt values are 9, 9, 13, 8, and 9 degrees in source row order.",
+        "Derived vertical beamwidth values are 6, 6, 6, 12, and 6 degrees in source row order.",
+        "The rule for raw 255 is documented without representing it as a value present in this inventory.",
+        "Mechanical downtilt and both azimuth fields remain independent source fields.",
+        "The deliverable contains no inferred total tilt, coverage distance, optimization target, or executed change."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:11:37.000000",
+          "status": "open",
+          "note": "Decoding verification is proposed; the field inventory and reviewed mapping remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:11:37.000000",
+          "author": "E05",
+          "text": "Planned verification will use the supplied case rules, not a vendor default assumption. A decoded value will not be labeled inappropriate solely because it differs from another cell."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the configuration field inventory.",
+        "Prepare and submit the five-row decoding matrix for review."
+      ],
+      "related_ticket_ids": [
+        "M-0029:doc:workorder:0008"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 7,
+    "batch_end": 9,
+    "approval_status": "Automatically accepted synthetic draft; human review remains pending.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0029:doc:workorder:0007",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010",
+        "description": "Preserve reported RB and throughput values. Compute RB minimum, maximum, arithmetic mean, and threshold comparisons from the ten supplied samples only.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0008",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-CELL-0001 through S-CELL-0005",
+        "description": "Inventory supplied engineering columns and identify fields and unit definitions absent from the available source snapshot.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0009",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0005; source_case_json.question digital-tilt and beam-scenario rules",
+        "description": "Preserve raw engineering values and decode digital tilt and vertical beamwidth using the supplied case rules.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0007",
+        "json_path": "$.created_at, $.updated_at, $.status_history[*].time, $.work_notes[*].time",
+        "origin": "synthetic_coordination_metadata",
+        "source_ref": "accepted_plan.author_sidecar.execution_contract.timestamp_policy",
+        "description": "Draft coordination timestamp continues the previous batch's 20-second spacing within the collaboration window. It is not an operational execution time.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0008",
+        "json_path": "$.created_at, $.updated_at, $.status_history[*].time, $.work_notes[*].time",
+        "origin": "synthetic_coordination_metadata",
+        "source_ref": "accepted_plan.author_sidecar.execution_contract.timestamp_policy",
+        "description": "Draft coordination timestamp only; no configuration retrieval or inventory review is asserted as completed.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0009",
+        "json_path": "$.created_at, $.updated_at, $.status_history[*].time, $.work_notes[*].time",
+        "origin": "synthetic_coordination_metadata",
+        "source_ref": "accepted_plan.author_sidecar.execution_contract.timestamp_policy",
+        "description": "Draft coordination timestamp only; no executed verification or network change is asserted.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0007",
+        "json_path": "$.requested_actions, $.dependencies, $.acceptance_criteria",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=7]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0008",
+        "json_path": "$.requested_actions, $.dependencies, $.acceptance_criteria",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=8]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0009",
+        "json_path": "$.requested_actions, $.dependencies, $.acceptance_criteria",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=9]",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "field": "PRB utilization and network-load percentage",
+        "reason": "Not supplied; reported scheduled RB values do not establish either quantity."
+      },
+      {
+        "field": "RB measurement aggregation definition",
+        "reason": "The source field retains its Including 0 qualifier, but detailed aggregation semantics are not supplied."
+      },
+      {
+        "field": "Frequency, bandwidth, configuration version, effective dates, and change reference",
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "field": "Height and maximum transmit-power units",
+        "reason": "Units are not specified by the source engineering headers."
+      },
+      {
+        "field": "Timezone",
+        "reason": "The manifest supplies no timezone."
+      },
+      {
+        "field": "Dependency fulfillment and operational results",
+        "reason": "Referenced work orders are proposed open tasks; no delivered work products, implementation events, or validation results are supplied."
+      }
+    ],
+    "derived_rules": [
+      "RB arithmetic mean equals 1940.38 divided by 10, yielding 194.038; this describes only the ten supplied rows.",
+      "Apply the strict throughput comparison of less than 600 Mbps without inferring continuous outage duration.",
+      "Digital tilt raw 255 represents 6 degrees; other supplied raw values represent degrees.",
+      "DEFAULT and SCENARIO_1 through SCENARIO_5 map to 6-degree vertical beamwidth; SCENARIO_6 through SCENARIO_11 map to 12 degrees; SCENARIO_12 and above map to 25 degrees.",
+      "Do not combine mechanical and digital angles into an asserted physical total.",
+      "Dependency references identify required work products, not completed tasks."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly work orders 0007 through 0009 are returned; documents is empty.",
+      "Titles, assignees, and dependencies follow the accepted plan.",
+      "All ten metric samples and all five engineering entities were considered for the applicable tasks.",
+      "All evidence references resolve to supplied source records.",
+      "Referenced previous work orders exist in previous_tail; work order 0008 is materialized in this batch before its dependency reference in work order 0009.",
+      "No parallel artifact, unavailable attachment, or deferred machine record is referenced.",
+      "Coordination timestamps are within the collaboration window and before the evidence cutoff; the measurement window is unchanged.",
+      "All three work orders remain open with null results, due dates, and closure times.",
+      "No new radio observation, completed retrieval, configuration change, post-change measurement, or root-cause conclusion is asserted.",
+      "Batch generation completion is separate from operational ticket completion and human acceptance."
+    ],
+    "completed_ticket_ids": [],
+    "generated_ticket_ids": [
+      "M-0029:doc:workorder:0007",
+      "M-0029:doc:workorder:0008",
+      "M-0029:doc:workorder:0009"
+    ],
+    "next_ticket_number": 10,
+    "complete": false,
+    "issues": []
+  }
+}

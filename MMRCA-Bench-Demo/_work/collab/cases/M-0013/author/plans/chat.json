@@ -1,0 +1,257 @@
+{
+  "case_id": "M-0013",
+  "artifact_type": "engineer_group_chat_plan",
+  "status": "draft",
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "plan_version": "v1",
+    "approval_mode": "automatic",
+    "human_review": "pending",
+    "target_messages": 150,
+    "chat_id": "M-0013:chat:main",
+    "group_name": "Drive-test throughput review",
+    "vendor_style": "Huawei",
+    "rng_seed": 20261030,
+    "time_basis": null,
+    "timeline": {
+      "source_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000"
+      },
+      "machine_window": {
+        "start": "2025-05-07 10:41:28.000000",
+        "end": "2025-05-07 10:51:07.000000"
+      },
+      "collaboration_window": {
+        "start": "2025-05-07 10:51:37.000000",
+        "end": "2025-05-07 11:05:37.000000"
+      },
+      "evidence_cutoff": "2025-05-07 11:05:37.000000",
+      "scheduling_rule": "Use monotonically increasing retrospective discussion timestamps within the collaboration window. The machine window does not establish additional available measurements."
+    },
+    "participants": [
+      {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "gender": "male",
+        "role": "Drive-test engineer",
+        "contribution": "Introduce the supplied sample, identify the low-throughput interval, and propose repeat-drive controls."
+      },
+      {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "gender": "female",
+        "role": "Radio optimization engineer",
+        "contribution": "Evaluate competing coverage and mobility explanations while separating correlation from confirmed causation."
+      },
+      {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "gender": "female",
+        "role": "Incident coordinator",
+        "contribution": "Manage evidence sharing, qualify conclusions, assign proposed checks, and retain pending validation."
+      },
+      {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "gender": "male",
+        "role": "Performance analyst",
+        "contribution": "Cross-check throughput, serving PCI, speed, SINR, and scheduled RB values."
+      },
+      {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "gender": "female",
+        "role": "Configuration engineer",
+        "contribution": "Read engineering parameters, interpret Digital Tilt 255 correctly, and identify missing configuration evidence."
+      },
+      {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "gender": "male",
+        "role": "Operations engineer",
+        "contribution": "Define proposed signaling and operational evidence requests without claiming logs or alarms have been obtained."
+      }
+    ],
+    "phase_plan": [
+      {
+        "sequence_start": 1,
+        "sequence_end": 22,
+        "message_count": 22,
+        "sent_at_start": "2025-05-07 10:51:37.000000",
+        "sent_at_end": "2025-05-07 10:53:20.000000",
+        "focus": "Introduce the retrospective review and share the source sample.",
+        "evidence_progression": "Alex introduces the ten supplied measurement rows before other engineers discuss their details. Casey introduces engineering rows before their configuration interpretation.",
+        "technical_anchors": [
+          "The supplied sample spans 10:46:13 through 10:46:22.",
+          "Throughput is below 600 Mbps in the four rows from 10:46:17 through 10:46:20.",
+          "No ongoing sampling or operational alarm is asserted."
+        ],
+        "meme_messages": 1
+      },
+      {
+        "sequence_start": 23,
+        "sequence_end": 52,
+        "message_count": 30,
+        "sent_at_start": "2025-05-07 10:53:21.000000",
+        "sent_at_end": "2025-05-07 10:56:00.000000",
+        "focus": "Reconstruct the serving-cell sequence and throughput timing.",
+        "technical_anchors": [
+          "Serving PCI is 697 through 10:46:17, then 236 at 10:46:18, 697 at 10:46:19, and 236 from 10:46:20 through 10:46:22.",
+          "The first low-throughput sample precedes the first observed serving-PCI change.",
+          "At 10:46:20, throughput is 347.59 Mbps with SINR 6.84 dB.",
+          "The final two samples show 849.07 and 813.46 Mbps on PCI 236."
+        ],
+        "interpretation_boundary": "Describe three observed serving-PCI transitions, not three confirmed completed signaling handovers. Introduce mobility-related interruption as a hypothesis.",
+        "meme_messages": 2
+      },
+      {
+        "sequence_start": 53,
+        "sequence_end": 84,
+        "message_count": 32,
+        "sent_at_start": "2025-05-07 10:56:01.000000",
+        "sent_at_end": "2025-05-07 10:59:00.000000",
+        "focus": "Challenge speed, resource, coverage, and interference explanations.",
+        "technical_anchors": [
+          "The maximum supplied speed is 37 km/h, below the candidate's 40 km/h condition.",
+          "Every supplied scheduled RB value exceeds 160; these values are not PRB utilization percentages.",
+          "PCI 697 has mechanical downtilt 1 degree and raw Digital Tilt 255, meaning electronic downtilt 6 degrees.",
+          "PCI 236 has mechanical downtilt 23 degrees and electronic downtilt 6 degrees.",
+          "PCI 697 and PCI 236 have different coordinates despite sharing gNodeB ID 0000285."
+        ],
+        "interpretation_boundary": "Do not establish excessive tilt, overshooting, severe co-frequency overlap, congestion, or interference from these fields alone. Neighbor signal measurements do not establish neighbor throughput.",
+        "meme_messages": 2
+      },
+      {
+        "sequence_start": 85,
+        "sequence_end": 115,
+        "message_count": 31,
+        "sent_at_start": "2025-05-07 10:59:01.000000",
+        "sent_at_end": "2025-05-07 11:02:10.000000",
+        "focus": "Prioritize hypotheses and specify discriminating evidence.",
+        "technical_anchors": [
+          "Serving SS-RSRP and neighbor filtered Tx BRSRP are different measurement quantities.",
+          "Frequency, bandwidth, PRB utilization, A3 settings, hysteresis, and time-to-trigger remain unknown.",
+          "No supplied signaling trace confirms handover completion or interruption duration."
+        ],
+        "discussion_outcome": "Treat repeated serving-cell changes as the leading investigation direction, while retaining the timing caveat and possible radio-quality contribution. Do not announce a verified root cause.",
+        "meme_messages": 2
+      },
+      {
+        "sequence_start": 116,
+        "sequence_end": 150,
+        "message_count": 35,
+        "sent_at_start": "2025-05-07 11:02:11.000000",
+        "sent_at_end": "2025-05-07 11:05:37.000000",
+        "focus": "Assign proposed checks and define validation conditions without closing the incident.",
+        "discussion_outcome": "Summarize observed facts, unresolved causality, action owners, and proposed validation. No change, acquired trace, repeat test, or successful repair is reported.",
+        "meme_messages": 1
+      }
+    ],
+    "evidence_policy": {
+      "allowed_metric_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "allowed_engineering_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "reference_resolution": "Resolve supplied source references directly against source_rows, source_tables, entities, and canonical source anchors under the accepted source-only policy. Do not invent evidence-registry entries or known_at timestamps.",
+      "alignment_rule": "Each eventual message receives a matching alignment entry with relevant source references, field paths, original observed timestamps, claim types, and source/derived/synthetic/unknown provenance.",
+      "availability_rule": "Only supplied source records may support observations. Establish their conversational introduction before other participants cite detailed results.",
+      "derived_claims": "Label arithmetic summaries and sequence comparisons as derived and retain their supporting source rows.",
+      "prohibited_sources": [
+        "Source answer or answer label",
+        "Deferred metric extensions",
+        "Unprovided alerts or logs",
+        "Parallel meeting, document, work-order, or screenshot artifacts"
+      ]
+    },
+    "attachment_plan": {
+      "attachment_count": 0,
+      "screenshot_attachment_count": 0,
+      "reason": "No registered screenshot artifact IDs are provided. The manifest's two screenshots belong to the independent screenshot modality and will not be invented or attached here."
+    },
+    "style_plan": {
+      "meme_message_count": 8,
+      "nontechnical_message_target": 18,
+      "message_length": "Most messages contain 4–35 English words; a few evidence summaries may reach 60 words.",
+      "interaction": "Use short follow-ups, prior-message replies, concise questions, occasional corrections, and role-specific contributions. Avoid repeated metric recitals or acknowledgement padding.",
+      "meme_examples": [
+        "<thinking hard meme>",
+        "<careful optimism meme>",
+        "<checking the details meme>"
+      ]
+    },
+    "proposed_open_actions": [
+      {
+        "owner_id": "E06",
+        "description": "Request an available UE and network signaling trace covering the source interval, if retained.",
+        "validation_criterion": "Identify whether signaling events substantiate each observed serving-PCI transition and establish interruption timing relative to low-throughput samples.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E05",
+        "description": "Request the applicable mobility configuration and carrier information for PCI 697 and PCI 236.",
+        "validation_criterion": "Obtain time-applicable frequency, bandwidth, neighbor relations, and mobility settings before assessing any configuration change.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E04",
+        "description": "Propose a synchronized comparison of throughput, radio quality, scheduling, and signaling.",
+        "validation_criterion": "Use aligned timestamps to distinguish transition-associated interruptions from radio-quality or scheduling effects without converting RB counts into utilization.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E01",
+        "description": "Prepare a repeat-drive proposal for the supplied coordinate area, subject to approval.",
+        "validation_criterion": "Capture synchronized radio, throughput, speed, and signaling data and compare periods with stable versus changing serving cells.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E02",
+        "description": "Review coverage geometry and mobility evidence before proposing optimization.",
+        "validation_criterion": "Document evidence supporting or opposing each retained explanation; propose configuration changes only after baseline settings and event behavior are available.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E03",
+        "description": "Keep the investigation pending and coordinate evidence review.",
+        "validation_criterion": "Require attributable evidence and an approved validation plan before any root-cause confirmation or closure.",
+        "status": "planned"
+      }
+    ],
+    "generation_contract": {
+      "global_sequence_range": [
+        1,
+        150
+      ],
+      "message_id_pattern": "M-0013:chat:NNNNNN",
+      "reply_rule": "Reference only earlier existing messages in this chat.",
+      "parallel_arrays": "Final messages, plain_text_lines, and message_alignment must correspond one-to-one.",
+      "batching": "Prefer one complete generation. Any later batch request must supply the accepted plan, global sequence bounds, previous tail, and checkpoint."
+    },
+    "plan_checks": {
+      "english_only": true,
+      "phase_message_total": 150,
+      "participant_count": 6,
+      "planned_meme_message_count": 8,
+      "source_only_evidence": true,
+      "deferred_artifacts_required": false,
+      "execution_completed": false
+    }
+  }
+}

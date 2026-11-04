@@ -1,0 +1,369 @@
+{
+  "case_id": "M-0001",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0001:doc:workorder:0030",
+      "title": "Prepare the Joint Technical Review",
+      "category": "technical_review_preparation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:27:17.000000",
+      "updated_at": "2025-05-07 11:27:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0001:cell:0000285:5",
+        "M-0001:cell:0000285:2"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:21:53.000000",
+        "end": "2025-05-07 11:22:02.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a joint technical review agenda and decision worksheet for the source-bounded throughput investigation. Separate supplied observations, reproducible interpretations, tentative explanations and unavailable inputs. The review is proposed, not recorded as held, and must not authorize implementation or convert pending input reviews into completed work.",
+      "observed_facts": [
+        {
+          "text": "Four supplied samples report MAC DL throughput below 600 Mbps: 286.92 Mbps at 2025-05-07 11:21:55.000000, 239.44 Mbps at 2025-05-07 11:21:56.000000, 279.41 Mbps at 2025-05-07 11:21:57.000000 and 209.76 Mbps at 2025-05-07 11:21:58.000000. These are sample observations, not proof of continuous below-threshold throughput between timestamps.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The two below-threshold samples with serving PCI 434 report SS-SINR -2.71 dB and -5.23 dB. At 2025-05-07 11:21:58.000000, serving PCI 591 instead reports SS-RSRP -62.23 dBm and SS-SINR 20.66 dB while throughput remains 209.76 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "Adjacent samples report serving PCI 434 at 2025-05-07 11:21:56.000000 and serving PCI 591 at 2025-05-07 11:21:57.000000. The samples establish an observed serving identity change but provide no exact protocol event time or handover outcome.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The engineering inventory maps PCI 434 to gNodeB 0000285, Cell ID 5, with mechanical downtilt 5 degrees, digital tilt 9 degrees and beam scenario DEFAULT. It maps PCI 591 to gNodeB 0000285, Cell ID 2, with mechanical downtilt 5 degrees, digital tilt 10 degrees and beam scenario SCENARIO_2. These are inventory-local identity matches; the separate tilt fields are not an asserted combined physical angle.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0008"
+          ]
+        },
+        {
+          "text": "The next original sample after the 209.76 Mbps observation reports throughput 774.03 Mbps with serving PCI 591. This is retrospective source context, not a measurement following a repair or configuration change.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The negative SS-SINR observations before the serving identity change justify reviewing radio-quality explanations. However, the later low-throughput sample with strong reported radio quality limits an explanation that assumes every below-threshold sample reflects the same persistent poor-radio condition.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ],
+          "counter_refs": [
+            "S-METRIC-0006"
+          ],
+          "confidence": "tentative"
+        },
+        {
+          "description": "The separate antenna configuration fields are relevant inputs for a coverage review, but the supplied snapshot does not establish physical coverage geometry, a defective setting or an appropriate replacement value.",
+          "supporting_refs": [
+            "S-CELL-0005",
+            "S-CELL-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        },
+        {
+          "description": "Missing traffic-generation, scheduler and mobility configuration context may leave parts of the throughput sequence unresolved. Missing information is a limitation of the assessment, not evidence that any one of these domains caused the reduction.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-CELL-0005",
+            "S-CELL-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Confirm availability and review readiness of the eight planned input work packages. Record each as pending, available for review or accepted only when supported; do not infer completion from its reserved identifier.",
+        "Prepare an agenda covering source scope and identity mapping, throughput sample classification, coverage inputs, interference evidence limits, PCI arithmetic screening, mobility configuration availability, reported speeds, resource counts and missing application context.",
+        "Prepare a decision worksheet with separate fields for the technical question, source observations, deterministic interpretations, supporting references, counterexamples, missing inputs, proposed disposition and responsible engineer.",
+        "Use Alex for drive-test context, Morgan for radio interpretation, Taylor for performance measurements, Casey for configuration availability, Riley for evidence handling and Jordan for coordination. These are proposed review contributions, not attendance or approval records.",
+        "Carry the low-throughput sample with strong reported radio quality into the discussion explicitly. Do not omit it to create a uniform explanation for all four below-threshold samples.",
+        "Keep serving SS-RSRP and neighbor filtered Tx BRSRP distinct. Preserve unknown carrier relationships, configured neighbor relations, physical site associations, mobility settings, PRB utilization and network load.",
+        "Require any proposed interpretation to state its scope and limitations. Allow unresolved questions and competing explanations rather than forcing a confirmed diagnosis or blanket exclusion of alternatives.",
+        "Define proposed review dispositions as retain for investigation, insufficient evidence, request optional clarification or develop a conditional option. Keep reviewer decisions and approval fields pending.",
+        "Separate readiness to review the supplied records from receipt of optional additional information. Deferred alarms, logs and extended metrics are not prerequisites for the source-only assessment.",
+        "Submit the agenda and blank decision worksheet for review. Do not record meeting minutes, consensus, operational approval, implementation, validation or closure under this preparation task."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0001:doc:workorder:0019",
+          "required_condition": "Coverage geometry input review available and accepted with unsupported distances and combined-angle interpretations excluded.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0020",
+          "required_condition": "Interference evidence limitations reviewed and accepted without unsupported carrier compatibility or causal attribution.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0021",
+          "required_condition": "PCI modulo screening reviewed and accepted as arithmetic screening rather than proof of an interference mechanism.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0023",
+          "required_condition": "Mobility parameter availability inquiry reviewed and accepted, retaining unavailable operational values as null.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0025",
+          "required_condition": "Reported-speed review available and accepted with sample-level comparisons distinguished from causal conclusions.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0026",
+          "required_condition": "Resource measurement review available and accepted with resource counts distinguished from utilization and load.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0028",
+          "required_condition": "Application-context inquiry reviewed and accepted as a proposed request; receipt of additional application records is not required.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0029",
+          "required_condition": "Source evidence index available and accepted with source records, aliases and unavailable material separately classified.",
+          "completion_status": "not_established"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-CELL-0005",
+        "S-CELL-0008"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed agenda covers all eight prerequisite work packages and records their readiness without assuming acceptance or successful retrieval.",
+        "The decision worksheet separates observations, deterministic interpretations, tentative explanations, counterexamples and unavailable inputs, with source references for factual claims.",
+        "All four below-600-Mbps source samples are represented, including the 209.76 Mbps sample with SS-SINR 20.66 dB; later source throughput is not labeled post-fix validation.",
+        "Measurement-definition differences and unknown operational parameters remain explicit; no unsupported distance, combined tilt, frequency relationship, utilization percentage or protocol outcome is introduced.",
+        "Proposed contributions use only the six assigned engineers, without inventing attendance, organizational teams or operational approval authority.",
+        "Review dispositions remain pending, and the preparation deliverable contains no asserted consensus, confirmed repair, authorized change, validation result or incident closure.",
+        "The source-only review can proceed with explicit information gaps; optional acquisition and deferred modalities are not treated as mandatory evidence inputs."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "status": "open",
+          "note": "Joint technical review preparation proposed. Input readiness, reviewer acceptance and any review session remain unestablished."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "author_engineer_id": "E03",
+          "note": "The intended deliverables are an agenda and a decision worksheet. No review session, consensus decision, received attachment or operational approval is registered."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm the readiness and acceptance status of the eight prerequisite work packages.",
+        "Prepare the source-bounded agenda and decision worksheet with pending reviewer fields.",
+        "Submit the preparation deliverables for review without scheduling or claiming implementation."
+      ],
+      "related_ticket_ids": [
+        "M-0001:doc:workorder:0019",
+        "M-0001:doc:workorder:0020",
+        "M-0001:doc:workorder:0021",
+        "M-0001:doc:workorder:0023",
+        "M-0001:doc:workorder:0025",
+        "M-0001:doc:workorder:0026",
+        "M-0001:doc:workorder:0028",
+        "M-0001:doc:workorder:0029"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 30,
+    "batch_end": 30,
+    "human_review": "pending",
+    "approval_scope": "Automatic acceptance permits a synthetic authoring draft only, not operational approval or human acceptance.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0001:doc:workorder:0030",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "Per-fact evidence_refs identify the supplied metric and engineering records. Threshold classification and adjacent serving-identity comparison are deterministic interpretations.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0030",
+        "json_path": "$.data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window and timeline.timezone",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0030",
+        "json_path": "$.requester",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment.E03",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0030",
+        "json_path": "$.dependencies",
+        "origin": "accepted_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=30].dependency_numbers",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0030",
+        "json_path": "$.created_at",
+        "origin": "controlled_synthetic_workflow_metadata",
+        "source_ref": "Accepted workflow_rules permit synthetic ticket timestamps within the collaboration window; its start is used consistently with previous_tail.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0030",
+        "json_path": "$.requested_actions",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=30] and shared_authoring_policy",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "responsible_team",
+          "due_at",
+          "closed_at",
+          "result"
+        ],
+        "reason": "No organizational team, deadline, closure or completed result is supplied."
+      },
+      {
+        "fields": [
+          "timezone",
+          "operational_approval_authority",
+          "dependency_acceptance",
+          "review_session_time",
+          "review_decisions"
+        ],
+        "reason": "These are not established by the supplied evidence or continuation state."
+      },
+      {
+        "fields": [
+          "frequency",
+          "bandwidth",
+          "configured_neighbor_relations",
+          "handover_permissions",
+          "mobility_parameters",
+          "prb_utilization",
+          "network_load"
+        ],
+        "reason": "Not provided in the available configuration snapshot or source measurements."
+      }
+    ],
+    "derived_rules": [
+      {
+        "name": "below_threshold_classification",
+        "rule": "Apply MAC DL throughput < 600 Mbps to supplied samples only; do not infer continuous duration."
+      },
+      {
+        "name": "serving_identity_change",
+        "rule": "Compare adjacent reported serving identities without inferring an exact protocol event or outcome."
+      },
+      {
+        "name": "dependency_reference_separation",
+        "rule": "Ticket identifiers describe workflow gates, not measurement evidence or proof of completed predecessor actions."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [
+      {
+        "reference_id": "M-0001:doc:workorder:0019",
+        "usage": "Planned workflow dependency only",
+        "reason": "Reserved in the accepted plan but not materialized in the supplied previous_tail; no completion is inferred."
+      }
+    ],
+    "consistency_checks": [
+      {
+        "check": "Requested batch scope",
+        "status": "passed",
+        "detail": "Exactly work order 0030 is emitted; documents is empty."
+      },
+      {
+        "check": "Evidence and outcome boundaries",
+        "status": "passed",
+        "detail": "Only supplied source observations are used. No new measurements, completed reviews, changes, validation or closure are asserted."
+      },
+      {
+        "check": "Temporal consistency",
+        "status": "passed",
+        "detail": "New ticket metadata uses the collaboration-window start and does not exceed the evidence cutoff."
+      },
+      {
+        "check": "Continuation selection",
+        "status": "passed_with_warning",
+        "detail": "The explicit runtime batch 30–30 and checkpoint.next_index 30 determine the continuation. Conflicting unrelated prior metadata is not copied or modified."
+      },
+      {
+        "check": "Human acceptance",
+        "status": "pending",
+        "detail": "This remains a synthetic draft awaiting human review."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "generated_ticket_ids": [
+      "M-0001:doc:workorder:0030"
+    ],
+    "next_ticket_number": 31,
+    "complete": false,
+    "issues": [
+      {
+        "field": "modality_context_json.checkpoint.last_record_id",
+        "value": "M-0001:doc:workorder:0002",
+        "detail": "This differs from previous_tail ending at work order 0029. The explicit batch request and next_index agree on 30, so no prior state is rewritten."
+      },
+      {
+        "field": "modality_context_json.previous_tail[ticket_id=M-0001:doc:workorder:0021].updated_at",
+        "value": "2025-07 11:27:17.000000",
+        "detail": "The supplied prior timestamp is malformed. It is not used as evidence or as a timestamp for this ticket and remains unchanged."
+      }
+    ]
+  }
+}

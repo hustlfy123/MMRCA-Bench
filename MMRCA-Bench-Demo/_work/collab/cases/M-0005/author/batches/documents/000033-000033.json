@@ -1,0 +1,299 @@
+{
+  "case_id": "M-0005",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0005:doc:workorder:0033",
+      "title": "Design a Controlled Follow-Up Drive Test",
+      "category": "drive_test_planning",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:18:57.000000",
+      "updated_at": "2025-05-07 11:18:57.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "role": "Drive-test engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0005:cell:0000277:13",
+        "M-0005:cell:0000277:12"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:13.000000",
+        "end": "2025-05-07 11:08:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a controlled follow-up drive-test design to investigate the observed throughput variation while accounting for acquisition alignment, traffic setup, route position, serving identity and radio conditions. The deliverable is a proposed protocol for future authorization, not an executed test, an instruction to change network configuration or a claim of additional measurements.",
+      "observed_facts": [
+        {
+          "text": "With PCI 650 serving, S-METRIC-0004 reports 1178.07 Mbps at 31 km/h, serving SS-RSRP -87.31 dBm, serving SS-SINR 14.92 dB and RB count 208.34. The following sample reports 501.67 Mbps at 54 km/h, serving SS-RSRP -87.3 dBm, serving SS-SINR 16.16 dB and RB count 201.08.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "With PCI 433 serving, S-METRIC-0008 reports 553.29 Mbps at 62 km/h, serving SS-RSRP -80.31 dBm, serving SS-SINR 23.22 dB and RB count 200.91. The following sample reports 1349.64 Mbps at 28 km/h, serving SS-RSRP -85.76 dBm, serving SS-SINR 18.88 dB and RB count 191.86.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "The first two samples retain longitude 128.144072 while latitude changes from 32.621404 to 32.621472; their reported GPS speeds are 19 and 0 km/h. The records do not specify GPS speed derivation, filtering or alignment with the throughput measurement interval.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002"
+          ]
+        },
+        {
+          "text": "The serving identity changes between S-METRIC-0006 and S-METRIC-0007, from PCI 650 to PCI 433. Within the supplied engineering snapshot, these correspond to cells 0000277/13 and 0000277/12. The samples do not establish the protocol procedure or its outcome.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-CELL-0007",
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "The supplied sequence includes PCell MAC downlink throughput, reported GPS speed, serving radio metrics and downlink RB counts. PRB utilization is null, and the serving-cell engineering records do not supply carrier frequency, bandwidth or configuration effectivity.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-METRIC-0008",
+            "S-METRIC-0010",
+            "S-CELL-0002",
+            "S-CELL-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Repeated observations under documented and more comparable acquisition, traffic and route conditions could help assess whether the descriptive relationships in the source sequence recur. The existing adjacent samples vary in several respects and do not isolate a causal factor or establish a general performance threshold.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the coordinate and speed consistency package, throughput measurement context, adjacent-sample comparison and joint technical review preparation, draft a follow-up test protocol with explicit objectives and unresolved prerequisites.",
+        "Use the supplied coordinates only as source-route reference points. Require an authorized route and safety assessment before selecting test locations; do not invent a road name, address, geographic distance or approved route.",
+        "Specify that all driving must comply with applicable traffic restrictions and safe conditions. Do not require reproducing the higher reported source speeds. Any proposed speed conditions must remain unset until a safe, lawful and authorized test design is agreed.",
+        "Define the traffic and equipment controls to document before execution: terminal and software configuration, test endpoint, downlink traffic profile, session establishment, offered traffic, warm-up treatment and session continuity. Leave unavailable values pending rather than assigning defaults.",
+        "Specify how GPS position, reported speed, throughput and radio measurements would be timestamped and aligned. Require acquisition cadence, averaging intervals, filtering, clock alignment and timezone metadata; preserve original observations if alignment remains uncertain.",
+        "Propose repeated passes under comparable route direction and traffic setup where safely feasible. Leave the number of repetitions and any speed grouping pending review, and require documentation of deviations rather than treating sequential samples as matched trials.",
+        "Plan analysis within each stable serving entity before cross-entity comparisons. Record serving identity changes separately; do not prescribe cell locking, handover parameter changes or other network interventions as part of this baseline test design.",
+        "Identify the intended measurement fields: original coordinates, reported GPS speed, serving identity, PCell MAC downlink throughput, serving SS-RSRP, serving SS-SINR, downlink RB count including zero and observed neighbor identities with their original signal definitions. Keep serving SS-RSRP distinct from neighbor filtered Tx BRSRP and RB counts distinct from utilization.",
+        "Record unavailable carrier metadata, configuration applicability and cell-load context as limitations. Any optional future configuration or protocol evidence must be independently authorized and must not be represented as already available.",
+        "Define pre-execution review and go/no-go requirements covering safety, equipment readiness, traffic setup, acquisition alignment, authorized scope and evidence handling. Leave execution time, approval identity, numeric success criteria and test results unset.",
+        "Submit the proposed protocol for review only. Do not execute the test, add observations to the current source window or interpret the historical higher-throughput samples as post-change validation."
+      ],
+      "dependencies": [
+        "M-0005:doc:workorder:0005",
+        "M-0005:doc:workorder:0007",
+        "M-0005:doc:workorder:0028",
+        "M-0005:doc:workorder:0031"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0002",
+        "S-CELL-0007"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The deliverable is a proposed test protocol with objectives, controlled conditions, remaining confounders and pre-execution gates; it contains no new observations.",
+        "Route selection and any speed conditions require safety and operational authorization, with no requirement to reproduce higher reported source speeds.",
+        "Traffic setup, equipment configuration, sampling semantics and clock alignment are explicit design inputs; unsupported values remain pending.",
+        "The comparison method distinguishes repeated observations from matched trials and prioritizes within-serving-entity analysis.",
+        "Serving and neighbor signal definitions remain distinct, and RB counts are not converted into PRB utilization.",
+        "No geographic distance, configuration change, protocol outcome, test schedule, approval or numeric performance guarantee is invented.",
+        "Historical samples remain bounded to the original source window, and any future data require a separate authorized evidence update.",
+        "Preparation of the protocol does not require generating deferred alerts, logs or extended metrics."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:18:57.000000",
+          "status": "blocked",
+          "note": "Pending review of the four prerequisite deliverables; the controlled follow-up test protocol remains proposed and no test execution is authorized."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:18:57.000000",
+          "author": "E01",
+          "text": "Proposed output: a safe, source-bounded follow-up test design with documented traffic controls, acquisition alignment and comparison limitations. No repeat measurements, implementation or validation results are available."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await review of the four prerequisite deliverables without changing their current statuses.",
+        "Then prepare the test protocol and submit unresolved safety, acquisition and traffic-control requirements for review.",
+        "Keep execution and future evidence admission pending separate authorization."
+      ],
+      "related_ticket_ids": [
+        "M-0005:doc:workorder:0005",
+        "M-0005:doc:workorder:0007",
+        "M-0005:doc:workorder:0028",
+        "M-0005:doc:workorder:0031"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "artifact_scope": "Work order 0033 only.",
+    "approval_status": "Automatically accepted synthetic draft; human review remains pending. No operational approval is implied.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0005:doc:workorder:0033",
+        "json_path": "$.work_orders[0].observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0002 and S-CELL-0007",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0033",
+        "json_path": "$.work_orders[0].affected_cell_keys",
+        "origin": "source",
+        "source_ref": "S-CELL-0007 and S-CELL-0002: stable entity identifiers",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0033",
+        "json_path": "$.work_orders[0].data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window and timezone",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0033",
+        "json_path": "$.work_orders[0].assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment: E01; accepted_plan work-order number 33",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0033",
+        "json_path": "$.work_orders[0].dependencies",
+        "origin": "authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan: number 33",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0033",
+        "json_path": "$.work_orders[0].created_at",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "Continuation of the supplied ten-second work-package creation cadence after work order 0032; within the frozen collaboration window",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0033",
+        "json_path": "$.work_orders[0].requested_actions",
+        "origin": "proposed_task",
+        "source_ref": "Accepted work-order 33 scope and source-supported acquisition and comparison limitations",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "responsible_team",
+          "due_at",
+          "future_test_schedule",
+          "future_test_approval",
+          "approved_route",
+          "test_speed_conditions",
+          "repetition_count",
+          "numeric_success_criteria"
+        ],
+        "reason": "No accepted team assignment, delivery schedule or authorized follow-up test protocol is supplied."
+      },
+      {
+        "fields": [
+          "traffic_setup",
+          "equipment_configuration",
+          "gps_speed_derivation",
+          "measurement_averaging_intervals",
+          "clock_alignment",
+          "timezone"
+        ],
+        "reason": "The supplied source records do not establish these acquisition and test-context details."
+      },
+      {
+        "fields": [
+          "frequency",
+          "bandwidth",
+          "configuration_effectivity",
+          "prb_utilization_pct",
+          "protocol_procedure_outcome"
+        ],
+        "reason": "Not provided in the supplied observations or available configuration snapshot."
+      }
+    ],
+    "derived_rules": [
+      "Use stable engineering entity keys; resolve PCI identities only within the supplied snapshot.",
+      "Describe the consecutive serving identity difference only as serving_cell_change_observed.",
+      "Continue work-package timestamps within the collaboration window without extending the network measurement window.",
+      "Treat test controls, repetition design and safety gates as proposed requirements, not acquired measurements or approved settings.",
+      "Do not calculate geographic distances, substitute coordinate-derived speeds or infer utilization from RB counts."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "result": "Exactly one work order, number 33, is emitted; documents is empty and earlier work orders are not repeated."
+      },
+      {
+        "check": "Continuation",
+        "result": "The ticket ID, title, assignee and four dependencies follow the accepted plan. Existing predecessor statuses are not modified."
+      },
+      {
+        "check": "Time boundary",
+        "result": "Creation and update occur at 2025-05-07 11:18:57.000000, within the collaboration window and before the evidence cutoff. No future execution timestamp is assigned."
+      },
+      {
+        "check": "Source review",
+        "result": "All ten metric records and ten engineering entities were considered. The test scope uses the two observed serving entities without inventing observations for inventory-only cells."
+      },
+      {
+        "check": "Reference integrity",
+        "result": "Evidence references resolve only to supplied metric and engineering records. Dependencies refer to current-task predecessors; no parallel artifact or fictional attachment is cited."
+      },
+      {
+        "check": "Execution boundary",
+        "result": "The ticket is blocked pending prerequisite review, result is null, and no test, configuration change, approval, validation or closure is claimed."
+      }
+    ],
+    "completed_ticket_ids": [
+      "M-0005:doc:workorder:0033"
+    ],
+    "completed_ticket_ids_meaning": "IDs fully authored in this batch, not operationally completed tasks.",
+    "next_ticket_number": 34,
+    "complete": false,
+    "issues": []
+  }
+}

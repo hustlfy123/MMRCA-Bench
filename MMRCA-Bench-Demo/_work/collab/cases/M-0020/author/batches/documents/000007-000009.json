@@ -1,0 +1,544 @@
+{
+  "case_id": "M-0020",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0020:doc:workorder:0007",
+      "title": "Check Beam-Scenario and Vertical-Beamwidth Decoding",
+      "category": "configuration_validation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:41:02.000000",
+      "updated_at": "2025-05-07 10:41:02.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E02",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0020:cell:0000258:24",
+        "M-0020:cell:0000277:12",
+        "M-0020:cell:0000258:5",
+        "M-0020:cell:0000570:15",
+        "M-0020:cell:0000258:25",
+        "M-0020:cell:0000255:25",
+        "M-0020:cell:0000258:26"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:33:14.000000",
+        "end": "2025-05-07 10:33:23.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a seven-entity review of the mapping from the supplied Beam Scenario values to vertical beamwidth. Verify the representation rule without treating the derived width as a measured antenna pattern or evidence that a configuration change is required.",
+      "observed_facts": [
+        {
+          "text": "Six supplied engineering entities use Beam Scenario DEFAULT.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "gNodeB 0000570 cell 15 uses Beam Scenario SCENARIO_4.",
+          "evidence_refs": [
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "text": "The supplied interpretation rule maps DEFAULT and SCENARIO_1 through SCENARIO_5 to a vertical beamwidth of 6 degrees, SCENARIO_6 through SCENARIO_11 to 12 degrees, and SCENARIO_12 or above to 25 degrees.",
+          "evidence_refs": [],
+          "source_locator": "source_case_json.question: Beam Scenario and Vertical Beamwidth Relationships"
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "An incorrect scenario-to-width mapping could affect a later coverage review, so the mapping should be checked independently of any performance hypothesis.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0004"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified",
+          "limitations": "No decoding defect is asserted. The supplied scenario rule does not establish the actual radiated pattern, installation condition or coverage performance."
+        }
+      ],
+      "requested_actions": [
+        "Review the inventory reconciliation when available before accepting the decoding worksheet.",
+        "Prepare one row per engineering entity containing its source reference, stable cell key, original Beam Scenario and rule-derived vertical beamwidth in degrees.",
+        "Apply the supplied scenario mapping exactly; leave an unrecognized scenario unresolved rather than selecting a default width.",
+        "Preserve the original DEFAULT and SCENARIO_4 values without substituting vendor-specific scenario names.",
+        "Keep vertical beamwidth separate from mechanical downtilt, electronic tilt and azimuth fields.",
+        "Submit the worksheet for review without proposing an antenna-pattern change solely from the decoded width."
+      ],
+      "dependencies": [
+        "M-0020:doc:workorder:0005"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007"
+      ],
+      "acceptance_criteria": [
+        "Exactly seven engineering entities are represented with their original scenario values and source references.",
+        "Each supplied entity has a rule-derived vertical beamwidth of 6 degrees, including the entity using SCENARIO_4.",
+        "The worksheet explicitly identifies beamwidth as derived from the supplied interpretation rule rather than a field measurement.",
+        "No composite angle, measured antenna pattern, coverage defect or executed configuration adjustment is asserted."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:41:02.000000",
+          "status": "open",
+          "note": "Registered for beam-scenario decoding review; inventory reconciliation remains an open dependency."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:41:02.000000",
+          "author": "E02",
+          "text": "The review concerns the supplied scenario interpretation only. No live antenna configuration, pattern measurement or installation inspection has been obtained."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the inventory reconciliation when available.",
+        "Prepare and submit the seven-row scenario-decoding worksheet."
+      ],
+      "related_ticket_ids": [
+        "M-0020:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0020:doc:workorder:0008",
+      "title": "Register Missing Configuration Units and Historical Metadata",
+      "category": "configuration_metadata_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:41:26.000000",
+      "updated_at": "2025-05-07 10:41:26.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E05",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0020:cell:0000258:24",
+        "M-0020:cell:0000277:12",
+        "M-0020:cell:0000258:5",
+        "M-0020:cell:0000570:15",
+        "M-0020:cell:0000258:25",
+        "M-0020:cell:0000255:25",
+        "M-0020:cell:0000258:26"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:33:14.000000",
+        "end": "2025-05-07 10:33:23.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a field-level register of missing units and configuration metadata across the seven supplied engineering entities. Prevent unspecified units or historical validity from being silently inferred when the snapshot is used for retrospective analysis.",
+      "observed_facts": [
+        {
+          "text": "The source engineering headers identify Height and Max Transmit Power without specifying their units. All seven rows report Max Transmit Power as 34.9.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "The supplied Height values in engineering source order are 14.7, 30.1, 14.7, 88.0, 14.7, 20.4 and 9.0; the source headers do not establish a unit for these values.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "Frequency, bandwidth, configuration version, effective dates and historical change references are not provided in the available configuration snapshot.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Unit definitions and applicable configuration history may be needed before numerical power, height or historical configuration comparisons can be accepted.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0004",
+            "S-CELL-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative",
+          "limitations": "Missing metadata does not demonstrate a network fault or prove that the supplied values were invalid during the measurement window."
+        }
+      ],
+      "requested_actions": [
+        "Review the inventory reconciliation when available and use its seven stable entity keys.",
+        "Prepare a missing-field register covering height unit, transmit-power unit, frequency, bandwidth, configuration version, effective interval and change reference.",
+        "Retain the original height and power numbers and mark their units as unit_not_specified; do not convert 34.9 to watts or dBm.",
+        "Keep unavailable configuration values and dates null, with the reason not provided in the available configuration snapshot.",
+        "Distinguish an authored document version from an applicable network configuration version.",
+        "Identify clarification inputs needed for each missing field without claiming that a clarification request has been sent or answered."
+      ],
+      "dependencies": [
+        "M-0020:doc:workorder:0005"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007"
+      ],
+      "acceptance_criteria": [
+        "The register covers all seven engineering entities and each requested metadata field.",
+        "Height and transmit-power values remain unchanged, and both unit fields are explicitly unit_not_specified.",
+        "Missing frequency, bandwidth, configuration version, effective dates and change references remain null with an explicit source-availability reason.",
+        "The measurement window is not reused as a configuration effective interval.",
+        "No historical adjustment, inferred unit conversion or received clarification is invented."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:41:26.000000",
+          "status": "open",
+          "note": "Registered for metadata-gap review; inventory reconciliation remains an open dependency."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:41:26.000000",
+          "author": "E05",
+          "text": "Unspecified units and historical metadata will remain unresolved until supported clarification is available. The supplied observation timestamps do not date the engineering snapshot."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the inventory reconciliation when available.",
+        "Prepare the missing-field register and proposed clarification scope."
+      ],
+      "related_ticket_ids": [
+        "M-0020:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0020:doc:workorder:0009",
+      "title": "Prepare a Read-Only Configuration Retrieval Request",
+      "category": "configuration_retrieval_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:41:50.000000",
+      "updated_at": "2025-05-07 10:41:50.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E05",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0020:cell:0000258:24",
+        "M-0020:cell:0000277:12",
+        "M-0020:cell:0000258:5",
+        "M-0020:cell:0000570:15",
+        "M-0020:cell:0000258:25",
+        "M-0020:cell:0000255:25",
+        "M-0020:cell:0000258:26"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:33:14.000000",
+        "end": "2025-05-07 10:33:23.000000",
+        "timezone": null
+      },
+      "issue_description": "Draft a read-only retrieval specification for configuration information applicable to the supplied observation window. Define identifiers, requested fields and provenance requirements without asserting that access is authorized, a request has been executed or an export has been received.",
+      "observed_facts": [
+        {
+          "text": "The supplied inventory contains seven engineering entities identified by gNodeB ID and Cell ID; gNodeB identifiers include leading zeros.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "The supplied measurements include serving PCI 420 and serving PCI 374, matching gNodeB 0000258 cell 24 and cell 25 within the supplied inventory.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0004",
+            "S-CELL-0001",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "The engineering snapshot does not provide carrier frequency, bandwidth, configuration effective dates, configuration version, configured neighbor permissions or mobility-event parameters.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A time-qualified configuration export, if available and authorized, could clarify whether the supplied snapshot and missing relation settings are applicable to the observation window.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0005",
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified",
+          "limitations": "Historical configuration availability, access authorization and export contents are unknown. A current export alone would not establish historical applicability."
+        }
+      ],
+      "requested_actions": [
+        "Use the inventory reconciliation and metadata-gap register when available to draft the retrieval specification.",
+        "List all seven gNodeB ID and Cell ID pairs, preserving leading zeros and stable cell keys rather than relying on PCI alone.",
+        "Specify read-only retrieval of the original engineering fields with unit definitions, carrier frequency, bandwidth, configuration version, effective interval and available change references.",
+        "Include configured neighbor relations and permissions, and identify mobility measurement event, offsets, hysteresis and trigger timing as requested information rather than assumed settings.",
+        "Request provenance sufficient to distinguish the time of extraction from the period when a configuration was effective.",
+        "Define receipt checks for identifier coverage, missing values, units and historical applicability; record unavailable historical records explicitly.",
+        "Submit the proposed retrieval scope for review and any required access authorization. Do not execute commands, alter parameters or claim receipt of an export."
+      ],
+      "dependencies": [
+        "M-0020:doc:workorder:0005",
+        "M-0020:doc:workorder:0008"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-METRIC-0001",
+        "S-METRIC-0004",
+        "S-METRIC-0010"
+      ],
+      "acceptance_criteria": [
+        "The deliverable is a proposed read-only retrieval request covering all seven supplied engineering identities.",
+        "Requested fields include the missing configuration metadata, unit definitions, neighbor permissions and mobility parameters without assigning default values.",
+        "Extraction time and configuration effective interval are separate fields; historical applicability to the source window must be verified rather than assumed.",
+        "The proposal includes receipt-validation steps and treatment of unavailable records.",
+        "No export reference, vendor command output, operational approval, executed retrieval or configuration change is fabricated."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:41:50.000000",
+          "status": "open",
+          "note": "Registered for retrieval-request preparation; inventory reconciliation and metadata-gap review remain open dependencies."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:41:50.000000",
+          "author": "E05",
+          "text": "This work package prepares a request only. No network access, export acquisition or authorization is asserted, and missing configuration does not prevent review of the supplied measurements."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the inventory and metadata-gap deliverables when available.",
+        "Draft the retrieval scope and submit it for review before any operational access."
+      ],
+      "related_ticket_ids": [
+        "M-0020:doc:workorder:0005",
+        "M-0020:doc:workorder:0008"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "approval_status": "Automatically accepted synthetic draft; human review remains pending.",
+    "batch_start": 7,
+    "batch_end": 9,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0020:doc:workorder:0007",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-CELL-0007"
+        ],
+        "source_locator": "source_case_json.question: Beam Scenario and Vertical Beamwidth Relationships",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0020:doc:workorder:0007",
+        "json_path": "$.acceptance_criteria[1]",
+        "origin": "deterministic_derivation",
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-CELL-0007"
+        ],
+        "detail": "Six DEFAULT scenarios and one SCENARIO_4 each decode to 6 degrees under the supplied rule.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0020:doc:workorder:0008",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-CELL-0007"
+        ],
+        "detail": "Values are preserved from the engineering rows; missing units and metadata are established by the supplied table headers and fields.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0020:doc:workorder:0009",
+        "json_path": "$.observed_facts[1]",
+        "origin": "deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0004",
+          "S-CELL-0001",
+          "S-CELL-0005"
+        ],
+        "detail": "Serving PCI matching is limited to the supplied inventory.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0020:doc:workorder:0007",
+          "M-0020:doc:workorder:0008",
+          "M-0020:doc:workorder:0009"
+        ],
+        "json_path": "$",
+        "origin": "authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan",
+        "detail": "Task subjects, assignees and dependencies follow planned work packages 7 through 9. Authoring timestamps continue the prior 24-second registration cadence within the collaboration window. Status entries and work notes describe proposed tasks, not executed operations.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "field": "Height and maximum transmit-power units",
+        "reason": "Source table headers do not specify units; unit_not_specified is retained."
+      },
+      {
+        "field": "Frequency, bandwidth, configuration version, effective dates and change references",
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "field": "Configured neighbor permissions and mobility parameters",
+        "reason": "No applicable configuration export is supplied."
+      },
+      {
+        "field": "Timezone",
+        "reason": "The frozen timeline does not specify a timezone."
+      },
+      {
+        "field": "Operational authorization, retrieval receipt and task results",
+        "reason": "Only proposed work packages are registered; no execution or result is asserted."
+      }
+    ],
+    "derived_rules": [
+      {
+        "rule": "Decode scenario values using the source question's vertical-beamwidth mapping.",
+        "result": "All seven supplied engineering entities decode to a vertical beamwidth of 6 degrees."
+      },
+      {
+        "rule": "Resolve dependency numbers only to work orders already supplied or materialized in this batch.",
+        "result": "Dependencies reference existing work order 0005 and newly materialized work order 0008; neither is treated as completed."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0007 through 0009 are generated; documents and earlier work orders are not reproduced."
+      },
+      {
+        "check": "Continuation",
+        "status": "passed",
+        "detail": "IDs continue checkpoint 0006. Prior work-order states remain unchanged, and dependencies do not imply completion."
+      },
+      {
+        "check": "Evidence boundary",
+        "status": "passed",
+        "detail": "Only supplied source measurements, engineering records and current-task work orders are referenced. No parallel artifacts or unavailable attachments are used."
+      },
+      {
+        "check": "Temporal boundary",
+        "status": "passed",
+        "detail": "All authoring timestamps fall within the collaboration window and precede the evidence cutoff. The source observation window is unchanged."
+      },
+      {
+        "check": "Operational claims",
+        "status": "passed",
+        "detail": "All tasks remain open with null results, due dates and closure dates. No retrieved export, implemented change or validation measurement is asserted."
+      },
+      {
+        "check": "Human review",
+        "status": "pending",
+        "detail": "Automatic acceptance permits synthetic drafting only and does not establish human approval."
+      }
+    ],
+    "materialized_ticket_ids": [
+      "M-0020:doc:workorder:0007",
+      "M-0020:doc:workorder:0008",
+      "M-0020:doc:workorder:0009"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 10,
+    "complete": false,
+    "issues": []
+  }
+}

@@ -1,0 +1,572 @@
+{
+  "case_id": "M-0012",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0012:doc:workorder:0001",
+      "title": "Register the Source-Window Review",
+      "category": "incident_intake",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:08:07.000000",
+      "updated_at": "2025-05-07 11:08:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E01 | Alex | Drive-test engineer",
+      "assignee": "E03 | Jordan | Incident coordinator",
+      "responsible_team": "Incident coordinator",
+      "affected_cell_keys": [
+        "M-0012:cell:0000277:29",
+        "M-0012:cell:0000277:28"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:43.000000",
+        "end": "2025-05-07 11:02:52.000000"
+      },
+      "issue_description": "Establish a bounded retrospective review of drive-test samples containing downlink MAC throughput below 600 Mbps. Define the evidence scope and review responsibilities without declaring a network fault, assigning a confirmed cause or authorizing corrective changes.",
+      "observed_facts": [
+        {
+          "text": "The supplied measurement interval starts at 2025-05-07 11:02:43.000000 and ends at 2025-05-07 11:02:52.000000. These bounds describe the available samples, not the start and end of a confirmed incident.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 11:02:44.000000, serving PCI 745 has recorded MAC DL throughput of 261.76 Mbps. At 2025-05-07 11:02:47.000000, serving PCI 980 has recorded MAC DL throughput of 252.23 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The engineering inventory identifies PCI 745 as gNodeB 0000277, cell 29, and PCI 980 as gNodeB 0000277, cell 28. These mappings are unique within the supplied inventory.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "The same source interval also contains throughput above 600 Mbps, including 671.26 Mbps on serving PCI 745 and 707.48 Mbps on serving PCI 980.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The review should initially treat the throughput variation as a sample-bounded performance issue rather than a continuously demonstrated outage. The available observations do not establish persistence outside the supplied interval.",
+          "supporting_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0006"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Prepare an intake scope identifying the 600 Mbps review threshold, the ten supplied samples and the two observed serving-cell identities.",
+        "Separate measurement timestamps from administrative authoring timestamps and retain the unknown timezone.",
+        "Record missing traffic-session, configuration-history, protocol-event and network-load context as open questions, not established findings.",
+        "Identify the proposed owners for source reconciliation and engineering identity checks using the assigned case roles.",
+        "Keep configuration changes and repeat measurements outside the authorized scope of this intake task."
+      ],
+      "dependencies": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed scope preserves the exact source-window bounds and states that timezone is unknown.",
+        "The intake distinguishes observed throughput samples from unverified duration, impact and causal claims.",
+        "The two serving cells are identified by frozen entity keys, with leading zeros retained in gNodeB identifiers.",
+        "The intake identifies pending inputs and responsible roles without claiming an export, investigation, approval or corrective action has occurred."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:08:07.000000",
+          "status": "open",
+          "note": "Intake work package registered for proposed retrospective review; scope acceptance remains pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:08:07.000000",
+          "author": "E03 | Jordan",
+          "text": "Pending: prepare the bounded review scope and distinguish available source evidence from requested future inputs. No operational change is requested by this ticket."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Submit the proposed intake scope for review.",
+        "Retain the ticket as open until its scope and evidence limitations have been reviewed."
+      ],
+      "related_ticket_ids": []
+    },
+    {
+      "ticket_id": "M-0012:doc:workorder:0002",
+      "title": "Reconcile Source and Canonical Sample Mapping",
+      "category": "measurement_validation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:08:27.000000",
+      "updated_at": "2025-05-07 11:08:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 | Jordan | Incident coordinator",
+      "assignee": "E04 | Taylor | Performance analyst",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0012:cell:0000277:29",
+        "M-0012:cell:0000277:28"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:43.000000",
+        "end": "2025-05-07 11:02:52.000000"
+      },
+      "issue_description": "Prepare a field-level reconciliation of all ten original drive-test rows against their supplied canonical records before downstream numerical analysis. Preserve source values, null neighbor slots and the distinction between scheduled RB counts and utilization.",
+      "observed_facts": [
+        {
+          "text": "The supplied canonical records map the ten source rows to record IDs M-0012:metric:000286 through M-0012:metric:000295, respectively. The index range is an anchor mapping, not evidence that surrounding extended measurements are available.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The first source row records longitude 128.147098, latitude 32.623804, speed 25 km/h, serving PCI 745, serving SS-RSRP -86.52 dBm, serving SS-SINR 7.68 dB, MAC DL throughput 671.26 Mbps and DL RB count including zero of 209.98.",
+          "evidence_refs": [
+            "S-METRIC-0001"
+          ]
+        },
+        {
+          "text": "The final source row contains two reported neighbor PCI values, 745 and 491; its remaining three neighbor slots are null in the canonical representation.",
+          "evidence_refs": [
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "PRB utilization is null in every supplied canonical sample. The source field DL RB Num (Including 0) is present and is not a utilization percentage.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The supplied canonical records are suitable for subsequent descriptive analysis if a complete row-by-row comparison confirms lossless preservation. This task must test that condition rather than assume the reconciliation is complete.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After intake-scope review, compare each source row with its canonical record using timestamp and source_ref as reconciliation keys.",
+        "Check longitude, latitude, speed, serving identity, serving SS-RSRP, serving SS-SINR, MAC DL throughput and DL RB count for all ten rows.",
+        "Check each of the five neighbor ranks, PCI values and filtered Tx BRSRP values, preserving source missing markers as null without imputation.",
+        "Produce a ten-row mapping checklist containing source_ref, canonical record_id, timestamp, comparison status and any field discrepancy.",
+        "Keep serving SS-RSRP and neighbor filtered Tx BRSRP as separately named measurement quantities.",
+        "Report any discrepancy for review without overwriting the frozen source or canonical records."
+      ],
+      "dependencies": [
+        "M-0012:doc:workorder:0001"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed reconciliation checklist accounts for exactly ten distinct source rows and ten corresponding canonical anchors.",
+        "Every supplied scalar and neighbor-slot value is checked, with numerical equivalence distinguished from display formatting.",
+        "Null neighbor slots and null PRB utilization remain null; no interpolated or extended samples are introduced.",
+        "Any mismatch is documented with its exact field and both supplied representations; no frozen input is silently corrected.",
+        "The output does not equate scheduled RB counts with utilization or serving SS-RSRP with neighbor filtered Tx BRSRP."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:08:27.000000",
+          "status": "open",
+          "note": "Reconciliation work package registered; execution remains pending intake-scope review."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:08:27.000000",
+          "author": "E04 | Taylor",
+          "text": "Pending: prepare the ten-row comparison after the intake dependency is satisfied. No completed mapping check or discrepancy resolution is claimed."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm that the intake scope is ready for use.",
+        "Prepare the source-to-canonical checklist and submit any discrepancies for review."
+      ],
+      "related_ticket_ids": [
+        "M-0012:doc:workorder:0001"
+      ]
+    },
+    {
+      "ticket_id": "M-0012:doc:workorder:0003",
+      "title": "Verify Engineering Entity Identity",
+      "category": "configuration_inventory_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:08:47.000000",
+      "updated_at": "2025-05-07 11:08:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 | Jordan | Incident coordinator",
+      "assignee": "E05 | Casey | Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0012:cell:0000277:29",
+        "M-0012:cell:0000277:28",
+        "M-0012:cell:0000570:40",
+        "M-0012:cell:0000659:51",
+        "M-0012:cell:0000277:24",
+        "M-0012:cell:0000570:51",
+        "M-0012:cell:0000502:14",
+        "M-0012:cell:0000277:3",
+        "M-0012:cell:0000255:26"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:43.000000",
+        "end": "2025-05-07 11:02:52.000000"
+      },
+      "issue_description": "Prepare an identity checklist for all nine supplied engineering entities so later serving-cell and neighbor reviews use stable cell keys rather than treating PCI or Cell ID alone as globally unique. The data window identifies the associated measurement-review scope; it does not establish configuration effective dates.",
+      "observed_facts": [
+        {
+          "text": "The supplied inventory maps gNodeB and cell pairs to PCI as follows: 0000277/29 to 745, 0000277/28 to 980, 0000570/40 to 405, 0000659/51 to 491, 0000277/24 to 990, 0000570/51 to 709, 0000502/14 to 354, 0000277/3 to 477 and 0000255/26 to 635.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "Cell ID 51 occurs under two different gNodeB identifiers, 0000659 and 0000570, and denotes different supplied entities.",
+          "evidence_refs": [
+            "S-CELL-0004",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "Four supplied entities share gNodeB identifier 0000277 but have distinct cell IDs and coordinate entries. Shared gNodeB identity alone does not establish physical colocation.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0005",
+            "S-CELL-0008"
+          ]
+        },
+        {
+          "text": "The supplied engineering rows do not include frequency, bandwidth, configuration effective dates or change-history references.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The supplied inventory may support unambiguous local PCI-to-entity lookup for this review. Any such resolution must remain limited to these nine entries and must not establish global PCI uniqueness or physical site identity.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After intake-scope review, prepare one checklist row per supplied engineering entity with source_ref, frozen entity_id, gNodeB ID, Cell ID and PCI.",
+        "Verify exact agreement between each frozen entity key and its source gNodeB and Cell ID pair, preserving leading zeros and string identity fields.",
+        "Check duplicate composite keys, repeated Cell IDs and PCI candidate counts across the complete nine-entry inventory.",
+        "Preserve each entity's source coordinates without distance calculations, nearest-site matching or inferred physical colocation.",
+        "Record missing configuration provenance, frequency and bandwidth as unavailable rather than filling defaults.",
+        "Keep antenna height and maximum transmit-power units marked unit_not_specified wherever these fields are carried into the checklist."
+      ],
+      "dependencies": [
+        "M-0012:doc:workorder:0001"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed checklist includes exactly nine engineering entities with their original source references and frozen keys.",
+        "Every gNodeB ID retains its leading zeros, and the two Cell ID 51 entries remain distinct.",
+        "PCI candidate counts are explicitly scoped to the supplied inventory; any ambiguity is retained rather than resolved by proximity.",
+        "Coordinates and configuration values are not modified, and no physical colocation or configuration validity interval is invented.",
+        "Missing frequency, bandwidth and configuration-history fields remain unknown, and unspecified units are not assigned."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:08:47.000000",
+          "status": "open",
+          "note": "Engineering identity work package registered; checklist preparation remains pending intake-scope review."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:08:47.000000",
+          "author": "E05 | Casey",
+          "text": "Pending: prepare the nine-entity identity checklist using the supplied snapshot only. No live configuration export, site verification or completed inventory audit is claimed."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm the intake dependency is satisfied.",
+        "Prepare the identity checklist and identify any unresolved mapping or provenance questions."
+      ],
+      "related_ticket_ids": [
+        "M-0012:doc:workorder:0001"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "approval_mode": "automatic",
+    "human_review": "pending",
+    "batch_start": 1,
+    "batch_end": 3,
+    "target_work_order_count": 35,
+    "timezone": null,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0012:doc:workorder:0001",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0010",
+          "S-CELL-0001",
+          "S-CELL-0002"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0012:doc:workorder:0002",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0012:doc:workorder:0003",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-CELL-0007",
+          "S-CELL-0008",
+          "S-CELL-0009"
+        ],
+        "detail": "Identity mappings preserve source values. Repeated Cell IDs and shared gNodeB identifiers are obtained by exact string comparison within the supplied inventory.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0012:doc:workorder:0001",
+          "M-0012:doc:workorder:0002",
+          "M-0012:doc:workorder:0003"
+        ],
+        "json_paths": [
+          "$.title",
+          "$.category",
+          "$.priority",
+          "$.requester",
+          "$.assignee",
+          "$.responsible_team",
+          "$.requested_actions",
+          "$.dependencies",
+          "$.acceptance_criteria",
+          "$.next_actions"
+        ],
+        "origin": "synthetic_planning_content",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan.items[0:3]",
+        "detail": "Proposed work packages follow the accepted plan and use only manifest-assigned personnel and roles. They do not represent historical execution.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0012:doc:workorder:0001",
+          "M-0012:doc:workorder:0002",
+          "M-0012:doc:workorder:0003"
+        ],
+        "json_paths": [
+          "$.created_at",
+          "$.updated_at",
+          "$.status_history",
+          "$.work_notes"
+        ],
+        "origin": "synthetic_administrative_metadata",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan.timing_policy",
+        "detail": "Administrative timestamps are assigned at the collaboration-window start and at offsets of 20 and 40 seconds. These are not measurement, execution or approval timestamps.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Timezone and clock synchronization metadata.",
+      "Due dates and execution schedules.",
+      "Configuration snapshot export time, effective intervals and history.",
+      "Frequency and bandwidth.",
+      "Height and maximum transmit-power units.",
+      "PRB utilization and independent network-load context.",
+      "Protocol-confirmed mobility events.",
+      "Task outcomes, operational approvals and validation measurements."
+    ],
+    "derived_rules": [
+      "Preserve all ten measurement rows and all nine engineering entities as the evidence universe.",
+      "Use exact gNodeB ID and Cell ID pairs for stable engineering identity.",
+      "Scope PCI uniqueness to the supplied inventory only.",
+      "Resolve numbered plan dependencies to ticket IDs materialized in this batch.",
+      "Keep all tasks open and all results null; registration does not satisfy a dependency.",
+      "Keep the source measurement interval separate from synthetic administrative authoring times.",
+      "Do not calculate distances, interpolate measurements or infer utilization from scheduled RB counts."
+    ],
+    "synthetic_assumptions_used": [],
+    "administrative_metadata_authorization": {
+      "source_ref": "modality_context_json.shared_authoring_policy",
+      "detail": "The caller-accepted synthetic-draft policy and accepted work-order plan authorize proposed tasks and administrative metadata. No additional radio observation or configuration assumption is introduced."
+    },
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0001 through 0003 are emitted. No base documents or later work orders are repeated."
+      },
+      {
+        "check": "Source coverage",
+        "status": "passed",
+        "detail": "All ten source measurement rows and nine engineering rows were considered; the batch tasks preserve their mapping and identity boundaries."
+      },
+      {
+        "check": "Dependency integrity",
+        "status": "passed",
+        "detail": "Both dependent tickets reference ticket 0001, which is materialized in this batch. Neither dependency is claimed complete."
+      },
+      {
+        "check": "Evidence references",
+        "status": "passed",
+        "detail": "Evidence references resolve to supplied source or engineering records. No parallel artifact, deferred machine data or unmaterialized attachment is cited."
+      },
+      {
+        "check": "Timeline",
+        "status": "passed",
+        "detail": "All administrative timestamps are inside the collaboration window and before the evidence cutoff. No closure, execution or validation timestamp is asserted."
+      },
+      {
+        "check": "Draft authorization",
+        "status": "passed",
+        "detail": "Automatic acceptance permits the synthetic draft under the specific collaboration policy; human review and operational approval remain pending."
+      },
+      {
+        "check": "Evidence and answer boundaries",
+        "status": "passed",
+        "detail": "No source answer labels, confirmed causal diagnosis, invented measurements or completed corrective actions appear in the work orders."
+      }
+    ],
+    "materialized_ticket_ids": [
+      "M-0012:doc:workorder:0001",
+      "M-0012:doc:workorder:0002",
+      "M-0012:doc:workorder:0003"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 4,
+    "complete": false,
+    "completion_scope": "Requested batch is materialized as proposed open work orders. The 35-ticket package and all operational tasks remain incomplete.",
+    "issues": []
+  }
+}

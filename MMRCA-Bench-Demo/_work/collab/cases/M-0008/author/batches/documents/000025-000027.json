@@ -1,0 +1,500 @@
+{
+  "case_id": "M-0008",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0008:doc:workorder:0025",
+      "title": "Specify Missing Load and Scheduler Evidence",
+      "category": "scheduler_evidence_requirements",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:02:57.000000",
+      "updated_at": "2025-05-07 11:02:57.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E06",
+      "responsible_team": "Operations engineer",
+      "affected_cell_keys": [
+        "M-0008:cell:0000570:38",
+        "M-0008:cell:0000570:39"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:49:33.000000",
+        "end": "2025-05-07 10:49:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an evidence-requirements register for interpreting the reported downlink RB counts and assessing possible scheduler or load contributions to the throughput observations. PRB utilization and network load are unknown. This task defines missing inputs; it does not represent collection, receipt or review of additional measurements.",
+      "observed_facts": [
+        {
+          "text": "The first supplied sample reports MAC downlink throughput 1091.98 Mbps and downlink RB count including zero 180.0. The last supplied sample reports 1144.59 Mbps and RB count 189.0. Neither canonical record supplies PRB utilization.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The four below-600 Mbps samples report RB counts 175.0, 181.0, 161.49 and 187.0 in timestamp order. These are reported counts, not utilization percentages.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The engineering rows for the two observed serving cells do not provide carrier frequency, bandwidth, scheduler capacity or the aggregation semantics of the reported RB field.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Historically aligned scheduler and load information could help distinguish resource availability from allocation behavior or traffic demand. The supplied RB counts alone cannot determine congestion, scheduler adequacy or a load-related cause.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "pending_verification"
+        }
+      ],
+      "requested_actions": [
+        "Await the reviewed scheduled RB arithmetic assessment before finalizing the evidence specification.",
+        "Prepare a missing-input register identifying each proposed evidence item, its analytical purpose, applicable cell identity, required time alignment and unavailable-data treatment.",
+        "Request clarification of the RB field's sampling and aggregation semantics, inclusion of zero values and treatment of the fractional value 161.49.",
+        "Specify the need for historically applicable bandwidth, resource capacity and scheduling-time context before any capacity-normalized interpretation.",
+        "Specify any utilization evidence with an explicit numerator, denominator, aggregation interval and cell or user scope. Keep PRB utilization null until independently supplied and reviewed.",
+        "Identify traffic demand, active-user context and applicable scheduler allocation information as pending evidence requirements without asserting their values or availability.",
+        "Require original timestamps, timezone or clock context, provenance and applicability to the source window for any later supplied information.",
+        "Submit the proposed register for review. Do not treat deferred alerts, logs or extended metrics as existing evidence or as prerequisites for drafting this specification."
+      ],
+      "dependencies": [
+        "M-0008:doc:workorder:0024"
+      ],
+      "acceptance_criteria": [
+        "Each missing input has a stated purpose, identity scope, timing requirement and explicit unavailable-data treatment.",
+        "PRB utilization and network load remain null or unknown; no percentage or load category is inferred from RB counts.",
+        "The distinction between reported RB counts, capacity, utilization and traffic demand is explicit.",
+        "The fractional RB value is preserved and its semantics are requested rather than assumed.",
+        "No congestion finding, scheduler defect, collected measurement or completed acquisition is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:02:57.000000",
+          "status": "open",
+          "note": "Scheduler and load evidence specification is proposed and awaits the reviewed RB assessment. No acquisition request submission, additional measurement or load finding is recorded."
+        }
+      ],
+      "work_notes": [],
+      "result": null,
+      "next_actions": [
+        "Await the reviewed scheduled RB assessment.",
+        "Prepare the missing-input register for review before any separate acquisition activity."
+      ],
+      "related_ticket_ids": [
+        "M-0008:doc:workorder:0024"
+      ]
+    },
+    {
+      "ticket_id": "M-0008:doc:workorder:0026",
+      "title": "Assess Throughput Comparison Limitations Between Cells",
+      "category": "cross_cell_comparison_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:03:17.000000",
+      "updated_at": "2025-05-07 11:03:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0008:cell:0000570:38",
+        "M-0008:cell:0000570:39"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:49:33.000000",
+        "end": "2025-05-07 10:49:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Assess what can and cannot be concluded about relative cell throughput from sequential serving-cell samples. Prepare a comparison that preserves timestamp and serving identity and explains why the supplied data do not establish simultaneous throughput superiority of a measured neighbor.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 10:49:36.000000, serving PCI 501 reports MAC downlink throughput 1040.42 Mbps. At 10:49:38.000000, serving PCI 133 reports 445.44 Mbps. These are observations at different timestamps.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "Serving PCI 133 reports 1091.35 Mbps at 2025-05-07 10:49:41.000000 and 1144.59 Mbps at 10:49:42.000000. These later samples belong to the original source window and are not post-change validation measurements.",
+          "evidence_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "At 10:49:38.000000, PCI 501 is listed as the rank-1 measured neighbor with filtered Tx BRSRP -87.98 dBm. At 10:49:41.000000 and 10:49:42.000000, its corresponding neighbor measurements are -89.82 and -91.36 dBm. The records provide no separate neighbor throughput values.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Within the supplied engineering inventory, PCI 501 resolves to cell 0000570/38 and PCI 133 resolves to cell 0000570/39.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The later higher-throughput samples while PCI 133 serves may motivate a controlled comparison, but they do not establish that this cell would have delivered higher throughput at the earlier timestamps. PCI 133 also serves a supplied low-throughput sample, and PCI 501 serves a supplied high-throughput sample.",
+          "supporting_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0006"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Await the reviewed pre-interval and later-sample comparison and serving identity-change register.",
+        "Prepare a timestamp-aligned comparison retaining source reference, stable serving identity and original MAC downlink throughput for every selected sample.",
+        "Include both the high-throughput PCI 501 sample and low-throughput PCI 133 sample to prevent a selective cell-ranking interpretation.",
+        "Distinguish sequential serving throughput observations from unavailable simultaneous neighbor throughput measurements.",
+        "List comparability requirements for any future cell comparison, including test method, traffic demand, device context, position, radio conditions and load context.",
+        "Keep neighbor filtered Tx BRSRP separate from serving SS-RSRP and do not translate either measurement into a throughput estimate.",
+        "Submit a limitations assessment that permits descriptive sample comparisons but withholds a cell-superiority claim, a steering recommendation and any remediation conclusion."
+      ],
+      "dependencies": [
+        "M-0008:doc:workorder:0005",
+        "M-0008:doc:workorder:0019"
+      ],
+      "acceptance_criteria": [
+        "The comparison retains 1040.42, 445.44, 1091.35 and 1144.59 Mbps with their correct timestamps and serving identities.",
+        "Sequential observations are not presented as a simultaneous or controlled comparison.",
+        "The absence of neighbor throughput measurements is explicit.",
+        "The low-throughput PCI 133 sample and high-throughput PCI 501 sample remain visible as limits on a simple cell ranking.",
+        "Later source samples are not labeled post-fix results, and no traffic-steering or configuration change is represented as authorized."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0004",
+        "S-METRIC-0006",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:17.000000",
+          "status": "open",
+          "note": "Cross-cell comparison limitations review is proposed and awaits reviewed sample comparison and serving identity inputs. No cell-superiority finding or steering decision is recorded."
+        }
+      ],
+      "work_notes": [],
+      "result": null,
+      "next_actions": [
+        "Await the reviewed prerequisite comparisons.",
+        "Prepare the timestamp-preserving limitations assessment for review."
+      ],
+      "related_ticket_ids": [
+        "M-0008:doc:workorder:0005",
+        "M-0008:doc:workorder:0019"
+      ]
+    },
+    {
+      "ticket_id": "M-0008:doc:workorder:0027",
+      "title": "Request Drive-Test Session Context",
+      "category": "drive_test_context_retrieval",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:03:37.000000",
+      "updated_at": "2025-05-07 11:03:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E01",
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0008:cell:0000570:38",
+        "M-0008:cell:0000570:39"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:49:33.000000",
+        "end": "2025-05-07 10:49:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a request for the test method, device context and traffic continuity information needed to interpret the supplied short drive-test sequence. Preserve the original position and speed fields while identifying missing session metadata. No route reconstruction, device fault or traffic interruption is established by this task.",
+      "observed_facts": [
+        {
+          "text": "The first supplied sample is timestamped 2025-05-07 10:49:33.000000 at longitude 128.146601 and latitude 32.618868, with GPS speed 39 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0001"
+          ]
+        },
+        {
+          "text": "The final four supplied samples retain longitude 128.146529 and latitude 32.618892 while reporting GPS speeds 0, 31, 29 and 29 km/h respectively. The records do not explain the coordinate and speed update behavior.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The supplied metric records do not identify the test device, software version, traffic-generation method, endpoint, session continuity or throughput aggregation interval.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Session and acquisition metadata could clarify whether traffic demand, device behavior or field update timing affects interpretation of the sampled throughput and mobility sequence. Missing metadata is not evidence that a test artifact or device fault occurred.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "pending_verification"
+        }
+      ],
+      "requested_actions": [
+        "Await the reviewed position and speed consistency assessment before finalizing the session-context request.",
+        "Prepare a request checklist for test method, device model and software context, traffic-generation settings, endpoint context and offered traffic demand during the source window.",
+        "Request evidence of session continuity, test starts or stops and traffic-control activity without assuming that any interruption occurred.",
+        "Request definitions of the MAC throughput aggregation interval, timestamp alignment and position and speed acquisition or update cadence.",
+        "Request the original timestamp convention, timezone and available clock-alignment information; do not assign a timezone to existing samples.",
+        "Require any returned context to identify the applicable session and source-window interval, retaining provenance and unavailable fields explicitly.",
+        "Preserve repeated coordinates and reported speeds unchanged. Do not invent a road name, route, corrected speed or interpolated position.",
+        "Submit the proposed request for review without claiming that it has been sent, fulfilled or used to verify a test-related explanation."
+      ],
+      "dependencies": [
+        "M-0008:doc:workorder:0003"
+      ],
+      "acceptance_criteria": [
+        "The request separately covers test method, device context, traffic demand, continuity, aggregation timing and position or speed update semantics.",
+        "Every requested item specifies its intended applicability to the original source window and requires provenance.",
+        "Repeated coordinates and original speed values are retained without correction or interpolation.",
+        "Missing session metadata and timezone remain unknown until authoritative information is supplied.",
+        "No test artifact, device fault, traffic interruption, reconstructed route or completed retrieval is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:37.000000",
+          "status": "open",
+          "note": "Drive-test session-context request preparation is pending the reviewed position and speed assessment. No request submission, context receipt or test-related finding is recorded."
+        }
+      ],
+      "work_notes": [],
+      "result": null,
+      "next_actions": [
+        "Await the reviewed position and speed consistency assessment.",
+        "Prepare the session-context checklist and submit its scope for review."
+      ],
+      "related_ticket_ids": [
+        "M-0008:doc:workorder:0003"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "approval_status": "Caller-accepted synthetic draft; human review remains pending.",
+    "batch_start": 25,
+    "batch_end": 27,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0008:doc:workorder:0025",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0010",
+          "S-CELL-0001",
+          "S-CELL-0002"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0008:doc:workorder:0026",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0006",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0001",
+          "S-CELL-0002"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0008:doc:workorder:0027",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0008:doc:workorder:0025",
+          "M-0008:doc:workorder:0026",
+          "M-0008:doc:workorder:0027"
+        ],
+        "json_path": "$.dependencies",
+        "origin": "authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[25-27]",
+        "description": "Dependency numbers are expanded to the preregistered full ticket IDs. Dependencies identify proposed work packages, not completed analyses or attachments.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0008:doc:workorder:0025",
+          "M-0008:doc:workorder:0026",
+          "M-0008:doc:workorder:0027"
+        ],
+        "json_path": "$",
+        "origin": "authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.workflow_contract",
+        "description": "Titles, assignments and proposed deliverables follow the accepted plan. Open status, null results and empty operational work notes preserve its execution boundary. Creation, update and status-history timestamps continue the prior batch's 20-second drafting cadence within the collaboration window; they are synthetic administrative metadata, not historical network events.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "scope": "Work order 0025",
+        "fields": [
+          "prb_utilization_pct",
+          "network_load",
+          "carrier_frequency",
+          "bandwidth",
+          "scheduler_capacity",
+          "rb_aggregation_semantics"
+        ],
+        "reason": "Not provided in the available source observations or configuration snapshot."
+      },
+      {
+        "scope": "Work order 0026",
+        "fields": [
+          "simultaneous_neighbor_throughput",
+          "controlled_cross_cell_test_conditions"
+        ],
+        "reason": "Sequential serving observations do not supply these measurements or controls."
+      },
+      {
+        "scope": "Work order 0027",
+        "fields": [
+          "device_context",
+          "test_method",
+          "traffic_demand",
+          "session_continuity",
+          "aggregation_interval",
+          "position_update_semantics"
+        ],
+        "reason": "The supplied records do not contain authoritative session metadata."
+      },
+      {
+        "scope": "All three work orders",
+        "fields": [
+          "timezone",
+          "due_at",
+          "closed_at",
+          "result"
+        ],
+        "reason": "Timezone and deadlines are unspecified; no operational completion or result is represented."
+      }
+    ],
+    "derived_rules": [
+      "Resolve PCI 501 and PCI 133 only within the supplied engineering inventory, preserving stable cell keys and leading zeros.",
+      "Treat sequential throughput samples as descriptive observations, not simultaneous neighbor performance measurements.",
+      "Identify repeated coordinates by exact equality of supplied values without correcting positions or speeds.",
+      "Do not convert scheduled RB counts into utilization or infer network load.",
+      "Retain the original source window independently of synthetic drafting timestamps."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "result": "Exactly work orders 0025 through 0027 are emitted; documents and preceding work orders are not repeated."
+      },
+      {
+        "check": "Continuation",
+        "result": "IDs, titles, assignees and dependencies follow the accepted plan. Drafting timestamps continue after work order 0024 and precede the evidence cutoff."
+      },
+      {
+        "check": "Reference integrity",
+        "result": "Evidence references resolve to supplied source records. Dependencies refer to work orders present in the provided previous tail; no parallel artifacts or nonexistent attachments are used."
+      },
+      {
+        "check": "Operational boundary",
+        "result": "All three work orders remain open with null results. No submitted request, additional observation, completed change, validation result or incident closure is asserted."
+      },
+      {
+        "check": "Language and disclosure boundary",
+        "result": "All content is in English. No source answer label, definitive diagnosis, proprietary command or fabricated standards claim is included."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "generated_ticket_ids": [
+      "M-0008:doc:workorder:0025",
+      "M-0008:doc:workorder:0026",
+      "M-0008:doc:workorder:0027"
+    ],
+    "next_ticket_number": 28,
+    "complete": false,
+    "issues": [
+      "Generated ticket records are not operationally completed work orders; completed_ticket_ids remains empty.",
+      "This response completes only the requested batch. Work orders 0028 through 0035 remain for subsequent generation.",
+      "Human review remains pending; automatic acceptance authorizes synthetic drafting only."
+    ]
+  }
+}

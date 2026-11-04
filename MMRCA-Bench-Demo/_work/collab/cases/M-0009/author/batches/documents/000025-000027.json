@@ -1,0 +1,579 @@
+{
+  "case_id": "M-0009",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0009:doc:workorder:0025",
+      "title": "Check mobility-frequency claims against sample limits",
+      "category": "mobility_analysis",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:18:37.000000",
+      "updated_at": "2025-05-07 11:18:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0009:cell:0000277:29",
+        "M-0009:unresolved_serving_pci:865"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:01:13.000000",
+        "end": "2025-05-07 11:01:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a bounded assessment of what the supplied serving-PCI sequence can establish about mobility frequency. Count observed adjacent-sample changes without converting them into protocol-confirmed handovers or extrapolating a short observation window into a persistent handover rate.",
+      "observed_facts": [
+        {
+          "text": "The first seven supplied samples, from 2025-05-07 11:01:13.000000 through 2025-05-07 11:01:19.000000, report serving PCI 745. The final three samples report serving PCI 865.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Comparing the nine adjacent sample pairs yields one observed serving-PCI difference, bounded by 2025-05-07 11:01:19.000000 and 2025-05-07 11:01:20.000000. No reverse serving-PCI change appears in the supplied sequence.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Throughput is already below 600 Mbps at 11:01:18.000000, when serving PCI remains 745. The next sample also reports PCI 745 and throughput below 600 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The samples contain serving-PCI observations but no protocol procedure identifiers, exact event times or handover outcomes.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Mobility-related performance effects could warrant further review, but the supplied sequence does not demonstrate frequent handovers. One observed serving-PCI difference cannot establish a persistent mobility pattern, and unchanged sampled PCI values do not prove that no intervening procedure occurred.",
+          "supporting_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After review of the transition-documentation prerequisite, prepare an adjacency checklist covering all nine consecutive sample pairs.",
+        "Record the single observed serving-PCI difference and retain its bounding timestamps rather than assigning an exact event time.",
+        "Distinguish observed serving-cell changes from protocol-confirmed handovers, including the possibility that sampled observations do not capture every intervening procedure.",
+        "Document the absence of a sampled reverse change without treating it as proof that no ping-pong procedure occurred between samples or outside the source window.",
+        "Retain the throughput decline preceding the transition bounds as a limitation on attributing the entire decline to that change.",
+        "Do not annualize or extrapolate the observed count, calculate a persistent handover rate, or assign a frequent-handover classification from this short sequence.",
+        "List the additional observation duration and protocol correlation that a future mobility-frequency assessment would require, without asserting that such evidence exists."
+      ],
+      "dependencies": [
+        "M-0009:doc:workorder:0022"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "acceptance_criteria": [
+        "The proposed checklist covers ten samples and nine adjacent comparisons, identifying exactly one observed serving-PCI difference.",
+        "The difference is bounded by the original adjacent timestamps and is not labeled a protocol-confirmed handover.",
+        "No persistent handover rate or frequent-handover finding is inferred.",
+        "The discussion distinguishes no sampled reverse change from proof of no intervening mobility procedure.",
+        "The pre-transition throughput decline and the limits of sample-based event detection are retained.",
+        "No additional observation, completed protocol verification or mobility-related repair is asserted."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:18:37.000000",
+          "status": "blocked",
+          "note": "Proposed mobility-frequency review is pending the transition-documentation prerequisite; no accepted frequency assessment is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:18:37.000000",
+          "author_id": "E04",
+          "text": "The count describes adjacent sampled PCI differences only. It is neither a complete protocol-event count nor evidence of a persistent handover pattern."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain review and release of the transition-documentation prerequisite.",
+        "Prepare the adjacency checklist and explicit limits on mobility-frequency claims."
+      ],
+      "related_ticket_ids": [
+        "M-0009:doc:workorder:0022"
+      ]
+    },
+    {
+      "ticket_id": "M-0009:doc:workorder:0026",
+      "title": "Review scheduled downlink resource-block observations",
+      "category": "resource_analysis",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:19:07.000000",
+      "updated_at": "2025-05-07 11:19:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0009:cell:0000277:29",
+        "M-0009:unresolved_serving_pci:865"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:01:13.000000",
+        "end": "2025-05-07 11:01:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a sample-aligned comparison of the supplied downlink RB number, including zero, and MAC downlink throughput. Assess the observed values against the 160-RB screening threshold without treating RB number as PRB utilization, network load, available capacity or proof of scheduler sufficiency.",
+      "observed_facts": [
+        {
+          "text": "The four samples below 600 Mbps report downlink RB numbers, including zero, of 197.4, 198.88, 204.22 and 197.0. Their corresponding throughput values are 411.82, 410.14, 233.79 and 94.76 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "Each of those four supplied RB values exceeds 160. Their unweighted arithmetic mean is 199.375; this is a calculation over four reported sample values, not a separately measured scheduler aggregate.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "The first supplied sample reports 160.28 RBs and throughput of 1041.25 Mbps. The final sample reports 175.0 RBs and throughput of 1069.66 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "PRB utilization is null in the canonical records. The engineering snapshot provides no carrier bandwidth from which a utilization denominator could be established.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Other unprovided scheduler or traffic conditions could remain relevant to throughput, but the four low-throughput samples do not support a simple explanation based on their reported RB numbers being below 160. These values alone cannot establish utilization, congestion or adequate effective scheduling.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After release of the exception-register prerequisite, prepare a ten-row worksheet retaining timestamp, serving entity, throughput and the original downlink RB number including zero.",
+        "Identify the four below-threshold throughput samples and compare their reported RB numbers with 160 without rounding values before comparison.",
+        "If a summary is included, label 199.375 as the unweighted arithmetic mean of the four low-throughput sample values and show the contributing references.",
+        "Keep descriptive sample means separate from time-weighted or scheduler-defined aggregates because KPI integration intervals and weighting are not supplied.",
+        "Retain the first and final high-throughput samples to show that higher reported RB number does not by itself imply higher throughput across this window.",
+        "Keep PRB utilization, network load, available RB capacity and scheduler allocation policy unknown. Do not divide by an assumed carrier capacity or infer a load percentage.",
+        "List the missing KPI definition, aggregation, bandwidth and scheduler context required for a future resource assessment without inventing values or claiming their retrieval."
+      ],
+      "dependencies": [
+        "M-0009:doc:workorder:0005"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008"
+      ],
+      "acceptance_criteria": [
+        "The proposed worksheet preserves all ten original RB and throughput values with their timestamps and serving entities.",
+        "The four low-throughput samples retain RB values of 197.4, 198.88, 204.22 and 197.0, each above 160.",
+        "Any reported mean of 199.375 is explicitly a deterministic, unweighted calculation over those four samples.",
+        "No RB value is converted into PRB utilization, network-load percentage or available-capacity estimate.",
+        "The interpretation neither diagnoses congestion nor declares scheduler resources sufficient solely from RB number.",
+        "No scheduler change, additional diagnostic collection or completed resource assessment is asserted."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:19:07.000000",
+          "status": "blocked",
+          "note": "Proposed RB review is pending the exception-register prerequisite; no accepted resource assessment or scheduler finding is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:19:07.000000",
+          "author_id": "E04",
+          "text": "Preserve the source metric's including-zero qualification. Decimal RB values must not be rounded into integer allocations or reinterpreted as utilization percentages."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain review and release of the exception-register prerequisite.",
+        "Prepare the RB comparison and separate missing-context checklist."
+      ],
+      "related_ticket_ids": [
+        "M-0009:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0009:doc:workorder:0027",
+      "title": "Review the supplied vehicle-speed samples",
+      "category": "measurement_validation",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:19:37.000000",
+      "updated_at": "2025-05-07 11:19:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "role": "Drive-test engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0009:cell:0000277:29",
+        "M-0009:unresolved_serving_pci:865"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:01:13.000000",
+        "end": "2025-05-07 11:01:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a speed-transcription and threshold review using only the ten supplied GPS speed samples. Determine what the observed samples establish about exceeding 40 km/h while avoiding assumptions about speed between samples, GPS accuracy, route conditions or speed-related throughput causation.",
+      "observed_facts": [
+        {
+          "text": "The supplied GPS speeds in timestamp order are 13, 34, 38, 20, 32, 23, 17, 6, 27 and 19 km/h. The maximum reported value is 38 km/h, and no supplied speed sample exceeds 40 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The unweighted arithmetic mean of the ten supplied speed values is 22.9 km/h. This is a sample mean, not a continuous route-speed measurement.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The four below-600-Mbps samples report speeds of 23, 17, 6 and 27 km/h, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "At the maximum reported speed of 38 km/h, throughput is 1032.45 Mbps. At 27 km/h, throughput is 94.76 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0009"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Vehicle motion may be relevant context for a broader radio assessment, but the supplied speed samples do not support an observed speed-above-40-km/h explanation. This bounded finding does not establish speeds between samples or exclude every possible mobility-related performance effect.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [
+            "S-METRIC-0003"
+          ],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After review of the source-reconciliation and exception-register prerequisites, prepare a ten-row speed worksheet preserving timestamps, km/h units, serving identities and throughput values.",
+        "Check each original speed against the greater-than-40-km/h threshold and record that zero supplied samples meet it.",
+        "Report the maximum of 38 km/h and, if a mean is included, label 22.9 km/h as the unweighted mean of the ten supplied samples.",
+        "Highlight the four low-throughput sample speeds without extending their values to intervening or unobserved times.",
+        "Retain the high-throughput observation at 38 km/h and low-throughput observation at 27 km/h as limitations on a simple speed-only interpretation.",
+        "Keep GPS accuracy, filtering, speed integration interval and behavior outside the source window unknown.",
+        "Do not interpolate speeds, derive acceleration or distance, assign road conditions, or infer a speed-related causal mechanism from these samples."
+      ],
+      "dependencies": [
+        "M-0009:doc:workorder:0002",
+        "M-0009:doc:workorder:0005"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "acceptance_criteria": [
+        "The proposed worksheet contains exactly the ten supplied speed samples with original timestamps and km/h units.",
+        "The threshold review identifies zero supplied samples above 40 km/h and a maximum reported speed of 38 km/h.",
+        "Any mean of 22.9 km/h is identified as an unweighted sample calculation rather than a continuous route average.",
+        "Low-throughput sample speeds remain aligned with their original throughput and serving-entity observations.",
+        "No interpolation, inferred acceleration, distance calculation, GPS validation or speed-related causal conclusion is introduced.",
+        "The review remains bounded to the source window and does not claim a completed field check."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:19:37.000000",
+          "status": "blocked",
+          "note": "Proposed speed review is pending source-reconciliation and exception-register prerequisites; no accepted speed worksheet or field validation is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:19:37.000000",
+          "author_id": "E01",
+          "text": "A threshold finding applies only to the recorded speeds. The sampled maximum does not establish continuous vehicle behavior or GPS measurement accuracy."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain review and release of both workflow prerequisites.",
+        "Prepare the speed worksheet and its sampling limitations for review."
+      ],
+      "related_ticket_ids": [
+        "M-0009:doc:workorder:0002",
+        "M-0009:doc:workorder:0005"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "artifact_scope": "Work orders 25 through 27 only; no foundational documents or other work orders emitted.",
+    "approval_status": "Caller-accepted synthetic draft; human review pending. Not an approved operational release.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0009:doc:workorder:0025",
+        "json_path": "$.work_orders[0].observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: ordered serving PCI sequence and throughput; adjacent comparison yields one difference",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:doc:workorder:0026",
+        "json_path": "$.work_orders[1].observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: throughput, dl_rb_num_including_zero and null prb_utilization_pct; S-CELL-0001 through S-CELL-0008: bandwidth not supplied",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:doc:workorder:0027",
+        "json_path": "$.work_orders[2].observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: gps_speed_kmh and throughput",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:workorder_batch:0025-0027",
+        "json_path": "$.work_orders[*].assignee",
+        "origin": "frozen_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan entries 25 through 27; case_manifest_json.speaker_assignment",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:workorder_batch:0025-0027",
+        "json_path": "$.work_orders[*].dependencies",
+        "origin": "frozen_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan entries 25 through 27; dependency numbers expanded to full ticket IDs",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:workorder_batch:0025-0027",
+        "json_path": "$.work_orders[*]",
+        "origin": "proposed_synthetic_workflow",
+        "source_ref": "Accepted work-order plan, previous_tail, checkpoint and shared_authoring_policy; creation timestamps continue the prior batch within the collaboration window",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Responsible organizational team",
+      "Timezone",
+      "Exact protocol event times, procedure types and outcomes",
+      "Unobserved mobility procedures between samples",
+      "KPI integration intervals and aggregation weights",
+      "PRB utilization, network load and available RB capacity",
+      "Carrier frequency and bandwidth",
+      "Scheduler policy and traffic-test context",
+      "GPS accuracy, filtering and continuous vehicle speed",
+      "Authoritative engineering identity for observed serving PCI 865",
+      "Due dates and operational authorization"
+    ],
+    "derived_rules": [
+      "Compare consecutive serving PCI values across the ten supplied samples: nine comparisons yield one observed difference from 745 to 865.",
+      "An observed serving-PCI difference is not a protocol-confirmed handover or a complete protocol-event count.",
+      "For the four samples with throughput below 600 Mbps, each supplied RB value exceeds 160; their unweighted mean is (197.4 + 198.88 + 204.22 + 197.0) / 4 = 199.375.",
+      "Scheduled RB number, including zero, is not PRB utilization or network-load percentage.",
+      "The maximum supplied GPS speed is 38 km/h; zero supplied samples exceed 40 km/h.",
+      "The unweighted mean of the ten supplied GPS speeds is 229 / 10 = 22.9 km/h.",
+      "Sample summaries do not establish continuous behavior, KPI integration intervals or causal relationships."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Exactly three work orders are emitted with global IDs 0025 through 0027; documents is empty.",
+        "status": "passed"
+      },
+      {
+        "check": "Titles, assignees, categories and dependencies follow the accepted plan.",
+        "status": "passed"
+      },
+      {
+        "check": "Creation and update timestamps continue after ticket 0024 and remain within the collaboration window and evidence cutoff.",
+        "status": "passed"
+      },
+      {
+        "check": "All factual evidence references resolve to supplied source or engineering records; attachment arrays are empty.",
+        "status": "passed"
+      },
+      {
+        "check": "All dependencies refer to earlier work packages in the accepted current-task plan and are workflow links, not evidence of completed work.",
+        "status": "passed"
+      },
+      {
+        "check": "All three work orders remain blocked with null results, due dates and closure dates.",
+        "status": "passed"
+      },
+      {
+        "check": "No additional radio observations, deferred machine data, parallel artifacts, completed changes or validation results are asserted.",
+        "status": "passed"
+      }
+    ],
+    "completed_ticket_ids": [],
+    "authored_ticket_ids": [
+      "M-0009:doc:workorder:0025",
+      "M-0009:doc:workorder:0026",
+      "M-0009:doc:workorder:0027"
+    ],
+    "next_ticket_number": 28,
+    "complete": false,
+    "issues": [
+      "Human review remains pending; automatic acceptance authorizes synthetic draft authoring only.",
+      "Responsible team names are not supplied and remain null.",
+      "Workflow prerequisites remain pending; drafting these tickets does not complete their analyses.",
+      "Eight planned work orders remain outside this batch. Subsequent authoring timestamps must remain at or before the evidence cutoff; distinct timestamps are not required."
+    ]
+  }
+}

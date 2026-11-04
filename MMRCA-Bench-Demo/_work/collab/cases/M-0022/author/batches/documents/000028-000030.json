@@ -1,0 +1,545 @@
+{
+  "case_id": "M-0022",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0022:doc:workorder:0028",
+      "title": "Review PCI Residues as a Screening Check",
+      "category": "identity_screening_analysis",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:53:08.000000",
+      "updated_at": "2025-05-07 10:53:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Taylor (E04), Performance analyst",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:1",
+        "M-0022:cell:0000660:3",
+        "M-0022:cell:0000258:26",
+        "M-0022:cell:0000570:15",
+        "M-0022:cell:0000258:5",
+        "M-0022:cell:0000258:25",
+        "M-0022:cell:0000277:26"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare a deterministic modulo-30 screening table for the serving and neighbor identities actually observed in the supplied samples. Keep arithmetic identity screening separate from frequency relationships and interference diagnosis.",
+      "observed_facts": [
+        {
+          "text": "Serving PCI 919 is accompanied across its supplied samples by neighbor PCIs 737, 218, 291, 454, 430, and 374. Serving PCI 737 is accompanied by neighbor PCIs 919, 218, 889, 291, 430, and 374.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Applying the arithmetic remainder operation to the supplied PCI values gives 919 mod 30 = 19, 737 mod 30 = 17, 218 mod 30 = 8, 291 mod 30 = 21, 454 mod 30 = 4, 430 mod 30 = 10, 374 mod 30 = 14, and 889 mod 30 = 19. These are calculated values, not additional radio measurements.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "PCIs 919 and 889 share remainder 19, but they are not an observed serving-neighbor pair in the supplied samples. PCI 889 is observed as a neighbor while PCI 737 is serving. None of the twelve distinct observed directed serving-neighbor pairs has equal modulo-30 remainders.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0009"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "An equal-remainder relationship could be screened arithmetically for observed pairs, but no such equality occurs in this supplied pair set. This limited screening result does not establish the presence or absence of interference, including mechanisms unrelated to this arithmetic relationship.",
+          "supporting_refs": [],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0003",
+            "S-METRIC-0006",
+            "S-METRIC-0008",
+            "S-METRIC-0010"
+          ],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After the neighbor identity mapping is accepted, enumerate the distinct directed serving-neighbor pairs from all ten supplied samples.",
+        "For each pair, retain both stable cell keys, original PCIs, source sample references, calculated modulo-30 remainders, and an equality flag.",
+        "Document the calculation as remainder = PCI - 30 * floor(PCI / 30), without changing the original PCI fields.",
+        "Distinguish inventory-wide residue coincidences from pairs actually observed together. Do not create an observed 919-to-889 pair from their matching remainders.",
+        "Keep frequency relationship, physical colocation, and interference attribution outside the arithmetic equality flag.",
+        "Submit the screening table for review without interpreting a non-match as proof that interference is absent."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0010"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "acceptance_criteria": [
+        "The proposed table contains exactly the twelve source-supported directed pairs and retains their measurement references.",
+        "All remainders are reproducible from the preserved PCI values using the stated formula.",
+        "The inventory-wide coincidence between PCIs 919 and 889 is not presented as an observed serving-neighbor relationship.",
+        "Arithmetic equality is not treated as an interference measurement, and non-equality is not treated as proof of interference absence.",
+        "No frequency relationship, configured relation, new measurement, or completed investigation is asserted."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:53:08.000000",
+          "status": "blocked",
+          "note": "Pending acceptance of the observed neighbor identity mapping from work order 0010. The screening deliverable remains proposed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:53:08.000000",
+          "author": "Taylor (E04), Performance analyst",
+          "text": "Pending action: prepare the pair-level arithmetic screening table. Source-derived arithmetic can be stated, but it must not be represented as a completed radio interference assessment."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the accepted neighbor identity mapping.",
+        "Prepare and submit the directed-pair screening table with its interpretation limits."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0010"
+      ]
+    },
+    {
+      "ticket_id": "M-0022:doc:workorder:0029",
+      "title": "Request Test Session and Traffic Context",
+      "category": "drive_test_context_request",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:53:23.000000",
+      "updated_at": "2025-05-07 10:53:23.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Alex (E01), Drive-test engineer",
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:1"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare a pending request for test-session settings and traffic context applicable to the supplied observations. Identify information needed to interpret the MAC downlink throughput field without assuming continuous offered traffic, application-layer throughput equivalence, or a terminal or server defect.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 10:34:19.000000, serving PCI 919 reports MAC downlink throughput 354.49 Mbps. At 2025-05-07 10:34:23.000000, serving PCI 737 reports 1199.22 Mbps. These are measurements at different times and with different serving identities.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The supplied samples include GPS speed, serving radio measurements, MAC downlink throughput, neighbor measurements, and a scheduled-RB field. They do not supply terminal model, test application settings, traffic endpoint details, offered traffic, or application-layer transfer results.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Throughput below 600 Mbps is reported in source samples 0006 through 0009. The final source sample is above that threshold, but it is not a controlled repeat test or a post-intervention measurement.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Test-session conditions or offered traffic could affect interpretation of the throughput observations. The supplied records do not establish any terminal, application, transport, endpoint, or traffic-demand limitation.",
+          "supporting_refs": [],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After the subthreshold sample checklist is accepted, prepare a request identifying the exact source window and both observed serving cell keys.",
+        "Request available terminal capability and software information, test tool and version, transfer direction, traffic protocol, session start and stop coverage, and configured transfer settings.",
+        "Request available traffic endpoint information and offered-traffic context without assuming a particular endpoint, connection count, or traffic profile.",
+        "Request definitions and aggregation intervals for the reported MAC throughput field and any separately available application-layer results; do not substitute one measurement layer for another.",
+        "Require future responses to state collection provenance, timestamp convention, timezone, and applicability to the supplied source window.",
+        "Keep all unprovided session fields unknown and distinguish requested information from returned evidence.",
+        "Submit the request specification for review without initiating collection, inventing a test configuration, or diagnosing a non-radio fault."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0004"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "acceptance_criteria": [
+        "The request is bounded to the supplied source window and identifies both serving entities.",
+        "Terminal information, test settings, offered traffic, measurement-layer definitions, and timing provenance are separate requested fields.",
+        "No terminal model, endpoint identity, protocol setting, offered-load value, or returned test result is invented.",
+        "MAC throughput is not presented as application-layer goodput.",
+        "The final above-threshold source sample is not described as controlled validation, sustained recovery, or proof of a session-related mechanism."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:53:23.000000",
+          "status": "blocked",
+          "note": "Pending acceptance of the subthreshold sample checklist from work order 0004. Session-context retrieval has not been performed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:53:23.000000",
+          "author": "Alex (E01), Drive-test engineer",
+          "text": "Pending action: define the session-context request. Missing test settings must remain unknown rather than being replaced with an assumed full-buffer traffic profile."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the accepted subthreshold sample checklist.",
+        "Submit the test-session and traffic-context request specification for review."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0022:doc:workorder:0030",
+      "title": "Organize the Source Evidence Index",
+      "category": "evidence_management",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:53:38.000000",
+      "updated_at": "2025-05-07 10:53:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Riley (E06), Operations engineer",
+      "responsible_team": "Operations engineer",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:1",
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:24",
+        "M-0022:cell:0000258:26",
+        "M-0022:cell:0000660:3",
+        "M-0022:cell:0000570:15",
+        "M-0022:cell:0000258:5",
+        "M-0022:cell:0000258:25",
+        "M-0022:cell:0000277:26"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare a source-reference index for the ten supplied drive-test samples and nine engineering records. Keep source records, canonical anchor identifiers, deterministic derivations, and unavailable attachments distinguishable so that later review can trace statements without relying on unprovided artifacts.",
+      "observed_facts": [
+        {
+          "text": "The supplied measurement records run from S-METRIC-0001 at 2025-05-07 10:34:14.000000 to S-METRIC-0010 at 2025-05-07 10:34:23.000000. Their canonical record identifiers run from M-0022:metric:000286 through M-0022:metric:000295.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The engineering inventory contains nine records, S-CELL-0001 through S-CELL-0009. Stable entity keys preserve the supplied gNodeB and Cell ID strings, including gNodeB leading zeros.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "PCI 420 belongs to engineering entity M-0022:cell:0000258:24. It is not a serving or non-null neighbor PCI in the ten supplied samples. Its inventory record remains part of the evidence scope.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A structured source index may reduce identity and citation errors during review. This is a workflow rationale, not evidence that any source record is incorrect or missing.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010",
+            "S-CELL-0001",
+            "S-CELL-0009"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After source alignment, inventory reconciliation, and directed neighbor aggregation inputs are accepted, prepare separate measurement and engineering sections in the proposed index.",
+        "For every measurement row, retain the source reference, exact timestamp, canonical record identifier, serving entity key, and corresponding supplied source-table line number.",
+        "For every engineering row, retain the source reference, supplied source-table line number, stable entity key, gNodeB ID, Cell ID, and PCI. Include inventory-only entities without inventing measurement appearances.",
+        "Keep canonical copies and original source rows linked as representations of the same observation, not independent corroborating measurements.",
+        "Record deterministic calculations separately with their source inputs and rules. Preserve unknown units and unavailable operational metadata.",
+        "Check the directed observation grouping against the actual non-null neighbor entries. Preserve the twelve supported pairs rather than adding a pair to satisfy a planning estimate.",
+        "Exclude unprovided logs, alerts, extended metrics, screenshots, discussions, and proposed retrievals from available attachments. Do not assign fabricated attachment paths or checksums.",
+        "Submit the index specification for review; do not represent the pending index as an already attached or accepted evidence package."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0002",
+        "M-0022:doc:workorder:0005",
+        "M-0022:doc:workorder:0011"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "acceptance_criteria": [
+        "The proposed index accounts for all ten measurement records and all nine engineering records without duplicate evidence counting.",
+        "Every measurement anchor identifier and engineering entity key resolves to the supplied records.",
+        "Original identifier strings and exact timestamps are preserved; source timezone remains unknown.",
+        "The directed observation grouping contains twelve source-supported pairs, with any planning-count discrepancy documented rather than concealed.",
+        "Unavailable attachments remain excluded, and proposed retrievals are not indexed as returned evidence.",
+        "No completed reconciliation, accepted evidence package, new radio observation, or operational closure is claimed."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:53:38.000000",
+          "status": "blocked",
+          "note": "Pending acceptance of source alignment, engineering inventory reconciliation, and directed observation aggregation inputs from work orders 0002, 0005, and 0011. The source evidence index remains proposed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:53:38.000000",
+          "author": "Riley (E06), Operations engineer",
+          "text": "Pending action: prepare the source evidence index after prerequisite review. Preserve source-supported counts and exclude unavailable attachments; no evidence package has been accepted."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the accepted prerequisite reconciliation inputs.",
+        "Prepare the source-reference index and submit unresolved count or reference issues for review."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0002",
+        "M-0022:doc:workorder:0005",
+        "M-0022:doc:workorder:0011"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "batch_start": 28,
+    "batch_end": 30,
+    "human_review": "pending",
+    "approval_interpretation": "Automatic acceptance permits preparation of these synthetic proposed work orders. It does not constitute human acceptance, completed investigation, or operational authorization.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0022:doc:workorder:0028",
+        "json_path": "$.observed_facts",
+        "origin": "deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010 and S-CELL-0001, S-CELL-0002, S-CELL-0004 through S-CELL-0009: directed pair grouping and modulo-30 arithmetic",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0029",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0006 through S-METRIC-0010 and their supplied field definitions",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0030",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "All ten source metric rows, canonical anchor mappings, and all nine engineering rows; inventory membership and observed PCI presence checks",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:workorder_batch:0028-0030",
+        "json_path": "$.work_orders[*].requested_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan entries 28 through 30",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:workorder_batch:0028-0030",
+        "json_path": "$.work_orders[*].assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment and accepted_plan work package assignments",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:workorder_batch:0028-0030",
+        "json_path": "$.work_orders[*].created_at",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "Caller-accepted draft authoring policy; timestamps selected after work order 0027 and within the collaboration window through evidence_cutoff",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:workorder_batch:0028-0030",
+        "json_path": "$.work_orders[*].status_history",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "accepted_plan.workflow_controls and checkpoint continuity; no prerequisite completion is supplied",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Human acceptance of prerequisite deliverables is not supplied.",
+      "Frequency, bandwidth, configured neighbor relationships, and mobility permissions remain unknown.",
+      "Test-session settings, terminal details, endpoint information, offered traffic, and application-layer results are not supplied.",
+      "Source timezone, operational configuration revisions, and effective intervals are not supplied.",
+      "Due dates, closure times, and investigation results remain null.",
+      "No materialized attachment is added in this batch."
+    ],
+    "derived_rules": [
+      {
+        "field": "pci_mod_30",
+        "rule": "For each supplied nonnegative PCI, calculate PCI - 30 * floor(PCI / 30); preserve the original PCI independently."
+      },
+      {
+        "field": "observed_directed_pairs",
+        "rule": "Group non-null neighbor entries by serving entity key and neighbor PCI across the ten supplied samples. This yields twelve directed pairs and thirty-seven non-null neighbor entries."
+      },
+      {
+        "field": "canonical_anchor_mapping",
+        "rule": "Map S-METRIC-0001 through S-METRIC-0010 to canonical metric identifiers 000286 through 000295 in source order. These are copies of the source observations, not additional independent measurements."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Requested batch",
+        "status": "passed",
+        "detail": "Exactly work orders 0028, 0029, and 0030 are emitted. No base document or earlier work order is repeated."
+      },
+      {
+        "check": "Timeline continuity",
+        "status": "passed",
+        "detail": "Creation and update times follow work order 0027 and remain within the collaboration window. The final timestamp equals, and does not exceed, the evidence cutoff."
+      },
+      {
+        "check": "Evidence scope",
+        "status": "passed",
+        "detail": "Technical evidence references point only to supplied measurement and engineering records. Ticket links are workflow dependencies within this document task, not radio evidence."
+      },
+      {
+        "check": "Source inventory coverage",
+        "status": "passed",
+        "detail": "All ten measurement records and all nine engineering records were considered. Engineering-only PCI 420 remains in the inventory scope without an invented observation."
+      },
+      {
+        "check": "Planning count discrepancy",
+        "status": "warning",
+        "detail": "The frozen plan estimates thirteen directed pairs, whereas the supplied observations support twelve. This batch preserves the source-supported count without modifying the frozen plan or asserting that the earlier aggregation task is complete."
+      },
+      {
+        "check": "Operational boundaries",
+        "status": "passed",
+        "detail": "All three work orders remain blocked with null results. No retrieval, approval, implementation, validation measurement, or incident closure is invented."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids_this_batch": [
+      "M-0022:doc:workorder:0028",
+      "M-0022:doc:workorder:0029",
+      "M-0022:doc:workorder:0030"
+    ],
+    "next_ticket_number": 31,
+    "complete": false,
+    "issues": [
+      {
+        "severity": "warning",
+        "field": "accepted_plan.author_sidecar.work_order_plan[10].deliverable",
+        "detail": "The planned thirteen-pair deliverable conflicts with the twelve distinct directed pairs supported by the source records. Human review should reconcile the planning estimate; no unsupported pair has been created."
+      }
+    ]
+  }
+}

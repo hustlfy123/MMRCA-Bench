@@ -1,0 +1,521 @@
+{
+  "case_id": "M-0022",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0022:doc:workorder:0007",
+      "title": "Check Electronic Tilt Decoding",
+      "category": "configuration_validation",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:42:38.000000",
+      "updated_at": "2025-05-07 10:42:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Casey (E05), Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:1",
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:24",
+        "M-0022:cell:0000258:26",
+        "M-0022:cell:0000660:3",
+        "M-0022:cell:0000570:15",
+        "M-0022:cell:0000258:5",
+        "M-0022:cell:0000258:25",
+        "M-0022:cell:0000277:26"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare a nine-row raw-to-decoded electronic tilt checklist using the conversion rule supplied with the case. Keep the source encoding separate from the physical angle and from mechanical downtilt. This task checks representation, not antenna suitability or operational configuration applicability.",
+      "observed_facts": [
+        {
+          "text": "Digital Tilt is 255 for gNodeB 0000258, Cell ID 26; gNodeB 0000660, Cell ID 3; and gNodeB 0000258, Cell ID 5. Under the supplied case rule, each raw value decodes to 6 degrees.",
+          "evidence_refs": [
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "The remaining raw Digital Tilt values are 7, 9, 6, 9, 6, and 6 for engineering records S-CELL-0001, S-CELL-0002, S-CELL-0003, S-CELL-0006, S-CELL-0008, and S-CELL-0009, respectively. The supplied rule treats these non-sentinel values as actual angles in degrees.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0006",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "Mechanical Downtilt and Digital Tilt are separate fields in all nine engineering rows. The supplied records do not define a formula for combining them into a physical total angle.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "An explicit raw-to-decoded checklist may prevent the sentinel value 255 from being interpreted as a physical angle during later analysis. No existing decoding defect is established.",
+          "supporting_refs": [
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the inventory identity checklist is accepted, prepare one row per engineering entity with source_ref, stable cell key, digital_tilt_raw, digital_tilt_deg, and conversion basis.",
+        "Apply the supplied case rule: decode raw 255 as 6 degrees; otherwise retain the raw numeric value as the angle in degrees.",
+        "Compare the proposed decoded values against the frozen entity fields and report any discrepancy without modifying the source or manifest.",
+        "Preserve mechanical downtilt separately; do not introduce an unsupported total-tilt formula.",
+        "Submit the checklist for review without drawing a coverage conclusion or proposing a parameter change solely from decoding."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0005"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "acceptance_criteria": [
+        "The proposed checklist contains all nine engineering entities exactly once and preserves their raw Digital Tilt values.",
+        "Exactly the three source rows containing raw 255 decode to 6 degrees under the supplied sentinel rule.",
+        "All non-sentinel values retain their supplied angles, and each conversion is identified as rule-based rather than a new measurement.",
+        "Mechanical downtilt remains separate, with no invented total angle or operational change.",
+        "Any disagreement with the frozen fields is recorded for review rather than silently corrected."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:42:38.000000",
+          "status": "blocked",
+          "note": "Pending acceptance of the inventory identity checklist from work order 0005; the decoding checklist has not been represented as completed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:42:38.000000",
+          "author": "Casey (E05), Configuration engineer",
+          "text": "Pending action: check the electronic tilt representation against the supplied conversion rule. This is not an antenna adjustment or a confirmation of configuration applicability during the measurement window."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the accepted inventory identity checklist.",
+        "Prepare the nine-row decoding checklist and submit any discrepancies for review."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0022:doc:workorder:0008",
+      "title": "Check Beam Scenario Decoding",
+      "category": "configuration_validation",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:43:08.000000",
+      "updated_at": "2025-05-07 10:43:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Morgan (E02), Radio optimization engineer",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:1",
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:24",
+        "M-0022:cell:0000258:26",
+        "M-0022:cell:0000660:3",
+        "M-0022:cell:0000570:15",
+        "M-0022:cell:0000258:5",
+        "M-0022:cell:0000258:25",
+        "M-0022:cell:0000277:26"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare a review of vertical beamwidth decoding for all nine engineering entities using the scenario mapping supplied with the case. Preserve the original scenario names and distinguish mapped beamwidth from measured antenna performance.",
+      "observed_facts": [
+        {
+          "text": "gNodeB 0000258, Cell ID 1 has Beam Scenario SCENARIO_7, and gNodeB 0000277, Cell ID 26 has SCENARIO_9. Both map to a vertical beamwidth of 12 degrees under the supplied case rule.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "gNodeB 0000258, Cell ID 15 has SCENARIO_1, and gNodeB 0000570, Cell ID 15 has SCENARIO_4. Both map to a vertical beamwidth of 6 degrees under the supplied case rule.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "The other five engineering rows have Beam Scenario DEFAULT, which maps to a vertical beamwidth of 6 degrees under the supplied case rule.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A consistent scenario-to-beamwidth mapping can provide a documented input to later antenna review. Mapped width alone does not establish actual radiation-pattern behavior or explain a throughput sample.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0009"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After inventory identity reconciliation is accepted, prepare one mapping row per engineering entity containing source_ref, stable cell key, original beam_scenario, derived vertical_beamwidth_deg, and rule basis.",
+        "Apply the supplied mapping: DEFAULT and SCENARIO_1 through SCENARIO_5 map to 6 degrees; SCENARIO_6 through SCENARIO_11 map to 12 degrees; SCENARIO_12 and above map to 25 degrees.",
+        "Compare the mapping against the frozen entity values without altering the source scenario strings.",
+        "If a scenario cannot be resolved by the supplied rule, retain an unknown derived width and raise a clarification rather than guessing.",
+        "Record that the mapping is not a measured antenna pattern, a vendor certification, or authorization to change a scenario."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0005"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "acceptance_criteria": [
+        "The proposed review covers all nine engineering entities with original scenario strings retained.",
+        "The source-supported mapping yields two entities at 12 degrees and seven entities at 6 degrees.",
+        "No supplied entity is assigned a 25-degree width, because none has a scenario in that range.",
+        "Each derived width is attributed to the supplied case rule, not to a field measurement or an unprovided vendor document.",
+        "No coverage adequacy finding, scenario change, or completed pattern validation is asserted."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:43:08.000000",
+          "status": "blocked",
+          "note": "Pending acceptance of the inventory identity checklist from work order 0005; the beam scenario review remains proposed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:43:08.000000",
+          "author": "Morgan (E02), Radio optimization engineer",
+          "text": "Pending action: review the nine scenario mappings. Scenario-derived width must remain separate from any future pattern or coverage assessment."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the accepted inventory identity checklist.",
+        "Prepare the mapping review and submit any mismatch with the frozen entity values."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0022:doc:workorder:0009",
+      "title": "Clarify Engineering Units and Orientation Semantics",
+      "category": "configuration_clarification",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:43:38.000000",
+      "updated_at": "2025-05-07 10:43:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Casey (E05), Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:1",
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:24",
+        "M-0022:cell:0000258:26",
+        "M-0022:cell:0000660:3",
+        "M-0022:cell:0000570:15",
+        "M-0022:cell:0000258:5",
+        "M-0022:cell:0000258:25",
+        "M-0022:cell:0000277:26"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare an engineering-field clarification request covering unspecified height and power units and the reference conventions for antenna orientation fields. Preserve source values while documenting what must be confirmed before geometry calculations or combined-angle interpretations are used.",
+      "observed_facts": [
+        {
+          "text": "The source engineering headers include Height and Max Transmit Power without specifying their units. All nine rows list Max Transmit Power as 34.9.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "For gNodeB 0000258, Cell ID 1, the source lists Mechanical Azimuth 45, Mechanical Downtilt 3, Digital Tilt 7, Digital Azimuth 5, and Height 9.0. For Cell ID 15, it lists 70, 6, 9, 0, and 15.0 in those respective fields.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "The source includes a negative Digital Azimuth value of -30 for gNodeB 0000570, Cell ID 15. The supplied engineering table does not define its reference frame or a formula for combining digital and mechanical azimuth.",
+          "evidence_refs": [
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Unconfirmed units and orientation conventions could affect later geometry or pattern interpretations. Their absence is an information gap, not evidence that the recorded values or antenna installation are defective.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After inventory identity reconciliation is accepted, prepare a field dictionary preserving each original engineering header and value.",
+        "Mark Height and Max Transmit Power units as unit_not_specified until authoritative clarification is supplied; do not interpret 34.9 as W or dBm.",
+        "Request the height unit and reference datum, including what physical antenna reference point the field describes.",
+        "Request the power unit and aggregation basis without assuming a per-port, per-carrier, or total-array interpretation.",
+        "Request azimuth reference direction, sign convention, and the relationship between mechanical and digital orientation fields.",
+        "Request clarification of any permitted combination of mechanical and electronic tilt while retaining the case-specific electronic tilt decoding rule.",
+        "Keep requested definitions pending and avoid coordinate-derived distance, coverage-footprint calculations, or combined orientation values until the necessary method and semantics are approved."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0005"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "acceptance_criteria": [
+        "The proposed field dictionary preserves the source values and explicitly marks height and power units as unit_not_specified.",
+        "The clarification request separates height reference, power basis, azimuth reference, sign convention, and angle-combination semantics.",
+        "The negative Digital Azimuth value remains unchanged and is not classified as invalid without supporting definitions.",
+        "No unprovided unit, combined angle, distance, footprint result, or vendor formula is introduced.",
+        "Requested definitions remain pending, and no completed retrieval or engineering defect finding is recorded."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:43:38.000000",
+          "status": "blocked",
+          "note": "Pending acceptance of the inventory identity checklist from work order 0005; engineering-unit and orientation clarification has not been obtained."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:43:38.000000",
+          "author": "Casey (E05), Configuration engineer",
+          "text": "Pending action: prepare clarification questions while preserving the raw engineering fields. No source dictionary, vendor formula, or unit confirmation has been supplied."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the accepted inventory identity checklist.",
+        "Submit the field dictionary and clarification request for review.",
+        "Keep calculations requiring unresolved units or orientation conventions pending."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0005"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "artifact_scope": "Work orders 0007 through 0009 only.",
+    "human_review": "pending",
+    "approval_interpretation": "Automatic acceptance permits preparation of these synthetic draft tasks; it is not human acceptance, evidence of performed work, or operational authorization.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0022:doc:workorder:0007",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0009; electronic tilt decoding rule in source_case_json.question",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0008",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0009; scenario-to-vertical-beamwidth mapping in source_case_json.question",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0009",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-CELL-0001 through S-CELL-0009 and their source engineering headers",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0009",
+        "json_path": "$.requested_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=9]; unspecified source units and orientation conventions",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0007",
+        "json_path": "$.dependencies",
+        "origin": "existing_task_state",
+        "source_ref": "modality_context_json.previous_tail: M-0022:doc:workorder:0005",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0008",
+        "json_path": "$.dependencies",
+        "origin": "existing_task_state",
+        "source_ref": "modality_context_json.previous_tail: M-0022:doc:workorder:0005",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0009",
+        "json_path": "$.dependencies",
+        "origin": "existing_task_state",
+        "source_ref": "modality_context_json.previous_tail: M-0022:doc:workorder:0005",
+        "assumption_id": null
+      }
+    ],
+    "administrative_provenance": {
+      "artifact_ids": [
+        "M-0022:doc:workorder:0007",
+        "M-0022:doc:workorder:0008",
+        "M-0022:doc:workorder:0009"
+      ],
+      "origin": "synthetic_proposed_workflow",
+      "basis": "Accepted work-order plan entries 7 through 9 and the caller-accepted synthetic draft policy.",
+      "timestamp_rule": "Continue the preceding batch's 30-second administrative spacing after work order 0006. Creation and initial update times are equal and lie within the collaboration window.",
+      "status_rule": "All three tasks are blocked because their existing dependency, work order 0005, remains blocked with no accepted result.",
+      "personnel_basis": "Names and roles are taken from the frozen speaker assignment.",
+      "radio_observations_added": false
+    },
+    "unknown_fields": [
+      "Height and maximum transmit power units and reference bases.",
+      "Authoritative orientation reference frames, sign conventions, and permitted angle-combination formulas.",
+      "Operational applicability, revision, effective interval, and change history of the engineering snapshot.",
+      "Due dates and source timezone.",
+      "Accepted inventory reconciliation output and results of the three proposed reviews."
+    ],
+    "derived_rules": [
+      {
+        "field": "digital_tilt_deg",
+        "rule": "Raw 255 decodes to 6 degrees; every other supplied value represents its actual angle in degrees. Raw values remain unchanged.",
+        "source_ref": "source_case_json.question"
+      },
+      {
+        "field": "vertical_beamwidth_deg",
+        "rule": "DEFAULT and SCENARIO_1 through SCENARIO_5 map to 6 degrees; SCENARIO_6 through SCENARIO_11 map to 12 degrees; SCENARIO_12 and above map to 25 degrees.",
+        "source_ref": "source_case_json.question"
+      },
+      {
+        "field": "affected_cell_keys",
+        "rule": "Include all nine frozen engineering entities because each task covers engineering-field interpretation across the inventory.",
+        "source_ref": "case_manifest_json.entities"
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0007, 0008, and 0009 are emitted. No base document or earlier work order is repeated."
+      },
+      {
+        "check": "Source coverage",
+        "status": "passed",
+        "detail": "All nine engineering rows and all ten supplied measurement rows were considered. These tasks concern engineering interpretation and introduce no additional radio observations."
+      },
+      {
+        "check": "Decoding accuracy",
+        "status": "passed",
+        "detail": "Three raw electronic tilt sentinel values decode to 6 degrees. Beam scenarios map to seven 6-degree widths and two 12-degree widths."
+      },
+      {
+        "check": "Dependency continuity",
+        "status": "passed",
+        "detail": "Each dependency resolves to the supplied existing work order 0005. Its blocked state and unavailable result are not changed."
+      },
+      {
+        "check": "Timeline",
+        "status": "passed",
+        "detail": "Administrative timestamps continue after work order 0006 and remain within the collaboration window and evidence cutoff. The original measurement window is unchanged."
+      },
+      {
+        "check": "Evidence and authorization boundaries",
+        "status": "passed",
+        "detail": "No parallel-artifact references, deferred machine evidence, operational retrieval, implemented change, validation measurement, or completed investigation is asserted."
+      },
+      {
+        "check": "Human acceptance",
+        "status": "pending",
+        "detail": "The output is a caller-accepted synthetic draft awaiting human review."
+      }
+    ],
+    "materialized_ticket_ids_this_batch": [
+      "M-0022:doc:workorder:0007",
+      "M-0022:doc:workorder:0008",
+      "M-0022:doc:workorder:0009"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 10,
+    "complete": false,
+    "issues": []
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "case_id": "M-0003",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0003:doc:workorder:0016",
+      "title": "Review Scheduled Resource Counts",
+      "category": "resource_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:50:18.000000",
+      "updated_at": "2025-05-07 10:50:18.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E04 — Taylor, Performance analyst",
+      "responsible_team": "Performance analysis role",
+      "affected_cell_keys": [
+        "M-0003:cell:0000277:12",
+        "M-0003:cell:0000570:13",
+        "M-0003:cell:0000277:25"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:54.000000",
+        "end": "2025-05-07 10:40:03.000000"
+      },
+      "issue_description": "Prepare a sample-aligned review of the reported Layer1 DL RB Num (Including 0) field alongside MAC DL throughput. Determine what the supplied resource counts support without treating them as PRB utilization, available carrier capacity or network load. Keep the source field definition and its fractional values intact.",
+      "observed_facts": [
+        {
+          "text": "The four below-600 Mbps samples report throughput and DL RB Num (Including 0) pairs of 424.65 Mbps and 210.69, 386.06 Mbps and 210.16, 289.91 Mbps and 170.96, and 484.21 Mbps and 210.87, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "S-METRIC-0004 and S-METRIC-0008 both report DL RB Num (Including 0) of 210.69, while their MAC DL throughput values are 424.65 Mbps and 1412.21 Mbps respectively. The samples have different serving entities and timestamps.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "PRB utilization is null in all ten canonical samples. The engineering snapshot supplies no frequency or bandwidth configuration.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010",
+            "S-CELL-0001",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Variation in the reported scheduled-resource count may contribute to throughput variation within the supplied samples, but resource count alone does not explain the observed differences.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0008"
+          ],
+          "confidence": "tentative",
+          "limitations": "The records are sequential observations, not controlled comparisons. Resource-counter aggregation semantics, carrier bandwidth, transport conditions and network load are not established."
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed below-threshold sample register before preparing the resource worksheet.",
+        "Prepare ten rows retaining source reference, canonical record ID, timestamp, serving entity, original DL RB Num (Including 0), throughput and below-600 Mbps flag.",
+        "Compare the four below-threshold samples with the six remaining supplied samples, preserving fractional resource-count values without rounding them to integer allocations.",
+        "Highlight the equal reported resource counts in S-METRIC-0004 and S-METRIC-0008 as a limit on a resource-count-only explanation, not as a controlled cross-cell experiment.",
+        "If summary statistics are prepared, state the included sample references and arithmetic method; do not describe sample averages as time-weighted scheduler statistics.",
+        "Keep PRB utilization and network load unknown. List the missing counter definitions and configuration context needed before any utilization interpretation."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0003:doc:workorder:0004",
+          "required_input": "Reviewed below-threshold sample register identifying the four exceptions and supplied adjacent context.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "All ten supplied resource-count values are traceable to their source and canonical records.",
+        "The four exception samples retain resource counts 210.69, 210.16, 170.96 and 210.87 in timestamp order.",
+        "The worksheet distinguishes reported resource counts from PRB utilization and available resource capacity.",
+        "Any summary calculation identifies its sample membership and calculation method.",
+        "No bandwidth, utilization percentage, load category, scheduler fault or completed investigation is invented."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:50:18.000000",
+          "status": "open",
+          "note": "Resource-count review is proposed; input review and worksheet preparation remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:50:18.000000",
+          "author": "E04",
+          "text": "Requested output is a source-aligned resource-count worksheet with interpretation limits. No scheduler export, utilization measurement or completed operational analysis is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed exception register.",
+        "Prepare the resource-count worksheet and qualified interpretation for review."
+      ],
+      "related_ticket_ids": [
+        "M-0003:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0003:doc:workorder:0017",
+      "title": "Assess Recorded Speed Against Throughput Samples",
+      "category": "mobility_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:50:38.000000",
+      "updated_at": "2025-05-07 10:50:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E01 — Alex, Drive-test engineer",
+      "responsible_team": "Drive-test engineering role",
+      "affected_cell_keys": [
+        "M-0003:cell:0000277:12",
+        "M-0003:cell:0000570:13",
+        "M-0003:cell:0000277:25"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:54.000000",
+        "end": "2025-05-07 10:40:03.000000"
+      },
+      "issue_description": "Prepare a sample-aligned assessment of recorded GPS speed and MAC DL throughput using the supplied coordinate and exception reviews. Preserve the distinction between recorded speed, movement inferred from coordinates and unobserved conditions between samples. The task does not authorize correcting GPS values or inferring a speed-related causal diagnosis.",
+      "observed_facts": [
+        {
+          "text": "Recorded GPS speeds in timestamp order are 20, 8, 21, 22, 12, 39, 36, 23, 32 and 8 km/h. None of the supplied samples records a speed above 40 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The four below-600 Mbps samples record speeds of 22, 12, 39 and 36 km/h, paired with throughput values of 424.65, 386.06, 289.91 and 484.21 Mbps respectively.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "S-METRIC-0004 records 22 km/h and 424.65 Mbps, while the later S-METRIC-0008 records 23 km/h and 1412.21 Mbps with a different serving entity. S-METRIC-0009 records 32 km/h and 1242.86 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Recorded speed may be relevant context for the throughput samples, but a simple speed-only explanation may be insufficient.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "confidence": "tentative",
+          "limitations": "Only ten speed samples are supplied. Similar recorded speeds occur with different throughput values and serving entities. GPS acquisition accuracy, speed filtering and unsampled vehicle behavior are unknown."
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed coordinate-and-speed worksheet and below-threshold sample register.",
+        "Prepare a ten-row comparison retaining source reference, canonical record ID, timestamp, original coordinates, recorded GPS speed, serving entity and throughput.",
+        "Mark the four below-threshold samples and describe their recorded speed range without extending the observation window.",
+        "Include similar-speed examples with contrasting throughput and distinguish association from causation.",
+        "Retain recorded speeds unchanged. Do not replace them with coordinate-derived speeds, interpolate between samples or invent road names and driving events.",
+        "List unavailable GPS accuracy, acquisition-alignment and filtering metadata as clarification items rather than assuming a measurement defect."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0003:doc:workorder:0003",
+          "required_input": "Reviewed source-only coordinate and recorded-speed worksheet with unresolved metadata retained.",
+          "satisfaction_status": "pending"
+        },
+        {
+          "ticket_id": "M-0003:doc:workorder:0004",
+          "required_input": "Reviewed below-threshold sample register with source references.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "All ten recorded speeds, coordinates and timestamps remain unchanged and source-traceable.",
+        "The exception subset contains recorded speeds 22, 12, 39 and 36 km/h in timestamp order.",
+        "The statement that no supplied sample exceeds 40 km/h is limited to the supplied observations, not the entire drive.",
+        "The assessment includes contrasting throughput at similar recorded speeds and does not claim a controlled comparison.",
+        "No corrected GPS values, unsampled speed excursions, causal finding, additional measurement or completed field verification is invented."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:50:38.000000",
+          "status": "open",
+          "note": "Recorded-speed assessment is proposed; coordinate review, exception review and comparison preparation remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:50:38.000000",
+          "author": "E01",
+          "text": "Requested output is a sample-aligned speed assessment with explicit sampling limits. No GPS correction, repeat drive or completed field investigation is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain both reviewed input worksheets.",
+        "Prepare the recorded-speed comparison and metadata questions for review."
+      ],
+      "related_ticket_ids": [
+        "M-0003:doc:workorder:0003",
+        "M-0003:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0003:doc:workorder:0018",
+      "title": "Identify Observed Serving-Cell Transitions",
+      "category": "mobility_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:50:58.000000",
+      "updated_at": "2025-05-07 10:50:58.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E04 — Taylor, Performance analyst",
+      "responsible_team": "Performance analysis role",
+      "affected_cell_keys": [
+        "M-0003:cell:0000277:12",
+        "M-0003:cell:0000570:13",
+        "M-0003:cell:0000277:25"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:54.000000",
+        "end": "2025-05-07 10:40:03.000000"
+      },
+      "issue_description": "Prepare an adjacent-sample transition register using the supplied serving entity mapping and engineering identities. Record observed serving-cell changes and their bounding samples without labeling them confirmed protocol handovers. The register should support later configuration and protocol-evidence requests without inventing exact event times, signaling sequences or interruption durations.",
+      "observed_facts": [
+        {
+          "text": "S-METRIC-0003 at 2025-05-07 10:39:56.000000 maps serving PCI 433 to M-0003:cell:0000277:12. S-METRIC-0004 at 2025-05-07 10:39:57.000000 maps serving PCI 818 to M-0003:cell:0000570:13.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-CELL-0001",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "S-METRIC-0007 at 2025-05-07 10:40:00.000000 maps serving PCI 818 to M-0003:cell:0000570:13. S-METRIC-0008 at 2025-05-07 10:40:01.000000 maps serving PCI 977 to M-0003:cell:0000277:25.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "Comparing adjacent supplied serving entity identifiers yields two observed changes. The contiguous serving segments contain three samples for PCI 433, four for PCI 818 and three for PCI 977.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The observed serving-cell changes may warrant a mobility procedure review, but the supplied samples do not establish their protocol type or performance impact.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified",
+          "limitations": "Adjacent sample differences do not establish handover requests, success, failure, exact transition times or interruption duration. Additional changes between samples cannot be determined from these records."
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed source-to-canonical reconciliation and engineering identity crosswalk.",
+        "Compare adjacent canonical serving entity identifiers in timestamp order and prepare exactly two source-supported change entries.",
+        "Label each entry serving_cell_change_observed and retain source and target stable keys, both bounding timestamps, source references and canonical record IDs.",
+        "Use 10:39:56.000000 and 10:39:57.000000 as the first change's observation bounds, and 10:40:00.000000 and 10:40:01.000000 as the second change's bounds, on 2025-05-07.",
+        "Keep exact transition time, protocol type, request and completion times, outcome, interruption duration and cause codes null or unknown.",
+        "Record missing protocol evidence and mobility configuration as pending investigation inputs. Do not infer configured relation existence, handover permission or trigger parameters from the observed changes."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0003:doc:workorder:0002",
+          "required_input": "Reviewed source-to-canonical reconciliation preserving sample order, timestamps and serving entity mapping.",
+          "satisfaction_status": "pending"
+        },
+        {
+          "ticket_id": "M-0003:doc:workorder:0005",
+          "required_input": "Reviewed engineering identity crosswalk for the three serving entities.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "Exactly two adjacent-sample serving-cell changes are represented, with directions 0000277:12 to 0000570:13 and 0000570:13 to 0000277:25 under the supplied case keys.",
+        "Each entry retains the previous sample and first changed sample timestamps without assigning an exact protocol event time.",
+        "Every source and target identity resolves through the supplied canonical mapping and engineering inventory, with leading zeros preserved.",
+        "The register uses serving_cell_change_observed rather than confirmed handover success or failure.",
+        "No protocol messages, cause codes, interruption durations, mobility defaults, change frequency diagnosis or completed trace review are invented."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:50:58.000000",
+          "status": "open",
+          "note": "Transition-register preparation is proposed; reconciliation and identity input reviews remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:50:58.000000",
+          "author": "E04",
+          "text": "Requested output is a bounded serving-cell-change register. No protocol trace retrieval, confirmed handover outcome or completed mobility investigation is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed reconciliation and identity crosswalk.",
+        "Prepare the two-entry register and unresolved protocol-evidence checklist for review."
+      ],
+      "related_ticket_ids": [
+        "M-0003:doc:workorder:0002",
+        "M-0003:doc:workorder:0005"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "approval_status": "Caller-accepted synthetic draft; human review pending.",
+    "batch_start": 16,
+    "batch_end": 18,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0003:doc:workorder:0016",
+        "json_path": "observed_facts; evidence_refs",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: resource counts, throughput and null PRB utilization; S-CELL-0001, S-CELL-0005 and S-CELL-0006: available configuration fields",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0017",
+        "json_path": "observed_facts; evidence_refs",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: recorded GPS speed, throughput and serving identity",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0018",
+        "json_path": "observed_facts; affected_cell_keys",
+        "origin": "deterministic_derivation",
+        "source_ref": "Adjacent entity_id comparison across S-METRIC-0001 through S-METRIC-0010; identity cross-reference to S-CELL-0001, S-CELL-0005 and S-CELL-0006",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003",
+        "json_path": "work_orders[*].created_at; work_orders[*].updated_at; work_orders[*].status_history; work_orders[*].work_notes",
+        "origin": "synthetic_coordination",
+        "source_ref": "Accepted authoring window and continuation of the supplied 20-second ticket-authoring cadence after ticket 0015; timestamps describe document coordination only",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003",
+        "json_path": "work_orders[*].title; work_orders[*].category; work_orders[*].assignee; work_orders[*].dependencies; work_orders[*].requested_actions; work_orders[*].acceptance_criteria",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan entries 16 through 18; speaker_assignment; shared_authoring_policy",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "PRB utilization and network load",
+      "Resource-counter aggregation semantics and available carrier resource capacity",
+      "Frequency and bandwidth",
+      "GPS accuracy, filtering and acquisition alignment",
+      "Exact serving-cell transition times and protocol outcomes",
+      "Configured neighbor relations and handover permissions",
+      "Measurement events, mobility offsets, hysteresis and time to trigger",
+      "Timezone",
+      "Operational task results, due dates and closure dates"
+    ],
+    "derived_rules": [
+      "Select below-threshold samples using MAC DL throughput strictly below 600 Mbps.",
+      "Compare reported resource counts without interpreting them as utilization percentages or inferring bandwidth.",
+      "Evaluate recorded speed only at supplied sample timestamps; do not infer unsampled behavior.",
+      "Detect serving-cell changes by comparing adjacent canonical entity identifiers, retaining both bounding samples.",
+      "Treat source-anchor record numbering as valid without requiring deferred extended metrics."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Generated exactly tickets 0016 through 0018; documents is empty.",
+      "Preserved the accepted titles, assignments and dependency numbers for this batch.",
+      "Dependency references identify earlier work packages, not evidence that those packages are complete.",
+      "All factual evidence references resolve to supplied source measurements or engineering records.",
+      "Reviewed all ten source metric rows and the eight-entity engineering inventory; no new radio observations were introduced.",
+      "Authoring timestamps continue after ticket 0015 and remain within the collaboration window and evidence cutoff.",
+      "All three tickets remain open with null results, due dates and closure dates.",
+      "No deferred alerts, logs, extended metrics or parallel collaboration artifacts are referenced.",
+      "No source answer label, configuration change, verified recovery or completed operational review is included."
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0003:doc:workorder:0016",
+      "M-0003:doc:workorder:0017",
+      "M-0003:doc:workorder:0018"
+    ],
+    "next_ticket_number": 19,
+    "complete": false,
+    "issues": [
+      {
+        "type": "review_pending",
+        "reference": "case_manifest_json.validation.human_review",
+        "detail": "Automatic acceptance permits synthetic draft authoring only; it does not constitute human approval, completed investigation or authorization to change network configuration."
+      }
+    ]
+  }
+}

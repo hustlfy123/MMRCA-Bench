@@ -1,0 +1,617 @@
+{
+  "case_id": "M-0026",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0026:doc:workorder:0004",
+      "title": "Reconcile Engineering Cell Identities",
+      "category": "configuration_inventory_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:00:27.000000",
+      "updated_at": "2025-05-07 11:00:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0026:cell:0000277:24",
+        "M-0026:cell:0000277:13",
+        "M-0026:cell:0000277:12",
+        "M-0026:cell:0000570:13",
+        "M-0026:cell:0000570:15",
+        "M-0026:cell:0000258:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:54:03.000000",
+        "end": "2025-05-07 10:54:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a stable-key reconciliation of all six supplied engineering rows before using the inventory to interpret serving and neighbor observations. Match gNodeB ID and Cell ID together, preserve leading zeros, and distinguish a unique PCI match within this inventory from a globally verified radio identity. The measurement window identifies the review scope, not a verified configuration effective interval.",
+      "observed_facts": [
+        {
+          "text": "The supplied rows for gNodeB ID 0000277 contain Cell IDs 24, 13, and 12 with PCIs 990, 860, and 433, respectively.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "text": "The supplied rows for gNodeB ID 0000570 contain Cell IDs 13 and 15 with PCIs 818 and 454. The row for gNodeB ID 0000258 contains Cell ID 24 with PCI 420.",
+          "evidence_refs": [
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "Cell ID 13 occurs under both 0000277 and 0000570, and Cell ID 24 occurs under both 0000277 and 0000258. Cell ID alone therefore does not uniquely identify a row in the supplied inventory.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0004",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "PCI 210 appears as a serving PCI in the metric samples, but none of the six supplied engineering rows contains PCI 210.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Using the paired engineering identifiers should prevent accidental merging of distinct inventory rows. A successful inventory reconciliation would not by itself establish global PCI uniqueness or resolve cells absent from the supplied table.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0004",
+            "S-CELL-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After scope confirmation, prepare one reconciliation entry for each supplied engineering row using its source reference, gNodeB ID, Cell ID, and frozen stable cell key.",
+        "Check all six PCI-to-row associations without replacing the paired identifiers with PCI-only keys.",
+        "Preserve each row's coordinates and configuration values without copying values between rows that share a Cell ID.",
+        "Record unique PCI matches as limited to the supplied inventory; do not assert global uniqueness.",
+        "Keep observations of PCI 210 and PCI 676 outside the resolved engineering inventory unless additional authorized identity evidence is supplied.",
+        "List unavailable frequency, bandwidth, effective dates, and configuration history separately. Retain height and maximum transmit power units as unit_not_specified."
+      ],
+      "dependencies": [
+        "M-0026:doc:workorder:0001"
+      ],
+      "acceptance_criteria": [
+        "The proposed checklist contains exactly six engineering entries, each linked to its supplied source reference and existing stable cell key.",
+        "All gNodeB IDs and Cell IDs retain their original string representation, including leading zeros.",
+        "Repeated Cell IDs under different gNodeB IDs remain separate entries.",
+        "PCI-only matches are qualified as supplied-inventory matches, not globally verified identities.",
+        "No engineering row, configuration effective interval, carrier value, or physical unit is invented.",
+        "Any reconciliation discrepancy remains an explicit review item rather than a silent source modification."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-METRIC-0005"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:00:27.000000",
+          "status": "open",
+          "note": "Engineering identity reconciliation proposed; scope confirmation and checklist execution remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:00:27.000000",
+          "author_id": "E05",
+          "text": "Proposed deliverable: a six-row stable-key reconciliation checklist. No inventory correction, configuration retrieval, or network change has been performed."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await scope confirmation before executing the reconciliation.",
+        "Prepare the source-linked inventory checklist and retain missing identity mappings as unresolved."
+      ],
+      "related_ticket_ids": [
+        "M-0026:doc:workorder:0001"
+      ]
+    },
+    {
+      "ticket_id": "M-0026:doc:workorder:0005",
+      "title": "Request Identity Resolution for PCI 210",
+      "category": "identity_retrieval_request",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:00:47.000000",
+      "updated_at": "2025-05-07 11:00:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0026:unresolved_serving_pci:210"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:54:03.000000",
+        "end": "2025-05-07 10:54:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Specify a pending identity retrieval request for the observed PCI 210. It appears first as a neighbor and subsequently as the serving PCI, but the supplied engineering inventory contains no corresponding row. Preserve the unresolved serving entity and define the evidence needed for a defensible engineering mapping without assuming a site, carrier, or configuration.",
+      "observed_facts": [
+        {
+          "text": "PCI 210 is the rank-1 neighbor in the four samples from 2025-05-07 10:54:03.000000 through 2025-05-07 10:54:06.000000.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "The six samples from 2025-05-07 10:54:07.000000 through 2025-05-07 10:54:12.000000 report serving PCI 210 and retain the canonical entity key M-0026:unresolved_serving_pci:210.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The six engineering rows list PCIs 990, 860, 433, 818, 454, and 420; none supplies a gNodeB ID or Cell ID for PCI 210.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Additional identity evidence may allow PCI 210 observations to be associated with an engineering entity. The current PCI observations alone cannot establish that mapping or prove that every appearance belongs to one globally unique cell.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Following engineering inventory reconciliation, prepare a pending request for an authoritative engineering identity associated with the PCI 210 serving observations.",
+        "Specify the required identity inputs: gNodeB ID, Cell ID, any available unambiguous radio-cell identifier, carrier information, and evidence linking those identifiers to the supplied observation times.",
+        "Request configuration revision or effective-time metadata where available; do not assume a newly retrieved snapshot represents the measurement-time configuration.",
+        "Define checks for multiple candidate cells using PCI 210 and retain ambiguity if the additional evidence does not distinguish them.",
+        "Keep M-0026:unresolved_serving_pci:210 unchanged in the frozen inputs. Record any future mapping as a separately reviewed association.",
+        "Do not infer location, colocation, frequency equality, configured neighbor status, or handover permission from neighbor rank or the observed serving PCI change."
+      ],
+      "dependencies": [
+        "M-0026:doc:workorder:0004"
+      ],
+      "acceptance_criteria": [
+        "The proposed retrieval specification identifies all four neighbor observations and all six serving observations using source references.",
+        "The current gNodeB ID, Cell ID, carrier, and configuration for PCI 210 remain unknown until supported by additional evidence.",
+        "The request defines both identity evidence and temporal relevance checks.",
+        "Multiple candidates, if later returned, must remain unresolved unless a documented discriminator supports a unique association.",
+        "No retrieval success, site assignment, protocol-confirmed handover, or completed inventory update is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:00:47.000000",
+          "status": "open",
+          "note": "Identity retrieval requirements proposed; engineering reconciliation remains open and no additional identity evidence has been retrieved."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:00:47.000000",
+          "author_id": "E05",
+          "text": "Proposed deliverable: an identity retrieval specification with explicit ambiguity and temporal checks. No site mapping is assumed, and no requested evidence is represented as an existing attachment."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the engineering reconciliation review.",
+        "Prepare the identity request for authorized routing while retaining the frozen unresolved serving key."
+      ],
+      "related_ticket_ids": [
+        "M-0026:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0026:doc:workorder:0006",
+      "title": "Review Unresolved Neighbor PCI 676",
+      "category": "neighbor_identity_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:01:07.000000",
+      "updated_at": "2025-05-07 11:01:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0026:cell:0000277:24",
+        "M-0026:unresolved_serving_pci:210"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:54:03.000000",
+        "end": "2025-05-07 10:54:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an unresolved-neighbor inventory entry for the two supplied observations of PCI 676. Preserve the rank, filtered Tx BRSRP, timestamp, and serving context of each observation, and identify the engineering evidence needed for mapping. The affected cell keys identify the serving contexts in which PCI 676 was observed; they are not a resolved identity for PCI 676.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 10:54:04.000000, serving PCI 990 has PCI 676 as its rank-3 neighbor with filtered Tx BRSRP -114.8 dBm.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-CELL-0001"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:54:12.000000, serving PCI 210 has PCI 676 as its rank-4 neighbor with filtered Tx BRSRP -120.49 dBm.",
+          "evidence_refs": [
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "None of the six supplied engineering rows contains PCI 676.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The two observations can be retained under an unresolved PCI-based neighbor entry for investigation. Their shared PCI does not establish a common engineering identity, continuous visibility, configured relation, or performance impact.",
+          "supporting_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After engineering reconciliation, prepare an unresolved-neighbor inventory entry with neighbor_pci 676, neighbor_cell_key null, and an empty engineering candidate list based on the supplied inventory.",
+        "Preserve separate observation entries for S-METRIC-0002 and S-METRIC-0010, including exact timestamps, neighbor ranks, filtered Tx BRSRP values, and serving entity keys.",
+        "Specify additional identity and carrier evidence needed to associate either observation with an engineering row, including checks for PCI reuse.",
+        "Keep frequency relation and colocation unknown, handover permission null, and configured relation status unavailable.",
+        "Do not interpret unpopulated PCI 676 neighbor slots in other samples as proof that the cell was absent or out of coverage.",
+        "Keep serving SS-RSRP and neighbor filtered Tx BRSRP as different measurement definitions; do not infer neighbor throughput or interference impact from the two readings."
+      ],
+      "dependencies": [
+        "M-0026:doc:workorder:0004"
+      ],
+      "acceptance_criteria": [
+        "The proposed inventory entry preserves exactly the two supplied PCI 676 observations without inventing intervening measurements.",
+        "The first observation retains rank 3 and -114.8 dBm; the second retains rank 4 and -120.49 dBm.",
+        "The neighbor engineering key remains null and no new frozen entity key is created.",
+        "The serving contexts remain distinct and are not substituted for the unresolved neighbor identity.",
+        "The entry distinguishes observed measurements from configured neighbor relationships and retains unknown carrier, colocation, and permission fields.",
+        "No confirmed fault, identity resolution, retrieval result, or operational change is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0002",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:01:07.000000",
+          "status": "open",
+          "note": "Unresolved-neighbor inventory review proposed; engineering reconciliation and any subsequent identity retrieval remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:01:07.000000",
+          "author_id": "E05",
+          "text": "Proposed deliverable: a source-linked unresolved-neighbor entry and identity evidence requirements. No engineering mapping, configured relation, or performance effect has been established for PCI 676."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await engineering reconciliation before finalizing the inventory entry.",
+        "Prepare the two-observation entry and list missing identity inputs for review."
+      ],
+      "related_ticket_ids": [
+        "M-0026:doc:workorder:0004"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 4,
+    "batch_end": 6,
+    "human_review": "pending",
+    "approval_note": "Automatic acceptance permits synthetic proposal drafting only; it does not constitute human approval, execution authorization, or operational validation.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0026:doc:workorder:0004",
+        "json_path": "$.affected_cell_keys",
+        "origin": "source",
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "assumption_id": null,
+        "note": "Uses all six frozen engineering entity keys without modifying identifiers."
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0004",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-METRIC-0005"
+        ],
+        "assumption_id": null,
+        "note": "Identifier associations are copied; repeated Cell IDs and absence of PCI 210 are determined by inspecting the six supplied rows."
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0005",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "assumption_id": null,
+        "note": "Neighbor and serving appearances are taken from supplied samples. The engineering mapping remains unavailable."
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0006",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0002",
+          "S-METRIC-0010",
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "assumption_id": null,
+        "note": "Both PCI 676 observations retain their source values. Absence of an engineering match is limited to the supplied inventory."
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0006",
+        "json_path": "$.affected_cell_keys",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0002",
+          "S-METRIC-0010"
+        ],
+        "assumption_id": null,
+        "note": "Lists the frozen serving contexts only; no engineering entity for PCI 676 is invented."
+      }
+    ],
+    "unknown_fields": [
+      {
+        "scope": "All three work orders",
+        "fields": [
+          "data_window.timezone",
+          "due_at",
+          "closed_at",
+          "result"
+        ],
+        "reason": "Timezone and due dates are not supplied. The proposed tasks remain open with no execution results or closure."
+      },
+      {
+        "scope": "Engineering inventory",
+        "fields": [
+          "frequency",
+          "bandwidth",
+          "configuration_revision",
+          "effective_from",
+          "effective_to",
+          "change_reference"
+        ],
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "scope": "Engineering inventory",
+        "fields": [
+          "height_unit",
+          "max_transmit_power_unit"
+        ],
+        "reason": "Source headers do not specify these units; retain unit_not_specified."
+      },
+      {
+        "scope": "PCI 210 and PCI 676",
+        "fields": [
+          "gnodeb_id",
+          "cell_id",
+          "engineering_mapping",
+          "carrier",
+          "colocation",
+          "configured_neighbor_relation",
+          "handover_allowed"
+        ],
+        "reason": "The supplied engineering inventory does not map either observed PCI. Measurements do not establish these configuration attributes."
+      }
+    ],
+    "derived_rules": [
+      "Use paired gNodeB ID and Cell ID identifiers to reconcile supplied engineering rows; preserve their original strings.",
+      "An absent PCI match establishes only that no corresponding row is supplied, not that the observed cell does not exist.",
+      "A shared observed PCI does not establish global identity uniqueness.",
+      "Retain the frozen unresolved serving key for PCI 210 and null engineering neighbor keys where no mapping is supplied.",
+      "Do not infer continuous visibility, configured relations, carrier equality, or performance effects from neighbor observations.",
+      "Workflow dependencies are not evidence of execution or completion."
+    ],
+    "synthetic_assumptions_used": [
+      {
+        "origin": "caller_authorized_synthetic_workflow",
+        "scope": "Work orders 0004 through 0006",
+        "basis": "Accepted plan work packages 4 through 6 and its timestamp, role, and execution policies.",
+        "fields": [
+          "ticket_id",
+          "title",
+          "category",
+          "priority",
+          "requester",
+          "assignee",
+          "responsible_team",
+          "created_at",
+          "updated_at",
+          "status_history",
+          "work_notes",
+          "requested_actions",
+          "acceptance_criteria"
+        ],
+        "note": "Administrative proposal content only. Creation times continue the prior batch at 20-second intervals within the frozen collaboration window. No radio observation or network configuration is synthesized."
+      }
+    ],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "result": "Exactly work orders 0004, 0005, and 0006 are returned; documents is empty and prior work orders are not repeated."
+      },
+      {
+        "check": "Continuation",
+        "result": "Identifiers and creation times continue after work order 0003. Existing prior statuses are unchanged."
+      },
+      {
+        "check": "Dependencies",
+        "result": "Work order 0004 depends on existing work order 0001. Work orders 0005 and 0006 depend on work order 0004 materialized in this batch. No dependency is treated as completed."
+      },
+      {
+        "check": "Evidence integrity",
+        "result": "All evidence references resolve to supplied metric or engineering records. No deferred or parallel artifact is cited."
+      },
+      {
+        "check": "Identity preservation",
+        "result": "All six engineering keys and the unresolved serving key are preserved. No engineering key for PCI 676 is created."
+      },
+      {
+        "check": "Time and operational boundaries",
+        "result": "All administrative timestamps are within the collaboration window and before the evidence cutoff. No completed retrieval, configuration change, validation measurement, or incident closure is asserted."
+      },
+      {
+        "check": "Language and disclosure",
+        "result": "All generated text and keys are English. No source answer labels or diagnostic conclusions are included."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0026:doc:workorder:0004",
+      "M-0026:doc:workorder:0005",
+      "M-0026:doc:workorder:0006"
+    ],
+    "next_ticket_number": 7,
+    "complete": false,
+    "issues": [
+      "Human review remains pending. These records are synthetic proposed work packages, not approved or executed operational tasks.",
+      "The full target contains 35 work orders; this response materializes only the requested inclusive batch 4 through 6."
+    ]
+  }
+}

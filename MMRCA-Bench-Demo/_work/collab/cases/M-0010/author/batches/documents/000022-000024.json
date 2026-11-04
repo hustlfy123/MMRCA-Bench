@@ -1,0 +1,547 @@
+{
+  "case_id": "M-0010",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0010:doc:workorder:0022",
+      "title": "Review Scheduled Downlink RB Counts",
+      "category": "resource_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:46:48.000000",
+      "updated_at": "2025-05-07 10:46:48.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0010:cell:0000570:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:37:54.000000",
+        "end": "2025-05-07 10:38:03.000000"
+      },
+      "issue_description": "Prepare a traceable review of the reported downlink RB-count field for the four below-600 Mbps samples. Preserve the source definition, including zero observations, and distinguish these counts from PRB utilization, configured bandwidth, and network load.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 10:37:57.000000, serving PCI 818 has DL RB Num (Including 0) 210.09 and MAC DL throughput 540.43 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:37:58.000000, serving PCI 818 has DL RB Num (Including 0) 208.99 and MAC DL throughput 547.46 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:37:59.000000, serving PCI 818 has DL RB Num (Including 0) 210.09 and MAC DL throughput 479.49 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:38:00.000000, serving PCI 818 has DL RB Num (Including 0) 209.52 and MAC DL throughput 412.72 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The arithmetic mean of these four reported RB-count values is 209.6725. This is an equal-weight mean of supplied sample values, not a separately measured scheduler counter or a utilization percentage.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The affected serving PCI maps within the supplied engineering set to gNodeB 0000570, Cell ID 13. Its engineering record does not provide carrier frequency or bandwidth, and the canonical samples contain no PRB utilization value.",
+          "evidence_refs": [
+            "S-CELL-0008",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A review of allocation and scheduler measurement definitions may help assess resource-related performance questions. Similar reported RB counts coexist with different throughput values in this segment, so the count field alone does not explain the throughput variation or establish congestion.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0006"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Review the pending source-to-canonical reconciliation and below-threshold sample selection before accepting the resource review.",
+        "Prepare four rows retaining timestamp, stable serving-cell key, original DL RB Num (Including 0), throughput in Mbps, and source reference.",
+        "Document the equal-weight arithmetic mean separately from the original sample values and retain its calculation membership.",
+        "Request clarification of the source RB field's aggregation interval, counting basis, treatment of zero allocations, and applicability to the tested UE or serving cell.",
+        "Preserve the fractional source values; do not round them into instantaneous integer allocations or assume that their internal averaging interval is known.",
+        "Keep PRB utilization, available resource denominator, configured bandwidth, and network load unknown or null.",
+        "List any independent scheduler and load inputs needed for later analysis without generating counters, inferring utilization from counts, or assigning a resource-related cause."
+      ],
+      "dependencies": [
+        "M-0010:doc:workorder:0002",
+        "M-0010:doc:workorder:0005"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-CELL-0008"
+      ],
+      "acceptance_criteria": [
+        "The proposed review contains all four affected samples with unchanged RB-count and throughput values.",
+        "The equal-weight mean is reproducible as (210.09 + 208.99 + 210.09 + 209.52) / 4 = 209.6725 and is explicitly labeled as a derived sample summary.",
+        "The original Including 0 definition is retained and its unspecified aggregation semantics are identified.",
+        "No PRB utilization percentage, available-resource denominator, bandwidth, or load category is inferred from the reported counts.",
+        "The review distinguishes observations and unresolved resource questions without claiming a scheduler fault, congestion diagnosis, or completed validation."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:46:48.000000",
+          "status": "open",
+          "note": "Scheduled-RB review is proposed; source reconciliation and below-threshold sample-list acceptance remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:46:48.000000",
+          "author": "E04",
+          "text": "The source provides RB-count values rather than utilization percentages. The requested review remains pending, and no independent load counter or scheduler export is recorded as available."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review prerequisite inputs, then prepare the four-row resource review and field-definition clarification checklist."
+      ],
+      "related_ticket_ids": [
+        "M-0010:doc:workorder:0002",
+        "M-0010:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0010:doc:workorder:0023",
+      "title": "Request Independent Load Evidence",
+      "category": "investigation_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:46:58.000000",
+      "updated_at": "2025-05-07 10:46:58.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E06",
+      "responsible_team": "Operations engineer",
+      "affected_cell_keys": [
+        "M-0010:cell:0000570:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:37:54.000000",
+        "end": "2025-05-07 10:38:03.000000"
+      },
+      "issue_description": "Prepare a pending request specification for independent utilization and scheduler-context evidence applicable to the affected serving entity. Identify the counters, denominators, timing, and provenance needed for a later load assessment without treating the supplied RB counts as load measurements.",
+      "observed_facts": [
+        {
+          "text": "The four samples served by PCI 818 report throughput values of 540.43, 547.46, 479.49, and 412.72 Mbps, alongside DL RB Num (Including 0) values of 210.09, 208.99, 210.09, and 209.52 respectively.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "PRB utilization is null in the supplied canonical records. The source measurement table does not provide a utilization numerator, denominator, active-user count, or scheduler-demand counter.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The supplied engineering record identifies the affected entity as gNodeB 0000570, Cell ID 13, PCI 818, but does not state carrier frequency or bandwidth.",
+          "evidence_refs": [
+            "S-CELL-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Independent utilization, demand, and scheduling-context evidence may allow a later assessment of whether resource competition was relevant. Both the presence and absence of a load contribution remain unverified because the required counters and definitions are unavailable.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-CELL-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Review the pending scheduled-RB analysis before accepting the independent-load request specification.",
+        "Identify the target using gNodeB 0000570 and Cell ID 13, retaining PCI 818 as contextual identification rather than a globally unique key.",
+        "Specify requested downlink resource-utilization counters, their used and available resource definitions, aggregation intervals, units, treatment of unavailable resources, and calculation formulas.",
+        "Request available active-user, scheduling-demand, and allocation-context fields with explicit definitions distinguishing cell-level counters from tested-UE measurements.",
+        "Require carrier context, counter capture timestamps, timezone, clock alignment, completeness information, and retrieval provenance.",
+        "Require any later aggregate to state its actual interval and overlap with the source window; do not describe a longer aggregate as a one-second measurement.",
+        "Keep unavailable values null and load category unknown. Do not substitute an assumed resource denominator, bandwidth, or percentage.",
+        "Keep retrieval proposed and pending. This specification must remain authorable without generating deferred metrics, alerts, or logs."
+      ],
+      "dependencies": [
+        "M-0010:doc:workorder:0022"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-CELL-0008"
+      ],
+      "acceptance_criteria": [
+        "The proposed request identifies the affected composite cell key and the supplied measurement interval.",
+        "Requested utilization evidence includes both numerator and denominator semantics, aggregation interval, units, and counter scope.",
+        "Cell-level utilization and demand are distinguished from tested-UE scheduled allocations.",
+        "Temporal alignment and capture completeness are explicit requirements rather than assumed properties of future evidence.",
+        "No utilization value, load classification, retrieved export, dispatched request, or congestion conclusion is asserted.",
+        "The deliverable is a pending request specification and does not require deferred modalities to be materialized."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:46:58.000000",
+          "status": "open",
+          "note": "Independent-load evidence requirements are proposed; scheduled-RB review remains open and no utilization export has been supplied."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:46:58.000000",
+          "author": "E06",
+          "text": "Load remains unknown. This work package defines evidence requirements only; it neither converts RB counts to utilization nor adds counters to the available observation set."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the scheduled-RB task scope, then prepare the counter-definition and temporal-provenance request for review."
+      ],
+      "related_ticket_ids": [
+        "M-0010:doc:workorder:0022"
+      ]
+    },
+    {
+      "ticket_id": "M-0010:doc:workorder:0024",
+      "title": "Compare Reported Speed with Throughput Samples",
+      "category": "performance_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:47:08.000000",
+      "updated_at": "2025-05-07 10:47:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0010:cell:0000277:12",
+        "M-0010:cell:0000570:13",
+        "M-0010:cell:0000277:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:37:54.000000",
+        "end": "2025-05-07 10:38:03.000000"
+      },
+      "issue_description": "Prepare a limited-window comparison of reported GPS speed and measured throughput across all ten supplied samples. Retain serving-entity and coordinate context, distinguish descriptive associations from causal claims, and do not replace the reported speed field with coordinate-derived estimates.",
+      "observed_facts": [
+        {
+          "text": "The first three samples, served by PCI 433, report GPS speeds of 34, 0, and 37 km/h and throughput values of 1452.67, 1347.25, and 1354.76 Mbps respectively.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "The four below-threshold samples, served by PCI 818, report GPS speeds of 32, 18, 25, and 31 km/h and throughput values of 540.43, 547.46, 479.49, and 412.72 Mbps respectively.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The final three samples, served by PCI 650, report GPS speeds of 35, 12, and 2 km/h and throughput values of 931.19, 858.23, and 1125.45 Mbps respectively.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The maximum reported speed across the ten supplied samples is 37 km/h. The reported zero-speed value at 2025-05-07 10:37:55.000000 is retained as supplied and is not a missing-value marker.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Reported speed can be retained as a descriptive covariate, but the supplied sequence does not isolate a speed effect from changes in serving entity, position, and radio conditions. Similar speeds occur with substantially different throughput in different serving segments.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0004",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0008"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Review the pending below-threshold sample list and route-coordinate and speed-field review before accepting the comparison.",
+        "Prepare ten rows with timestamp, original longitude and latitude, stable serving-cell key, reported GPS speed in km/h, throughput in Mbps, and supporting source reference.",
+        "Flag throughput below 600 Mbps using the existing investigation threshold, retaining all six above-threshold samples as context.",
+        "Preserve the reported zero-speed value and distinguish it from null data. Do not interpret it as proof of a stationary test interval without further measurement-definition evidence.",
+        "Describe speed and throughput variation within and across the three serving runs, retaining their different positions and unequal sample counts.",
+        "Do not infer vehicle acceleration, GPS error, road conditions, or missing speeds from coordinate differences.",
+        "State that the short observational sequence is not a controlled speed experiment and does not establish or exclude a general mobility effect.",
+        "Identify controlled comparison requirements for a future test without scheduling a drive, adding measurements, or claiming speed-related validation."
+      ],
+      "dependencies": [
+        "M-0010:doc:workorder:0005",
+        "M-0010:doc:workorder:0007"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0008",
+        "S-CELL-0002"
+      ],
+      "acceptance_criteria": [
+        "All ten supplied samples appear once with unchanged reported speed, coordinates, throughput, and timestamp.",
+        "The four below-600 Mbps samples are distinguished from the six contextual samples without omitting the zero-speed observation.",
+        "Composite serving identities distinguish 0000277/12, 0000570/13, and 0000277/13.",
+        "Any descriptive comparison acknowledges changing position, serving entity, and radio conditions rather than attributing throughput variation to speed alone.",
+        "No coordinate-derived speed replaces a source value, and no interpolated sample, road name, causal speed finding, or completed field test is introduced."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:47:08.000000",
+          "status": "open",
+          "note": "Reported-speed comparison is proposed; below-threshold selection and route-field review dependencies remain open."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:47:08.000000",
+          "author": "E04",
+          "text": "Reported speeds are available for every supplied sample. The requested comparison remains pending and will retain the original values without extending the observation window or asserting a causal mobility effect."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review prerequisite inputs, then prepare the ten-row speed and throughput comparison with serving-segment context and explicit causal limitations."
+      ],
+      "related_ticket_ids": [
+        "M-0010:doc:workorder:0005",
+        "M-0010:doc:workorder:0007"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "plan_version": "v1",
+    "batch_start": 22,
+    "batch_end": 24,
+    "artifact_status": "synthetic_authoring_draft",
+    "human_review": "pending",
+    "approval_note": "Automatic acceptance permits this synthetic authoring draft; it does not constitute human acceptance, operational approval, request dispatch, or completion of work.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0010:doc:workorder:0022",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0004 through S-METRIC-0007; S-CELL-0008",
+        "assumption_id": null,
+        "detail": "RB counts and throughput are source values. The mean 209.6725 is an equal-weight arithmetic summary of the four specified RB-count values. Missing utilization and bandwidth remain unknown."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0023",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0004 through S-METRIC-0007; S-CELL-0008",
+        "assumption_id": null,
+        "detail": "The available measurements and engineering fields establish request scope only; no independent load evidence is supplied."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0024",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010",
+        "assumption_id": null,
+        "detail": "Speed and throughput pairs are source values. Maximum reported speed is derived by comparison of all ten supplied speed values."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0022",
+        "json_path": "$.affected_cell_keys",
+        "origin": "deterministic_derivation",
+        "source_ref": "S-CELL-0008; S-METRIC-0004 through S-METRIC-0007",
+        "assumption_id": null,
+        "detail": "Serving PCI 818 resolves uniquely within the supplied engineering set to the stated composite cell key."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0023",
+        "json_path": "$.affected_cell_keys",
+        "origin": "deterministic_derivation",
+        "source_ref": "S-CELL-0008; S-METRIC-0004 through S-METRIC-0007",
+        "assumption_id": null,
+        "detail": "The independent-load request is scoped to the supplied affected serving identity."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0024",
+        "json_path": "$.affected_cell_keys",
+        "origin": "deterministic_derivation",
+        "source_ref": "S-CELL-0001, S-CELL-0008, S-CELL-0002; S-METRIC-0001 through S-METRIC-0010",
+        "assumption_id": null,
+        "detail": "Serving identities are resolved only within the supplied engineering entity set."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0022",
+        "json_path": "$",
+        "origin": "author_proposed_workflow",
+        "source_ref": "accepted_plan.work_order_plan[number=22]; case_manifest.timeline; case_manifest.speaker_assignment",
+        "assumption_id": null,
+        "detail": "Task structure, open status, timestamps, status history, and work notes are synthetic workflow metadata under the accepted authoring policy. They do not establish historical execution."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0023",
+        "json_path": "$",
+        "origin": "author_proposed_workflow",
+        "source_ref": "accepted_plan.work_order_plan[number=23]; case_manifest.timeline; case_manifest.speaker_assignment",
+        "assumption_id": null,
+        "detail": "The retrieval specification and workflow metadata are proposed only. Its dependency is materialized in this batch but remains open."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0024",
+        "json_path": "$",
+        "origin": "author_proposed_workflow",
+        "source_ref": "accepted_plan.work_order_plan[number=24]; case_manifest.timeline; case_manifest.speaker_assignment",
+        "assumption_id": null,
+        "detail": "The comparison procedure and workflow metadata are proposed only. No analytical deliverable is represented as accepted or completed."
+      }
+    ],
+    "unknown_fields": [
+      "Source timezone",
+      "Internal aggregation interval and detailed counting semantics of DL RB Num (Including 0)",
+      "PRB utilization numerator and denominator",
+      "Independent network load and scheduler-demand evidence",
+      "Carrier frequency and bandwidth",
+      "Applicable configuration capture time and effective interval",
+      "GPS speed acquisition and filtering semantics",
+      "Controlled-test evidence isolating speed from serving identity, position, and radio conditions"
+    ],
+    "derived_rules": [
+      {
+        "rule": "Affected sample selection",
+        "definition": "Select supplied samples whose MAC DL throughput is strictly below 600 Mbps; this yields S-METRIC-0004 through S-METRIC-0007."
+      },
+      {
+        "rule": "RB sample mean",
+        "definition": "Calculate the equal-weight arithmetic mean of the four selected reported RB values. Do not interpret it as PRB utilization or as a separately measured scheduler aggregate."
+      },
+      {
+        "rule": "Reported-speed preservation",
+        "definition": "Use the supplied GPS speed field unchanged, including zero. Do not substitute coordinate-derived or interpolated values."
+      },
+      {
+        "rule": "Scoped identity resolution",
+        "definition": "Resolve serving PCI against the supplied engineering set using composite gNodeB and Cell ID keys while retaining leading zeros."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly three work orders, numbered 0022 through 0024, are materialized. No base documents or prior tickets are reproduced."
+      },
+      {
+        "check": "Continuation and dependencies",
+        "status": "passed",
+        "detail": "Numbering continues after checkpoint 0021. Dependency identifiers follow the accepted current-task plan; ticket 0023 depends on ticket 0022 materialized in this batch. No dependency is claimed to be completed."
+      },
+      {
+        "check": "Time boundaries",
+        "status": "passed",
+        "detail": "Synthetic workflow timestamps continue at ten-second intervals after the previous batch, remain inside the collaboration window, and precede the evidence cutoff. Measurement scope remains limited to the original source window."
+      },
+      {
+        "check": "Numerical preservation",
+        "status": "passed",
+        "detail": "All quoted speed, throughput, and RB-count values match supplied records. The affected-sample RB mean is 209.6725 and the maximum reported speed is 37 km/h."
+      },
+      {
+        "check": "Evidence and execution boundaries",
+        "status": "passed",
+        "detail": "Evidence references identify supplied source and engineering records only. No unavailable attachment, deferred modality, dispatched request, retrieved export, network change, post-test result, or incident closure is asserted."
+      },
+      {
+        "check": "Language and diagnosis boundaries",
+        "status": "passed",
+        "detail": "Generated content is English. No answer label, copied source diagnosis, utilization inference, or causal speed conclusion is included."
+      }
+    ],
+    "materialized_ticket_ids": [
+      "M-0010:doc:workorder:0022",
+      "M-0010:doc:workorder:0023",
+      "M-0010:doc:workorder:0024"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 25,
+    "complete": false,
+    "issues": []
+  }
+}

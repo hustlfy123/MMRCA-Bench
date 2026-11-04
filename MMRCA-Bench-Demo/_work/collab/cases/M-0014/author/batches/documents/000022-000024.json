@@ -1,0 +1,528 @@
+{
+  "case_id": "M-0014",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0014:doc:workorder:0022",
+      "title": "Compare Scheduled RB Samples with Throughput",
+      "category": "resource_allocation_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:53:48.000000",
+      "updated_at": "2025-05-07 10:53:48.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0014:cell:0000285:17",
+        "M-0014:cell:0000285:2"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:41:24.000000",
+        "end": "2025-05-07 10:41:33.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a reproducible, sample-aligned comparison of the supplied Layer1 DL RB Num (Including 0) field and Layer2 MAC DL throughput. Separate the below-600-Mbps samples from the other supplied samples and retain serving-cell context. Describe the observed association without converting RB counts into utilization, asserting scheduler behavior or treating later source samples as post-remediation validation.",
+      "observed_facts": [
+        {
+          "text": "The four below-600-Mbps samples occur from 2025-05-07 10:41:27.000000 through 2025-05-07 10:41:30.000000. Their throughput and reported DL RB values, in timestamp order, are 378.62 Mbps and 102.425 RBs, 392.31 Mbps and 100.575 RBs, 371.0 Mbps and 102.555 RBs, and 340.07 Mbps and 103.455 RBs.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The other six supplied samples report throughput from 897.97 to 1182.36 Mbps and DL RB values from 184.69 to 207.82. These samples occur before and after the below-threshold group within the original source window.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "An unweighted arithmetic calculation over the four below-threshold samples gives mean throughput 370.5 Mbps and mean reported DL RB count 102.2525. The unweighted mean reported DL RB count across all ten samples is 162.27. These are sample-group calculations, not time-weighted scheduler counters or additional measurements.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The first two below-threshold samples identify serving PCI 697 and the next two identify serving PCI 591. Both serving identities also have higher-throughput comparison samples in the supplied window.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-CELL-0002",
+            "S-CELL-0004"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Lower reported DL RB allocation may be associated with the below-threshold throughput segment on both observed serving cells and warrants a scheduler-context review.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative",
+          "limitations": "The sample association does not establish why the RB values differ or whether allocation, traffic demand, device behavior or other conditions account for the difference. Scheduler policy, offered traffic, available resource capacity and detailed counter aggregation semantics are not supplied. A full-window average must not be substituted for a segment-specific average."
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed below-threshold segment definition and per-serving-cell throughput summaries.",
+        "Prepare a ten-row comparison ledger containing source reference, timestamp, canonical record ID, stable serving-cell key, throughput and the original DL RB Num (Including 0) value.",
+        "Classify samples using throughput strictly below 600 Mbps. Retain all six other supplied samples as comparison evidence without labeling them as validation results.",
+        "Calculate sample counts, sums, unweighted means and ranges separately for the below-threshold group, the other samples and the full window. State the grouping and arithmetic method for every statistic.",
+        "Provide per-serving-cell comparisons so that the association is not attributed solely to the sampled serving-cell boundary.",
+        "Preserve fractional RB values and the Including 0 qualifier. Do not round individual inputs to integer allocations or assume a finer-grained scheduling interval.",
+        "Record unavailable scheduler, traffic-demand and capacity context. Keep PRB utilization and network-load percentage unknown rather than deriving them from RB counts.",
+        "Submit the ledger, calculations and qualified interpretation for technical review before proposing any allocation-policy change."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0014:doc:workorder:0006",
+          "dependency_type": "segment_definition",
+          "status": "pending",
+          "requirement": "Review the source-referenced below-600-Mbps sample selection before accepting grouped calculations."
+        },
+        {
+          "ticket_id": "M-0014:doc:workorder:0007",
+          "dependency_type": "serving_cell_comparison",
+          "status": "pending",
+          "requirement": "Review the separate serving-cell summaries before interpreting resource and throughput associations."
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0002",
+        "S-CELL-0004"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The ledger contains exactly ten supplied samples with unchanged throughput and DL RB values.",
+        "Exactly four samples are classified as below 600 Mbps, and six are retained as comparison samples.",
+        "The below-threshold RB sum is 409.01 and its unweighted mean is 102.2525; the corresponding throughput sum is 1482.0 Mbps and its unweighted mean is 370.5 Mbps.",
+        "The full-window RB sum is 1622.70 and its unweighted mean is 162.27, explicitly distinguished from the below-threshold group.",
+        "Both observed serving cells are represented in degraded and higher-throughput comparisons.",
+        "All arithmetic outputs identify their source rows and sample grouping, with rounding applied only to presentation where documented.",
+        "No utilization percentage, measured network-load category, confirmed scheduler defect, executed change or post-remediation result is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:53:48.000000",
+          "status": "open",
+          "note": "Sample-aligned resource and throughput analysis proposed; prerequisite reviews, ledger preparation and technical review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:53:48.000000",
+          "author": "E04",
+          "text": "Keep segment-specific statistics separate from the full-window mean. The supplied RB field is not a PRB utilization percentage, and the later higher-throughput samples are original comparison evidence."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed segment selection and per-serving-cell summaries.",
+        "Prepare the ten-row ledger and grouped arithmetic worksheet for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0014:doc:workorder:0006",
+        "M-0014:doc:workorder:0007"
+      ]
+    },
+    {
+      "ticket_id": "M-0014:doc:workorder:0023",
+      "title": "Request Scheduler Context for Both Serving Cells",
+      "category": "scheduler_context_retrieval_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:54:08.000000",
+      "updated_at": "2025-05-07 10:54:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E06",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0014:cell:0000285:17",
+        "M-0014:cell:0000285:2"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:41:24.000000",
+        "end": "2025-05-07 10:41:33.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a proposed retrieval specification for scheduler policy, traffic demand and allocation context for both observed serving cells. Define the inputs needed to interpret the supplied RB and throughput association without presuming resource contention, an allocation cap or a scheduler defect. This task prepares information requirements only; it does not submit a request or authorize a scheduler change.",
+      "observed_facts": [
+        {
+          "text": "Serving PCI 697 has reported DL RB values 204.11, 102.425 and 100.575 at 2025-05-07 10:41:26.000000, 10:41:27.000000 and 10:41:28.000000 respectively. The corresponding throughputs are 1071.69, 378.62 and 392.31 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "Serving PCI 591 has reported DL RB values 102.555, 103.455 and 207.14 at 2025-05-07 10:41:29.000000, 10:41:30.000000 and 10:41:31.000000 respectively. The corresponding throughputs are 371.0, 340.07 and 953.2 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The engineering rows matching these serving identities provide antenna and radio configuration fields but no scheduler policy, offered traffic, queue state, competing-user context or allocation-limit settings.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0004"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Demand-related allocation, resource sharing or an applicable allocation policy could be investigated as alternative explanations for the reported RB differences.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative",
+          "limitations": "These alternatives are unverified. The supplied RB values do not identify demand, resource availability, policy limits or competing users. Similar values on two cells do not prove a shared restriction, and higher values elsewhere in the source window do not establish configuration changes."
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed sample-aligned RB and throughput comparison before accepting the scheduler-context request scope.",
+        "Prepare a two-cell request matrix keyed by stable engineering identity, with separate entries for scheduler policy, applicable allocation limits, offered downlink traffic, queue or buffer demand and available resource-sharing context.",
+        "Request the definition, measurement scope, aggregation interval and zero-inclusion treatment of the supplied DL RB field. Do not assume that each fractional value describes an instantaneous integer grant.",
+        "For any prospective scheduler configuration response, request the originating record, configuration version, applicability scope and effective interval.",
+        "For any prospective demand or allocation record, specify the required timestamp semantics, identity correlation, units and clock relationship to the original source samples.",
+        "Define an assessment matrix that distinguishes insufficient demand, sharing of available resources and an applicable policy constraint. Leave each explanation unverified until supporting inputs exist.",
+        "Submit the proposed specification for review. Keep acquisition, analysis of new records and any configuration proposal pending, and do not require deferred machine-data generation for this draft."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0014:doc:workorder:0022",
+          "dependency_type": "resource_throughput_comparison",
+          "status": "pending",
+          "requirement": "Review the sample grouping, per-serving-cell comparisons and RB interpretation limits before accepting the scheduler-context retrieval specification."
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-CELL-0002",
+        "S-CELL-0004"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The request matrix separately identifies both supplied serving-cell keys and does not treat PCI as a globally unique identity.",
+        "The specification covers policy, demand and allocation context without populating unsupported values.",
+        "Requested records must identify scope, units, time semantics, provenance and applicability to the original source window.",
+        "The DL RB counter-definition request explicitly covers aggregation and zero inclusion.",
+        "The assessment matrix distinguishes alternative explanations without asserting contention, a fixed cap, a scheduler fault or a measured load level.",
+        "No submitted request, received record, executed scheduler change or validation outcome is claimed."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:54:08.000000",
+          "status": "open",
+          "note": "Scheduler-context retrieval specification proposed; resource-comparison review, specification preparation and human review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:54:08.000000",
+          "author": "E06",
+          "text": "Request context rather than assuming a scheduler limitation. A lower reported RB count alone cannot distinguish traffic demand from resource sharing or policy."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed resource and throughput comparison.",
+        "Prepare the two-cell scheduler-context matrix and alternative-explanation checklist for review."
+      ],
+      "related_ticket_ids": [
+        "M-0014:doc:workorder:0022"
+      ]
+    },
+    {
+      "ticket_id": "M-0014:doc:workorder:0024",
+      "title": "Define the Missing Load Evidence",
+      "category": "performance_evidence_availability",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:54:28.000000",
+      "updated_at": "2025-05-07 10:54:28.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0014:cell:0000285:17",
+        "M-0014:cell:0000285:2"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:41:24.000000",
+        "end": "2025-07 10:41:33.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an explicit availability statement and proposed retrieval specification for load evidence. Separate the observed DL RB counts from unavailable PRB utilization and network-load percentage. Define the metric scope, denominator, aggregation and timing information needed before any future load classification, without filling missing values from throughput or antenna configuration.",
+      "observed_facts": [
+        {
+          "text": "All ten canonical source samples have prb_utilization_pct null. The supplied measurements include DL RB Num (Including 0), but no measured PRB utilization percentage.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The engineering rows for the two observed serving cells provide no frequency, bandwidth or resource-capacity definition from which an applicable utilization denominator could be established.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "text": "The below-threshold samples contain reported DL RB values from 100.575 to 103.455. Those values retain their original count semantics and do not specify a load percentage.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "An independently defined, applicable utilization measure could help assess whether load conditions are relevant to the observed segment.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative",
+          "limitations": "No utilization observation is supplied, so neither high nor low load is established. The RB counts cannot be converted to load using an assumed bandwidth, maximum observed RB value or unsupported capacity denominator. A future load observation would still require separate assessment of its relationship to user throughput."
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed configuration-gap register and sample-aligned resource comparison.",
+        "Prepare a missing-evidence register for each serving cell covering PRB utilization, metric definition, measurement scope, numerator, denominator, aggregation interval, originating record and source-window applicability.",
+        "Retain PRB utilization and network-load percentage as null and load category as unknown. State that these values are not provided in the supplied source observations.",
+        "Specify prospective utilization evidence with explicit units, downlink scope, cell or carrier identity, treatment of unavailable resources and a documented aggregation method.",
+        "Require timestamp semantics and clock-alignment information before comparing any prospective utilization interval with the ten source samples.",
+        "Define a review rule prohibiting utilization estimates obtained by dividing RB counts by the maximum observed count or by an assumed carrier capacity.",
+        "Submit the availability statement and retrieval specification for review using the current source-only evidence. Keep data acquisition and any later load assessment proposed."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0014:doc:workorder:0010",
+          "dependency_type": "configuration_availability",
+          "status": "pending",
+          "requirement": "Review missing frequency, bandwidth and applicability information before specifying utilization interpretation requirements."
+        },
+        {
+          "ticket_id": "M-0014:doc:workorder:0022",
+          "dependency_type": "resource_metric_interpretation",
+          "status": "pending",
+          "requirement": "Review the original RB field semantics and grouped comparison without treating counts as utilization."
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0002",
+        "S-CELL-0004"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The availability statement accounts for all ten null PRB utilization values without replacing them with zero.",
+        "Both observed serving cells have separate missing-evidence entries.",
+        "Utilization and load percentage remain null, with load category unknown and no inferred capacity denominator.",
+        "The retrieval specification covers units, scope, numerator, denominator, aggregation, provenance and time applicability.",
+        "The review rule explicitly rejects maximum-observed-count normalization and assumed-bandwidth conversion.",
+        "No measured high-load or low-load condition, resource-exhaustion finding, acquired record or completed validation is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:54:28.000000",
+          "status": "open",
+          "note": "Load-evidence availability assessment proposed; prerequisite reviews, register preparation and technical review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:54:28.000000",
+          "author": "E04",
+          "text": "Unknown utilization is not zero utilization. Preserve RB counts as their own metric and leave load unclassified until independently supported."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the configuration-gap and resource-comparison reviews.",
+        "Prepare the two-cell missing-load-evidence register and prospective metric specification for review."
+      ],
+      "related_ticket_ids": [
+        "M-0014:doc:workorder:0010",
+        "M-0014:doc:workorder:0022"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_order_batch",
+    "plan_version": "v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "batch_start": 22,
+    "batch_end": 24,
+    "approval_status": "Automatically accepted synthetic draft; human review pending. Not a formally approved operational export.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0014:doc:workorder:0022",
+        "json_path": "observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: throughput, DL RB values, timestamps and serving identities; S-CELL-0002 and S-CELL-0004: stable identity mapping",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0014:doc:workorder:0023",
+        "json_path": "observed_facts",
+        "origin": "source_and_availability_assessment",
+        "source_ref": "S-METRIC-0003 through S-METRIC-0008; S-CELL-0002 and S-CELL-0004",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0014:doc:workorder:0024",
+        "json_path": "observed_facts",
+        "origin": "source_and_availability_assessment",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: null prb_utilization_pct and original DL RB field; S-CELL-0002 and S-CELL-0004: unavailable capacity context",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0014:doc:workorder:0022",
+        "json_path": "acceptance_criteria",
+        "origin": "deterministic_derivation_and_proposed_review_requirements",
+        "source_ref": "Four-sample throughput and RB sums and arithmetic means from S-METRIC-0004 through S-METRIC-0007; ten-sample RB sum and mean from S-METRIC-0001 through S-METRIC-0010",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0014:doc:workorder:0022 through M-0014:doc:workorder:0024",
+        "json_path": "created_at; updated_at; status_history; work_notes",
+        "origin": "authoring_workflow",
+        "source_ref": "Accepted plan timestamp policy; continuation from ticket 0021 at 2025-05-07 10:53:28.000000 using the existing 20-second authoring cadence",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0014:doc:workorder:0022 through M-0014:doc:workorder:0024",
+        "json_path": "requested_actions; acceptance_criteria; next_actions; working_hypotheses",
+        "origin": "proposed_task_and_unverified_hypothesis",
+        "source_ref": "Accepted work-order plan entries 22 through 24 and supplied source evidence",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Timezone and measurement-to-system clock relationship",
+      "Responsible organizational team",
+      "Due and closure timestamps",
+      "Detailed DL RB counter scope and aggregation semantics",
+      "Scheduler policy, allocation limits and configuration applicability",
+      "Offered traffic, queue demand and competing-user context",
+      "Frequency, bandwidth and applicable resource-capacity denominator",
+      "PRB utilization and network-load percentage",
+      "Prospective retrieval submission and response status"
+    ],
+    "derived_rules": [
+      "Select the below-threshold group using mac_dl_throughput_mbps strictly less than 600.",
+      "Preserve fractional DL RB values and the Including 0 qualifier without inferring instantaneous grants.",
+      "Compute arithmetic summaries over explicitly identified supplied samples; do not substitute full-window statistics for segment statistics.",
+      "The four below-threshold samples have RB sum 409.01 and mean 102.2525, and throughput sum 1482.0 Mbps and mean 370.5 Mbps.",
+      "The ten supplied RB values sum to 1622.70 and have unweighted mean 162.27.",
+      "Keep scheduled RB counts separate from utilization and retain missing utilization as null rather than zero.",
+      "Use engineering identity matches only within the supplied snapshot."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly three work orders are emitted for the requested global interval 22 through 24; no base documents or previous work orders are repeated.",
+      "Ticket titles, assignees and dependency numbers follow the accepted plan.",
+      "Dependencies on prior tickets preserve pending status; ticket 0023 and ticket 0024 link to ticket 0022 materialized in this batch.",
+      "Evidence references identify supplied metric and engineering records only; dependency links are not treated as technical evidence.",
+      "All creation and update timestamps fall within the collaboration window and precede the evidence cutoff.",
+      "All work orders remain open with null results, due dates and closure timestamps.",
+      "No new radio observations, retrieved records, executed changes or validation measurements are asserted.",
+      "Deferred alerts, logs and extended metrics are not prerequisites for completing these source-only draft tasks.",
+      "All nine engineering entities were considered for identity context; affected-cell lists are restricted to the two serving entities relevant to this batch."
+    ],
+    "completed_ticket_ids": [
+      "M-0014:doc:workorder:0022",
+      "M-0014:doc:workorder:0023",
+      "M-0014:doc:workorder:0024"
+    ],
+    "next_ticket_number": 25,
+    "complete": false,
+    "issues": [
+      "Human review remains pending under the caller-accepted synthetic-draft policy.",
+      "completed_ticket_ids records completed authoring in this batch, not operational completion of the open work orders.",
+      "The remaining planned work orders are outside this batch and are not emitted or referenced as evidence.",
+      "Requested scheduler and load inputs are prospective information requirements, not records available at the cutoff."
+    ]
+  }
+}

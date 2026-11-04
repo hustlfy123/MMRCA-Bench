@@ -1,0 +1,224 @@
+{
+  "solver_data": [],
+  "qc_sidecar": {
+    "status": "draft",
+    "model_plan": {
+      "case_id": "M-0001",
+      "mode": "plan",
+      "vendor_style": "Huawei",
+      "manifest_version": "v1",
+      "canonical_version": "v1",
+      "plan_version": "monitoring-v2",
+      "target_count": 20,
+      "record_count_semantics": "Total synthetic event records, including lifecycle records; not independent network faults.",
+      "time_scope": {
+        "machine_window": {
+          "start": "2025-05-07 11:17:08.000000",
+          "end": "2025-05-07 11:26:47.000000"
+        },
+        "timezone": null,
+        "evidence_cutoff": "2025-05-07 11:41:17.000000"
+      },
+      "entity_scope": {
+        "source": "Manifest-registered entities only",
+        "entity_count": 9,
+        "primary_observation_entities": [
+          "M-0001:cell:0000285:5",
+          "M-0001:cell:0000285:2"
+        ],
+        "background_entities": "Manifest-registered entities distributed across the approved monitoring scopes."
+      },
+      "allocation": {
+        "background_records": 18,
+        "source_anchor_symptom_records": 2,
+        "lifecycle_records": {
+          "raise": 20,
+          "update": 0,
+          "acknowledge": 0,
+          "clear": 0
+        },
+        "assessment_kind_quotas": {
+          "carrier_snapshot_availability": 6,
+          "handover_snapshot_availability": 6,
+          "source_anchor_throughput_threshold": 2,
+          "source_sampling_coverage": 6
+        },
+        "severity_distribution": {
+          "minor": 20
+        },
+        "active_at_cutoff": 20
+      },
+      "monitoring_rules": [
+        {
+          "assessment_kind": "carrier_snapshot_availability",
+          "alarm_code": "SYN-CARRIER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Carrier configuration snapshot incomplete",
+          "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no actual carrier setting is inferred.",
+          "severity": "minor",
+          "origin": "synthetic",
+          "source_refs": "Corresponding registered S-CELL references only."
+        },
+        {
+          "assessment_kind": "handover_snapshot_availability",
+          "alarm_code": "SYN-HANDOVER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Handover configuration snapshot incomplete",
+          "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+          "severity": "minor",
+          "origin": "synthetic",
+          "source_refs": "Corresponding registered S-CELL references only."
+        },
+        {
+          "assessment_kind": "source_sampling_coverage",
+          "alarm_code": "SYN-SOURCE-COVERAGE-LIMITED",
+          "alarm_name": "Source observation coverage limited",
+          "condition": "Only registered source-anchor observations are available as source data; synthetic extensions do not constitute additional measured evidence.",
+          "severity": "minor",
+          "origin": "synthetic",
+          "source_refs": "Corresponding registered S-CELL references only."
+        },
+        {
+          "assessment_kind": "source_anchor_throughput_threshold",
+          "alarm_code": "SYN-THROUGHPUT-OBSERVATION",
+          "alarm_name": "Downlink throughput threshold crossed",
+          "condition": "A registered source observation reports downlink throughput below 600 Mbps.",
+          "threshold": {
+            "operator": "<",
+            "value": 600,
+            "unit": "Mbps"
+          },
+          "severity": "minor",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ],
+          "metric_refs": [
+            "M-0001:metric:000288",
+            "M-0001:metric:000289"
+          ]
+        }
+      ],
+      "lifecycle_policy": {
+        "initial_state": "not_raised",
+        "raise_required_before_other_lifecycle": "true",
+        "background_scope_behavior": "Each scheduled background scope raises once and remains active unless a later approved qualifying observation is provided.",
+        "source_anchor_behavior": "Each source symptom is a single-observation notice.",
+        "acknowledge_policy": "No acknowledge records without manifest-registered personnel evidence.",
+        "clear_policy": "No clear records without a new approved qualifying observation; no repair or recovery is asserted.",
+        "cutoff_policy": "No record timestamp may exceed 2025-05-07 11:41:17.000000."
+      },
+      "debounce_and_threshold_policy": {
+        "throughput_comparison": "Strictly below 600 Mbps; exactly 600 Mbps does not qualify.",
+        "persistence": "No persistence requirement for the two explicitly scheduled source-anchor notices.",
+        "hysteresis": "Not applicable unless provided by the frozen monitoring slots.",
+        "deduplication": "Use the pre-registered alarm instance and monitoring scope; do not create independent faults from recurring assessments.",
+        "periodic_update_distinctness": "If updates are later authorized, each must contain a distinct assessment window and assessment sequence."
+      },
+      "ordering": {
+        "sort_keys": [
+          "timestamp",
+          "tie_breaker"
+        ],
+        "record_id_format": "M-0001:alert:{global_index:06d}",
+        "instance_id_source": "Manifest pre-registered alarm_instance_id values",
+        "batch_boundaries": [
+          {
+            "start": 1,
+            "end": 5
+          },
+          {
+            "start": 6,
+            "end": 10
+          },
+          {
+            "start": 11,
+            "end": 15
+          },
+          {
+            "start": 16,
+            "end": 20
+          }
+        ],
+        "global_indexing": "One-based contiguous indexing; batch boundaries do not renumber or reorder records."
+      },
+      "metric_mapping": {
+        "source_anchor_records": [
+          {
+            "alarm_code": "SYN-THROUGHPUT-OBSERVATION",
+            "source_ref": "S-METRIC-0003",
+            "metric_ref": "M-0001:metric:000288",
+            "entity_id": "M-0001:cell:0000285:5",
+            "timestamp": "2025-05-07 11:21:55.000000",
+            "throughput_mbps": 286.92
+          },
+          {
+            "alarm_code": "SYN-THROUGHPUT-OBSERVATION",
+            "source_ref": "S-METRIC-0004",
+            "metric_ref": "M-0001:metric:000289",
+            "entity_id": "M-0001:cell:0000285:5",
+            "timestamp": "2025-05-07 11:21:56.000000",
+            "throughput_mbps": 239.44
+          }
+        ],
+        "background_metric_policy": "No invented measurements. Background records may have empty metric_refs and observations."
+      },
+      "rendering_policy": {
+        "style": "Huawei-like key-value text",
+        "required_terms": [
+          "AlarmName",
+          "Severity",
+          "ManagedObject",
+          "AdditionalText"
+        ],
+        "custom_code_prefix": "SYN-",
+        "formal_vendor_alarm_claim": false
+      },
+      "provenance_policy": {
+        "record_origin": "synthetic",
+        "embedded_source_observations": "source",
+        "derived_values": "derived only when reproducible from registered source data",
+        "interpolated_or_extrapolated_values": "synthetic",
+        "missing_provenance": "unknown",
+        "source_row_references": "Reuse manifest references without renumbering."
+      },
+      "forbidden_content": [
+        "Root-cause conclusions",
+        "Gold labels",
+        "Correct answer references",
+        "Confirmed PCI modulo collision",
+        "Invented carrier frequency or bandwidth",
+        "Invented A3, hysteresis or time-to-trigger values",
+        "PRB utilization inferred from RB counts",
+        "Hardware, transport or synchronization failures",
+        "Acknowledgements, repairs or successful recovery claims"
+      ],
+      "generation_prerequisites": [
+        "Caller must freeze this alert plan into the manifest before generate_batch.",
+        "Batch generation must provide exact monitoring_slots or an equivalent frozen schedule.",
+        "All referenced entities, alarm instances and metric records must resolve against the manifest and canonical metrics."
+      ]
+    },
+    "plan_status": "draft",
+    "approval_status": "caller_policy_accepted_for_draft_generation",
+    "human_review": "pending",
+    "validation": {
+      "exact_count": "not_executed",
+      "id_uniqueness": "not_executed",
+      "lifecycle_legality": "not_executed",
+      "cross_batch_state": "not_executed",
+      "reference_resolution": "not_executed",
+      "canonical_value_consistency": "not_executed",
+      "cutoff_compliance": "not_executed",
+      "language_compliance": "not_executed",
+      "background_quota": "not_executed",
+      "duplicate_rate": "not_executed",
+      "vendor_code_declaration": "not_executed",
+      "provenance_statistics": "not_executed",
+      "label_leakage_check": "not_executed",
+      "version_check": "not_executed"
+    },
+    "record_provenance": [],
+    "checkpoint": null,
+    "errors": []
+  }
+}

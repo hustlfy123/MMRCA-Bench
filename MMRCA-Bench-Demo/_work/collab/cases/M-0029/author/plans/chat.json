@@ -1,0 +1,297 @@
+{
+  "case_id": "M-0029",
+  "artifact_type": "engineer_group_chat_plan",
+  "status": "draft",
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "plan_version": "v1",
+    "approval_mode": "automatic",
+    "human_review": "pending",
+    "rng_seed": 20261030,
+    "vendor_style": "Ericsson",
+    "chat_id": "M-0029:chat:main",
+    "group_name": "Drive-test throughput review",
+    "total_messages": 150,
+    "time_basis": null,
+    "participants": [
+      {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "gender": "female",
+        "role": "Drive-test engineer"
+      },
+      {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "gender": "male",
+        "role": "Radio optimization engineer"
+      },
+      {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "gender": "male",
+        "role": "Incident coordinator"
+      },
+      {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "gender": "female",
+        "role": "Performance analyst"
+      },
+      {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "gender": "male",
+        "role": "Configuration engineer"
+      },
+      {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "gender": "female",
+        "role": "Operations engineer"
+      }
+    ],
+    "timeline": {
+      "source_window": {
+        "start": "2025-05-07 11:03:33.000000",
+        "end": "2025-05-07 11:03:42.000000"
+      },
+      "machine_window": {
+        "start": "2025-05-07 10:58:48.000000",
+        "end": "2025-05-07 11:08:27.000000"
+      },
+      "collaboration_window": {
+        "start": "2025-05-07 11:08:57.000000",
+        "end": "2025-05-07 11:22:57.000000"
+      },
+      "evidence_cutoff": "2025-05-07 11:22:57.000000",
+      "generation_rule": "Use monotonically increasing retrospective chat timestamps within the collaboration window. The machine window does not establish additional available observations."
+    },
+    "evidence_scope": {
+      "allowed_metric_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "allowed_engineering_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005"
+      ],
+      "reference_resolution": "Resolve source_ref values directly against the supplied canonical records, source tables and entities under the collaboration policy. Do not fabricate evidence_registry entries, event IDs or known_at values.",
+      "evidence_introduction": "Alex introduces the supplied drive-test samples; Casey introduces the supplied engineering rows. Subsequent replies may use those shared records. No engineer claims a new retrieval or live measurement.",
+      "attachments": [],
+      "screenshot_attachment_count": 0,
+      "attachment_policy": "No screenshot artifacts are registered. The separate screenshot target of two does not authorize attaching or referencing parallel screenshot outputs.",
+      "excluded_evidence": [
+        "Deferred alerts, logs and extended metrics",
+        "Parallel meeting, screenshot and document artifacts",
+        "Source answer and target labels"
+      ]
+    },
+    "phase_plan": [
+      {
+        "start_sequence": 1,
+        "end_sequence": 25,
+        "send_window": {
+          "start": "2025-05-07 11:08:57.000000",
+          "end": "2025-05-07 11:11:02.000000"
+        },
+        "focus": "Report the historical throughput issue and establish the short observation window.",
+        "contributions": {
+          "E01": "Introduce the ten supplied samples and distinguish retrospective review from live testing.",
+          "E04": "Identify the four samples below 600 Mbps at 11:03:34 through 11:03:37.",
+          "E03": "Set the investigation scope and request evidence before configuration proposals.",
+          "E02": "Ask whether the low-throughput samples have a common RF pattern.",
+          "E05": "Prepare to compare the supplied serving-cell engineering rows.",
+          "E06": "Clarify that operational alarms and signaling traces are not supplied."
+        }
+      },
+      {
+        "start_sequence": 26,
+        "end_sequence": 55,
+        "send_window": {
+          "start": "2025-05-07 11:11:03.000000",
+          "end": "2025-05-07 11:13:42.000000"
+        },
+        "focus": "Cross-check RF, throughput and serving PCI chronology.",
+        "discussion_anchors": [
+          "PCI 745 serves the first three samples; PCI 980 serves the remaining seven.",
+          "The PCI 745 low-throughput samples show 188.79 and 354.28 Mbps with serving SS-SINR of 5.69 and 3.95 dB.",
+          "The first two PCI 980 samples remain below 600 Mbps; at 11:03:37, serving SS-RSRP is -62.7 dBm and SS-SINR is 28.7 dB despite throughput of 347.59 Mbps.",
+          "Throughput reaches 1350.08 Mbps at 11:03:38, but this is not a post-change validation result.",
+          "Serving SS-RSRP and neighbor filtered Tx BRSRP have different measurement definitions."
+        ],
+        "interpretation_boundary": "Observe one serving PCI transition without asserting a completed signaling handover or assigning every low-throughput second to weak coverage."
+      },
+      {
+        "start_sequence": 56,
+        "end_sequence": 85,
+        "send_window": {
+          "start": "2025-05-07 11:13:43.000000",
+          "end": "2025-05-07 11:16:22.000000"
+        },
+        "focus": "Compare engineering geometry and test competing explanations.",
+        "discussion_anchors": [
+          "PCI 745 has mechanical downtilt of 15 degrees, digital tilt of 9 degrees, DEFAULT beam scenario and height of 21.",
+          "PCI 980 has mechanical downtilt of 2 degrees and digital tilt of 9 degrees.",
+          "Both serving-cell engineering rows map DEFAULT to a vertical beamwidth of 6 degrees.",
+          "The special digital tilt value 255 would mean 6 degrees; the supplied serving-cell values are 9, not 255.",
+          "Assess excessive downtilt as a coverage hypothesis without claiming that geometry alone proves the observed throughput behavior.",
+          "Treat a neighboring cell providing higher throughput as a distinct candidate, not evidence of incorrect mobility thresholds."
+        ]
+      },
+      {
+        "start_sequence": 86,
+        "end_sequence": 115,
+        "send_window": {
+          "start": "2025-05-07 11:16:23.000000",
+          "end": "2025-05-07 11:19:12.000000"
+        },
+        "focus": "Separate unsupported explanations from remaining checks.",
+        "discussion_anchors": [
+          "All supplied speeds are below 40 km/h; the maximum is 29 km/h.",
+          "All supplied scheduled RB values exceed 160; these are counts, not utilization percentages.",
+          "One observed serving PCI transition does not establish frequent handovers.",
+          "Use the supplied coordinates to assess the over-1-km hypothesis only with an explicitly documented derived calculation.",
+          "Frequency and bandwidth remain unknown, so neighbor visibility does not establish co-frequency interference.",
+          "PCI remainders may be calculated, but matching PCI mod 30 alone cannot establish interference.",
+          "The engineering table does not identify PCI 676; do not invent its site or frequency."
+        ]
+      },
+      {
+        "start_sequence": 116,
+        "end_sequence": 150,
+        "send_window": {
+          "start": "2025-05-07 11:19:13.000000",
+          "end": "2025-05-07 11:22:57.000000"
+        },
+        "focus": "Assign proposed checks, define validation conditions and leave the incident open.",
+        "discussion_anchors": [
+          "Prioritize verification of PCI 745 antenna alignment and downtilt as a working coverage hypothesis.",
+          "Keep the strong-RF, low-throughput sample at 11:03:37 as an unresolved limitation.",
+          "Request signaling and scheduler evidence as future checks, not already available results.",
+          "Require approval, baseline preservation and rollback criteria before any proposed adjustment.",
+          "End with named owners, pending actions and explicit absence of a verified fix."
+        ]
+      }
+    ],
+    "planned_open_actions": [
+      {
+        "owner_id": "E05",
+        "description": "Propose verification of PCI 745 physical alignment and active tilt against the supplied engineering row.",
+        "validation_criterion": "Record actual mechanical and electronic settings, identify any mismatch and obtain review before proposing a change.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E02",
+        "description": "Propose a coverage-geometry assessment using the supplied coordinates, antenna settings and beam scenario.",
+        "validation_criterion": "Document assumptions and computed geometry; distinguish geometric plausibility from measured RF proof.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E04",
+        "description": "Propose investigation of low throughput during the strong-RF PCI 980 sample.",
+        "validation_criterion": "If additional evidence becomes available, align scheduler, traffic and signaling records to 11:03:36 and 11:03:37 before attributing the transient.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E06",
+        "description": "Propose retrieval of frequency configuration and mobility signaling evidence.",
+        "validation_criterion": "Confirm carrier relationships and event timing from actual records; leave both unknown until records are obtained.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E01",
+        "description": "Propose a repeat drive test after an approved investigation or change.",
+        "validation_criterion": "Compare matched locations and test conditions against the baseline, recording throughput, serving RF and serving PCI without claiming success in advance.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E03",
+        "description": "Coordinate review of proposed changes and validation criteria.",
+        "validation_criterion": "Obtain approval and rollback criteria before execution; retain pending status until measured validation is available.",
+        "status": "planned"
+      }
+    ],
+    "style_plan": {
+      "meme_message_target": 9,
+      "meme_examples": [
+        "<thinking hard meme>",
+        "<checking the numbers meme>",
+        "<quietly worried meme>",
+        "<useful clue meme>"
+      ],
+      "nontechnical_message_target_range": [
+        15,
+        25
+      ],
+      "typical_message_length_words": [
+        4,
+        35
+      ],
+      "interaction_rules": [
+        "Give every participant substantive technical contributions.",
+        "Use short follow-ups, occasional corrections and backward-only reply links.",
+        "Avoid repetitive acknowledgments and repeated metric dumps.",
+        "Do not announce root-cause certainty or repair completion."
+      ]
+    },
+    "alignment_plan": {
+      "message_id_format": "M-0029:chat:000001",
+      "sequence_range": [
+        1,
+        150
+      ],
+      "required_outputs_at_execution": [
+        "Exactly 150 messages",
+        "Exactly 150 matching plain_text_lines",
+        "Exactly 150 message_alignment entries"
+      ],
+      "fact_binding": "Bind each factual assertion to supplied record references and field paths. Record observed_event_times separately from sent_at.",
+      "provenance_values": [
+        "source",
+        "derived",
+        "synthetic",
+        "unknown"
+      ],
+      "claim_types": [
+        "observed",
+        "hypothesis",
+        "planned",
+        "coordination",
+        "emotive"
+      ],
+      "derived_claim_rule": "Document arithmetic and input references for calculations; do not treat calculated associations as established causes.",
+      "synthetic_scope": "Only collaboration timing, conversational wording and proposed coordination tasks are authored. No new radio observations are permitted."
+    },
+    "limitations": [
+      "Only ten seconds of supplied source observations are available.",
+      "The evidence registry and event list are empty; supplied source references remain usable under the explicit collaboration contract.",
+      "No registered attachments or cross-modal records are available.",
+      "PRB utilization, carrier frequency, bandwidth and mobility thresholds are unknown.",
+      "Automatic acceptance authorizes drafting, not human acceptance or operational change.",
+      "This plan does not generate messages, execute checks or establish a verified repair."
+    ],
+    "quality_checks": {
+      "english_only": true,
+      "target_matches_frozen_chat_quota": true,
+      "planned_total_messages": 150,
+      "participant_count": 6,
+      "registered_attachment_count": 0,
+      "source_only_observation_scope": true,
+      "deferred_machine_artifacts_required": false,
+      "messages_generated": false,
+      "execution_validation_status": "pending"
+    }
+  }
+}

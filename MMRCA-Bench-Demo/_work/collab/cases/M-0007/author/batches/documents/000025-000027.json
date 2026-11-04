@@ -1,0 +1,565 @@
+{
+  "case_id": "M-0007",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0007:doc:workorder:0025",
+      "title": "Define Protocol Evidence Needed for Mobility Review",
+      "category": "mobility_protocol_evidence_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:04:47.000000",
+      "updated_at": "2025-05-07 11:04:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "role": "Operations engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0007:cell:0000570:15",
+        "M-0007:cell:0000570:39"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:51:23.000000",
+        "end": "2025-05-07 10:51:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an optional future protocol-evidence checklist for reviewing the sampled serving-cell change. Specify what would be needed to distinguish an identity observation from a verified mobility procedure and to evaluate any temporal relationship with throughput. This work package does not require deferred logs, alerts or extended metrics to be generated before the checklist can be drafted.",
+      "observed_facts": [
+        {
+          "text": "S-METRIC-0004 reports serving PCI 454 at 2025-05-07 10:51:26.000000. S-METRIC-0005 reports serving PCI 133 at 2025-05-07 10:51:27.000000. These adjacent observations bracket a sampled serving-cell identity change but contain no protocol procedure record.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "Throughput is below 600 Mbps in two supplied samples on PCI 454 before the sampled identity boundary, at 351.66 and 362.92 Mbps, and in two supplied samples on PCI 133 after the boundary, at 357.47 and 367.05 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "Within the supplied engineering inventory, PCI 454 maps to gNodeB 0000570, Cell 15, and PCI 133 maps to gNodeB 0000570, Cell 39. The engineering entries do not provide a protocol event, mobility trigger or procedure outcome.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0002"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A later, separately authorized protocol review could clarify the procedure associated with the sampled identity change and its timing. The current observations do not establish that a mobility interruption caused the dip, particularly because below-threshold samples occur on both sides of the identity boundary.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0006"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the serving-identity and temporal-throughput reviews, prepare an evidence checklist organized by review question, required record type, identity fields, timing requirements and interpretation limits.",
+        "For procedure identification, list source and target cell identifiers, an appropriately scoped test-session correlation identifier, protocol procedure type and available procedure initiation and outcome records as potential information needs. Do not assign values or claim those records exist.",
+        "For timing interpretation, request clock provenance, timezone, synchronization uncertainty, timestamp precision and the aggregation intervals of the throughput measurements. Keep the exact transition time unknown.",
+        "For any future interruption assessment, specify that procedure records alone would not establish user-plane interruption duration; appropriately aligned user-plane timing evidence would also be needed.",
+        "Define handling for missing, ambiguous, unsuccessful and temporally inapplicable evidence. A missing outcome record must not be treated automatically as a failed procedure.",
+        "Require any later evidence to be separately authorized, source-attributed and reviewed for applicability. Do not incorporate later observations as if they were available at the current evidence cutoff.",
+        "Keep alerts, network-element logs and extended metrics deferred. Draft the checklist from the supplied source records without inventing event IDs, cause codes, timers or protocol outcomes.",
+        "Submit the checklist for review as a proposed future investigation specification, not as a completed retrieval or verified mobility diagnosis."
+      ],
+      "dependencies": [
+        "M-0007:doc:workorder:0022",
+        "M-0007:doc:workorder:0023"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-CELL-0003",
+        "S-CELL-0002"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed checklist distinguishes procedure identification, timing alignment, outcome verification and user-plane impact as separate questions.",
+        "The source and target scope preserves the stable keys for 0000570/15 and 0000570/39 and the two original bracketing timestamps.",
+        "Each requested record type is labeled as a future information need rather than existing evidence.",
+        "The procedure includes explicit handling for missing records and timing uncertainty without inferring failure, interruption duration or causation.",
+        "No deferred artifact generation is made a prerequisite for drafting, and no protocol event, completed retrieval or additional measurement is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:04:47.000000",
+          "status": "open",
+          "note": "Optional protocol-evidence checklist proposed; prerequisite reviews and checklist preparation remain pending. Deferred machine artifacts are not required for drafting."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:04:47.000000",
+          "author_id": "E06",
+          "text": "The available evidence is a sampled identity sequence, not a protocol trace. No procedure verification, log retrieval or additional observation is reported."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the serving-identity and throughput-comparison reviews, then prepare the optional protocol-evidence checklist with timing and applicability requirements."
+      ],
+      "related_ticket_ids": [
+        "M-0007:doc:workorder:0022",
+        "M-0007:doc:workorder:0023"
+      ]
+    },
+    {
+      "ticket_id": "M-0007:doc:workorder:0026",
+      "title": "Review Scheduled Downlink RB Samples",
+      "category": "scheduled_resource_measurement_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:05:07.000000",
+      "updated_at": "2025-05-07 11:05:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0007:cell:0000570:15",
+        "M-0007:cell:0000570:39"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:51:23.000000",
+        "end": "2025-05-07 10:51:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a sample-level comparison of the supplied downlink RB field, including zero, against MAC DL throughput. Determine what the reported values support about scheduled-resource availability during the dip without treating RB counts as PRB utilization, a network-load percentage or a complete scheduler diagnosis.",
+      "observed_facts": [
+        {
+          "text": "The two preceding samples on serving PCI 454 report DL RB Num (Including 0) values of 166.26 and 196.0, with MAC DL throughput of 966.16 and 879.33 Mbps respectively.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002"
+          ]
+        },
+        {
+          "text": "The four below-600-Mbps samples report DL RB Num (Including 0) values of 185.0, 185.0, 187.0 and 196.0, paired with throughput of 351.66, 362.92, 357.47 and 367.05 Mbps respectively. The first two samples use serving PCI 454 and the next two use PCI 133.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The four following samples on serving PCI 133 report DL RB Num (Including 0) values of 188.0, 188.0, 196.0 and 192.0, with throughput of 930.88, 925.46, 909.93 and 918.83 Mbps respectively.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "S-METRIC-0006 and S-METRIC-0009 both report an RB value of 196.0 on serving PCI 133, but their throughput values are 367.05 and 909.93 Mbps. The samples occur at different times and coordinates and are not a controlled scheduler test.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "Every supplied DL RB Num (Including 0) value exceeds 160. The canonical PRB utilization field is null in all ten supplied samples, and carrier bandwidth is not provided in the engineering snapshot.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010",
+            "S-CELL-0002",
+            "S-CELL-0003"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The supplied RB values do not show a low-count pattern confined to the throughput dip. Equal reported RB values also accompany markedly different throughput on the same serving identity. This limits a count-only explanation but does not establish scheduler health, resource efficiency or network load.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the threshold and local-baseline reviews, prepare a ten-row comparison containing source reference, timestamp, coordinates, serving stable cell key, MAC DL throughput and the original DL RB Num (Including 0) value.",
+        "Separate the two preceding samples, four below-threshold samples and four following samples without extending the source window.",
+        "Preserve the including-zero field definition and decimal values, including 166.26. Do not round the field to an assumed instantaneous integer allocation.",
+        "Compare resource values within each serving-identity segment and explicitly include S-METRIC-0006 versus S-METRIC-0009 as an equal-RB, different-throughput example.",
+        "Check the supplied RB values against 160 as a bounded arithmetic comparison, not as an asserted vendor capacity limit, standard requirement or complete scheduler test.",
+        "If a summary mean is included, label it as an unweighted arithmetic mean of the supplied sample values. Do not present it as a duration-weighted scheduler counter or a measured utilization percentage.",
+        "Keep prb_utilization_pct null. Do not infer a resource-grid denominator from the largest observed RB value, antenna mode or an assumed carrier bandwidth.",
+        "Document aggregation-definition and resource-capacity information as possible future information needs. Do not infer modulation, coding, retransmissions, spatial layers or scheduler faults.",
+        "Submit the comparison and interpretation limits for review without proposing executable scheduler changes or reporting a completed performance diagnosis."
+      ],
+      "dependencies": [
+        "M-0007:doc:workorder:0005",
+        "M-0007:doc:workorder:0006"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0002",
+        "S-CELL-0003"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The requested comparison contains all ten original RB and throughput pairs with correct serving identities and source references.",
+        "The four below-threshold RB values remain 185.0, 185.0, 187.0 and 196.0 in timestamp order.",
+        "The comparison addresses equal RB values with different throughput and does not infer scheduler health from count values alone.",
+        "Any arithmetic summary is explicitly distinguished from a measured aggregate counter.",
+        "PRB utilization remains null, network load is not inferred, and no bandwidth, allocation denominator or unavailable radio counter is invented.",
+        "No completed scheduler investigation, parameter change or validation result is claimed."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:05:07.000000",
+          "status": "open",
+          "note": "Scheduled downlink RB review proposed; threshold and local-baseline prerequisites and comparison preparation remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:05:07.000000",
+          "author_id": "E04",
+          "text": "The source field reports RB values including zero; it is not a PRB utilization percentage. The comparison must retain its original definition and avoid assumed capacity denominators."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await threshold and local-baseline reviews, then prepare the source-preserving RB comparison and its bounded interpretation."
+      ],
+      "related_ticket_ids": [
+        "M-0007:doc:workorder:0005",
+        "M-0007:doc:workorder:0006"
+      ]
+    },
+    {
+      "ticket_id": "M-0007:doc:workorder:0027",
+      "title": "Document Network Load Evidence Gaps",
+      "category": "network_load_evidence_availability",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:05:27.000000",
+      "updated_at": "2025-05-07 11:05:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "role": "Operations engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0007:cell:0000570:15",
+        "M-0007:cell:0000570:39"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:51:23.000000",
+        "end": "2025-05-07 10:51:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a network-load evidence availability statement separating test-user scheduled RB observations from unavailable cell-load measurements. Retain unknown load values and categories, identify what additional definitions would be needed for a meaningful load assessment, and avoid interpreting missing information as either congestion or spare capacity.",
+      "observed_facts": [
+        {
+          "text": "All ten canonical samples have prb_utilization_pct set to null. The supplied source measurements contain GPS speed, serving radio measurements, test-user throughput, neighbor measurements and DL RB Num (Including 0), but no PRB utilization percentage.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The below-threshold samples report RB values of 185.0, 185.0, 187.0 and 196.0. Those values do not supply cell-wide resource use, a capacity denominator or a measured load percentage.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The engineering entries for the two observed serving identities provide antenna and cell parameters but no carrier bandwidth, carrier frequency, active-user count or load-counter definition.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0003"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Cell load could be considered in a broader performance investigation, but the supplied records do not establish whether load was high, low or causally related to the dip. Test-user RB counts cannot resolve that question without applicable cell-level measurements and their definitions.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the scheduled RB review, prepare an availability matrix separating supplied test-user metrics, unavailable cell-level load metrics and unavailable capacity or aggregation definitions.",
+        "Record prb_utilization_pct and network-load value as null, network-load category as unknown and network-load provenance as unknown. Do not substitute zero for missing data.",
+        "Explain why scheduled RB values are not interchangeable with PRB utilization and why the largest observed RB value cannot be used as a capacity denominator.",
+        "List applicable cell-level DL resource utilization, counter numerator and denominator, aggregation interval, carrier identity, bandwidth and timing alignment as potential future information needs, not existing measurements.",
+        "Distinguish test-user scheduling scope from cell-wide utilization scope and distinguish missing load evidence from a finding of no congestion.",
+        "For any future request, specify stable serving-cell keys and applicability to the original source window. Require later responses to retain their own provenance and availability time rather than being silently added to this cutoff-bounded evidence.",
+        "Keep machine-artifact generation deferred. Submit the evidence-gap statement without requiring new alerts, logs or extended metrics to complete the draft.",
+        "Do not recommend a capacity expansion, load-balancing action or scheduler adjustment as an established remedy on the basis of unavailable load data."
+      ],
+      "dependencies": [
+        "M-0007:doc:workorder:0026"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0002",
+        "S-CELL-0003"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The requested matrix separates observed user-plane fields, missing cell-level load evidence and missing interpretation inputs.",
+        "PRB utilization and network-load value remain null; load category and provenance remain unknown.",
+        "The statement explicitly rejects substitution of scheduled RB counts or maximum observed counts for utilization measurements.",
+        "Future information needs include cell identity, metric scope, aggregation interval, capacity definition and timing applicability without invented values.",
+        "No high-load, low-load, congestion-exclusion or load-caused-throughput conclusion is asserted.",
+        "No completed retrieval, additional monitoring interval, capacity change or validated remedy is claimed."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:05:27.000000",
+          "status": "open",
+          "note": "Network-load evidence-gap statement proposed; scheduled RB review and availability-matrix preparation remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:05:27.000000",
+          "author_id": "E06",
+          "text": "Unknown load is neither zero load nor confirmed congestion. This task documents the evidence boundary and possible future information needs; no load query or completed assessment is reported."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the scheduled RB review, then prepare the network-load availability matrix and bounded future information request."
+      ],
+      "related_ticket_ids": [
+        "M-0007:doc:workorder:0026"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 25,
+    "batch_end": 27,
+    "release_status": "synthetic_draft_only",
+    "human_review": "pending",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0007:doc:workorder:0025",
+        "json_path": "observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0003 through S-METRIC-0006; S-CELL-0002; S-CELL-0003",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0026",
+        "json_path": "observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: dl_rb_num_including_zero, mac_dl_throughput_mbps, serving_pci and prb_utilization_pct; S-CELL-0002; S-CELL-0003",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0027",
+        "json_path": "observed_facts",
+        "origin": "source_and_availability_review",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0002; S-CELL-0003",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0027",
+        "json_path": "requested_actions[1]",
+        "origin": "source",
+        "source_ref": "case_manifest_json.network_load; canonical_metrics_jsonl.prb_utilization_pct",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0025 through M-0007:doc:workorder:0027",
+        "json_path": "requester,assignee,affected_cell_keys,data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment, entities and timeline.source_window; accepted_plan.author_sidecar.work_order_plan entries 25 through 27",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0025 through M-0007:doc:workorder:0027",
+        "json_path": "created_at,updated_at,status_history[*].time,work_notes[*].time",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "accepted_plan.author_sidecar.ticket_contract.timestamp_policy; continuation of the preceding batch's 20-second authoring cadence within case_manifest_json.timeline.collaboration_window",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0025 through M-0007:doc:workorder:0027",
+        "json_path": "title,category,priority,status,issue_description,working_hypotheses,requested_actions,dependencies,acceptance_criteria,status_history[*].note,work_notes[*].text,next_actions,related_ticket_ids",
+        "origin": "author_proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan entries 25 through 27; ticket_contract; supplied source and engineering records; previous_tail",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0025 through M-0007:doc:workorder:0027",
+        "json_path": "responsible_team,due_at,closed_at,result",
+        "origin": "unknown_or_pending",
+        "source_ref": "accepted_plan.author_sidecar.ticket_contract; no team mapping, due dates, completed work or results supplied",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Responsible organizational team names.",
+      "Timezone, due dates, closure dates and task results.",
+      "Exact serving-cell transition time, protocol procedure, trigger and outcome.",
+      "Protocol clock alignment and throughput aggregation alignment.",
+      "PRB utilization, cell-wide resource utilization, active-user counts and measured network load.",
+      "Carrier frequency, carrier bandwidth and applicable resource-capacity denominator.",
+      "Detailed definition and aggregation interval of the supplied DL RB Num (Including 0) field."
+    ],
+    "derived_rules": [
+      "Classify throughput as below threshold only when the supplied MAC DL throughput value is less than 600 Mbps.",
+      "All ten supplied RB values exceed 160; this is a sample-level arithmetic observation, not a capacity or compliance conclusion.",
+      "Equal reported RB values do not imply equal throughput, scheduler health or equivalent radio conditions.",
+      "Adjacent sampled serving identities establish an observed identity-change bracket, not an exact protocol event.",
+      "Null load fields remain unknown and are not replaced with zero or inferred from scheduled RB counts.",
+      "Dependency IDs express proposed workflow prerequisites, not completed reviews or independent measurement evidence."
+    ],
+    "synthetic_assumptions_used": [],
+    "synthetic_workflow_metadata_note": "Ticket timestamps, initial open states, priorities and proposed work-note text are synthetic authoring metadata permitted by the accepted draft workflow. They are not historical network events, executed actions or added radio observations.",
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope and continuation",
+        "status": "passed",
+        "detail": "Exactly tickets 0025 through 0027 are returned. No base documents or earlier tickets are repeated. Continuation starts after checkpoint ticket 0024."
+      },
+      {
+        "check": "Plan alignment",
+        "status": "passed",
+        "detail": "Titles, assignees and dependencies match accepted work packages 25, 26 and 27."
+      },
+      {
+        "check": "Source inspection",
+        "status": "passed",
+        "detail": "All ten supplied metric rows and all five engineering rows were inspected. Ticket evidence is limited to relevant source records."
+      },
+      {
+        "check": "Reference integrity",
+        "status": "passed",
+        "detail": "Evidence references use supplied metric and engineering records only. Workflow dependencies use preceding continuation records or ticket 0026 materialized in this batch. No parallel artifacts or nonexistent attachments are cited."
+      },
+      {
+        "check": "Temporal consistency",
+        "status": "passed",
+        "detail": "Authoring timestamps continue at 20-second intervals from ticket 0024 and remain within the collaboration window and before the evidence cutoff. Measurement scope remains the original ten-sample window."
+      },
+      {
+        "check": "Measurement semantics",
+        "status": "passed",
+        "detail": "Original RB values and throughput pairs are preserved. Scheduled RBs are not converted into utilization, network load or inferred bandwidth."
+      },
+      {
+        "check": "Execution boundary",
+        "status": "passed",
+        "detail": "All tickets remain open with null results and closure dates. No retrieval, protocol verification, configuration change, validation measurement or remediation is reported as completed."
+      },
+      {
+        "check": "Review and authorization",
+        "status": "pending",
+        "detail": "Automatic acceptance permits synthetic draft generation only. Human review and operational authorization remain pending."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0007:doc:workorder:0025",
+      "M-0007:doc:workorder:0026",
+      "M-0007:doc:workorder:0027"
+    ],
+    "next_ticket_number": 28,
+    "complete": false,
+    "issues": [
+      "Completion applies to this requested three-ticket generation batch only; the full 35-ticket package remains incomplete.",
+      "All investigation activities remain proposed or pending. No operational ticket is completed.",
+      "Responsible team names remain null because no organizational mapping was supplied."
+    ]
+  }
+}

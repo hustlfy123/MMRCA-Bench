@@ -1,0 +1,607 @@
+{
+  "case_id": "M-0018",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0018:doc:workorder:0028",
+      "title": "Review Vehicle Speed Against Throughput Samples",
+      "category": "drive_test_speed_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:52:04.000000",
+      "updated_at": "2025-05-07 10:52:04.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "role": "Drive-test engineer"
+      },
+      "responsible_team": "Drive-test engineering",
+      "affected_cell_keys": [
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a source-referenced comparison of supplied GPS speed and MAC DL throughput. Check the observed speeds against 40 km/h without substituting coordinate-derived estimates or extending the review beyond the ten supplied samples. This task does not infer an unobserved high-speed interval or establish a causal speed effect.",
+      "observed_facts": [
+        {
+          "text": "The ten supplied GPS speeds are 7, 4, 20, 19, 37, 20, 7, 23, 15, and 24 km/h in timestamp order. None of these sampled values exceeds 40 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The four samples below 600 Mbps report speed and throughput pairs of 37 km/h and 403.4 Mbps, 20 km/h and 376.99 Mbps, 7 km/h and 563.13 Mbps, and 23 km/h and 547.59 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "At 7 km/h, throughput is 1027.02 Mbps with PCI 697 serving in the first sample and 563.13 Mbps with PCI 236 serving in the seventh sample. At 20 km/h, PCI 697 reports 1136.1 Mbps in the third sample and 376.99 Mbps in the sixth sample.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0003",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Vehicle motion may be a contextual variable, but the supplied samples do not document speed above 40 km/h. Different throughput at the same recorded speed also limits a speed-only explanation. These observations cannot exclude motion-related effects between samples or outside the source window.",
+          "supporting_refs": [
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0003",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed route-coordinate and supplied-speed assessment and throughput-threshold classification.",
+        "Prepare a ten-row ledger retaining timestamp, supplied longitude and latitude, GPS speed in km/h, serving cell key, throughput in Mbps, threshold classification, and source reference.",
+        "Classify each supplied speed against the strictly greater than 40 km/h condition. Keep that comparison separate from the throughput classification.",
+        "Document repeated-speed contrasts, distinguishing comparisons within the same serving identity from comparisons across different serving identities.",
+        "Preserve supplied GPS speed independently of coordinate rounding or repeated positions. Do not replace it with a calculated speed.",
+        "If descriptive summaries are included, identify sample membership, formula, units, and rounding; do not claim statistical significance or continuous vehicle behavior.",
+        "Submit the ledger and interpretation limits for review without attributing the throughput drop to speed or claiming that all motion-related mechanisms have been excluded."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 4,
+          "required_output": "Reviewed coordinate and supplied-speed assessment without coordinate-derived replacement speeds.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 5,
+          "required_output": "Reviewed source-referenced classification of samples below 600 Mbps.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "All ten supplied speed values retain their timestamps, units, serving identities, and source references.",
+        "The four below-threshold samples retain speeds 37, 20, 7, and 23 km/h in timestamp order.",
+        "The ledger records that no supplied sample exceeds 40 km/h without generalizing that finding beyond the observed samples.",
+        "Repeated-speed contrasts and changes in serving identity are explicitly distinguished.",
+        "No coordinate-derived speed, road name, unobserved high-speed interval, or additional route measurement is introduced.",
+        "The review remains descriptive and contains no causal speed finding, completed field verification, or remediation claim."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:52:04.000000",
+          "status": "open",
+          "note": "Speed comparison work package registered; input review, ledger preparation, and technical review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:52:04.000000",
+          "author": "E01",
+          "text": "The source supports a sample-level speed comparison only. Repeated coordinates do not authorize replacement of the supplied GPS speeds, and the proposed ledger is not an existing attachment."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the two reviewed prerequisite outputs.",
+        "Prepare the speed and throughput ledger with repeated-speed contrasts.",
+        "Submit the descriptive review and its observation limits."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0004",
+        "M-0018:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0018:doc:workorder:0029",
+      "title": "Define a Controlled Cell Throughput Comparison",
+      "category": "controlled_test_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:52:05.000000",
+      "updated_at": "2025-05-07 10:52:05.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "role": "Drive-test engineer"
+      },
+      "responsible_team": "Drive-test engineering",
+      "affected_cell_keys": [
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a proposed matched-condition comparison procedure for the two observed serving entities. Define controls, prerequisites, recording requirements, and interpretation gates without asserting that either cell offers a throughput advantage. The supplied sequence is not a controlled comparison, and neighbor power measurements do not measure neighbor throughput.",
+      "observed_facts": [
+        {
+          "text": "With PCI 697 serving, throughput is 403.4 Mbps at 2025-05-07 10:46:17.000000 and 376.99 Mbps at 2025-05-07 10:46:18.000000. PCI 236 is recorded as a measured neighbor in both samples, not as a simultaneous throughput measurement.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "With PCI 236 subsequently serving, throughput is 563.13, 547.59, 849.07, and 813.46 Mbps in the final four samples. These are sequential observations under differing recorded radio and speed conditions.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "PCI 697 reports throughput above 1000 Mbps in the first four samples. The source therefore contains both higher and lower throughput observations on that serving identity, rather than a fixed cell performance ranking.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "The supplied engineering rows identify the two cells but provide no carrier frequency or bandwidth. The canonical source samples provide no PRB utilization percentage.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A future controlled comparison could test whether serving-cell choice is associated with a repeatable throughput difference under comparable conditions. The current sequential samples cannot establish that difference or predict which cell would perform better.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed descriptive throughput segmentation, carrier retrieval scope, neighbor measurement semantics review, serving identity transition record, and load observability register.",
+        "Draft a comparison matrix covering device and software identity, traffic profile, endpoint, test duration, location, travel direction, supplied or newly recorded speed, radio conditions, carrier applicability, and available load context. Mark all unprovided settings as pending rather than assigning defaults.",
+        "Define how each future test would establish the actual serving cell using stable identity and carrier context, rather than PCI alone.",
+        "Propose paired repetitions and test ordering that limit time-dependent confounding. Leave repetition count, numerical comparability tolerances, and test schedule pending technical review.",
+        "Keep serving SS-RSRP and neighbor filtered Tx BRSRP separately labeled. Do not use neighbor power or rank as a substitute for a serving-cell throughput test.",
+        "Define required result fields, including raw timestamps, metric aggregation, achieved throughput, radio measurements, session context, exclusions, and missing data. Do not prepopulate results.",
+        "Record that any serving-cell selection mechanism or test-tool operation requires a separately reviewed method and appropriate authorization; this procedure does not authorize network or device configuration changes.",
+        "Define a review gate that permits an inconclusive comparison when conditions cannot be matched or essential context is unavailable.",
+        "Submit the proposed procedure for technical and operational review. Scheduling, authorization, execution, and interpretation of any future measurements remain pending."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 6,
+          "required_output": "Reviewed descriptive throughput segmentation without a repair or recovery claim.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 12,
+          "required_output": "Reviewed carrier and bandwidth retrieval scope with missing values retained as null.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 19,
+          "required_output": "Reviewed neighbor measurement semantics and limits on throughput inference.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 23,
+          "required_output": "Reviewed source-bounded serving identity transition record.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 27,
+          "required_output": "Reviewed network load observability gaps and optional counter requirements.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The procedure identifies both stable serving cell keys without asserting a preferred cell.",
+        "The proposed controls distinguish matched conditions, measured differences, unavailable context, and review-dependent tolerances.",
+        "The procedure requires direct serving-cell throughput observations rather than throughput inference from neighbor power.",
+        "Test ordering, repetitions, missing-data handling, and conditions for an inconclusive result are addressed.",
+        "Unprovided carrier, load, session, and numerical test settings remain pending or null.",
+        "Any selection method or configuration operation is conditional on a separately reviewed method and authorization.",
+        "No test is represented as scheduled, executed, or validated, and no throughput advantage or improvement is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0003",
+        "S-CELL-0005"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:52:05.000000",
+          "status": "open",
+          "note": "Controlled comparison planning work package registered; prerequisite review and procedure preparation remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:52:05.000000",
+          "author": "E01",
+          "text": "Later higher readings are source observations, not evidence of a repair or a matched-condition cell advantage. This work package proposes a future comparison method and records no additional radio measurements."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the five reviewed prerequisite outputs.",
+        "Prepare the control matrix, result template, and inconclusive-result criteria.",
+        "Submit the proposed procedure for review without authorizing execution."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0006",
+        "M-0018:doc:workorder:0012",
+        "M-0018:doc:workorder:0019",
+        "M-0018:doc:workorder:0023",
+        "M-0018:doc:workorder:0027"
+      ]
+    },
+    {
+      "ticket_id": "M-0018:doc:workorder:0030",
+      "title": "Request Test Session and Application Context",
+      "category": "test_context_retrieval",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:52:06.000000",
+      "updated_at": "2025-05-07 10:52:06.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "role": "Drive-test engineer"
+      },
+      "responsible_team": "Drive-test engineering",
+      "affected_cell_keys": [
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a pending request for test setup, session identity, traffic profile, and endpoint context applicable to the supplied measurements. Separate the recorded PCell MAC DL throughput metric from unprovided application-layer performance. Do not invent an application fault, endpoint bottleneck, or completed retrieval.",
+      "observed_facts": [
+        {
+          "text": "The supplied throughput field is PCell Layer2 MAC DL Throughput in Mbps. The four samples from 2025-05-07 10:46:17.000000 through 2025-05-07 10:46:20.000000 report 403.4, 376.99, 563.13, and 547.59 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The supplied metric records contain position, GPS speed, serving radio measurements, neighbor measurements, MAC DL throughput, and an RB field. They do not identify a test application, traffic endpoint, transport configuration, offered traffic profile, or application throughput.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The engineering entries identify gNodeB 0000285, Cell 17 and Cell 15, but do not provide a test-session identifier, device identity, traffic endpoint, or application configuration.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0003"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Test setup and offered traffic may affect interpretation and future reproducibility, but the supplied data does not establish any particular application, transport, endpoint, or device limitation.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed investigation scope and below-threshold sample classification.",
+        "Prepare a request for any available test-session identifier, device and software information, test-tool identity, traffic direction, protocol, traffic profile, offered demand, session start and stop times, and endpoint context.",
+        "Request the definition and aggregation interval of the recorded MAC throughput field, and ask whether separately identifiable application-layer measurements exist. Do not assume that they exist or equate them with MAC throughput.",
+        "Request original timestamps, timezone and clock metadata, and provenance sufficient to associate any response with the ten supplied samples.",
+        "Prepare a response register that distinguishes not requested, pending, unavailable, returned but uncorrelated, and reviewed information. Keep unprovided values null.",
+        "If context records become available later, require identity and temporal applicability review before using them in a technical hypothesis.",
+        "Document that missing application context is an evidence limitation, not evidence of a fault. Do not fabricate packet loss, retransmissions, server saturation, traffic pauses, or test-tool events.",
+        "Submit the proposed request and null-preserving response register for review. Continue the source-only descriptive investigation without requiring deferred machine artifacts."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 1,
+          "required_output": "Reviewed incident scope identifying the source window and investigation boundaries.",
+          "state": "pending"
+        },
+        {
+          "ticket_number": 5,
+          "required_output": "Reviewed source-referenced list of below-threshold samples and serving identities.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The request identifies the exact source window and the four below-threshold observations.",
+        "Requested session and application fields are distinguished from fields actually present in the source.",
+        "MAC-layer throughput is not relabeled as application throughput or end-to-end goodput.",
+        "The response register preserves null values and distinguishes pending, unavailable, uncorrelated, and reviewed information.",
+        "Any future response requires provenance, session correlation, and temporal applicability review.",
+        "No endpoint address, application identity, protocol setting, device limitation, or application fault is invented.",
+        "No request submission, retrieval, technical verification, or corrective action is recorded as completed."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0003",
+        "S-CELL-0005"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:52:06.000000",
+          "status": "open",
+          "note": "Test context retrieval work package registered; request preparation and prerequisite review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:52:06.000000",
+          "author": "E01",
+          "text": "No session setup or application records are supplied. The proposed response register is an intended deliverable, not an existing attachment or evidence of a non-radio fault."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed investigation scope and threshold classification.",
+        "Prepare the session-context request and response register.",
+        "Submit both for review while retaining unknown values and source-only conclusions."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0001",
+        "M-0018:doc:workorder:0005"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "plan_version": "v1",
+    "batch_start": 28,
+    "batch_end": 30,
+    "approval_status": "caller_accepted_synthetic_draft",
+    "human_review": "pending",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0018:doc:workorder:0028",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: supplied GPS speeds, throughput, serving PCI, and comparisons against 40 km/h and 600 Mbps",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0029",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0003 and S-CELL-0005: sequential measurements and absent carrier context",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0030",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010 and S-CELL-0003/S-CELL-0005: supplied field coverage and unavailable session context",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0028",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.tickets[number=28]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0029",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.tickets[number=29]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0030",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.tickets[number=30]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0028 through M-0018:doc:workorder:0030",
+        "json_path": "$.created_at; $.updated_at; $.status_history; $.work_notes",
+        "origin": "synthetic_workflow",
+        "source_ref": "accepted_plan timing rule, supplied checkpoint, previous_tail, and case_manifest_json.timeline.collaboration_window",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0028 through M-0018:doc:workorder:0030",
+        "json_path": "$.requester; $.assignee; $.dependencies",
+        "origin": "source_and_synthetic_plan",
+        "source_ref": "case_manifest_json.speaker_assignment and accepted_plan.author_sidecar.work_order_plan",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Source timezone",
+      "Carrier frequencies and bandwidths",
+      "PRB utilization and network load",
+      "Matched-condition throughput difference between the two serving entities",
+      "Test-session identifier, device and software details, test tool, traffic profile, and endpoint context",
+      "Application-layer throughput and MAC metric aggregation metadata",
+      "Approved future test settings, tolerances, repetitions, and schedule",
+      "Exact protocol mobility event timing and outcome",
+      "Due dates, operational results, and closure timestamps"
+    ],
+    "derived_rules": [
+      "Compare each supplied GPS speed directly against a strictly greater than 40 km/h condition; do not derive replacement speeds from coordinates.",
+      "Classify throughput below 600 Mbps using the original source values; four samples satisfy that condition.",
+      "Resolve serving identities only within the supplied engineering inventory.",
+      "Sequential serving-cell throughput observations are not a matched-condition comparison.",
+      "Neighbor filtered Tx BRSRP is not equivalent to serving SS-RSRP and does not establish neighbor throughput."
+    ],
+    "synthetic_assumptions_used": [],
+    "synthetic_workflow_disclosure": "Ticket registration times, proposed task descriptions, status entries, and work notes are synthetic draft workflow content permitted by the accepted plan. They are not historical operational records or new radio observations.",
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "note": "Exactly tickets 0028 through 0030 are emitted. No base documents or prior tickets are repeated."
+      },
+      {
+        "check": "Continuation",
+        "status": "passed",
+        "note": "Registration times continue after ticket 0027 and fall within the collaboration window before the evidence cutoff."
+      },
+      {
+        "check": "Workflow dependencies",
+        "status": "passed",
+        "note": "Dependency numbers follow the accepted plan. Dependency outputs remain pending and are not cited as completed evidence or attachments."
+      },
+      {
+        "check": "Evidence references",
+        "status": "passed",
+        "note": "Evidence lists contain only supplied metric and engineering references. Related ticket identifiers denote workflow relationships, not additional observations."
+      },
+      {
+        "check": "Execution boundary",
+        "status": "passed",
+        "note": "All tickets remain open with null results and closure times. No retrieval, test, implementation, or validation is asserted as completed."
+      },
+      {
+        "check": "Review boundary",
+        "status": "passed",
+        "note": "Automatic acceptance is treated as acceptance of a synthetic draft, not human review or authorization."
+      }
+    ],
+    "materialized_ticket_ids": [
+      "M-0018:doc:workorder:0028",
+      "M-0018:doc:workorder:0029",
+      "M-0018:doc:workorder:0030"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 31,
+    "complete": false,
+    "issues": [
+      "Human review remains pending.",
+      "Tickets 31 through 35 remain outside this requested batch.",
+      "Materialized ticket records do not imply completion of their proposed operational tasks."
+    ]
+  }
+}

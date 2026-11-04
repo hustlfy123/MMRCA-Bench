@@ -1,0 +1,544 @@
+{
+  "case_id": "M-0004",
+  "artifact_type": "engineer_group_chat",
+  "status": "batch_complete",
+  "batch_metadata": {
+    "start_sequence": 31,
+    "end_sequence": 45,
+    "expected_total": 150,
+    "next_sequence": 46
+  },
+  "chat": {
+    "chat_id": "M-0004:chat:main",
+    "group_name": "Drive-test throughput review",
+    "time_basis": null,
+    "participants": [
+      {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "gender": "female",
+        "role": "Drive-test engineer"
+      },
+      {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "gender": "male",
+        "role": "Radio optimization engineer"
+      },
+      {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "gender": "male",
+        "role": "Incident coordinator"
+      },
+      {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "gender": "male",
+        "role": "Performance analyst"
+      },
+      {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "gender": "female",
+        "role": "Configuration engineer"
+      },
+      {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "gender": "male",
+        "role": "Operations engineer"
+      }
+    ],
+    "messages": [
+      {
+        "message_id": "M-0004:chat:000031",
+        "sequence": 31,
+        "sent_at": "2025-05-07 11:06:18.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0004:chat:000030",
+        "message_type": "text",
+        "content": "Useful contrast, but let's keep that 10:58:08 dip in view. What were the radio readings around the two earlier dips?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0004:chat:000032",
+        "sequence": 32,
+        "sent_at": "2025-05-07 11:06:24.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0004:chat:000031",
+        "message_type": "text",
+        "content": "Looking back at 10:58:05: serving PCI 405, SS-RSRP -86.23 dBm and SS-SINR 0.08 dB. Neighbor 454 has filtered Tx BRSRP -83.43 dBm.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0004:chat:000033",
+        "sequence": 33,
+        "sent_at": "2025-05-07 11:06:30.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0004:chat:000032",
+        "message_type": "text",
+        "content": "Careful with that comparison: serving SS-RSRP and neighbor filtered Tx BRSRP are different measurement definitions. Don't turn their difference into a mobility-trigger margin.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0004:chat:000034",
+        "sequence": 34,
+        "sent_at": "2025-05-07 11:06:35.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0004:chat:000033",
+        "message_type": "text",
+        "content": "Fair point. I'll keep the field names explicit.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0004:chat:000035",
+        "sequence": 35,
+        "sent_at": "2025-05-07 11:06:42.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0004:chat:000031",
+        "message_type": "text",
+        "content": "At 10:58:06, PCI 405 has serving SS-RSRP -86.95 dBm and SS-SINR 1.55 dB. Neighbor 454's filtered Tx BRSRP is -82.93 dBm.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0004:chat:000036",
+        "sequence": 36,
+        "sent_at": "2025-05-07 11:06:49.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0004:chat:000029",
+        "message_type": "text",
+        "content": "Identity check from the engineering table: PCI 405 is gNodeB 0000570, cell 40; PCI 454 is the same gNodeB, cell 15.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0004:chat:000037",
+        "sequence": 37,
+        "sent_at": "2025-05-07 11:06:55.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0004:chat:000036",
+        "message_type": "text",
+        "content": "I'll keep cell identity separate from signaling. Proposed check: obtain the relevant mobility trace, if available, before calling this a completed handover.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0004:chat:000038",
+        "sequence": 38,
+        "sent_at": "2025-05-07 11:07:00.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0004:chat:000033",
+        "message_type": "text_with_meme",
+        "content": "Good catch on the wording. Let's keep the comparisons honest. <checking the numbers meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0004:chat:000039",
+        "sequence": 39,
+        "sent_at": "2025-05-07 11:07:06.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0004:chat:000031",
+        "message_type": "text",
+        "content": "The exception matters: at 10:58:08, PCI 454 has SS-SINR 10.8 dB, yet MAC DL throughput is 451.97 Mbps.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0004:chat:000040",
+        "sequence": 40,
+        "sent_at": "2025-05-07 11:07:12.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0004:chat:000039",
+        "message_type": "text",
+        "content": "So a simple 'better SINR means every sample clears 600' explanation doesn't fit. Could we check scheduling and application continuity for that sample?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0004:chat:000041",
+        "sequence": 41,
+        "sent_at": "2025-05-07 11:07:18.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0004:chat:000040",
+        "message_type": "text",
+        "content": "I'll include both in the proposed evidence request. Neither should be recorded as an established cause.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0004:chat:000042",
+        "sequence": 42,
+        "sent_at": "2025-05-07 11:07:24.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0004:chat:000039",
+        "message_type": "text",
+        "content": "For the following sample, 10:58:09: serving SS-RSRP -84.09 dBm, SS-SINR 11.27 dB, throughput 1222.48 Mbps, still on PCI 454.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0004:chat:000043",
+        "sequence": 43,
+        "sent_at": "2025-05-07 11:07:30.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0004:chat:000042",
+        "message_type": "text",
+        "content": "Those aren't matched-location observations: longitude changes from 128.145779 at 10:58:08 to 128.145751 at 10:58:09. Latitude is 32.621003 in both.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0004:chat:000044",
+        "sequence": 44,
+        "sent_at": "2025-05-07 11:07:36.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0004:chat:000043",
+        "message_type": "text",
+        "content": "For any comparison sheet, could we keep coordinates, serving PCI and both measurement definitions alongside throughput? That should discourage an apples-to-apples assumption.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0004:chat:000045",
+        "sequence": 45,
+        "sent_at": "2025-05-07 11:07:42.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0004:chat:000044",
+        "message_type": "text",
+        "content": "Yes. Taylor, please prepare that source-only comparison, keeping the exception visible. Morgan, then walk us through which competing explanations the extract can actually test.",
+        "attachments": []
+      }
+    ],
+    "plain_text_lines": [
+      "[2025-05-07 11:06:18.000000] Engineer 2 (male): \"Useful contrast, but let's keep that 10:58:08 dip in view. What were the radio readings around the two earlier dips?\"",
+      "[2025-05-07 11:06:24.000000] Engineer 1 (female): \"Looking back at 10:58:05: serving PCI 405, SS-RSRP -86.23 dBm and SS-SINR 0.08 dB. Neighbor 454 has filtered Tx BRSRP -83.43 dBm.\"",
+      "[2025-05-07 11:06:30.000000] Engineer 4 (male): \"Careful with that comparison: serving SS-RSRP and neighbor filtered Tx BRSRP are different measurement definitions. Don't turn their difference into a mobility-trigger margin.\"",
+      "[2025-05-07 11:06:35.000000] Engineer 1 (female): \"Fair point. I'll keep the field names explicit.\"",
+      "[2025-05-07 11:06:42.000000] Engineer 1 (female): \"At 10:58:06, PCI 405 has serving SS-RSRP -86.95 dBm and SS-SINR 1.55 dB. Neighbor 454's filtered Tx BRSRP is -82.93 dBm.\"",
+      "[2025-05-07 11:06:49.000000] Engineer 5 (female): \"Identity check from the engineering table: PCI 405 is gNodeB 0000570, cell 40; PCI 454 is the same gNodeB, cell 15.\"",
+      "[2025-05-07 11:06:55.000000] Engineer 6 (male): \"I'll keep cell identity separate from signaling. Proposed check: obtain the relevant mobility trace, if available, before calling this a completed handover.\"",
+      "[2025-05-07 11:07:00.000000] Engineer 3 (male): \"Good catch on the wording. Let's keep the comparisons honest. <checking the numbers meme>\"",
+      "[2025-05-07 11:07:06.000000] Engineer 4 (male): \"The exception matters: at 10:58:08, PCI 454 has SS-SINR 10.8 dB, yet MAC DL throughput is 451.97 Mbps.\"",
+      "[2025-05-07 11:07:12.000000] Engineer 2 (male): \"So a simple 'better SINR means every sample clears 600' explanation doesn't fit. Could we check scheduling and application continuity for that sample?\"",
+      "[2025-05-07 11:07:18.000000] Engineer 6 (male): \"I'll include both in the proposed evidence request. Neither should be recorded as an established cause.\"",
+      "[2025-05-07 11:07:24.000000] Engineer 1 (female): \"For the following sample, 10:58:09: serving SS-RSRP -84.09 dBm, SS-SINR 11.27 dB, throughput 1222.48 Mbps, still on PCI 454.\"",
+      "[2025-05-07 11:07:30.000000] Engineer 4 (male): \"Those aren't matched-location observations: longitude changes from 128.145779 at 10:58:08 to 128.145751 at 10:58:09. Latitude is 32.621003 in both.\"",
+      "[2025-05-07 11:07:36.000000] Engineer 5 (female): \"For any comparison sheet, could we keep coordinates, serving PCI and both measurement definitions alongside throughput? That should discourage an apples-to-apples assumption.\"",
+      "[2025-05-07 11:07:42.000000] Engineer 3 (male): \"Yes. Taylor, please prepare that source-only comparison, keeping the exception visible. Morgan, then walk us through which competing explanations the extract can actually test.\""
+    ],
+    "open_actions": [
+      {
+        "action_id": "M-0004:chat_action:000031",
+        "owner_id": "E06",
+        "description": "Request mobility signaling and scheduling evidence, plus application-continuity information, if available.",
+        "validation_criterion": "Document evidence availability and distinguish signaling confirmation from the sampled serving-PCI transition; do not infer a cause from unavailable records.",
+        "status": "planned"
+      },
+      {
+        "action_id": "M-0004:chat_action:000032",
+        "owner_id": "E04",
+        "description": "Prepare a source-only comparison retaining coordinates, serving PCI, explicit radio measurement definitions and the 10:58:08 exception.",
+        "validation_criterion": "Reproduce the ten supplied samples exactly, without treating different locations or radio measurement definitions as controlled equivalents.",
+        "status": "planned"
+      },
+      {
+        "action_id": "M-0004:chat_action:000033",
+        "owner_id": "E02",
+        "description": "Review which competing explanations can be tested using the supplied extract.",
+        "validation_criterion": "Separate source-supported deductions from hypotheses requiring additional evidence.",
+        "status": "planned"
+      }
+    ]
+  },
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "message_alignment": [
+      {
+        "message_id": "M-0004:chat:000031",
+        "observed_event_times": [
+          "2025-05-07 10:58:08.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed",
+          "coordination"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:06:18.000000"
+      },
+      {
+        "message_id": "M-0004:chat:000032",
+        "observed_event_times": [
+          "2025-05-07 10:58:05.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db",
+          "neighbors[0].pci",
+          "neighbors[0].filtered_tx_brsrp_dbm"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:06:24.000000"
+      },
+      {
+        "message_id": "M-0004:chat:000033",
+        "observed_event_times": [
+          "2025-05-07 10:58:05.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003"
+        ],
+        "field_paths": [
+          "serving_ss_rsrp_dbm",
+          "neighbors[0].filtered_tx_brsrp_dbm"
+        ],
+        "claim_types": [
+          "observed",
+          "coordination"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The source identifies the serving and neighbor measurements with different field definitions.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Their numerical difference does not establish a mobility-trigger margin.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": "2025-05-07 11:06:30.000000"
+      },
+      {
+        "message_id": "M-0004:chat:000034",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:06:35.000000"
+      },
+      {
+        "message_id": "M-0004:chat:000035",
+        "observed_event_times": [
+          "2025-05-07 10:58:06.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db",
+          "neighbors[0].pci",
+          "neighbors[0].filtered_tx_brsrp_dbm"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:06:42.000000"
+      },
+      {
+        "message_id": "M-0004:chat:000036",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0004"
+        ],
+        "field_paths": [
+          "gnodeb_id",
+          "cell_id",
+          "pci"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:06:49.000000"
+      },
+      {
+        "message_id": "M-0004:chat:000037",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:06:55.000000"
+      },
+      {
+        "message_id": "M-0004:chat:000038",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:07:00.000000"
+      },
+      {
+        "message_id": "M-0004:chat:000039",
+        "observed_event_times": [
+          "2025-05-07 10:58:08.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "serving_ss_sinr_db",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:07:06.000000"
+      },
+      {
+        "message_id": "M-0004:chat:000040",
+        "observed_event_times": [
+          "2025-05-07 10:58:08.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "serving_ss_sinr_db",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "hypothesis",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The 10:58:08 sample challenges a universal SINR-only explanation for clearing 600 Mbps.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Scheduling and application continuity should be checked.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": "2025-05-07 11:07:12.000000"
+      },
+      {
+        "message_id": "M-0004:chat:000041",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:07:18.000000"
+      },
+      {
+        "message_id": "M-0004:chat:000042",
+        "observed_event_times": [
+          "2025-05-07 10:58:09.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:07:24.000000"
+      },
+      {
+        "message_id": "M-0004:chat:000043",
+        "observed_event_times": [
+          "2025-05-07 10:58:08.000000",
+          "2025-05-07 10:58:09.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "longitude",
+          "latitude"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The two longitude values and shared latitude reproduce the source coordinates.",
+            "provenance": "source"
+          },
+          {
+            "claim": "The samples are not matched-location observations.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": "2025-05-07 11:07:30.000000"
+      },
+      {
+        "message_id": "M-0004:chat:000044",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:07:36.000000"
+      },
+      {
+        "message_id": "M-0004:chat:000045",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:07:42.000000"
+      }
+    ],
+    "synthetic_elements": [
+      "Collaboration timestamps, conversational wording, reply structure and meme placeholder.",
+      "Proposed evidence requests, comparison preparation and task assignments; none represents an executed investigation."
+    ],
+    "limitations": [
+      "This batch contains only sequences 31 through 45; full-conversation checks remain pending.",
+      "Only the ten original measurement samples and supplied engineering records are used.",
+      "No registered attachments, operational traces or additional measurements are available for this batch.",
+      "Source records are directly usable under the accepted policy despite the empty evidence registry.",
+      "The available continuation tail supports referenced earlier messages; this batch does not reproduce them."
+    ],
+    "quality_checks": {
+      "english_only": true,
+      "total_messages": 15,
+      "expected_total_messages": 150,
+      "participant_count": 6,
+      "meme_message_count": 1,
+      "attachment_count": 0,
+      "all_refs_resolve": true,
+      "chronology_valid": true,
+      "no_future_evidence": true,
+      "no_answer_label_leakage": true,
+      "plain_text_matches_messages": true,
+      "alignment_count_matches_messages": true,
+      "batch_sequence_complete": true,
+      "full_conversation_complete": false
+    }
+  }
+}

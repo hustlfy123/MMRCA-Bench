@@ -1,0 +1,543 @@
+{
+  "case_id": "M-0022",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0022:doc:workorder:0010",
+      "title": "Resolve Observed Neighbor PCI Identities",
+      "category": "configuration_inventory",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:44:08.000000",
+      "updated_at": "2025-05-07 10:44:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Casey (E05), Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:1",
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:26",
+        "M-0022:cell:0000660:3",
+        "M-0022:cell:0000570:15",
+        "M-0022:cell:0000258:5",
+        "M-0022:cell:0000258:25",
+        "M-0022:cell:0000277:26"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare an inventory-scoped identity lookup for every non-null neighbor PCI in the supplied samples. Preserve measurement rank and source references, and distinguish an inventory candidate from a globally unique cell identity or a configured neighbor relation.",
+      "observed_facts": [
+        {
+          "text": "The distinct non-null neighbor PCIs across the ten supplied samples are 737, 218, 291, 454, 430, 374, 919, and 889. PCI 420 is present in the engineering inventory but is not listed in the supplied neighbor slots.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010",
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "text": "Within the supplied inventory, PCIs 737, 919, 291, 218, 454, 430, 374, and 889 each have one engineering candidate, respectively identified by records S-CELL-0001, S-CELL-0002, S-CELL-0004, S-CELL-0005, S-CELL-0006, S-CELL-0007, S-CELL-0008, and S-CELL-0009.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "Neighbor ranks must remain as supplied. At 2025-05-07 10:34:23.000000, PCI 430 is rank 4 with filtered Tx BRSRP -123.38 dBm, while PCI 374 is rank 5 with filtered Tx BRSRP -121.55 dBm.",
+          "evidence_refs": [
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Exact PCI lookup can provide an unambiguous candidate within the supplied nine-cell inventory. This limited lookup does not establish global PCI uniqueness, configured adjacency, or physical colocation.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the inventory reconciliation input is accepted, extract all distinct non-null neighbor PCIs from the ten supplied samples.",
+        "Prepare a lookup containing neighbor PCI, candidate frozen cell keys, gNodeB ID, Cell ID, engineering source_ref, and identity-resolution scope.",
+        "Use exact PCI equality within the supplied inventory only. If multiple candidates are found during review, retain all candidates and mark the resolved key null rather than choosing by geographic proximity.",
+        "Retain each supporting sample reference and its original rank without sorting neighbors by measured signal values.",
+        "Keep null neighbor slots separate from identity-resolution failures; do not create an observation for PCI 420 solely because it exists in the inventory.",
+        "Submit the lookup for review without asserting configured relations, frequency relationships, handover permissions, or neighbor throughput."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0005"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "acceptance_criteria": [
+        "The proposed lookup covers all eight distinct observed neighbor PCIs and considers all nine inventory entities.",
+        "Each candidate is identified by its frozen cell key and original gNodeB and Cell ID strings, preserving leading zeros.",
+        "Resolution is explicitly limited to the supplied inventory; any ambiguity remains visible without proximity-based selection.",
+        "Sample references and original ranks are retained, including the supplied rank order in S-METRIC-0010.",
+        "No configured relation, global uniqueness, co-frequency status, colocation, or neighbor-throughput conclusion is introduced."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:44:08.000000",
+          "status": "blocked",
+          "note": "Pending acceptance of the inventory reconciliation input from work order 0005; the identity lookup has not been represented as completed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:44:08.000000",
+          "author": "Casey (E05), Configuration engineer",
+          "text": "Pending action: prepare the inventory-scoped neighbor lookup. An observed PCI is not evidence of an operationally configured neighbor relation."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the accepted inventory reconciliation input.",
+        "Prepare the candidate lookup and submit unresolved identity questions for review."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0022:doc:workorder:0011",
+      "title": "Aggregate Directed Neighbor Observations",
+      "category": "measurement_analysis",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:44:38.000000",
+      "updated_at": "2025-05-07 10:44:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Taylor (E04), Performance analyst",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:1",
+        "M-0022:cell:0000660:3",
+        "M-0022:cell:0000258:26",
+        "M-0022:cell:0000570:15",
+        "M-0022:cell:0000258:5",
+        "M-0022:cell:0000258:25",
+        "M-0022:cell:0000277:26"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare a directed serving-cell and observed-neighbor register using the supplied samples. Each distinct directed pair requires observation bounds, original ranks, and complete sample references. Observation bounds must not be interpreted as continuous visibility or configuration effective dates.",
+      "observed_facts": [
+        {
+          "text": "With PCI 919 serving, the supplied samples list six distinct neighbor PCIs: 737, 218, 291, 454, 430, and 374.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "With PCI 737 serving, the supplied samples list six distinct neighbor PCIs: 919, 218, 889, 291, 430, and 374.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The ten samples contain 37 non-null neighbor entries. Grouping them by serving entity and neighbor PCI yields 12 directed pairs, with the 919-to-737 and 737-to-919 observations remaining separate.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A directed observation register can preserve the available neighbor context for later review. Repeated observations do not establish continuous visibility, an operational neighbor relation, or a mobility defect.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the inventory-scoped identity lookup is accepted, group every non-null neighbor entry by serving entity key and neighbor PCI, retaining direction.",
+        "Prepare one register row per source-supported directed pair with serving key, candidate neighbor key, neighbor PCI, first and last observed timestamps, distinct ranks, and complete measurement references.",
+        "Retain rank-by-sample information so that rank changes are not hidden by aggregation.",
+        "Reconcile the register against all 37 non-null source entries and the source-derived total of 12 distinct directed pairs; flag any requested count that would require an unsupported pair.",
+        "Use observed_measurement as the relation kind. Keep frequency relationship unknown and handover permission null because they are not provided in the available configuration snapshot.",
+        "Explain that timestamp bounds do not establish uninterrupted observation and that missing neighbor slots do not prove network absence.",
+        "Keep serving SS-RSRP distinct from neighbor filtered Tx BRSRP and do not derive neighbor throughput from either quantity."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0010"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "acceptance_criteria": [
+        "The proposed register accounts for all 37 non-null neighbor entries in exactly 12 source-supported directed pairs.",
+        "Each row has exact first and last supplied observation timestamps, original ranks, and complete supporting sample references.",
+        "Reverse-direction observations remain separate; no unsupported thirteenth pair is added.",
+        "Null slots do not create rows, and observation bounds are not presented as continuous visibility or effective configuration intervals.",
+        "Configured relation status, frequency relationship, colocation, and handover permission are not inferred from visibility."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "status": "blocked",
+          "note": "Pending acceptance of the identity lookup from work order 0010; the directed observation register remains proposed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "author": "Taylor (E04), Performance analyst",
+          "text": "Pending action: reconcile directed pairs to the original neighbor slots. Any count discrepancy must be reported rather than resolved by adding an unobserved relation."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the accepted identity lookup.",
+        "Prepare the directed register and submit the source-entry reconciliation for review."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0010"
+      ]
+    },
+    {
+      "ticket_id": "M-0022:doc:workorder:0012",
+      "title": "Review Site Identity and Colocation Evidence",
+      "category": "configuration_clarification",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:45:08.000000",
+      "updated_at": "2025-05-07 10:45:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Casey (E05), Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:1",
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:24",
+        "M-0022:cell:0000258:26",
+        "M-0022:cell:0000258:5",
+        "M-0022:cell:0000258:25",
+        "M-0022:cell:0000660:3",
+        "M-0022:cell:0000570:15",
+        "M-0022:cell:0000277:26"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare evidence-qualified site identity notes for the supplied engineering entities. Separate shared gNodeB identifiers, exact coordinate agreement, and authoritative physical colocation so that later overlap review does not rely on an unsupported site classification.",
+      "observed_facts": [
+        {
+          "text": "Cells 0000258:1 and 0000258:26 have identical supplied coordinates: longitude 128.139523 and latitude 32.623035. Cell 0000258:15 has longitude 128.139524 and latitude 32.623042.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0004",
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "Other cells under gNodeB 0000258 have different coordinate values: Cell 24 has longitude 128.140898 and latitude 32.621691; Cell 5 has 128.140865 and 32.621658; Cell 25 has 128.140865 and 32.621666.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ]
+        },
+        {
+          "text": "The engineering table supplies gNodeB identifiers and coordinates but no authoritative physical-site identifier, site-boundary definition, or coordinate-tolerance rule for determining colocation.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Exact coordinate agreement may be relevant to a site identity review, but it does not independently confirm a shared physical installation. Shared gNodeB identity also does not establish physical colocation.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0004"
+          ],
+          "counter_refs": [
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the neighbor identity lookup is accepted, prepare notes identifying the supplied gNodeB ID and exact coordinate values for each engineering entity.",
+        "Record exact coordinate equality separately from shared gNodeB identity; do not introduce a proximity threshold.",
+        "Keep physical colocation unknown unless authoritative site mapping or an approved classification rule is supplied.",
+        "Prepare a pending clarification request for physical-site identifiers, coordinate provenance and precision, and the applicable colocation definition.",
+        "Do not calculate pairwise distances, assign addresses, or infer that different coordinates necessarily identify different physical sites.",
+        "Submit the notes and unresolved site questions for review without classifying any observed pair as a confirmed non-colocated interference source."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0010"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "acceptance_criteria": [
+        "The proposed site identity notes consider all nine engineering entities and preserve their identifiers and coordinates.",
+        "Exact coordinate agreement for cells 0000258:1 and 0000258:26 is distinguished from a confirmed physical-site classification.",
+        "Shared gNodeB identity is not used as the sole basis for colocation.",
+        "Physical colocation remains unknown without authoritative mapping or an approved rule.",
+        "No distance, invented address, completed site inspection, frequency relationship, or interference finding is introduced."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:45:08.000000",
+          "status": "blocked",
+          "note": "Pending acceptance of the identity lookup from work order 0010; authoritative physical-site clarification is not available."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:45:08.000000",
+          "author": "Casey (E05), Configuration engineer",
+          "text": "Pending action: prepare evidence-qualified site notes. Coordinate equality and shared gNodeB identity must remain separate from a verified physical installation."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the accepted identity lookup.",
+        "Prepare site identity notes and a pending request for authoritative physical-site mapping."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0010"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "artifact_scope": "Work orders 0010 through 0012 only.",
+    "human_review": "pending",
+    "approval_interpretation": "Automatic acceptance permits preparation of this synthetic draft, not human acceptance or operational authorization.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0022:doc:workorder:0010",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0001 through S-CELL-0009: distinct non-null neighbor PCIs and exact inventory lookup",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0011",
+        "json_path": "$.observed_facts",
+        "origin": "deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: count non-null neighbor entries and group by serving entity and neighbor PCI",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0012",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0009: original identifiers, coordinates, exact equality comparisons, and available table fields",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0010",
+        "json_path": "$.dependencies",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=10]; previous_tail ticket 0005",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0011",
+        "json_path": "$.dependencies",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=11]; ticket 0010 materialized earlier in this response",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0012",
+        "json_path": "$.dependencies",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=12]; ticket 0010 materialized earlier in this response",
+        "assumption_id": null
+      }
+    ],
+    "workflow_metadata_provenance": {
+      "origin": "synthetic_proposed_workflow",
+      "authorization_basis": "case_manifest_json.collaboration_policy.work_order_policy; accepted_plan.author_sidecar.workflow_controls",
+      "fields": [
+        "ticket identifiers and titles",
+        "creation and update timestamps",
+        "requester and assignee attribution",
+        "priority and blocked status",
+        "requested actions and acceptance criteria",
+        "status history and pending work notes"
+      ],
+      "timestamp_rule": "Continue the prior batch's 30-second draft-creation cadence from ticket 0009. All timestamps remain inside the collaboration window and before the evidence cutoff.",
+      "interpretation": "These fields describe proposed work packages, not historical operational activity."
+    },
+    "unknown_fields": [
+      "Physical-site identifiers, authoritative colocation classification, coordinate provenance, and coordinate-tolerance rules.",
+      "Frequency, bandwidth, configured neighbor relations, and handover permissions.",
+      "Source timezone and operational configuration effective interval.",
+      "Due dates, closure dates, investigation results, and human acceptance remain unavailable."
+    ],
+    "derived_rules": [
+      {
+        "field": "observed_neighbor_identity",
+        "rule": "Extract non-null neighbor PCIs and resolve candidates by exact PCI equality within the supplied nine-cell inventory only."
+      },
+      {
+        "field": "directed_observation_pairs",
+        "rule": "Group by serving entity_id and neighbor PCI, preserving direction. The 37 non-null entries yield 12 pairs: six for each observed serving entity."
+      },
+      {
+        "field": "coordinate_agreement",
+        "rule": "Compare supplied coordinate values for exact equality only. Do not calculate distance or convert equality into a physical-colocation finding."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly three work orders, numbered 0010 through 0012, are emitted. No base documents or earlier tickets are repeated."
+      },
+      {
+        "check": "Dependency continuity",
+        "status": "passed",
+        "detail": "Ticket 0010 depends on existing ticket 0005. Tickets 0011 and 0012 depend on ticket 0010, materialized earlier in this response. No prior ticket state is changed."
+      },
+      {
+        "check": "Planning count discrepancy",
+        "status": "warning",
+        "detail": "The accepted plan requests thirteen directed pairs for work order 11, but the source-supported grouping yields twelve. This response preserves the source-supported count and reports the discrepancy without modifying the frozen plan."
+      },
+      {
+        "check": "Evidence and operational boundaries",
+        "status": "passed",
+        "detail": "Evidence references resolve only to supplied measurement and engineering records. No parallel artifact, deferred machine data, completed retrieval, implementation, or validation result is asserted."
+      },
+      {
+        "check": "Time boundaries",
+        "status": "passed",
+        "detail": "Draft ticket timestamps run from 2025-05-07 10:44:08.000000 through 2025-05-07 10:45:08.000000. Measurement scope remains the original ten-sample interval."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids_this_batch": [
+      "M-0022:doc:workorder:0010",
+      "M-0022:doc:workorder:0011",
+      "M-0022:doc:workorder:0012"
+    ],
+    "next_ticket_number": 13,
+    "complete": false,
+    "issues": [
+      {
+        "severity": "warning",
+        "field": "accepted_plan.author_sidecar.work_order_plan[number=11].deliverable",
+        "detail": "The planned thirteen-pair deliverable conflicts with the twelve distinct directed pairs supported by the source. Human review of the planning estimate remains pending; no unsupported pair has been created."
+      }
+    ]
+  }
+}

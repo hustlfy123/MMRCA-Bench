@@ -1,0 +1,291 @@
+{
+  "case_id": "M-0003",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0003:doc:workorder:0027",
+      "title": "Assemble the Source Evidence Index",
+      "category": "evidence_management",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:53:58.000000",
+      "updated_at": "2025-05-07 10:53:58.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E06 — Riley, Operations engineer",
+      "responsible_team": "Operations engineering role",
+      "affected_cell_keys": [
+        "M-0003:cell:0000277:12",
+        "M-0003:cell:0000570:40",
+        "M-0003:cell:0000570:27",
+        "M-0003:cell:0000570:15",
+        "M-0003:cell:0000570:13",
+        "M-0003:cell:0000277:25",
+        "M-0003:cell:0000285:15",
+        "M-0003:cell:0000255:17"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:54.000000",
+        "end": "2025-05-07 10:40:03.000000"
+      },
+      "issue_description": "Prepare a source evidence index that allows reviewers to locate each supplied measurement, its canonical anchor and the associated engineering inventory records. Preserve the distinction between original observations, inventory-based identity matching and derived aggregation. Dependency worksheets are pending workflow inputs, not independent radio evidence. The index must not imply that additional measurements, protocol records or attachments have been obtained.",
+      "observed_facts": [
+        {
+          "text": "Ten supplied metric samples span 2025-05-07 10:39:54.000000 through 2025-05-07 10:40:03.000000. Source references S-METRIC-0001 through S-METRIC-0010 map in order to canonical record IDs M-0003:metric:000286 through M-0003:metric:000295.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Eight supplied engineering rows identify cells through gNodeB ID and Cell ID. Their PCI values are 433, 405, 871, 454, 818, 977, 236 and 240 in source-row order. Leading zeros in gNodeB identifiers are part of the supplied identities.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ]
+        },
+        {
+          "text": "The metric samples contain 29 non-null neighbor observations, aggregating into 11 distinct directed serving-entity and neighbor-PCI pairs. These measurements do not establish configured neighbor relations or handover permissions.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "S-METRIC-0007 reports neighbor PCI 676 at rank 3 with filtered Tx BRSRP -112.36 dBm. No supplied engineering row identifies PCI 676. Engineering PCI 240 is present in inventory but is not reported as a serving or neighbor PCI in the ten supplied samples.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A source-level index with explicit identity and derivation links may reduce duplicate counting and prevent measurement observations from being mistaken for configuration or protocol evidence.",
+          "supporting_refs": [
+            "S-METRIC-0007",
+            "S-CELL-0005",
+            "S-CELL-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative",
+          "limitations": "This is an evidence-management rationale, not a technical diagnosis. Indexing does not resolve missing configuration, establish the identity of PCI 676 or confirm any protocol procedure."
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed source-to-canonical reconciliation, engineering identity crosswalk and directed-neighbor aggregation worksheet, retaining their pending review status until review is documented.",
+        "Prepare ten metric index entries containing source_ref, canonical record_id, original timestamp, serving entity key and a locator to the supplied raw and parsed source row. Verify every field against the supplied records without creating additional samples.",
+        "Prepare eight engineering index entries containing source_ref, stable cell key, original gNodeB ID, Cell ID and PCI. Preserve leading zeros and distinguish inventory membership from measurement visibility.",
+        "Add a directed-neighbor crosswalk covering the 11 source-supported pairs. For each pair, retain contributing sample references, observed ranks, observation bounds and the identity-resolution basis. Treat this crosswalk as a derived view, not an additional set of measurements.",
+        "Keep the engineering identity of PCI 676 unresolved with neighbor_cell_key null. Retain PCI 240 as an inventory-only entry rather than inventing a corresponding observed pair.",
+        "Label serving SS-RSRP and neighbor filtered Tx BRSRP separately. Record DL RB Num (Including 0) under its supplied meaning rather than relabeling it as PRB utilization or network load.",
+        "Record missing frequency, bandwidth, mobility parameters, configuration applicability, timezone and unspecified height and transmit-power units as limitations. Do not replace missing values with defaults.",
+        "Check that every indexed evidence identifier resolves to a supplied source or canonical record. Keep pending workflow tickets separate from evidence entries, and do not list unavailable alerts, logs, extended metrics or parallel artifacts as existing evidence.",
+        "Submit the index and a reference-resolution checklist for review. Leave attachment_refs empty until an actual attachment has been produced and verified."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0003:doc:workorder:0002",
+          "required_input": "Reviewed ten-row source-to-canonical reconciliation with original timestamps, source references and canonical anchor IDs.",
+          "satisfaction_status": "pending"
+        },
+        {
+          "ticket_id": "M-0003:doc:workorder:0005",
+          "required_input": "Reviewed eight-entity engineering identity crosswalk preserving stable keys and leading zeros.",
+          "satisfaction_status": "pending"
+        },
+        {
+          "ticket_id": "M-0003:doc:workorder:0011",
+          "required_input": "Reviewed aggregation worksheet containing the 11 source-supported directed neighbor pairs, contributing samples and unresolved identity limitations.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The proposed index contains ten metric entries and eight engineering entries, with no duplicated or fabricated source records.",
+        "Each metric entry preserves its original timestamp and correct canonical anchor mapping from 000286 through 000295.",
+        "Each engineering entry preserves its supplied gNodeB ID, Cell ID, PCI and stable entity key without dropping leading zeros.",
+        "The directed-neighbor crosswalk covers 29 non-null observations grouped into exactly 11 distinct directed pairs; aggregation rows are not counted as new measurements.",
+        "PCI 676 remains unresolved, PCI 240 remains inventory-only, and PCI matching is qualified as limited to the supplied inventory.",
+        "Original facts, deterministic links, unknown fields and pending workflow inputs are distinguishable. No configured relation, protocol outcome, co-frequency relationship or physical colocation is inferred.",
+        "Every evidence reference resolves to supplied source or canonical data. No unavailable attachment or deferred machine record is represented as existing evidence.",
+        "Index preparation and review remain pending until documented; no completed retrieval, approved finding or operational closure is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:53:58.000000",
+          "status": "open",
+          "note": "Evidence-index assembly is proposed; dependency reviews, index preparation and reference verification remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:53:58.000000",
+          "author": "E06",
+          "text": "Requested output is a source evidence index and reference-resolution checklist. No index attachment, completed reconciliation review or additional evidence retrieval is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the three dependency worksheets with their current review states.",
+        "Prepare the source index and derived-neighbor crosswalk for reference-resolution review."
+      ],
+      "related_ticket_ids": [
+        "M-0003:doc:workorder:0002",
+        "M-0003:doc:workorder:0005",
+        "M-0003:doc:workorder:0011"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "approval_status": "Caller-accepted synthetic draft; human review pending.",
+    "completion_scope": "Only work order 27 is materialized in this response. Operational execution remains pending.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0003:doc:workorder:0027",
+        "json_path": "observed_facts[0]; evidence_refs",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; canonical_metrics_jsonl.record_id and source_ref",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0027",
+        "json_path": "affected_cell_keys; observed_facts[1]",
+        "origin": "source",
+        "source_ref": "S-CELL-0001 through S-CELL-0008; case_manifest_json.entities",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0027",
+        "json_path": "observed_facts[2]; observed_facts[3]",
+        "origin": "deterministic_derivation",
+        "source_ref": "Non-null neighbor counting and directed-pair grouping across all ten source samples; PCI matching against all eight supplied engineering rows",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0027",
+        "json_path": "title; category; assignee; dependencies; related_ticket_ids",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=27]; speaker_assignment; supplied continuation context",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0027",
+        "json_path": "created_at; updated_at; status_history; work_notes",
+        "origin": "synthetic_plan",
+        "source_ref": "Accepted authoring window and continuation of the 20-second ticket-authoring cadence after work order 26",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0003:doc:workorder:0027",
+        "json_path": "requested_actions; acceptance_criteria; next_actions; working_hypotheses",
+        "origin": "synthetic_plan",
+        "source_ref": "Accepted evidence-management work package and shared policy limiting content to proposed tasks and supplied observations",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Timezone",
+      "Configuration capture time, revision, effective interval and change reference",
+      "Frequency and bandwidth",
+      "Configured neighbor relations and handover permissions",
+      "Mobility events, offsets, hysteresis and time to trigger",
+      "Height and maximum transmit-power units",
+      "PRB utilization and network load",
+      "Engineering identity of observed PCI 676",
+      "Completion and review status of dependency deliverables",
+      "Evidence-index attachment identifier"
+    ],
+    "derived_rules": [
+      "Preserve the supplied one-to-one mapping between ten source samples and canonical anchors 000286 through 000295.",
+      "Use case, gNodeB ID and Cell ID for stable engineering keys; retain leading zeros.",
+      "Count only non-null neighbor slots and group by directed serving entity and neighbor PCI.",
+      "The source supports 29 non-null neighbor observations and 11 distinct directed pairs.",
+      "Resolve neighbor identities only within the supplied inventory; leave PCI 676 unresolved.",
+      "Do not treat inventory-only PCI 240 as an observed serving or neighbor entity.",
+      "Authoring timestamps describe coordination activity, not additional radio measurements."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Generated exactly one work order with global number 27 and no base documents.",
+      "Reviewed all ten source samples and all eight engineering entities for indexing scope.",
+      "Continued after work order 26 without changing prior ticket states.",
+      "Used only assigned personnel and role-based responsibility labels.",
+      "The authoring timestamp falls within the collaboration window and before the evidence cutoff.",
+      "All evidence references resolve to supplied source records; dependency IDs are workflow links, not measurement evidence.",
+      "No parallel artifact, deferred machine record or unavailable attachment is cited as evidence.",
+      "No source answer label, numerical geometry result, completed investigation, configuration change or validation measurement is included."
+    ],
+    "completed_ticket_ids": [
+      "M-0003:doc:workorder:0027"
+    ],
+    "completed_ticket_ids_semantics": "Ticket documents materialized in this response, not operational tasks completed.",
+    "next_ticket_number": 28,
+    "complete": false,
+    "issues": [
+      {
+        "type": "planning_count_discrepancy",
+        "reference": "accepted_plan.author_sidecar.work_order_plan[number=11].proposed_output",
+        "detail": "The earlier plan estimates twelve directed neighbor pairs. Supplied observations support eleven, consistent with the provided neighbor document and subsequent continuation records. This ticket requests the eleven supported pairs without modifying the frozen plan."
+      },
+      {
+        "type": "review_pending",
+        "reference": "case_manifest_json.validation.human_review",
+        "detail": "Automatic acceptance permits this synthetic draft but does not constitute human review, operational approval or evidence that any proposed task has been executed."
+      }
+    ]
+  }
+}

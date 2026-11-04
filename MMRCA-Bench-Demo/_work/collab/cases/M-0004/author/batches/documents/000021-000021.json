@@ -1,0 +1,268 @@
+{
+  "case_id": "M-0004",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0004:doc:workorder:0021",
+      "title": "Check PCI Modulo Relationships",
+      "category": "pci_arithmetic_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:03:27.000000",
+      "updated_at": "2025-05-07 11:03:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan — Incident coordinator",
+      "assignee": "E04 — Taylor — Performance analyst",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0004:cell:0000570:40",
+        "M-0004:cell:0000570:15",
+        "M-0004:cell:0000277:13",
+        "M-0004:cell:0000570:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:58:03.000000",
+        "end": "2025-05-07 10:58:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a reproducible modulo-30 arithmetic worksheet for every directed serving-neighbor PCI pair observed in the ten supplied samples. Keep numerical comparison separate from engineering identity resolution and interference assessment. The task does not establish carrier compatibility, an interfering transmitter, or the absence of other interference mechanisms.",
+      "observed_facts": [
+        {
+          "text": "While serving PCI 405 is recorded, the distinct observed neighbor PCIs are 454, 650, 618, and 719.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "While serving PCI 454 is recorded, the distinct observed neighbor PCIs are 405, 650, 618, 719, 676, and 818.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Applying integer remainder arithmetic to the supplied PCI values gives 405 mod 30 = 15, 454 mod 30 = 4, 650 mod 30 = 20, 618 mod 30 = 18, 719 mod 30 = 29, 676 mod 30 = 16, and 818 mod 30 = 8. These are deterministic calculations, not additional radio measurements.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The supplied engineering inventory contains PCI matches for 405, 454, 650, and 818, but none for 618, 719, or 676. Arithmetic on the observed PCI values does not resolve the missing engineering identities.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A modulo-30 worksheet may support a narrowly scoped screening check for the observed pairs. None of the ten observed directed pairs has equal serving and neighbor remainders. This arithmetic finding neither demonstrates interference nor excludes interference from other mechanisms or transmitters outside the supplied observations.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed neighbor candidate lookup or an explicit missing-input assessment before preparing the formal worksheet.",
+        "Enumerate the ten distinct directed serving-neighbor PCI pairs from all non-null Top Set entries in the supplied samples. Retain every occurrence reference for each pair.",
+        "Calculate each remainder using r = PCI - 30 * floor(PCI / 30), and record serving PCI, neighbor PCI, both remainders, and their equality result.",
+        "Prepare four rows for serving PCI 405 with neighbor PCIs 454, 650, 618, and 719, and six rows for serving PCI 454 with neighbor PCIs 405, 650, 618, 719, 676, and 818.",
+        "Include inventory-qualified cell keys where supported. Keep neighbor cell keys null for PCIs 618, 719, and 676; the arithmetic check may retain these observed PCI values without inventing identities.",
+        "Keep the worksheet distinct from configured neighbor relations, carrier information, and interference attribution. Frequency relationships remain unknown because carrier frequencies are not provided in the available configuration snapshot.",
+        "Submit the worksheet for technical review with a statement limiting its findings to recorded pairs and arithmetic equality. Do not recommend PCI reassignment or claim that interference has been confirmed or eliminated."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0004:doc:workorder:0011",
+          "required_input": "Reviewed neighbor candidate lookup or an explicit missing-input assessment preserving unresolved identities.",
+          "status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The worksheet contains exactly ten directed serving-neighbor rows accounting for all 33 non-null neighbor occurrences through their source references.",
+        "Serving remainders are 15 for PCI 405 and 4 for PCI 454. Neighbor remainders are reproducible from the documented integer formula.",
+        "All ten rows record unequal serving and neighbor modulo-30 remainders; repeated occurrences are not counted as additional distinct pairs.",
+        "PCIs 618, 719, and 676 retain null engineering identity keys, while any other identity match is explicitly limited to the supplied inventory.",
+        "Every row has resolvable source measurement references, and each populated engineering identity has a supporting engineering reference.",
+        "The review distinguishes arithmetic equality from physical interference and does not claim that unequal remainders exclude other interference mechanisms.",
+        "No carrier value, configured relation, additional observation, PCI change, completed technical review, or validation result is invented."
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:27.000000",
+          "status": "blocked",
+          "note": "Proposed PCI arithmetic review awaiting the neighbor identity review input or its missing-input assessment. No completed worksheet or technical approval is recorded."
+        }
+      ],
+      "work_notes": [
+        "The arithmetic values stated in this task are reproducible source-derived inputs; they do not imply completion of the requested worksheet or review.",
+        "Affected cell keys include only supplied engineering entities associated with observed pairs. No keys are assigned to unresolved neighbors.",
+        "The dependency identifies a previously drafted work package, not a completed evidence attachment.",
+        "No formal responsible team, due date, or authorized PCI change is supplied."
+      ],
+      "result": null,
+      "next_actions": [
+        "Taylor to obtain the neighbor lookup review or its missing-input assessment, prepare the ten-pair modulo worksheet, and submit it for technical review with explicit interpretation limits."
+      ],
+      "related_ticket_ids": [
+        "M-0004:doc:workorder:0011"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "scope": "Work order 21 only. No base documents or other work orders are regenerated.",
+    "approval_status": "Automatically accepted for synthetic drafting only; human review remains pending. No operational execution is authorized.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0004:doc:workorder:0021",
+        "json_path": "$.work_orders[0].observed_facts[0:2]",
+        "origin": "derived",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; distinct directed serving-neighbor PCI grouping",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0021",
+        "json_path": "$.work_orders[0].observed_facts[2]",
+        "origin": "derived",
+        "source_ref": "S-METRIC-0001; S-METRIC-0004; S-METRIC-0005; S-METRIC-0006; S-METRIC-0008; integer modulo-30 arithmetic",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0021",
+        "json_path": "$.work_orders[0].observed_facts[3]",
+        "origin": "derived",
+        "source_ref": "S-CELL-0001 through S-CELL-0006; inventory-scoped PCI matching",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0021",
+        "json_path": "$.work_orders[0].data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window; case_manifest_json.timeline.timezone",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0021",
+        "json_path": "$.work_orders[0].requester; $.work_orders[0].assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment; modality_context_json.accepted_plan.author_sidecar.work_order_plan[number=21]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0021",
+        "json_path": "$.work_orders[0].created_at; $.work_orders[0].updated_at; $.work_orders[0].status_history",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "case_manifest_json.timeline.collaboration_window.start; modality_context_json.previous_tail; modality_context_json.shared_authoring_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0021",
+        "json_path": "$.work_orders[0].requested_actions; $.work_orders[0].dependencies; $.work_orders[0].acceptance_criteria; $.work_orders[0].status",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[number=21]; modality_context_json.previous_tail[ticket_id=M-0004:doc:workorder:0011]",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Source timezone",
+      "Formal responsible team and due date",
+      "Engineering identities for PCIs 618, 719, and 676",
+      "Carrier frequencies, bandwidths, and frequency relationships",
+      "Configured neighbor relations and handover permissions",
+      "Physical interference mechanism and transmitter attribution",
+      "Completion and technical acceptance of the proposed worksheet"
+    ],
+    "derived_rules": [
+      "Inspect all ten supplied measurement rows and all six engineering records; do not add observations.",
+      "Group non-null neighbor occurrences by serving entity and neighbor PCI, yielding ten directed pairs and 33 occurrences.",
+      "Calculate modulo-30 remainder as PCI - 30 * floor(PCI / 30).",
+      "Compare remainders only within observed directed serving-neighbor pairs; none of the ten pairs has equal remainders.",
+      "Modulo arithmetic does not resolve engineering identity or establish interference causation.",
+      "Document authoring timestamps are not network observations or evidence of historical ticket execution."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly one work order is generated with global number 21; documents is empty."
+      },
+      {
+        "check": "Arithmetic",
+        "status": "passed",
+        "detail": "Remainders for PCIs 405, 454, 650, 618, 719, 676, and 818 are respectively 15, 4, 20, 18, 29, 16, and 8."
+      },
+      {
+        "check": "Dependency continuity",
+        "status": "passed",
+        "detail": "The sole dependency is work order 11, supplied in previous_tail with blocked status. Its completion is not assumed."
+      },
+      {
+        "check": "Evidence boundaries",
+        "status": "passed",
+        "detail": "Evidence references resolve only to supplied metric and engineering records. No parallel artifacts, deferred machine records, or nonexistent attachments are cited."
+      },
+      {
+        "check": "Timeline and operational claims",
+        "status": "passed",
+        "detail": "Draft timestamps are within the collaboration window and precede the evidence cutoff. No completed review, network change, retest, or closure is claimed."
+      },
+      {
+        "check": "Human acceptance",
+        "status": "pending",
+        "detail": "Automatic acceptance permits synthetic drafting only; human acceptance and operational authorization are not asserted."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "generated_ticket_ids": [
+      "M-0004:doc:workorder:0021"
+    ],
+    "next_ticket_number": 22,
+    "complete": false,
+    "issues": []
+  }
+}

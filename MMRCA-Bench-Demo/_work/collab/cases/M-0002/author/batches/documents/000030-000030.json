@@ -1,0 +1,354 @@
+{
+  "case_id": "M-0002",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0002:doc:workorder:0030",
+      "title": "Prepare a Balanced Technical Review",
+      "category": "technical_investigation_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:34:38.000000",
+      "updated_at": "2025-05-07 10:34:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E02 Morgan — Radio optimization engineer",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0002:cell:0000277:27",
+        "M-0002:cell:0000258:24",
+        "M-0002:unresolved_serving_pci:575"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:29:14.000000",
+        "end": "2025-05-07 10:29:23.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a balanced technical review of the supplied throughput variability and proposed investigation work packages. Separate source observations, reproducible derivations, tentative explanations and missing evidence. Assess radio quality, coverage context, identifier reuse, neighbor visibility, mobility, scheduled resources and reported speed without turning incomplete evidence into a confirmed diagnosis. The deliverable is a review matrix and recommended next investigation steps, not an implementation approval or incident closure.",
+      "observed_facts": [
+        {
+          "text": "Four supplied samples have MAC downlink throughput below 600 Mbps: 226.57 Mbps at 2025-05-07 10:29:19.000000, 370.1 Mbps at 2025-05-07 10:29:20.000000, 404.9 Mbps at 2025-05-07 10:29:21.000000 and 423.58 Mbps at 2025-05-07 10:29:22.000000. These are sample observations, not proof of a continuous impairment duration.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "The four below-threshold samples report serving SS-SINR values of 3.48, 3.59, 3.56 and 3.88 dB. However, S-METRIC-0005 reports 1163.83 Mbps at 4.38 dB, and S-METRIC-0010 reports 982.37 Mbps at 1.83 dB. This small sample set does not establish a simple monotonic relationship between the reported SINR and throughput.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "PCI 455 and PCI 575 are observed as serving and rank-1 neighbor contexts in opposite directions across the supplied samples. Both identifiers have remainder 5 when divided by 30. This arithmetic relationship does not establish a common carrier, an interference mechanism or a measured performance impact.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0008",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The last supplied sample served by PCI 455 is S-METRIC-0007 at 2025-05-07 10:29:20.000000, and the next supplied sample is served by PCI 575 at 2025-05-07 10:29:21.000000. Below-threshold throughput is already present before this bracket. The records provide no protocol procedure type, exact transition time or procedure outcome.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "Every supplied DL RB Num (Including 0) value is above 160; the observed range is 194.04 to 209.46. Every supplied GPS speed is below 40 km/h; the observed range is 3 to 32 km/h. These checks apply only to the ten supplied samples and do not establish utilization, network load or conditions between samples.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The supplied engineering row for PCI 455 identifies gNodeB 0000277, Cell ID 27, mechanical downtilt 4 degrees, digital tilt raw value 255 and beam scenario DEFAULT. Under the supplied decoding rules, the digital tilt represents 6 degrees and the vertical beamwidth is 6 degrees. These settings alone do not establish an excessive-tilt defect or a coverage-distance result.",
+          "evidence_refs": [
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "text": "The engineering snapshot provides no carrier frequency, bandwidth, configured neighbor permissions, handover parameter set or configuration effective interval. Neither PCI 575 nor PCI 813 has a matching engineering row in that snapshot. Serving SS-RSRP and neighbor filtered Tx BRSRP are separately labeled measurements, not directly equivalent power metrics.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009",
+            "S-CELL-0010",
+            "S-METRIC-0003",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Radio-quality or coverage interaction may contribute to throughput variability. The low-throughput samples provide relevant radio context, but the higher-throughput observations at similarly low or lower reported SINR limit a single-metric explanation. Coverage geometry and overlap severity remain unverified.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        },
+        {
+          "description": "The observed identifier reuse pattern warrants a conditional interference investigation. Confirmation would require resolved endpoint identities, applicable carrier information and evidence of an interference mechanism. The same visible pair also occurs in higher-throughput samples, so identifier arithmetic and neighbor visibility alone do not establish causation.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        },
+        {
+          "description": "Mobility procedures or unmeasured scheduling and transmission factors could affect performance, but the sampled serving change does not establish a protocol handover count or outcome. Below-threshold throughput precedes that bracket, and later throughput exceeds the threshold without another sampled serving-PCI change.",
+          "supporting_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the proposed predecessor reviews are available, prepare a technical review matrix with separate columns for the engineering question, supplied support, counterevidence, missing inputs, interpretation limits and recommended next step. If a predecessor deliverable remains unavailable, record that status rather than inventing its findings.",
+        "Cover radio-quality variability, antenna and coverage context, identifier reuse, overlap and colocation, the sampled serving transition, scheduled resources, reported speed and alternative-cell throughput comparison. Do not frame these as confirmed faults or reproduce a diagnostic answer list.",
+        "Anchor the throughput discussion to all ten supplied samples, explicitly contrasting the four below-threshold observations with S-METRIC-0005 and S-METRIC-0010. Do not treat either higher-throughput sample as post-change recovery.",
+        "For identifier reuse, reproduce the arithmetic from the observed PCIs and clearly separate that derivation from any interference claim. Retain endpoint identity and frequency relationship as unresolved where records are missing.",
+        "For coverage and overlap, preserve raw antenna fields and the supplied decoding rules. Do not add mechanical and digital angles into an assumed total angle, calculate unapproved distances, infer colocation, or subtract serving SS-RSRP and neighbor filtered Tx BRSRP as an equivalent-RSRP margin.",
+        "For mobility, retain the adjacent-sample transition bracket and distinguish it from exact procedure timing, actual handover frequency and protocol outcome. Include the below-threshold observations preceding the bracket.",
+        "For resources and speed, record the bounded sample checks without interpreting RB values as utilization or claiming that speed has no effect under other conditions. Distinguish unsupported threshold explanations from broader unresolved scheduler or mobility questions.",
+        "For alternative-cell performance, state that the available throughput values are sequential serving-cell observations, not simultaneous matched tests. Neighbor rank and filtered Tx BRSRP must not substitute for neighbor throughput.",
+        "Propose next investigation steps according to the evidence needed to discriminate between explanations. Separate source-based reviews that can proceed now from optional additional-evidence requests and any conditions required before a configuration proposal could be considered.",
+        "Submit the matrix for technical review. Keep configuration changes, implementation authorization, repeat-test execution, verification and closure pending."
+      ],
+      "dependencies": [
+        "M-0002:doc:workorder:0016",
+        "M-0002:doc:workorder:0017",
+        "M-0002:doc:workorder:0018",
+        "M-0002:doc:workorder:0019",
+        "M-0002:doc:workorder:0020",
+        "M-0002:doc:workorder:0021",
+        "M-0002:doc:workorder:0024",
+        "M-0002:doc:workorder:0026",
+        "M-0002:doc:workorder:0027"
+      ],
+      "acceptance_criteria": [
+        "The matrix addresses every specified review topic and distinguishes support, counterevidence and unavailable evidence without declaring a verified root cause.",
+        "The four below-threshold samples and both specified higher-throughput comparison samples retain their original values and source references.",
+        "The identifier arithmetic is reproducible, but no same-frequency operation, interference mechanism or causal performance impact is asserted from that arithmetic alone.",
+        "Missing identities, carrier records, configuration validity, handover parameters, protocol outcomes and network-load measurements remain explicitly unresolved.",
+        "Serving SS-RSRP and neighbor filtered Tx BRSRP remain separately labeled, with no equivalent-measurement margin or unsupported coverage-distance result.",
+        "One sampled serving-PCI change is not reported as a complete protocol handover count, and higher throughput within the source window is not reported as recovery after remediation.",
+        "RB and speed findings remain limited to the supplied samples and do not become utilization estimates or blanket exclusions of broader engineering possibilities.",
+        "Predecessor work-package identifiers appear only as workflow relationships, not as proof that deliverables, approvals or attachments exist.",
+        "Recommendations identify discriminating evidence and review conditions without selecting an unsupported parameter change or requiring deferred artifacts to complete the source-based review.",
+        "The deliverable remains a proposed review submission with no completed change, accepted verification, incident closure or invented future measurement."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009",
+        "S-CELL-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "status": "open",
+          "note": "Proposed technical review task; predecessor analyses remain pending. No technical review acceptance or implementation authorization is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "author": "E02 Morgan — Radio optimization engineer",
+          "text": "Pending work: prepare the balanced evidence matrix and discriminating next steps. Source-linked facts and arithmetic checks listed in this task do not establish that a consolidated review has been completed or accepted."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await predecessor review inputs, then submit the balanced technical matrix with unresolved inputs and conditional investigation recommendations retained."
+      ],
+      "related_ticket_ids": [
+        "M-0002:doc:workorder:0016",
+        "M-0002:doc:workorder:0017",
+        "M-0002:doc:workorder:0018",
+        "M-0002:doc:workorder:0019",
+        "M-0002:doc:workorder:0020",
+        "M-0002:doc:workorder:0021",
+        "M-0002:doc:workorder:0024",
+        "M-0002:doc:workorder:0026",
+        "M-0002:doc:workorder:0027"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "plan_version": "v1",
+    "batch_start": 30,
+    "batch_end": 30,
+    "human_review": "pending",
+    "release_status": "synthetic_draft_not_human_accepted",
+    "approval_note": "Automatic acceptance permits this proposed documentary draft under the shared authoring policy. It does not constitute human acceptance or authorize network changes.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0002:doc:workorder:0030",
+        "json_path": "$.work_orders[0].observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "case_manifest_json.source_tables",
+        "assumption_id": null,
+        "note": "Facts use the supplied measurement and engineering rows. Threshold selections, sample ranges, adjacent-sample comparison and identifier remainders are deterministic derivations, not new observations."
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0030",
+        "json_path": "$.work_orders[0].data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0030",
+        "json_path": "$.work_orders[0].assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0030",
+        "json_path": "$.work_orders[0].dependencies",
+        "origin": "accepted_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[29]",
+        "assumption_id": null,
+        "note": "Dependencies identify proposed work packages only; no predecessor completion is asserted."
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0030",
+        "json_path": "$.work_orders[0]",
+        "origin": "synthetic_documentary_workflow",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.execution_contract",
+        "assumption_id": null,
+        "fields": [
+          "created_at",
+          "updated_at",
+          "status_history",
+          "work_notes",
+          "requested_actions",
+          "acceptance_criteria"
+        ],
+        "note": "Proposed workflow content is permitted by the caller-accepted draft policy. Documentary timestamps retain the preceding batch convention at the collaboration-window start; they are not historical ticket-system events or radio observations."
+      }
+    ],
+    "unknown_fields": [
+      "Timezone",
+      "Engineering identities for observed PCI 575 and PCI 813",
+      "Carrier frequency, bandwidth and frequency relationships",
+      "Authoritative site-colocation classification",
+      "Configured neighbor relations and handover permissions",
+      "Handover parameters, procedure type, exact timing and outcome",
+      "PRB utilization and network load",
+      "Height and maximum transmit-power units",
+      "Configuration revision, effective interval and change reference",
+      "Predecessor deliverable completion and review acceptance"
+    ],
+    "derived_rules": [
+      {
+        "rule": "Select supplied samples with MAC downlink throughput strictly below 600 Mbps; the selected references are S-METRIC-0006 through S-METRIC-0009.",
+        "origin": "deterministic_derivation"
+      },
+      {
+        "rule": "Compute integer remainders from observed identifiers: 455 mod 30 = 5 and 575 mod 30 = 5. No carrier relationship or interference finding follows from this calculation.",
+        "origin": "deterministic_derivation"
+      },
+      {
+        "rule": "Compare adjacent serving PCI values; only S-METRIC-0007 to S-METRIC-0008 changes sampled serving PCI. Exact protocol timing and outcome remain unknown.",
+        "origin": "deterministic_derivation"
+      },
+      {
+        "rule": "Compute minimum and maximum from the ten supplied values only: reported RB statistic 194.04 to 209.46; reported speed 3 to 32 km/h.",
+        "origin": "deterministic_derivation"
+      },
+      {
+        "rule": "Decode digital tilt raw value 255 as 6 degrees and DEFAULT beam scenario as 6-degree vertical beamwidth under the supplied case rules.",
+        "origin": "source_defined_derivation",
+        "source_ref": "source_case_json.question"
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly one work order is emitted, numbered 0030; no base documents or previous tickets are repeated.",
+      "The title, assignee and nine dependencies match the accepted work-order plan.",
+      "All evidence references resolve to supplied source records; workflow dependencies are not evidence attachments.",
+      "All ten measurement rows and all ten engineering rows were considered within the review scope.",
+      "No diagnostic answer label or original answer is reproduced.",
+      "All documentary timestamps remain within the collaboration window and before the evidence cutoff.",
+      "No new radio observation, executed retrieval, completed review, approved change or verification result is asserted.",
+      "Deferred alerts, logs and extended metrics remain nonblocking.",
+      "Human review remains pending."
+    ],
+    "completed_ticket_ids": [],
+    "generated_ticket_ids": [
+      "M-0002:doc:workorder:0030"
+    ],
+    "next_ticket_number": 31,
+    "complete": false,
+    "issues": [
+      "This response completes only the requested generation batch, not the full 35-work-order package.",
+      "The work order remains open with result null; generated content is not evidence of operational execution.",
+      "No human acceptance or network-change authorization is supplied."
+    ]
+  }
+}

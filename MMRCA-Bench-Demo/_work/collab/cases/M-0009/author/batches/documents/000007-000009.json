@@ -1,0 +1,559 @@
+{
+  "case_id": "M-0009",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0009:doc:workorder:0007",
+      "title": "Review the final high-throughput sample",
+      "category": "performance_analysis",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:09:37.000000",
+      "updated_at": "2025-05-07 11:09:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0009:unresolved_serving_pci:865"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:01:20.000000",
+        "end": "2025-05-07 11:01:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a sample-aligned review of the final high-throughput observation and the two preceding observations under serving PCI 865. Determine what can be described directly from these samples without treating the final value as sustained recovery, a completed repair or evidence that this cell consistently provides better throughput.",
+      "observed_facts": [
+        {
+          "text": "The three final supplied samples all report serving PCI 865. Their MAC downlink throughput values are 233.79 Mbps at 11:01:20.000000, 94.76 Mbps at 11:01:21.000000 and 1069.66 Mbps at 11:01:22.000000.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Between the final two samples, serving SS-RSRP changes from -75.19 to -74.41 dBm, serving SS-SINR from 17.3 to 16.07 dB, GPS speed from 27 to 19 km/h and the scheduled downlink RB observation from 197.0 to 175.0.",
+          "evidence_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "In the final sample, PCI 745 is the rank-one neighbor with filtered Tx BRSRP of -91.97 dBm. This neighbor signal measurement is distinct from the serving SS-RSRP measurement.",
+          "evidence_refs": [
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The final sample demonstrates that above-threshold throughput is observed under PCI 865 within the supplied window. A single final sample cannot establish persistence or identify the mechanism behind the preceding low values.",
+          "supporting_refs": [
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "confidence": "tentative"
+        },
+        {
+          "description": "The final two samples do not support a simple explanation in which higher sampled SINR or more scheduled RBs alone produces higher throughput: throughput rises while both reported values decrease. Other relevant measurement context remains unavailable.",
+          "supporting_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the exception-register prerequisite, prepare a three-row comparison for the final supplied samples.",
+        "Retain timestamp, serving entity key, serving PCI, MAC downlink throughput, serving SS-RSRP, serving SS-SINR, GPS speed and scheduled downlink RB observation for each sample.",
+        "Describe the final value as an above-threshold observation rather than verified recovery or restored service.",
+        "Document that the serving PCI remains unchanged across these three samples without inferring an unchanged beam, scheduler state or complete radio configuration.",
+        "Keep neighbor filtered Tx BRSRP separate from serving SS-RSRP and do not infer neighbor throughput from signal measurements.",
+        "List the missing traffic, aggregation and diagnostic context needed before explaining the throughput increase."
+      ],
+      "dependencies": [
+        "M-0009:doc:workorder:0005"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "acceptance_criteria": [
+        "The comparison contains exactly the three supplied samples at 11:01:20.000000, 11:01:21.000000 and 11:01:22.000000.",
+        "The original throughput values and sample-aligned radio, speed and scheduled-RB values are preserved.",
+        "The final high-throughput observation is retained alongside the preceding low-throughput observations under the same serving PCI.",
+        "No sustained recovery, completed remediation, simultaneous neighbor-throughput comparison or post-window measurement is asserted.",
+        "The discussion explicitly retains the final two samples as a limitation on a simple SINR-only or scheduled-RB-only explanation."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:09:37.000000",
+          "status": "blocked",
+          "note": "Proposed final-sample review is pending the exception-register prerequisite; no completed review or recovery finding is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:09:37.000000",
+          "author_id": "E04",
+          "text": "The source ends at the high-throughput sample. There is no supplied follow-up interval with which to assess persistence, and no repair event is available for attribution."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain review and release of the exception-register prerequisite.",
+        "Prepare the three-row comparison and submit its interpretation limits for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0009:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0009:doc:workorder:0008",
+      "title": "Audit engineering identity and field transcription",
+      "category": "configuration_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:10:07.000000",
+      "updated_at": "2025-05-07 11:10:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0009:cell:0000277:29",
+        "M-0009:cell:0000277:28",
+        "M-0009:cell:0000570:40",
+        "M-0009:cell:0000570:24",
+        "M-0009:cell:0000502:14",
+        "M-0009:cell:0000570:25",
+        "M-0009:cell:0000277:24",
+        "M-0009:cell:0000570:51"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:01:13.000000",
+        "end": "2025-05-07 11:01:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an eight-row audit of the supplied engineering inventory against its original records and frozen entity mappings. Preserve identifiers and all supplied parameter values, distinguish raw fields from rule-derived fields, and flag values or metadata needing authoritative confirmation without silently correcting the inventory. The measurement window identifies investigation context, not a proven configuration-effective interval.",
+      "observed_facts": [
+        {
+          "text": "The supplied engineering inventory contains eight rows. Stable identities use gNodeB ID and Cell ID together; Cell ID 24 appears under both gNodeB 0000570 and gNodeB 0000277.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ]
+        },
+        {
+          "text": "The engineering row for gNodeB 0000277, Cell 28 supplies PCI 1845. That value is retained as supplied and is not replaced with a guessed correction.",
+          "evidence_refs": [
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "The row for gNodeB 0000570, Cell 40 supplies digital azimuth -20, beam scenario SCENARIO_3 and TxRx mode 64T64R. The other seven supplied rows use DEFAULT and 32T32R.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ]
+        },
+        {
+          "text": "The source engineering headers do not specify units for Height or Max Transmit Power. Carrier frequency, bandwidth, configuration revision and effective dates are not provided in the available configuration snapshot.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A row-level audit can distinguish transcription issues from values that require authoritative engineering confirmation. No transcription discrepancy or corrected value is established before the audit.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After scope review, prepare one audit row for each supplied engineering record and its frozen stable entity key.",
+        "Compare gNodeB ID, Cell ID, coordinates, mechanical azimuth, mechanical downtilt, raw digital tilt, digital azimuth, beam scenario, height, PCI, TxRx mode, maximum transmit power and antenna model against the original parsed fields.",
+        "Preserve leading zeros in gNodeB identifiers and do not use PCI or Cell ID alone as a network-wide unique identity.",
+        "Check that decoded electronic tilt and vertical beamwidth are separately identified as case-rule derivations rather than additional exported fields.",
+        "Flag PCI 1845 for authoritative confirmation while retaining the original value and source reference; do not guess a replacement or attribute a performance effect.",
+        "Record missing units as unit_not_specified and keep unavailable carrier, revision and effective-date fields null.",
+        "Report discrepancies and confirmation questions separately from the unchanged source inventory; do not infer physical colocation from a shared gNodeB identifier."
+      ],
+      "dependencies": [
+        "M-0009:doc:workorder:0001"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008"
+      ],
+      "acceptance_criteria": [
+        "The audit contains exactly eight rows, each linked to one original engineering record and its frozen stable entity key.",
+        "Every supplied engineering field is checked without dropping leading zeros or merging distinct gNodeB and Cell ID combinations.",
+        "PCI 1845 and digital azimuth -20 remain unchanged; any confirmation request is recorded separately.",
+        "Raw digital tilt and beam scenario remain distinguishable from their rule-derived interpretations; mechanical and electronic angles are not combined into an asserted physical total.",
+        "Height and power units remain unit_not_specified, and missing carrier, revision and effective-date information remains null.",
+        "No authoritative confirmation, configuration export, network change or completed audit result is asserted."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:10:07.000000",
+          "status": "blocked",
+          "note": "Proposed engineering audit is pending the scope-review prerequisite; no completed audit or authoritative correction is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:10:07.000000",
+          "author_id": "E05",
+          "text": "Source preservation and engineering confirmation are separate tasks. A value flagged for confirmation must remain visible in its original form, and the supplied snapshot has no established effective interval."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain release of the scope-review prerequisite.",
+        "Prepare the eight-row audit checklist and a separate list of authoritative confirmation questions."
+      ],
+      "related_ticket_ids": [
+        "M-0009:doc:workorder:0001"
+      ]
+    },
+    {
+      "ticket_id": "M-0009:doc:workorder:0009",
+      "title": "Request identity resolution for observed PCI 865",
+      "category": "configuration_retrieval",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:10:37.000000",
+      "updated_at": "2025-05-07 11:10:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0009:unresolved_serving_pci:865"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:01:13.000000",
+        "end": "2025-05-07 11:01:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a read-only request for the authoritative engineering identity and applicable configuration of observed PCI 865. The supplied engineering inventory has no matching row, so the observed serving entity must remain unresolved until sufficiently scoped authoritative information is available. This ticket does not assert that a request has been sent or a response received.",
+      "observed_facts": [
+        {
+          "text": "PCI 865 appears as the rank-one neighbor in each of the first seven supplied samples, while serving PCI is 745.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The final three samples report serving PCI 865 and retain the stable unresolved observed entity key M-0009:unresolved_serving_pci:865. They do not supply its gNodeB ID or Cell ID.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "None of the eight supplied engineering rows has PCI 865.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The engineering inventory may not include the entity represented by observed PCI 865. Its absence from the supplied snapshot is an information gap, not evidence that the cell is unauthorized, misconfigured or faulty.",
+          "supporting_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the engineering-audit prerequisite, prepare an identity query scoped by the exact supplied timestamps, coordinate pairs and observed PCI 865.",
+        "Request authoritative gNodeB ID, Cell ID and any available cell-global identity sufficient to distinguish potential PCI reuse.",
+        "Request the applicable engineering parameters, carrier identifiers, configuration revision, effective interval and source provenance, retaining unavailable fields as unknown.",
+        "Ask the response provider to distinguish historical configuration applicable to the measurement window from any current snapshot.",
+        "Retain all returned candidates if the response is ambiguous; do not select a cell solely by geographic proximity or PCI equality.",
+        "Keep the existing unresolved observed entity key unchanged. Propose any later identity association as a separately reviewed mapping rather than rewriting frozen source records.",
+        "Keep the request read-only and exclude configuration changes, inferred handover permissions and protocol-outcome claims."
+      ],
+      "dependencies": [
+        "M-0009:doc:workorder:0008"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008"
+      ],
+      "acceptance_criteria": [
+        "The proposed query includes the exact source-window boundaries, relevant source references and unknown timezone without inventing a road name or address.",
+        "The requested identity fields distinguish an engineering identity from the observed PCI and existing unresolved entity key.",
+        "The request asks for historical applicability and provenance rather than assuming a current configuration was effective during the test.",
+        "No engineering identity, carrier assignment, physical colocation or configured relation is filled in without an authoritative response.",
+        "Any ambiguous response would retain multiple candidates and require review rather than nearest-location matching.",
+        "The deliverable is a pending read-only request specification; no sent request, received export, resolved identity or completed investigation is claimed."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:10:37.000000",
+          "status": "blocked",
+          "note": "Proposed identity request is pending the engineering-audit prerequisite; no query submission, response or identity resolution is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:10:37.000000",
+          "author_id": "E05",
+          "text": "PCI 865 remains an observed identifier, not a resolved engineering cell. The request must preserve the possibility of PCI reuse and must not alter the frozen unresolved entity."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain review and release of the engineering-audit prerequisite.",
+        "Prepare the scoped identity and configuration request for authorization through an owner to be confirmed."
+      ],
+      "related_ticket_ids": [
+        "M-0009:doc:workorder:0008"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "batch_start": 7,
+    "batch_end": 9,
+    "approval_status": "Caller-accepted synthetic draft; human review pending. Not an approved operational release.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0009:doc:workorder:0007",
+        "json_path": "$.work_orders[0].observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0008 through S-METRIC-0010",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:doc:workorder:0008",
+        "json_path": "$.work_orders[1].observed_facts",
+        "origin": "source_and_inventory_aggregation",
+        "source_ref": "S-CELL-0001 through S-CELL-0008; original engineering headers",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:doc:workorder:0009",
+        "json_path": "$.work_orders[2].observed_facts",
+        "origin": "source_and_inventory_comparison",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0001 through S-CELL-0008",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:workorder_batch:0007-0009",
+        "json_path": "$.work_orders[*].affected_cell_keys",
+        "origin": "source",
+        "source_ref": "case_manifest_json.entities; canonical_metrics_jsonl.entity_id",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:workorder_batch:0007-0009",
+        "json_path": "$.work_orders[*].assignee",
+        "origin": "accepted_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan entries 7 through 9; case_manifest_json.speaker_assignment",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:workorder_batch:0007-0009",
+        "json_path": "$.work_orders[*].dependencies",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan entries 7 through 9; previous_tail",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0009:workorder_batch:0007-0009",
+        "json_path": "$.work_orders[*]",
+        "origin": "proposed_synthetic_workflow",
+        "source_ref": "Accepted work-order plan and shared_authoring_policy; author-selected creation times continue the prior batch's 30-second spacing within the collaboration window. Status, work notes, actions and acceptance criteria are proposed workflow content, not historical operations.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Authoritative engineering identity and applicable configuration for observed PCI 865",
+      "Carrier frequencies and bandwidths",
+      "Engineering configuration revision and effective interval",
+      "Height and maximum transmit-power units",
+      "Timezone, clock accuracy and KPI aggregation intervals",
+      "Traffic demand and diagnostic context for the final throughput increase",
+      "Approved responsible-team name and retrieval authorization owner",
+      "Authoritative confirmation of the supplied PCI 1845 value"
+    ],
+    "derived_rules": [
+      "Compare the final three supplied samples without extending the measurement window.",
+      "Treat the unchanged serving PCI as an observed identifier, not proof that all radio or scheduler states are unchanged.",
+      "Determine inventory absence by checking all eight supplied engineering rows; do not convert absence into a fault conclusion.",
+      "Use gNodeB ID and Cell ID together for stable engineering identity and preserve leading zeros.",
+      "Keep serving SS-RSRP distinct from neighbor filtered Tx BRSRP and scheduled RB observations distinct from PRB utilization.",
+      "Apply the supplied digital-tilt and beamwidth rules only as separately identified derivations; do not invent combined antenna angles.",
+      "Expand planned integer dependencies into full work-order IDs. Dependency links describe workflow prerequisites, not evidence of completed work."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Exactly work orders 0007 through 0009 are emitted; no foundational documents or earlier tickets are repeated.",
+        "status": "passed"
+      },
+      {
+        "check": "Titles, categories, assignees and dependencies follow the accepted plan.",
+        "status": "passed"
+      },
+      {
+        "check": "Dependency 0005 and dependency 0001 exist in the supplied previous batch; dependency 0008 is materialized in this batch.",
+        "status": "passed"
+      },
+      {
+        "check": "All three tickets remain blocked with null results, due dates and closure dates; no prior state is changed.",
+        "status": "passed"
+      },
+      {
+        "check": "Creation, update, history and note timestamps are within the collaboration window and precede the evidence cutoff.",
+        "status": "passed"
+      },
+      {
+        "check": "All evidence references resolve to supplied source records. Attachments are empty, and no deferred or parallel artifact is cited.",
+        "status": "passed"
+      },
+      {
+        "check": "All ten measurement rows and eight engineering rows were considered; no additional radio observations or configuration values are introduced.",
+        "status": "passed"
+      },
+      {
+        "check": "No source-answer label, confirmed root cause, completed change or post-repair measurement is included.",
+        "status": "passed"
+      }
+    ],
+    "completed_ticket_ids": [],
+    "authored_ticket_ids": [
+      "M-0009:doc:workorder:0007",
+      "M-0009:doc:workorder:0008",
+      "M-0009:doc:workorder:0009"
+    ],
+    "next_ticket_number": 10,
+    "complete": false,
+    "issues": [
+      "Human review remains pending; automatic acceptance permits synthetic draft authoring only.",
+      "Ticket 0008 uses the source measurement window as investigation context, not as an asserted engineering configuration-effective interval.",
+      "No authoritative responses or completed prerequisite reviews are supplied. All proposed work remains pending.",
+      "Completion of this authoring batch does not imply operational completion or completion of the 35-ticket package."
+    ]
+  }
+}

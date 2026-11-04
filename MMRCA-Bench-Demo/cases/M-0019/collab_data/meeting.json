@@ -1,0 +1,837 @@
+{
+  "meeting_id": "M-0019:meeting:main",
+  "title": "Drive-test throughput incident review",
+  "start_time": "2025-05-07 10:31:48.000000",
+  "time_basis": null,
+  "speakers": [
+    {
+      "engineer_id": "E01",
+      "name": "Alex",
+      "role": "Drive-test engineer",
+      "gender": "female",
+      "voice_id": "S09",
+      "target_wpm": 142
+    },
+    {
+      "engineer_id": "E02",
+      "name": "Morgan",
+      "role": "Radio optimization engineer",
+      "gender": "male",
+      "voice_id": "S05",
+      "target_wpm": 140
+    },
+    {
+      "engineer_id": "E03",
+      "name": "Jordan",
+      "role": "Incident coordinator",
+      "gender": "male",
+      "voice_id": "S01",
+      "target_wpm": 142
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "M-0019:meeting:000001",
+      "sequence": 1,
+      "engineer_id": "E03",
+      "start_offset_ms": 0,
+      "end_offset_ms": 11831,
+      "pause_after_ms": 400,
+      "display_text": "Let's establish the affected interval first. Alex, identify the samples below 600 Mbps, then Morgan can separate what we observed from what still needs verification.",
+      "spoken_text": "Let's establish the affected interval first. Alex, identify the samples below six hundred megabits per second, then Morgan can separate what we observed from what still needs verification."
+    },
+    {
+      "turn_id": "M-0019:meeting:000002",
+      "sequence": 2,
+      "engineer_id": "E01",
+      "start_offset_ms": 12231,
+      "end_offset_ms": 27442,
+      "pause_after_ms": 400,
+      "display_text": "The supplied samples fall below that threshold at 10:26:28 through 10:26:31. This is a short drive test extract, not evidence of a sustained outage across the wider network.",
+      "spoken_text": "The supplied samples fall below that threshold at ten twenty six twenty eight through ten twenty six thirty one. This is a short drive test extract, not evidence of a sustained outage across the wider network."
+    },
+    {
+      "turn_id": "M-0019:meeting:000003",
+      "sequence": 3,
+      "engineer_id": "E02",
+      "start_offset_ms": 27842,
+      "end_offset_ms": 40271,
+      "pause_after_ms": 400,
+      "display_text": "And the serving sequence across those four samples is PCI 430, 374, 430, then 374. That alternation deserves investigation.",
+      "spoken_text": "And the serving sequence across those four samples is P C I four three zero, three seven four, four three zero, then three seven four. That alternation deserves investigation."
+    },
+    {
+      "turn_id": "M-0019:meeting:000004",
+      "sequence": 4,
+      "engineer_id": "E03",
+      "start_offset_ms": 40671,
+      "end_offset_ms": 49122,
+      "pause_after_ms": 400,
+      "display_text": "Do we have confirmed handover signaling, or only serving cell identities? Please keep that distinction explicit before we assign causality.",
+      "spoken_text": "Do we have confirmed handover signaling, or only serving cell identities? Please keep that distinction explicit before we assign causality."
+    },
+    {
+      "turn_id": "M-0019:meeting:000005",
+      "sequence": 5,
+      "engineer_id": "E01",
+      "start_offset_ms": 49522,
+      "end_offset_ms": 63888,
+      "pause_after_ms": 400,
+      "display_text": "Only the sampled identities here. Throughput also rises above the threshold in the next two samples while 374 remains serving. So changing cells and low throughput are associated, not yet causally established.",
+      "spoken_text": "Only the sampled identities here. Throughput also rises above the threshold in the next two samples while three seven four remains serving. So changing cells and low throughput are associated, not yet causally established."
+    },
+    {
+      "turn_id": "M-0019:meeting:000006",
+      "sequence": 6,
+      "engineer_id": "E02",
+      "start_offset_ms": 64288,
+      "end_offset_ms": 77574,
+      "pause_after_ms": 400,
+      "display_text": "Agreed. I propose checking transition timing against throughput first, without assuming a threshold configuration fault. Then we should compare radio quality and scheduled resources, keeping the different signal measurement definitions separate.",
+      "spoken_text": "Agreed. I propose checking transition timing against throughput first, without assuming a threshold configuration fault. Then we should compare radio quality and scheduled resources, keeping the different signal measurement definitions separate."
+    },
+    {
+      "turn_id": "M-0019:meeting:000007",
+      "sequence": 7,
+      "engineer_id": "E03",
+      "start_offset_ms": 77974,
+      "end_offset_ms": 88960,
+      "pause_after_ms": 0,
+      "display_text": "Keep those checks pending. Alex, preserve the original sample timing; Morgan, start with the radio comparison. We have not established a fix or broader customer impact.",
+      "spoken_text": "Keep those checks pending. Alex, preserve the original sample timing; Morgan, start with the radio comparison. We have not established a fix or broader customer impact."
+    },
+    {
+      "turn_id": "M-0019:meeting:000008",
+      "sequence": 8,
+      "engineer_id": "E02",
+      "start_offset_ms": 88960,
+      "end_offset_ms": 104817,
+      "pause_after_ms": 300,
+      "display_text": "At 10:26:30, serving SS-SINR is 0.19 dB, with throughput at 198.07 Mbps. That supports checking radio quality.",
+      "spoken_text": "At ten twenty six thirty, serving S S S I N R is zero point one nine d B, with throughput at one hundred ninety eight point zero seven megabits per second. That supports checking radio quality."
+    },
+    {
+      "turn_id": "M-0019:meeting:000009",
+      "sequence": 9,
+      "engineer_id": "E01",
+      "start_offset_ms": 105117,
+      "end_offset_ms": 119061,
+      "pause_after_ms": 300,
+      "display_text": "But at 10:26:32, throughput reaches 987.49 Mbps, despite SS-SINR of 1.54 dB.",
+      "spoken_text": "But at ten twenty six thirty two, throughput reaches nine hundred eighty seven point four nine megabits per second, despite S S S I N R of one point five four d B."
+    },
+    {
+      "turn_id": "M-0019:meeting:000010",
+      "sequence": 10,
+      "engineer_id": "E02",
+      "start_offset_ms": 119361,
+      "end_offset_ms": 131361,
+      "pause_after_ms": 300,
+      "display_text": "Right. Those samples do not establish a simple relationship between signal quality and throughput. Measurement averaging and alignment need checking before we attribute the dip entirely to interference.",
+      "spoken_text": "Right. Those samples do not establish a simple relationship between signal quality and throughput. Measurement averaging and alignment need checking before we attribute the dip entirely to interference."
+    },
+    {
+      "turn_id": "M-0019:meeting:000011",
+      "sequence": 11,
+      "engineer_id": "E03",
+      "start_offset_ms": 131661,
+      "end_offset_ms": 140957,
+      "pause_after_ms": 300,
+      "display_text": "Then keep radio degradation as a possible contributor, not the explanation for every low sample. What does the resource count tell us?",
+      "spoken_text": "Then keep radio degradation as a possible contributor, not the explanation for every low sample. What does the resource count tell us?"
+    },
+    {
+      "turn_id": "M-0019:meeting:000012",
+      "sequence": 12,
+      "engineer_id": "E01",
+      "start_offset_ms": 141257,
+      "end_offset_ms": 156046,
+      "pause_after_ms": 300,
+      "display_text": "At the first low sample, scheduled resource blocks are 172.83. At the throughput minimum, they are 188.74. Neither is below 160.",
+      "spoken_text": "At the first low sample, scheduled resource blocks are one hundred seventy two point eight three. At the throughput minimum, they are one hundred eighty eight point seven four. Neither is below one hundred sixty."
+    },
+    {
+      "turn_id": "M-0019:meeting:000013",
+      "sequence": 13,
+      "engineer_id": "E02",
+      "start_offset_ms": 156346,
+      "end_offset_ms": 167917,
+      "pause_after_ms": 300,
+      "display_text": "And neither value is a utilization percentage. We lack the total resource basis and appropriate load statistics. These counts alone cannot establish congestion or rule it out.",
+      "spoken_text": "And neither value is a utilization percentage. We lack the total resource basis and appropriate load statistics. These counts alone cannot establish congestion or rule it out."
+    },
+    {
+      "turn_id": "M-0019:meeting:000014",
+      "sequence": 14,
+      "engineer_id": "E03",
+      "start_offset_ms": 168217,
+      "end_offset_ms": 178780,
+      "pause_after_ms": 0,
+      "display_text": "Morgan, propose checking scheduling alongside transition timing. Alex, retain the original averaging definitions if available. Next, let us compare the engineering parameters without assuming misconfiguration.",
+      "spoken_text": "Morgan, propose checking scheduling alongside transition timing. Alex, retain the original averaging definitions if available. Next, let us compare the engineering parameters without assuming misconfiguration."
+    },
+    {
+      "turn_id": "M-0019:meeting:000015",
+      "sequence": 15,
+      "engineer_id": "E02",
+      "start_offset_ms": 178780,
+      "end_offset_ms": 192494,
+      "pause_after_ms": 300,
+      "display_text": "For PCI 430, the raw digital tilt is 255. That code represents 6 degrees, not an extreme physical tilt. The mechanical downtilt is 1 degree.",
+      "spoken_text": "For P C I four three zero the raw digital tilt is two hundred fifty five. That code represents six degrees not an extreme physical tilt. The mechanical downtilt is one degree."
+    },
+    {
+      "turn_id": "M-0019:meeting:000016",
+      "sequence": 16,
+      "engineer_id": "E01",
+      "start_offset_ms": 192794,
+      "end_offset_ms": 204202,
+      "pause_after_ms": 300,
+      "display_text": "The other serving cell, PCI 374, has 5 degrees mechanical downtilt and 6 degrees digital tilt. Both entries use the DEFAULT beam scenario.",
+      "spoken_text": "The other serving cell P C I three seven four has five degrees mechanical downtilt and six degrees digital tilt. Both entries use the default beam scenario."
+    },
+    {
+      "turn_id": "M-0019:meeting:000017",
+      "sequence": 17,
+      "engineer_id": "E03",
+      "start_offset_ms": 204502,
+      "end_offset_ms": 213798,
+      "pause_after_ms": 300,
+      "display_text": "Does that difference support a coverage explanation, or are we missing the geometry needed to connect those settings to this throughput dip?",
+      "spoken_text": "Does that difference support a coverage explanation, or are we missing the geometry needed to connect those settings to this throughput dip?"
+    },
+    {
+      "turn_id": "M-0019:meeting:000018",
+      "sequence": 18,
+      "engineer_id": "E02",
+      "start_offset_ms": 214098,
+      "end_offset_ms": 228241,
+      "pause_after_ms": 300,
+      "display_text": "It does not establish a fault. Both default scenarios correspond to 6 degrees vertical beamwidth. We would need verified geometry and coverage assessment before attributing the dip to excessive downtilt or coverage distance.",
+      "spoken_text": "It does not establish a fault. Both default scenarios correspond to six degrees vertical beamwidth. We would need verified geometry and coverage assessment before attributing the dip to excessive downtilt or coverage distance."
+    },
+    {
+      "turn_id": "M-0019:meeting:000019",
+      "sequence": 19,
+      "engineer_id": "E01",
+      "start_offset_ms": 228541,
+      "end_offset_ms": 242907,
+      "pause_after_ms": 300,
+      "display_text": "I would also avoid treating the neighbor power readings as directly interchangeable with serving power. The table reports serving SS-RSRP and neighbor filtered transmit BRSRP.",
+      "spoken_text": "I would also avoid treating the neighbor power readings as directly interchangeable with serving power. The table reports serving S S R S R P and neighbor filtered transmit B R S R P."
+    },
+    {
+      "turn_id": "M-0019:meeting:000020",
+      "sequence": 20,
+      "engineer_id": "E03",
+      "start_offset_ms": 243207,
+      "end_offset_ms": 252925,
+      "pause_after_ms": 300,
+      "display_text": "Agreed. Keep those measurement definitions separate. Morgan, propose checking the configuration against the engineering inventory without assuming that any parameter was recently changed.",
+      "spoken_text": "Agreed. Keep those measurement definitions separate. Morgan, propose checking the configuration against the engineering inventory without assuming that any parameter was recently changed."
+    },
+    {
+      "turn_id": "M-0019:meeting:000021",
+      "sequence": 21,
+      "engineer_id": "E02",
+      "start_offset_ms": 253225,
+      "end_offset_ms": 268654,
+      "pause_after_ms": 0,
+      "display_text": "I will compare the two serving cells and request the missing mobility settings as a proposed check. Nothing here establishes a threshold error. Next, we should relate the observed serving-cell transitions to the throughput sequence.",
+      "spoken_text": "I will compare the two serving cells and request the missing mobility settings as a proposed check. Nothing here establishes a threshold error. Next we should relate the observed serving cell transitions to the throughput sequence."
+    },
+    {
+      "turn_id": "M-0019:meeting:000022",
+      "sequence": 22,
+      "engineer_id": "E02",
+      "start_offset_ms": 268654,
+      "end_offset_ms": 281940,
+      "pause_after_ms": 300,
+      "display_text": "The serving sequence changes from PCI 430 to 374, then back, and then across again. Those are observed transitions, not confirmed handovers without signaling evidence.",
+      "spoken_text": "The serving sequence changes from P C I four three zero to three seven four, then back, and then across again. Those are observed transitions, not confirmed handovers without signaling evidence."
+    },
+    {
+      "turn_id": "M-0019:meeting:000023",
+      "sequence": 23,
+      "engineer_id": "E01",
+      "start_offset_ms": 282240,
+      "end_offset_ms": 294916,
+      "pause_after_ms": 300,
+      "display_text": "The first low sample precedes that sequence. At 10:26:28, throughput is 397.9 Mbps while the serving identity remains unchanged.",
+      "spoken_text": "The first low sample precedes that sequence. At ten twenty six twenty eight, throughput is three hundred ninety seven point nine megabits per second while the serving identity remains unchanged."
+    },
+    {
+      "turn_id": "M-0019:meeting:000024",
+      "sequence": 24,
+      "engineer_id": "E03",
+      "start_offset_ms": 295216,
+      "end_offset_ms": 304934,
+      "pause_after_ms": 300,
+      "display_text": "So the timing supports investigation, but not a claim that every low sample was caused by a completed handover. What challenges that hypothesis?",
+      "spoken_text": "So the timing supports investigation, but not a claim that every low sample was caused by a completed handover. What challenges that hypothesis?"
+    },
+    {
+      "turn_id": "M-0019:meeting:000025",
+      "sequence": 25,
+      "engineer_id": "E02",
+      "start_offset_ms": 305234,
+      "end_offset_ms": 318948,
+      "pause_after_ms": 300,
+      "display_text": "Throughput rises above the threshold in the final two samples while the serving identity stays stable. That supports examining mobility disruption, although it does not isolate interruption from scheduling or radio quality.",
+      "spoken_text": "Throughput rises above the threshold in the final two samples while the serving identity stays stable. That supports examining mobility disruption, although it does not isolate interruption from scheduling or radio quality."
+    },
+    {
+      "turn_id": "M-0019:meeting:000026",
+      "sequence": 26,
+      "engineer_id": "E01",
+      "start_offset_ms": 319248,
+      "end_offset_ms": 331924,
+      "pause_after_ms": 300,
+      "display_text": "And low signal quality alone is not sufficient here. The final sample has higher throughput despite poorer serving signal power than at the lowest throughput sample. We need aligned diagnostics.",
+      "spoken_text": "And low signal quality alone is not sufficient here. The final sample has higher throughput despite poorer serving signal power than at the lowest throughput sample. We need aligned diagnostics."
+    },
+    {
+      "turn_id": "M-0019:meeting:000027",
+      "sequence": 27,
+      "engineer_id": "E03",
+      "start_offset_ms": 332224,
+      "end_offset_ms": 343632,
+      "pause_after_ms": 300,
+      "display_text": "Morgan, prioritize a proposed signaling review around those transitions. Require timestamps, serving identities, and interruption intervals before calling them handovers. Alex, retain the original sample timing separately.",
+      "spoken_text": "Morgan, prioritize a proposed signaling review around those transitions. Require timestamps, serving identities, and interruption intervals before calling them handovers. Alex, retain the original sample timing separately."
+    },
+    {
+      "turn_id": "M-0019:meeting:000028",
+      "sequence": 28,
+      "engineer_id": "E02",
+      "start_offset_ms": 343932,
+      "end_offset_ms": 358075,
+      "pause_after_ms": 0,
+      "display_text": "I will also request the mobility configuration, with thresholds and timers left unknown until supplied. Before proposing any tuning, let us check whether the available resource counts actually support a resource shortage explanation.",
+      "spoken_text": "I will also request the mobility configuration, with thresholds and timers left unknown until supplied. Before proposing any tuning, let us check whether the available resource counts actually support a resource shortage explanation."
+    },
+    {
+      "turn_id": "M-0019:meeting:000029",
+      "sequence": 29,
+      "engineer_id": "E01",
+      "start_offset_ms": 358075,
+      "end_offset_ms": 370751,
+      "pause_after_ms": 300,
+      "display_text": "At the lowest throughput sample, scheduled resource blocks are 188.74. They are not below 160, so that specific shortage explanation lacks support.",
+      "spoken_text": "At the lowest throughput sample, scheduled resource blocks are one hundred eighty eight point seven four. They are not below one hundred sixty, so that specific shortage explanation lacks support."
+    },
+    {
+      "turn_id": "M-0019:meeting:000030",
+      "sequence": 30,
+      "engineer_id": "E02",
+      "start_offset_ms": 371051,
+      "end_offset_ms": 383908,
+      "pause_after_ms": 300,
+      "display_text": "Agreed, but that does not establish spare capacity. These are scheduled counts including zero, not utilization percentages. Total available resources and the averaging basis remain unknown. We should request both.",
+      "spoken_text": "Agreed, but that does not establish spare capacity. These are scheduled counts including zero, not utilization percentages. Total available resources and the averaging basis remain unknown. We should request both."
+    },
+    {
+      "turn_id": "M-0019:meeting:000031",
+      "sequence": 31,
+      "engineer_id": "E03",
+      "start_offset_ms": 384208,
+      "end_offset_ms": 394349,
+      "pause_after_ms": 300,
+      "display_text": "Keep resource starvation unconfirmed, then. Can we distinguish a radio quality problem from interruptions associated with the serving changes without treating either as proven?",
+      "spoken_text": "Keep resource starvation unconfirmed, then. Can we distinguish a radio quality problem from interruptions associated with the serving changes without treating either as proven?"
+    },
+    {
+      "turn_id": "M-0019:meeting:000032",
+      "sequence": 32,
+      "engineer_id": "E01",
+      "start_offset_ms": 394649,
+      "end_offset_ms": 407748,
+      "pause_after_ms": 300,
+      "display_text": "Not from these samples alone. At the next second, scheduled blocks rise to 206.73 while throughput remains below 600 Mbps. That complicates it.",
+      "spoken_text": "Not from these samples alone. At the next second, scheduled blocks rise to two hundred six point seven three while throughput remains below six hundred megabits per second. That complicates it."
+    },
+    {
+      "turn_id": "M-0019:meeting:000033",
+      "sequence": 33,
+      "engineer_id": "E02",
+      "start_offset_ms": 408048,
+      "end_offset_ms": 422191,
+      "pause_after_ms": 300,
+      "display_text": "It also argues against reducing everything to allocation. I propose aligning scheduling, retransmissions, and signaling with the original timestamps. Missing diagnostics must stay missing until obtained, rather than inferred from the throughput curve.",
+      "spoken_text": "It also argues against reducing everything to allocation. I propose aligning scheduling, retransmissions, and signaling with the original timestamps. Missing diagnostics must stay missing until obtained, rather than inferred from the throughput curve."
+    },
+    {
+      "turn_id": "M-0019:meeting:000034",
+      "sequence": 34,
+      "engineer_id": "E03",
+      "start_offset_ms": 422491,
+      "end_offset_ms": 433477,
+      "pause_after_ms": 300,
+      "display_text": "Make that a priority investigation, Morgan. Alex, preserve the measurement definitions, especially serving signal power versus filtered neighbor beam power. They are not directly interchangeable measurements.",
+      "spoken_text": "Make that a priority investigation, Morgan. Alex, preserve the measurement definitions, especially serving signal power versus filtered neighbor beam power. They are not directly interchangeable measurements."
+    },
+    {
+      "turn_id": "M-0019:meeting:000035",
+      "sequence": 35,
+      "engineer_id": "E01",
+      "start_offset_ms": 433777,
+      "end_offset_ms": 446453,
+      "pause_after_ms": 0,
+      "display_text": "I will keep those series separate and flag their different measurement bases. For a repeat test, I propose synchronized collection before any tuning, so we can test the interruption hypothesis.",
+      "spoken_text": "I will keep those series separate and flag their different measurement bases. For a repeat test, I propose synchronized collection before any tuning, so we can test the interruption hypothesis."
+    },
+    {
+      "turn_id": "M-0019:meeting:000036",
+      "sequence": 36,
+      "engineer_id": "E02",
+      "start_offset_ms": 446453,
+      "end_offset_ms": 459739,
+      "pause_after_ms": 300,
+      "display_text": "Before we prioritize tuning, can we separate an interruption around a serving cell transition from a persistent radio limitation? The repeat test should discriminate between those explanations rather than assume either.",
+      "spoken_text": "Before we prioritize tuning, can we separate an interruption around a serving cell transition from a persistent radio limitation? The repeat test should discriminate between those explanations rather than assume either."
+    },
+    {
+      "turn_id": "M-0019:meeting:000037",
+      "sequence": 37,
+      "engineer_id": "E01",
+      "start_offset_ms": 460039,
+      "end_offset_ms": 473138,
+      "pause_after_ms": 300,
+      "display_text": "The first low throughput sample precedes the first observed serving cell change. So transition timing alone cannot explain the onset. We need finer timing before calling this a confirmed handover interruption.",
+      "spoken_text": "The first low throughput sample precedes the first observed serving cell change. So transition timing alone cannot explain the onset. We need finer timing before calling this a confirmed handover interruption."
+    },
+    {
+      "turn_id": "M-0019:meeting:000038",
+      "sequence": 38,
+      "engineer_id": "E03",
+      "start_offset_ms": 473438,
+      "end_offset_ms": 481889,
+      "pause_after_ms": 300,
+      "display_text": "Agreed. Keep mobility related interruption as a working hypothesis, not a finding. What observation would weaken that hypothesis most clearly?",
+      "spoken_text": "Agreed. Keep mobility related interruption as a working hypothesis, not a finding. What observation would weaken that hypothesis most clearly?"
+    },
+    {
+      "turn_id": "M-0019:meeting:000039",
+      "sequence": 39,
+      "engineer_id": "E02",
+      "start_offset_ms": 482189,
+      "end_offset_ms": 496760,
+      "pause_after_ms": 300,
+      "display_text": "A sustained throughput deficit while the serving cell remains stable would weaken it, especially if decoding or retransmission problems persist independently. We should request those diagnostics rather than infer them from signal quality alone.",
+      "spoken_text": "A sustained throughput deficit while the serving cell remains stable would weaken it, especially if decoding or retransmission problems persist independently. We should request those diagnostics rather than infer them from signal quality alone."
+    },
+    {
+      "turn_id": "M-0019:meeting:000040",
+      "sequence": 40,
+      "engineer_id": "E01",
+      "start_offset_ms": 497060,
+      "end_offset_ms": 509736,
+      "pause_after_ms": 300,
+      "display_text": "The final two samples also matter. Throughput rises above the threshold without another observed serving cell change. That supports checking transient behavior, but does not establish what caused the recovery.",
+      "spoken_text": "The final two samples also matter. Throughput rises above the threshold without another observed serving cell change. That supports checking transient behavior, but does not establish what caused the recovery."
+    },
+    {
+      "turn_id": "M-0019:meeting:000041",
+      "sequence": 41,
+      "engineer_id": "E02",
+      "start_offset_ms": 510036,
+      "end_offset_ms": 522893,
+      "pause_after_ms": 300,
+      "display_text": "And lower signal quality does not consistently coincide with lower throughput here. I would compare timestamp alignment and averaging windows before treating that apparent mismatch as evidence against radio impairment.",
+      "spoken_text": "And lower signal quality does not consistently coincide with lower throughput here. I would compare timestamp alignment and averaging windows before treating that apparent mismatch as evidence against radio impairment."
+    },
+    {
+      "turn_id": "M-0019:meeting:000042",
+      "sequence": 42,
+      "engineer_id": "E03",
+      "start_offset_ms": 523193,
+      "end_offset_ms": 535869,
+      "pause_after_ms": 0,
+      "display_text": "Then make the comparison explicit. Alex defines the collection requirements; Morgan defines the competing predictions. Next, let us specify the evidence needed to decide whether any configuration review warrants escalation.",
+      "spoken_text": "Then make the comparison explicit. Alex defines the collection requirements; Morgan defines the competing predictions. Next, let us specify the evidence needed to decide whether any configuration review warrants escalation."
+    },
+    {
+      "turn_id": "M-0019:meeting:000043",
+      "sequence": 43,
+      "engineer_id": "E01",
+      "start_offset_ms": 535869,
+      "end_offset_ms": 549390,
+      "pause_after_ms": 300,
+      "display_text": "I would request the original device trace with measurement timestamps and reporting intervals preserved. Keep serving signal measurements separate from neighbor beam measurements so the comparison does not imply identical measurement definitions.",
+      "spoken_text": "I would request the original device trace with measurement timestamps and reporting intervals preserved. Keep serving signal measurements separate from neighbor beam measurements so the comparison does not imply identical measurement definitions."
+    },
+    {
+      "turn_id": "M-0019:meeting:000044",
+      "sequence": 44,
+      "engineer_id": "E02",
+      "start_offset_ms": 549690,
+      "end_offset_ms": 562547,
+      "pause_after_ms": 300,
+      "display_text": "For mobility, I would look for signaling that confirms each transition, then compare interruption timing with throughput aggregation windows. Without that alignment, repeated cell changes remain a hypothesis, not proof.",
+      "spoken_text": "For mobility, I would look for signaling that confirms each transition, then compare interruption timing with throughput aggregation windows. Without that alignment, repeated cell changes remain a hypothesis, not proof."
+    },
+    {
+      "turn_id": "M-0019:meeting:000045",
+      "sequence": 45,
+      "engineer_id": "E03",
+      "start_offset_ms": 562847,
+      "end_offset_ms": 573410,
+      "pause_after_ms": 300,
+      "display_text": "Make that the first priority, Morgan. Define the decision gate before requesting changes: confirmed event timing, a plausible interruption mechanism, and evidence against competing explanations.",
+      "spoken_text": "Make that the first priority, Morgan. Define the decision gate before requesting changes: confirmed event timing, a plausible interruption mechanism, and evidence against competing explanations."
+    },
+    {
+      "turn_id": "M-0019:meeting:000046",
+      "sequence": 46,
+      "engineer_id": "E02",
+      "start_offset_ms": 573710,
+      "end_offset_ms": 587424,
+      "pause_after_ms": 300,
+      "display_text": "I would also request the effective mobility configuration and its collection time. Thresholds, timers, and carrier details must stay unknown until supplied; a configuration review is not authorization to modify the network.",
+      "spoken_text": "I would also request the effective mobility configuration and its collection time. Thresholds, timers, and carrier details must stay unknown until supplied; a configuration review is not authorization to modify the network."
+    },
+    {
+      "turn_id": "M-0019:meeting:000047",
+      "sequence": 47,
+      "engineer_id": "E01",
+      "start_offset_ms": 587724,
+      "end_offset_ms": 600400,
+      "pause_after_ms": 300,
+      "display_text": "For a proposed repeat drive, preserve the traffic setup and record device state alongside radio measurements. Acceptance means usable synchronized records, not a promise that another run will reproduce degradation.",
+      "spoken_text": "For a proposed repeat drive, preserve the traffic setup and record device state alongside radio measurements. Acceptance means usable synchronized records, not a promise that another run will reproduce degradation."
+    },
+    {
+      "turn_id": "M-0019:meeting:000048",
+      "sequence": 48,
+      "engineer_id": "E03",
+      "start_offset_ms": 600700,
+      "end_offset_ms": 613799,
+      "pause_after_ms": 300,
+      "display_text": "I will own the evidence checklist and keep collection requests pending. We should distinguish missing information from negative findings, especially when deciding whether to escalate mobility analysis or investigate radio quality.",
+      "spoken_text": "I will own the evidence checklist and keep collection requests pending. We should distinguish missing information from negative findings, especially when deciding whether to escalate mobility analysis or investigate radio quality."
+    },
+    {
+      "turn_id": "M-0019:meeting:000049",
+      "sequence": 49,
+      "engineer_id": "E02",
+      "start_offset_ms": 614099,
+      "end_offset_ms": 626956,
+      "pause_after_ms": 0,
+      "display_text": "Before that decision, let us specify the alternative test: compare scheduling and radio quality over the same intervals. Otherwise, an apparent mobility correlation could conceal a different contributor to throughput.",
+      "spoken_text": "Before that decision, let us specify the alternative test: compare scheduling and radio quality over the same intervals. Otherwise, an apparent mobility correlation could conceal a different contributor to throughput."
+    },
+    {
+      "turn_id": "M-0019:meeting:000050",
+      "sequence": 50,
+      "engineer_id": "E03",
+      "start_offset_ms": 626956,
+      "end_offset_ms": 639632,
+      "pause_after_ms": 300,
+      "display_text": "Then make that comparison part of the first evidence request. Morgan, own the synchronized mobility and scheduling review; Alex, own capture readiness. Keep both tasks pending until usable records arrive.",
+      "spoken_text": "Then make that comparison part of the first evidence request. Morgan, own the synchronized mobility and scheduling review; Alex, own capture readiness. Keep both tasks pending until usable records arrive."
+    },
+    {
+      "turn_id": "M-0019:meeting:000051",
+      "sequence": 51,
+      "engineer_id": "E02",
+      "start_offset_ms": 639932,
+      "end_offset_ms": 653218,
+      "pause_after_ms": 300,
+      "display_text": "I will request signaling timestamps and align them with throughput, scheduled resource blocks, and radio quality. The acceptance criterion is an auditable sequence that can support or challenge a mobility contribution.",
+      "spoken_text": "I will request signaling timestamps and align them with throughput, scheduled resource blocks, and radio quality. The acceptance criterion is an auditable sequence that can support or challenge a mobility contribution."
+    },
+    {
+      "turn_id": "M-0019:meeting:000052",
+      "sequence": 52,
+      "engineer_id": "E01",
+      "start_offset_ms": 653518,
+      "end_offset_ms": 666194,
+      "pause_after_ms": 300,
+      "display_text": "For capture readiness, I will propose synchronized device and traffic records. Before any repeat drive, confirm logging coverage and clock alignment; a missing trace must remain an unresolved evidence gap.",
+      "spoken_text": "For capture readiness, I will propose synchronized device and traffic records. Before any repeat drive, confirm logging coverage and clock alignment; a missing trace must remain an unresolved evidence gap."
+    },
+    {
+      "turn_id": "M-0019:meeting:000053",
+      "sequence": 53,
+      "engineer_id": "E03",
+      "start_offset_ms": 666494,
+      "end_offset_ms": 677480,
+      "pause_after_ms": 300,
+      "display_text": "Give that priority over configuration changes. We need a review gate: no parameter adjustment should be proposed for execution without supporting evidence and a rollback plan.",
+      "spoken_text": "Give that priority over configuration changes. We need a review gate: no parameter adjustment should be proposed for execution without supporting evidence and a rollback plan."
+    },
+    {
+      "turn_id": "M-0019:meeting:000054",
+      "sequence": 54,
+      "engineer_id": "E02",
+      "start_offset_ms": 677780,
+      "end_offset_ms": 690637,
+      "pause_after_ms": 300,
+      "display_text": "Agreed. I will keep mobility disruption as a working hypothesis, not a confirmed mechanism. If timing does not support it, the review should explicitly redirect attention toward the competing explanations.",
+      "spoken_text": "Agreed. I will keep mobility disruption as a working hypothesis, not a confirmed mechanism. If timing does not support it, the review should explicitly redirect attention toward the competing explanations."
+    },
+    {
+      "turn_id": "M-0019:meeting:000055",
+      "sequence": 55,
+      "engineer_id": "E01",
+      "start_offset_ms": 690937,
+      "end_offset_ms": 703191,
+      "pause_after_ms": 300,
+      "display_text": "For any later validation, I will propose comparable traffic conditions and synchronized measurements. Success criteria must include throughput and service continuity, rather than treating fewer cell transitions as sufficient.",
+      "spoken_text": "For any later validation, I will propose comparable traffic conditions and synchronized measurements. Success criteria must include throughput and service continuity, rather than treating fewer cell transitions as sufficient."
+    },
+    {
+      "turn_id": "M-0019:meeting:000056",
+      "sequence": 56,
+      "engineer_id": "E03",
+      "start_offset_ms": 703491,
+      "end_offset_ms": 717012,
+      "pause_after_ms": 0,
+      "display_text": "That is our investigation plan. I will track owners, missing evidence, and the decision gate. All collection and validation remain proposed; we close this discussion without claiming a repair or verified recovery.",
+      "spoken_text": "That is our investigation plan. I will track owners, missing evidence, and the decision gate. All collection and validation remain proposed; we close this discussion without claiming a repair or verified recovery."
+    }
+  ],
+  "transcript_lines": [
+    "Engineer 3 (male): \"Let's establish the affected interval first. Alex, identify the samples below 600 Mbps, then Morgan can separate what we observed from what still needs verification.\"",
+    "Engineer 1 (female): \"The supplied samples fall below that threshold at 10:26:28 through 10:26:31. This is a short drive test extract, not evidence of a sustained outage across the wider network.\"",
+    "Engineer 2 (male): \"And the serving sequence across those four samples is PCI 430, 374, 430, then 374. That alternation deserves investigation.\"",
+    "Engineer 3 (male): \"Do we have confirmed handover signaling, or only serving cell identities? Please keep that distinction explicit before we assign causality.\"",
+    "Engineer 1 (female): \"Only the sampled identities here. Throughput also rises above the threshold in the next two samples while 374 remains serving. So changing cells and low throughput are associated, not yet causally established.\"",
+    "Engineer 2 (male): \"Agreed. I propose checking transition timing against throughput first, without assuming a threshold configuration fault. Then we should compare radio quality and scheduled resources, keeping the different signal measurement definitions separate.\"",
+    "Engineer 3 (male): \"Keep those checks pending. Alex, preserve the original sample timing; Morgan, start with the radio comparison. We have not established a fix or broader customer impact.\"",
+    "Engineer 2 (male): \"At 10:26:30, serving SS-SINR is 0.19 dB, with throughput at 198.07 Mbps. That supports checking radio quality.\"",
+    "Engineer 1 (female): \"But at 10:26:32, throughput reaches 987.49 Mbps, despite SS-SINR of 1.54 dB.\"",
+    "Engineer 2 (male): \"Right. Those samples do not establish a simple relationship between signal quality and throughput. Measurement averaging and alignment need checking before we attribute the dip entirely to interference.\"",
+    "Engineer 3 (male): \"Then keep radio degradation as a possible contributor, not the explanation for every low sample. What does the resource count tell us?\"",
+    "Engineer 1 (female): \"At the first low sample, scheduled resource blocks are 172.83. At the throughput minimum, they are 188.74. Neither is below 160.\"",
+    "Engineer 2 (male): \"And neither value is a utilization percentage. We lack the total resource basis and appropriate load statistics. These counts alone cannot establish congestion or rule it out.\"",
+    "Engineer 3 (male): \"Morgan, propose checking scheduling alongside transition timing. Alex, retain the original averaging definitions if available. Next, let us compare the engineering parameters without assuming misconfiguration.\"",
+    "Engineer 2 (male): \"For PCI 430, the raw digital tilt is 255. That code represents 6 degrees, not an extreme physical tilt. The mechanical downtilt is 1 degree.\"",
+    "Engineer 1 (female): \"The other serving cell, PCI 374, has 5 degrees mechanical downtilt and 6 degrees digital tilt. Both entries use the DEFAULT beam scenario.\"",
+    "Engineer 3 (male): \"Does that difference support a coverage explanation, or are we missing the geometry needed to connect those settings to this throughput dip?\"",
+    "Engineer 2 (male): \"It does not establish a fault. Both default scenarios correspond to 6 degrees vertical beamwidth. We would need verified geometry and coverage assessment before attributing the dip to excessive downtilt or coverage distance.\"",
+    "Engineer 1 (female): \"I would also avoid treating the neighbor power readings as directly interchangeable with serving power. The table reports serving SS-RSRP and neighbor filtered transmit BRSRP.\"",
+    "Engineer 3 (male): \"Agreed. Keep those measurement definitions separate. Morgan, propose checking the configuration against the engineering inventory without assuming that any parameter was recently changed.\"",
+    "Engineer 2 (male): \"I will compare the two serving cells and request the missing mobility settings as a proposed check. Nothing here establishes a threshold error. Next, we should relate the observed serving-cell transitions to the throughput sequence.\"",
+    "Engineer 2 (male): \"The serving sequence changes from PCI 430 to 374, then back, and then across again. Those are observed transitions, not confirmed handovers without signaling evidence.\"",
+    "Engineer 1 (female): \"The first low sample precedes that sequence. At 10:26:28, throughput is 397.9 Mbps while the serving identity remains unchanged.\"",
+    "Engineer 3 (male): \"So the timing supports investigation, but not a claim that every low sample was caused by a completed handover. What challenges that hypothesis?\"",
+    "Engineer 2 (male): \"Throughput rises above the threshold in the final two samples while the serving identity stays stable. That supports examining mobility disruption, although it does not isolate interruption from scheduling or radio quality.\"",
+    "Engineer 1 (female): \"And low signal quality alone is not sufficient here. The final sample has higher throughput despite poorer serving signal power than at the lowest throughput sample. We need aligned diagnostics.\"",
+    "Engineer 3 (male): \"Morgan, prioritize a proposed signaling review around those transitions. Require timestamps, serving identities, and interruption intervals before calling them handovers. Alex, retain the original sample timing separately.\"",
+    "Engineer 2 (male): \"I will also request the mobility configuration, with thresholds and timers left unknown until supplied. Before proposing any tuning, let us check whether the available resource counts actually support a resource shortage explanation.\"",
+    "Engineer 1 (female): \"At the lowest throughput sample, scheduled resource blocks are 188.74. They are not below 160, so that specific shortage explanation lacks support.\"",
+    "Engineer 2 (male): \"Agreed, but that does not establish spare capacity. These are scheduled counts including zero, not utilization percentages. Total available resources and the averaging basis remain unknown. We should request both.\"",
+    "Engineer 3 (male): \"Keep resource starvation unconfirmed, then. Can we distinguish a radio quality problem from interruptions associated with the serving changes without treating either as proven?\"",
+    "Engineer 1 (female): \"Not from these samples alone. At the next second, scheduled blocks rise to 206.73 while throughput remains below 600 Mbps. That complicates it.\"",
+    "Engineer 2 (male): \"It also argues against reducing everything to allocation. I propose aligning scheduling, retransmissions, and signaling with the original timestamps. Missing diagnostics must stay missing until obtained, rather than inferred from the throughput curve.\"",
+    "Engineer 3 (male): \"Make that a priority investigation, Morgan. Alex, preserve the measurement definitions, especially serving signal power versus filtered neighbor beam power. They are not directly interchangeable measurements.\"",
+    "Engineer 1 (female): \"I will keep those series separate and flag their different measurement bases. For a repeat test, I propose synchronized collection before any tuning, so we can test the interruption hypothesis.\"",
+    "Engineer 2 (male): \"Before we prioritize tuning, can we separate an interruption around a serving cell transition from a persistent radio limitation? The repeat test should discriminate between those explanations rather than assume either.\"",
+    "Engineer 1 (female): \"The first low throughput sample precedes the first observed serving cell change. So transition timing alone cannot explain the onset. We need finer timing before calling this a confirmed handover interruption.\"",
+    "Engineer 3 (male): \"Agreed. Keep mobility related interruption as a working hypothesis, not a finding. What observation would weaken that hypothesis most clearly?\"",
+    "Engineer 2 (male): \"A sustained throughput deficit while the serving cell remains stable would weaken it, especially if decoding or retransmission problems persist independently. We should request those diagnostics rather than infer them from signal quality alone.\"",
+    "Engineer 1 (female): \"The final two samples also matter. Throughput rises above the threshold without another observed serving cell change. That supports checking transient behavior, but does not establish what caused the recovery.\"",
+    "Engineer 2 (male): \"And lower signal quality does not consistently coincide with lower throughput here. I would compare timestamp alignment and averaging windows before treating that apparent mismatch as evidence against radio impairment.\"",
+    "Engineer 3 (male): \"Then make the comparison explicit. Alex defines the collection requirements; Morgan defines the competing predictions. Next, let us specify the evidence needed to decide whether any configuration review warrants escalation.\"",
+    "Engineer 1 (female): \"I would request the original device trace with measurement timestamps and reporting intervals preserved. Keep serving signal measurements separate from neighbor beam measurements so the comparison does not imply identical measurement definitions.\"",
+    "Engineer 2 (male): \"For mobility, I would look for signaling that confirms each transition, then compare interruption timing with throughput aggregation windows. Without that alignment, repeated cell changes remain a hypothesis, not proof.\"",
+    "Engineer 3 (male): \"Make that the first priority, Morgan. Define the decision gate before requesting changes: confirmed event timing, a plausible interruption mechanism, and evidence against competing explanations.\"",
+    "Engineer 2 (male): \"I would also request the effective mobility configuration and its collection time. Thresholds, timers, and carrier details must stay unknown until supplied; a configuration review is not authorization to modify the network.\"",
+    "Engineer 1 (female): \"For a proposed repeat drive, preserve the traffic setup and record device state alongside radio measurements. Acceptance means usable synchronized records, not a promise that another run will reproduce degradation.\"",
+    "Engineer 3 (male): \"I will own the evidence checklist and keep collection requests pending. We should distinguish missing information from negative findings, especially when deciding whether to escalate mobility analysis or investigate radio quality.\"",
+    "Engineer 2 (male): \"Before that decision, let us specify the alternative test: compare scheduling and radio quality over the same intervals. Otherwise, an apparent mobility correlation could conceal a different contributor to throughput.\"",
+    "Engineer 3 (male): \"Then make that comparison part of the first evidence request. Morgan, own the synchronized mobility and scheduling review; Alex, own capture readiness. Keep both tasks pending until usable records arrive.\"",
+    "Engineer 2 (male): \"I will request signaling timestamps and align them with throughput, scheduled resource blocks, and radio quality. The acceptance criterion is an auditable sequence that can support or challenge a mobility contribution.\"",
+    "Engineer 1 (female): \"For capture readiness, I will propose synchronized device and traffic records. Before any repeat drive, confirm logging coverage and clock alignment; a missing trace must remain an unresolved evidence gap.\"",
+    "Engineer 3 (male): \"Give that priority over configuration changes. We need a review gate: no parameter adjustment should be proposed for execution without supporting evidence and a rollback plan.\"",
+    "Engineer 2 (male): \"Agreed. I will keep mobility disruption as a working hypothesis, not a confirmed mechanism. If timing does not support it, the review should explicitly redirect attention toward the competing explanations.\"",
+    "Engineer 1 (female): \"For any later validation, I will propose comparable traffic conditions and synchronized measurements. Success criteria must include throughput and service continuity, rather than treating fewer cell transitions as sufficient.\"",
+    "Engineer 3 (male): \"That is our investigation plan. I will track owners, missing evidence, and the decision gate. All collection and validation remain proposed; we close this discussion without claiming a repair or verified recovery.\""
+  ],
+  "action_items": [
+    {
+      "action_id": "M-0019:action:000001",
+      "owner_id": "E01",
+      "priority": "high",
+      "task": "Preserve the original timestamps and serving-cell identities when assembling the incident sample comparison.",
+      "acceptance_criterion": "The comparison retains all ten supplied source timestamps without interpolation and distinguishes sampled serving-cell transitions from confirmed handovers.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000002",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Compare throughput, sampled serving-cell transitions, serving radio quality and scheduled RB counts within the supplied source window.",
+      "acceptance_criterion": "The comparison identifies temporal associations without asserting causality, distinguishes serving SS-RSRP from neighbor filtered Tx BRSRP, and does not convert scheduled RB counts into utilization percentages.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000003",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Propose a sample-aligned comparison of scheduling, serving-cell transitions, radio quality and throughput; request finer timing evidence if available.",
+      "acceptance_criterion": "A comparison preserves the original sample timestamps and distinguishes observed serving-cell changes from unconfirmed handovers; unavailable timing evidence remains explicitly unknown.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000004",
+      "owner_id": "E01",
+      "priority": "high",
+      "task": "Seek and preserve the original measurement averaging and timestamp definitions without modifying the supplied measurements.",
+      "acceptance_criterion": "Each relevant metric has a documented averaging and timestamp definition, or an explicit statement that its definition remains unavailable.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000005",
+      "owner_id": "E02",
+      "priority": "P2",
+      "task": "Propose a configuration comparison for PCI 430 and PCI 374 against their supplied engineering records, preserving raw digital tilt encoding and requesting mobility settings separately.",
+      "acceptance_criterion": "Document each verified match, discrepancy, or unavailable field; interpret raw digital tilt 255 as 6 degrees and leave unprovided mobility thresholds unknown.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000006",
+      "owner_id": "E01",
+      "priority": "P2",
+      "task": "Preserve separate serving SS-RSRP and neighbor filtered Tx BRSRP definitions in the proposed comparison.",
+      "acceptance_criterion": "Any comparison explicitly identifies the two measurement types and does not present their difference as a calibrated same-basis power margin.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000007",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Propose obtaining signaling evidence for the observed serving-cell transitions from 10:26:28 through 10:26:31.",
+      "acceptance_criterion": "If evidence becomes available, align event timestamps and serving identities with the source samples, document any measurable interruption, and distinguish confirmed handovers from unexplained identity transitions.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000008",
+      "owner_id": "E01",
+      "priority": "high",
+      "task": "Preserve the original measurement timestamps and sampling boundaries for subsequent alignment.",
+      "acceptance_criterion": "The comparison retains all ten original timestamps without interpolation or claims of continuous measurement between samples.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000009",
+      "owner_id": "E02",
+      "priority": "medium",
+      "task": "Request mobility thresholds and timers for the two serving cells before considering tuning.",
+      "acceptance_criterion": "Record supplied values and their applicability, or explicitly retain unknown status; do not infer a configuration fault from serving-cell transitions alone.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000010",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Request the available resource total and the scheduled-RB aggregation definition before evaluating resource starvation.",
+      "acceptance_criterion": "Document the resource denominator and aggregation interval, or explicitly retain both as unknown; do not report a utilization percentage without a valid basis.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000011",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Request timestamp-aligned scheduling, retransmission, and signaling diagnostics for the original measurement window.",
+      "acceptance_criterion": "If diagnostics become available, determine whether documented interruption intervals overlap the low-throughput samples; otherwise retain the interruption explanation as unverified.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000012",
+      "owner_id": "E01",
+      "priority": "high",
+      "task": "Propose synchronized repeat-test collection before tuning, preserving separate definitions for serving SS-RSRP and neighbor filtered Tx BRSRP.",
+      "acceptance_criterion": "The proposed collection specification includes clock alignment, serving identity, throughput, scheduling and signaling, with distinct labels for the two signal-power measurement bases.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000013",
+      "owner_id": "E01",
+      "priority": "high",
+      "task": "Propose synchronized repeat-test collection requirements covering serving-cell identity, throughput, signaling, decoding diagnostics and retransmissions.",
+      "acceptance_criterion": "The proposed collection specification identifies timestamp resolution and averaging windows and supports comparison of stable-serving intervals with transition intervals.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000014",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Define discriminating predictions for transient mobility-related interruption versus persistent radio impairment, including checks of metric timing and averaging.",
+      "acceptance_criterion": "A proposed comparison lists supporting and weakening observations for each hypothesis, with unavailable diagnostics explicitly marked pending.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000015",
+      "owner_id": "E02",
+      "priority": "P1",
+      "task": "Propose collection of original device signaling and align any confirmed serving-cell transitions and interruption intervals with throughput aggregation windows.",
+      "acceptance_criterion": "A review identifies confirmed events, timing uncertainty, and whether interruption intervals align with degradation; unsupported events remain unconfirmed.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000016",
+      "owner_id": "E02",
+      "priority": "P2",
+      "task": "Request effective mobility configuration with collection time and compare scheduling and radio quality using aligned measurement intervals.",
+      "acceptance_criterion": "The review records available parameter values and timing, explicitly marks unavailable fields unknown, and separates mobility-related predictions from competing radio and scheduling explanations.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000017",
+      "owner_id": "E01",
+      "priority": "P2",
+      "task": "Define requirements for a proposed repeat drive, preserving the traffic setup and collecting synchronized device state and radio measurements with distinct measurement definitions.",
+      "acceptance_criterion": "The proposed collection checklist specifies timestamps, reporting intervals, traffic conditions, device state, and separate serving and neighbor measurement fields; execution remains pending.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000018",
+      "owner_id": "E03",
+      "priority": "P1",
+      "task": "Maintain the evidence checklist and document escalation criteria before any configuration change is proposed for approval.",
+      "acceptance_criterion": "Each requested evidence item has an owner and pending status, and the decision checklist distinguishes missing evidence from negative findings without claiming a completed repair.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000019",
+      "owner_id": "E02",
+      "priority": "high",
+      "task": "Request signaling timestamps and construct a synchronized comparison of mobility activity, throughput, scheduled resource blocks, and radio quality.",
+      "acceptance_criterion": "Produce an auditable temporal alignment that explicitly supports, challenges, or leaves unresolved a mobility contribution; identify unavailable evidence without interpreting its absence as a negative finding.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000020",
+      "owner_id": "E01",
+      "priority": "high",
+      "task": "Prepare a proposed capture-readiness checklist for device and traffic records before requesting a repeat drive.",
+      "acceptance_criterion": "Document required logging coverage and clock-alignment checks, with missing records listed as unresolved gaps.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000021",
+      "owner_id": "E03",
+      "priority": "high",
+      "task": "Track evidence requests and enforce an evidence review before any configuration adjustment is proposed for execution.",
+      "acceptance_criterion": "The review lists owners, outstanding evidence, a supported rationale for any proposed adjustment, and a rollback plan; no completed change is inferred.",
+      "status": "planned"
+    },
+    {
+      "action_id": "M-0019:action:000022",
+      "owner_id": "E01",
+      "priority": "normal",
+      "task": "Propose a later validation protocol using comparable traffic conditions and synchronized measurements.",
+      "acceptance_criterion": "The proposed protocol evaluates throughput against the 600 Mbps incident threshold and assesses service continuity, rather than accepting reduced serving-cell transitions alone as success.",
+      "status": "planned"
+    }
+  ],
+  "duration_estimate": {
+    "spoken_words": 1652,
+    "speech_seconds": 702.0120724346075,
+    "pause_seconds": 15.000000000000014,
+    "estimated_total_seconds": 717.0120724346075,
+    "measurement_status": "estimated_before_tts"
+  }
+}

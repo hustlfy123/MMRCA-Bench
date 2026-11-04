@@ -1,0 +1,276 @@
+{
+  "solver_data": [],
+  "qc_sidecar": {
+    "status": "ok",
+    "mode": "plan",
+    "case_id": "M-0005",
+    "vendor_style": "Ericsson",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "monitoring-v2",
+    "model_plan": {
+      "status": "draft",
+      "target_count": 20,
+      "planned_record_count": 20,
+      "planned_alarm_instance_count": 20,
+      "machine_window": {
+        "start": "2025-05-07 11:03:28.000000",
+        "end": "2025-05-07 11:13:07.000000"
+      },
+      "timezone": null,
+      "evidence_cutoff": "2025-05-07 11:27:37.000000",
+      "scope": {
+        "entity_count": 10,
+        "entity_ids": [
+          "M-0005:cell:0000570:15",
+          "M-0005:cell:0000277:12",
+          "M-0005:cell:0000285:15",
+          "M-0005:cell:0000570:40",
+          "M-0005:cell:0000570:13",
+          "M-0005:cell:0000255:17",
+          "M-0005:cell:0000277:13",
+          "M-0005:cell:0000570:27",
+          "M-0005:cell:0000277:24",
+          "M-0005:cell:0000570:25"
+        ]
+      },
+      "quotas": {
+        "carrier_snapshot_availability": 6,
+        "handover_snapshot_availability": 6,
+        "source_sampling_coverage": 6,
+        "source_anchor_throughput_threshold": 2,
+        "background_records": 18,
+        "source_anchor_symptom_records": 2,
+        "raise": 20,
+        "update": 0,
+        "acknowledge": 0,
+        "clear": 0
+      },
+      "alarm_types": [
+        {
+          "alarm_code": "SYN-CARRIER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Carrier configuration snapshot incomplete",
+          "severity": "minor",
+          "assessment_kind": "carrier_snapshot_availability",
+          "count": 6
+        },
+        {
+          "alarm_code": "SYN-HANDOVER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Handover configuration snapshot incomplete",
+          "severity": "minor",
+          "assessment_kind": "handover_snapshot_availability",
+          "count": 6
+        },
+        {
+          "alarm_code": "SYN-SOURCE-COVERAGE-LIMITED",
+          "alarm_name": "Source observation coverage limited",
+          "severity": "warning",
+          "assessment_kind": "source_sampling_coverage",
+          "count": 6
+        },
+        {
+          "alarm_code": "SYN-THROUGHPUT-OBSERVATION",
+          "alarm_name": "Downlink throughput threshold crossed",
+          "severity": "minor",
+          "assessment_kind": "source_anchor_throughput_threshold",
+          "count": 2
+        }
+      ],
+      "lifecycle": {
+        "initial_state": "not_raised",
+        "raise_required_before_update_or_clear": true,
+        "planned_lifecycle": "raise_only",
+        "final_state": "active",
+        "clear_policy": "No clear without a new qualifying observation for the same monitoring scope",
+        "acknowledgement_policy": "No acknowledgement records are authorized"
+      },
+      "threshold_rules": [
+        {
+          "alarm_code": "SYN-THROUGHPUT-OBSERVATION",
+          "condition": "mac_dl_throughput_mbps < 600",
+          "comparison": "strict_less_than",
+          "debounce": "single source observation",
+          "hysteresis": null,
+          "severity": "minor",
+          "source_metric_refs": [
+            "M-0005:metric:000290",
+            "M-0005:metric:000291"
+          ],
+          "source_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "measurement_times": [
+            "2025-05-07 11:08:17.000000",
+            "2025-05-07 11:08:18.000000"
+          ]
+        },
+        {
+          "alarm_code": "SYN-CARRIER-SNAPSHOT-INCOMPLETE",
+          "condition": "Carrier frequency and bandwidth are absent from the available source configuration snapshot",
+          "comparison": "availability_check",
+          "debounce": "single scheduled assessment",
+          "severity": "minor"
+        },
+        {
+          "alarm_code": "SYN-HANDOVER-SNAPSHOT-INCOMPLETE",
+          "condition": "A3 offset, hysteresis and time-to-trigger are absent from the available source configuration snapshot",
+          "comparison": "availability_check",
+          "debounce": "single scheduled assessment",
+          "severity": "minor"
+        },
+        {
+          "alarm_code": "SYN-SOURCE-COVERAGE-LIMITED",
+          "condition": "Only registered source-anchor observations are available as source data",
+          "comparison": "availability_check",
+          "debounce": "single scheduled assessment",
+          "severity": "warning"
+        }
+      ],
+      "lifecycle_schedule": {
+        "raise_records": 20,
+        "updates_after_raise": false,
+        "acknowledgements": false,
+        "clears": false,
+        "preexisting_active_instances": 0,
+        "ordering": [
+          "timestamp",
+          "tie_breaker",
+          "global_index"
+        ],
+        "batch_boundaries": [
+          {
+            "start": 1,
+            "end": 5
+          },
+          {
+            "start": 6,
+            "end": 10
+          },
+          {
+            "start": 11,
+            "end": 15
+          },
+          {
+            "start": 16,
+            "end": 20
+          }
+        ]
+      },
+      "source_mapping": {
+        "throughput_records": [
+          {
+            "global_index": 10,
+            "alarm_code": "SYN-THROUGHPUT-OBSERVATION",
+            "entity_id": "M-0005:cell:0000277:13",
+            "metric_ref": "M-0005:metric:000290",
+            "source_ref": "S-METRIC-0005",
+            "timestamp": "2025-05-07 11:08:17.000000"
+          },
+          {
+            "global_index": 11,
+            "alarm_code": "SYN-THROUGHPUT-OBSERVATION",
+            "entity_id": "M-0005:cell:0000277:13",
+            "metric_ref": "M-0005:metric:000291",
+            "source_ref": "S-METRIC-0006",
+            "timestamp": "2025-05-07 11:08:18.000000"
+          }
+        ],
+        "background_source_basis": "Registered engineering entities and the explicit monitoring policy only; no unregistered entities, unknown radio parameters, or inferred PRB utilization values"
+      },
+      "provenance_policy": {
+        "record_origin": "synthetic",
+        "embedded_source_measurements": "source",
+        "deterministic_arithmetic_from_observed_values": "derived",
+        "interpolated_or_extrapolated_values": "synthetic",
+        "unknown_fields": "unknown"
+      },
+      "rendering_policy": {
+        "vendor_style": "Ericsson",
+        "required_rendered_fields": [
+          "EventType",
+          "PerceivedSeverity",
+          "ManagedElement",
+          "SpecificProblem"
+        ],
+        "custom_alarm_code_prefix": "SYN-",
+        "message_language": "English",
+        "source_timezone_unknown": true,
+        "timestamp_suffix": "none"
+      },
+      "constraints": [
+        "Do not assert a root cause.",
+        "Do not emit PCI modulo interference confirmation.",
+        "Do not infer PRB utilization from RB counts.",
+        "Do not add frequency, bandwidth, A3, hysteresis, time-to-trigger, hardware, transport, repair, acknowledgement, or recovery facts.",
+        "Background assessments describe monitoring-data availability and do not represent actual historical operator alarms."
+      ]
+    },
+    "validation": {
+      "exact_count": {
+        "status": "not_executed",
+        "expected": 20,
+        "generated": 0
+      },
+      "id_uniqueness": {
+        "status": "not_executed"
+      },
+      "lifecycle_legality": {
+        "status": "not_executed"
+      },
+      "cross_batch_state": {
+        "status": "not_executed"
+      },
+      "reference_resolution": {
+        "status": "not_executed"
+      },
+      "canonical_value_consistency": {
+        "status": "not_executed"
+      },
+      "cutoff_compliance": {
+        "status": "not_executed"
+      },
+      "language_check": {
+        "status": "pass",
+        "details": "The plan is in English."
+      },
+      "background_quota_check": {
+        "status": "not_executed"
+      },
+      "duplicate_rate_check": {
+        "status": "not_executed"
+      },
+      "vendor_code_declaration": {
+        "status": "pass",
+        "details": "All planned custom alarm codes use the SYN- prefix."
+      },
+      "provenance_statistics": {
+        "status": "not_executed",
+        "source": 0,
+        "derived": 0,
+        "synthetic": 0,
+        "unknown": 0
+      },
+      "label_leakage_check": {
+        "status": "pass",
+        "details": "The plan contains no source answer, gold label, or root-cause conclusion."
+      },
+      "version_check": {
+        "status": "pass",
+        "manifest_version": "v1",
+        "canonical_version": "v1",
+        "plan_version": "monitoring-v2"
+      }
+    },
+    "checkpoint": {
+      "status": "not_applicable",
+      "next_index": 1,
+      "last_record_id": null,
+      "last_timestamp": null,
+      "active_alarm_instance_ids": [],
+      "manifest_version": "v1",
+      "canonical_version": "v1",
+      "plan_version": "monitoring-v2"
+    }
+  }
+}

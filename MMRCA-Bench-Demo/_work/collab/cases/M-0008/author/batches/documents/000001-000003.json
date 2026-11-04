@@ -1,0 +1,546 @@
+{
+  "case_id": "M-0008",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0008:doc:workorder:0001",
+      "title": "Register Investigation Scope and Evidence Boundary",
+      "category": "investigation_intake",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:54:57.000000",
+      "updated_at": "2025-05-07 10:54:57.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E03",
+      "responsible_team": "Incident coordinator",
+      "affected_cell_keys": [
+        "M-0008:cell:0000570:38",
+        "M-0008:cell:0000570:39",
+        "M-0008:cell:0000570:52",
+        "M-0008:cell:0000255:17"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:49:33.000000",
+        "end": "2025-05-07 10:49:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an investigation scope for the supplied drive-test samples and engineering inventory. Separate the measurement window from subsequent review activity and identify information that remains unavailable. This work package does not authorize network changes or establish incident resolution.",
+      "observed_facts": [
+        {
+          "text": "The supplied measurement window begins at 2025-05-07 10:49:33.000000 and ends at 2025-05-07 10:49:42.000000.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Four consecutive supplied samples report MAC downlink throughput below 600 Mbps: 424.2, 445.44, 471.39 and 466.41 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The supplied engineering inventory contains four cells, identified by gNodeB and Cell ID pairs 0000570/38, 0000570/39, 0000570/52 and 0000255/17.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The below-threshold samples form a bounded observation segment suitable for retrospective investigation. Their extent outside the supplied window and their operational cause remain unverified.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0009"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Prepare a scope statement listing all ten metric samples and four engineering rows as the available observation basis.",
+        "Distinguish measurement timestamps, review timestamps and the evidence cutoff; retain timezone as unknown.",
+        "Register unavailable carrier information, mobility configuration, protocol outcomes, test-session context, load information and engineering units without supplying defaults.",
+        "Record that extended metrics, alerts and logs are deferred and are not prerequisites for source-based review.",
+        "Submit the scope statement for review before any investigation findings are treated as verified."
+      ],
+      "dependencies": [],
+      "acceptance_criteria": [
+        "The scope identifies the exact source window without extending it to the collaboration or machine window.",
+        "Every listed observation resolves to a supplied metric or engineering record.",
+        "Missing inputs are distinguished from negative findings.",
+        "The scope contains no completed change, validation measurement, definitive diagnosis or closure assertion."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:54:57.000000",
+          "status": "open",
+          "note": "Scope preparation is pending; no investigation outcome or execution approval is recorded."
+        }
+      ],
+      "work_notes": [],
+      "result": null,
+      "next_actions": [
+        "Prepare the scope statement and missing-input register.",
+        "Obtain review of the evidence boundary before dependent work is accepted."
+      ],
+      "related_ticket_ids": []
+    },
+    {
+      "ticket_id": "M-0008:doc:workorder:0002",
+      "title": "Reconcile Source Samples with Canonical Anchors",
+      "category": "measurement_validation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:55:17.000000",
+      "updated_at": "2025-05-07 10:55:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0008:cell:0000570:38",
+        "M-0008:cell:0000570:39"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:49:33.000000",
+        "end": "2025-05-07 10:49:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a field-level reconciliation of the ten original measurement rows against their supplied canonical anchors. Preserve source values and missing neighbor entries without interpolation or expansion into the deferred metric grid.",
+      "observed_facts": [
+        {
+          "text": "The first supplied source sample maps to canonical record M-0008:metric:000286 and the last maps to M-0008:metric:000295.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "M-0008:metric:000286",
+            "S-METRIC-0010",
+            "M-0008:metric:000295"
+          ]
+        },
+        {
+          "text": "The 10:49:39.000000 sample contains a downlink RB count including zero of 161.49; its fractional value must be retained rather than rounded to an integer.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "M-0008:metric:000292"
+          ]
+        },
+        {
+          "text": "Neighbor ranks 4 and 5 are absent in all ten supplied samples. Canonical PRB utilization is null.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The canonical anchors are suitable for subsequent descriptive comparisons if every supplied field reconciles with its original row. Endpoint agreement alone would not establish full reconciliation.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "M-0008:metric:000286",
+            "S-METRIC-0010",
+            "M-0008:metric:000295"
+          ],
+          "counter_refs": [],
+          "confidence": "pending_verification"
+        }
+      ],
+      "requested_actions": [
+        "After scope review, prepare ten reconciliation rows pairing S-METRIC-0001 through S-METRIC-0010 with M-0008:metric:000286 through M-0008:metric:000295 in source order.",
+        "Compare timestamps, coordinates, speed, serving PCI, serving SS-RSRP, serving SS-SINR, MAC downlink throughput, RB count and all neighbor ranks and values.",
+        "Check serving entity resolution against the supplied engineering inventory without treating PCI as globally unique.",
+        "Keep serving SS-RSRP and neighbor filtered Tx BRSRP in separately named fields.",
+        "Record any discrepancy explicitly; do not silently correct, round, interpolate or populate unavailable values.",
+        "Submit the reconciliation for review before downstream analysis is accepted."
+      ],
+      "dependencies": [
+        "M-0008:doc:workorder:0001"
+      ],
+      "acceptance_criteria": [
+        "Exactly ten source-to-canonical pairs are covered, with no duplicate or omitted source sample.",
+        "Every compared field is marked as matching or accompanied by a specific discrepancy description.",
+        "Missing neighbor entries and null PRB utilization remain missing.",
+        "The fractional RB value 161.49 is preserved and is not interpreted as a utilization percentage.",
+        "No additional metric records are presented as observed evidence."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "M-0008:metric:000286",
+        "M-0008:metric:000287",
+        "M-0008:metric:000288",
+        "M-0008:metric:000289",
+        "M-0008:metric:000290",
+        "M-0008:metric:000291",
+        "M-0008:metric:000292",
+        "M-0008:metric:000293",
+        "M-0008:metric:000294",
+        "M-0008:metric:000295",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:55:17.000000",
+          "status": "open",
+          "note": "Reconciliation is proposed. Scope review remains a prerequisite; no reconciliation result is recorded."
+        }
+      ],
+      "work_notes": [],
+      "result": null,
+      "next_actions": [
+        "Await scope review.",
+        "Prepare and review the ten-row reconciliation without altering the supplied records."
+      ],
+      "related_ticket_ids": [
+        "M-0008:doc:workorder:0001"
+      ]
+    },
+    {
+      "ticket_id": "M-0008:doc:workorder:0003",
+      "title": "Review Drive-Test Position and Speed Consistency",
+      "category": "drive_test_quality_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:55:37.000000",
+      "updated_at": "2025-05-07 10:55:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E01",
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0008:cell:0000570:38",
+        "M-0008:cell:0000570:39"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:49:33.000000",
+        "end": "2025-05-07 10:49:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Assess how the supplied coordinate and GPS speed fields can be used in retrospective analysis. Repeated coordinates and changing reported speeds require cautious interpretation; no route reconstruction, distance calculation or GPS fault conclusion is authorized.",
+      "observed_facts": [
+        {
+          "text": "The first sample reports longitude 128.146601, latitude 32.618868 and GPS speed 39 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0001"
+          ]
+        },
+        {
+          "text": "Samples from 10:49:39.000000 through 10:49:42.000000 repeat longitude 128.146529 and latitude 32.618892 while reporting speeds of 0, 31, 29 and 29 km/h respectively.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The supplied speed values range from 0 to 39 km/h; none of the ten samples reports a speed above 40 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Coordinate precision, update cadence or field alignment could limit interpretation of the repeated positions alongside changing speeds. The supplied rows do not establish any of these mechanisms or prove a positioning fault.",
+          "supporting_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After source reconciliation, prepare a ten-sample position and speed register preserving the original precision and timestamps.",
+        "Identify repeated coordinate sequences and list the corresponding reported speed values without replacing either field.",
+        "Document whether GPS acquisition timestamps, precision and update cadence are available; otherwise retain them as unknown.",
+        "Specify the session metadata needed to investigate field alignment, without claiming that a request has already been fulfilled.",
+        "State the limits on assigning precise road sections, inferring stationary behavior or attributing throughput variation to speed.",
+        "Submit the consistency assessment for review without calculating distances or inventing a road name."
+      ],
+      "dependencies": [
+        "M-0008:doc:workorder:0002"
+      ],
+      "acceptance_criteria": [
+        "All ten positions and speeds remain traceable to the supplied samples.",
+        "The repeated-coordinate sequence and its changing reported speeds are described accurately.",
+        "Possible precision, cadence or alignment effects remain hypotheses unless additional evidence is supplied.",
+        "No inferred route, displacement, physical speed correction or positioning fault is presented as a measured result.",
+        "The assessment does not generalize the observed speed range beyond the source window."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:55:37.000000",
+          "status": "open",
+          "note": "Position and speed review is proposed and awaits source reconciliation. No field verification or route assessment has been completed."
+        }
+      ],
+      "work_notes": [],
+      "result": null,
+      "next_actions": [
+        "Await reviewed source reconciliation.",
+        "Prepare the consistency assessment and identify missing GPS field metadata."
+      ],
+      "related_ticket_ids": [
+        "M-0008:doc:workorder:0002"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "approval_status": "Caller-accepted synthetic draft; human review remains pending.",
+    "generation_mode": "work_orders",
+    "batch_start": 1,
+    "batch_end": 3,
+    "target_work_order_count": 35,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0008:doc:workorder:0001",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004"
+        ],
+        "description": "Preserve source timestamps and inventory identities; compare supplied throughput values with 600 Mbps.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0008:doc:workorder:0002",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_canonical_mapping",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "description": "Use the supplied canonical anchor mapping and preserve absent neighbor fields and the fractional RB value.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0008:doc:workorder:0003",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "description": "Compare coordinate equality and calculate the minimum and maximum of supplied speed values without estimating distance.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0008:doc:workorder:0001",
+          "M-0008:doc:workorder:0002",
+          "M-0008:doc:workorder:0003"
+        ],
+        "json_paths": [
+          "$.title",
+          "$.requester",
+          "$.assignee",
+          "$.responsible_team",
+          "$.dependencies",
+          "$.requested_actions",
+          "$.acceptance_criteria"
+        ],
+        "origin": "accepted_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar",
+        "description": "Expand the first three preregistered work packages using the approved engineers and functional roles. Dependency references are workflow links, not evidence of completed work.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0008:doc:workorder:0001",
+          "M-0008:doc:workorder:0002",
+          "M-0008:doc:workorder:0003"
+        ],
+        "json_paths": [
+          "$.created_at",
+          "$.updated_at",
+          "$.status_history",
+          "$.category",
+          "$.priority"
+        ],
+        "origin": "synthetic_drafting_metadata",
+        "source_ref": "accepted_plan.author_sidecar.workflow_contract",
+        "description": "Administrative drafting metadata assigned under the accepted planning contract. Creation times begin at the collaboration-window start and advance by 20 seconds. These are not TeleLogs operational events or evidence of task execution.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "json_path": "$.work_orders[*].data_window.timezone",
+        "reason": "The frozen manifest does not specify a timezone."
+      },
+      {
+        "json_path": "$.work_orders[*].due_at",
+        "reason": "No operational due date is authorized by the accepted plan."
+      },
+      {
+        "json_path": "$.work_orders[*].result",
+        "reason": "The proposed tasks have not been verified as executed."
+      },
+      {
+        "field": "GPS field acquisition timestamps, precision and update cadence",
+        "reason": "Not provided in the supplied source records."
+      },
+      {
+        "field": "Additional configuration, protocol, load and session evidence",
+        "reason": "Not supplied; no retrieval or acquisition is represented as completed."
+      }
+    ],
+    "derived_rules": [
+      "Compare throughput with 600 Mbps only at supplied sample timestamps; do not infer exact subsecond threshold crossings.",
+      "Map the ten source rows in order to the ten supplied canonical anchors, without populating the deferred metric grid.",
+      "Compare coordinate values directly; do not calculate distances or reconstruct a route.",
+      "Treat repeated coordinates alongside changing reported speeds as an interpretation limitation, not proof of a positioning fault.",
+      "Resolve cell identities only within the supplied engineering inventory and preserve leading zeros.",
+      "Keep document generation completion separate from operational work-order completion."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "result": "Exactly work orders 0001 through 0003 are emitted. No base documents or later work orders are repeated."
+      },
+      {
+        "check": "Source review",
+        "result": "All ten source metric rows and all four engineering rows were considered. No new radio observations or configuration values were introduced."
+      },
+      {
+        "check": "Dependencies",
+        "result": "The dependency chain 0001 to 0002 to 0003 is acyclic and matches the accepted plan. All referenced dependency tickets are present in this batch."
+      },
+      {
+        "check": "References",
+        "result": "Evidence references resolve to supplied source or canonical records. Attachment lists remain empty; no parallel artifacts or deferred modalities are cited."
+      },
+      {
+        "check": "Timeline",
+        "result": "All drafting timestamps lie within the collaboration window and before the evidence cutoff. Measurement windows remain limited to the original source window."
+      },
+      {
+        "check": "Execution boundary",
+        "result": "All three tickets remain open, with null results and closure times. No completed investigation, configuration change, validation or incident closure is asserted."
+      },
+      {
+        "check": "Language and conclusion boundary",
+        "result": "All generated content is in English. No answer label or definitive root-cause conclusion is included."
+      }
+    ],
+    "completed_ticket_ids": [
+      "M-0008:doc:workorder:0001",
+      "M-0008:doc:workorder:0002",
+      "M-0008:doc:workorder:0003"
+    ],
+    "next_ticket_number": 4,
+    "complete": false,
+    "issues": [
+      "completed_ticket_ids records completed document generation only; all operational ticket statuses remain open.",
+      "Human review remains pending. Automatic acceptance permits synthetic drafting, not operational approval.",
+      "Work orders 0004 through 0035 remain for subsequent requested batches."
+    ]
+  }
+}

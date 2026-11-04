@@ -1,0 +1,551 @@
+{
+  "case_id": "M-0021",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0021:doc:workorder:0028",
+      "title": "Define Missing Load and Scheduler Evidence",
+      "category": "scheduler_evidence_request_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:14:17.000000",
+      "updated_at": "2025-05-07 11:14:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E06 Riley — Operations engineer",
+      "responsible_team": "Operations engineer",
+      "affected_cell_keys": [
+        "M-0021:cell:0000277:12",
+        "M-0021:unresolved_serving_pci:553"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:53.000000",
+        "end": "2025-05-07 11:09:02.000000"
+      },
+      "issue_description": "Prepare an optional evidence-request specification for load and scheduler context that is absent from the supplied samples. Distinguish the reported DL RB Num (Including 0) field from utilization, allocation capacity, and cell load. The request must identify measurement definitions and temporal applicability without treating unavailable information as an observed fault or making deferred machine data a prerequisite for the present source-only analysis.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 11:08:54.000000, serving PCI 433 reports MAC DL throughput 394.01 Mbps and DL RB Num (Including 0) 208.74. At 11:08:57.000000, serving PCI 553 reports throughput 432.47 Mbps and the same RB field value 208.41.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The four below-600-Mbps samples report RB field values 208.74, 208.55, 206.89, and 208.41. These values are not utilization percentages.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "PRB utilization is null in the supplied canonical records. The source rows do not provide cell-load percentage, active-user counts, scheduler decisions, or the denominator and internal aggregation definition required to interpret utilization.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The supplied engineering record identifies PCI 433 as gNodeB 0000277, cell 12, but does not provide frequency or bandwidth. The observed PCI 553 serving context remains unresolved in the supplied engineering inventory.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-METRIC-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Additional scheduler and traffic context could help interpret different throughput values accompanied by similar reported RB values. Missing context does not establish congestion, resource starvation, or a scheduler defect.",
+          "supporting_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0006"
+          ],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Review the pending scheduled-RB comparison before finalizing the optional evidence-request specification.",
+        "Prepare a request matrix with requested field, technical question, required identity, time scope, unit, aggregation definition, availability status, and response-review criterion.",
+        "Request clarification of the reported DL RB Num (Including 0) field, including its averaging interval, treatment of zero allocations, scope, and relationship to the timestamp.",
+        "List potentially useful utilization and scheduler context, such as a defined utilization numerator and denominator, applicable allocation capacity, active-user context, and traffic demand. Mark every item as requested, not observed.",
+        "Request authoritative cell identity and carrier configuration for any identity-qualified retrieval. Do not treat PCI alone as a globally unique cell identifier.",
+        "Specify the original source window as the requested historical scope. If later collection is proposed, identify it separately and do not present it as evidence of historical conditions.",
+        "Require any future response to include collection time, timezone, units, aggregation interval, entity scope, and source-window applicability.",
+        "Keep PRB utilization and network-load percentage null until supported information is supplied. Do not divide the RB field by an assumed capacity or infer congestion from throughput alone.",
+        "Submit the optional request specification for review without claiming submission, retrieval completion, or authorization to change scheduler configuration."
+      ],
+      "dependencies": [
+        "M-0021:doc:workorder:0026"
+      ],
+      "acceptance_criteria": [
+        "The request specification distinguishes reported RB values, utilization, cell load, and scheduler behavior.",
+        "Every proposed input includes its purpose, identity requirements, units or requested unit definition, and temporal scope.",
+        "Unavailable utilization and load values remain null rather than zero or an estimated percentage.",
+        "The unresolved PCI 553 engineering identity is retained.",
+        "Historical evidence requests and possible future collection are clearly separated.",
+        "The present source-only analysis remains deliverable without deferred alerts, logs, or extended metrics.",
+        "No congestion finding, retrieved export, completed scheduler review, or configuration change is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:14:17.000000",
+          "status": "open",
+          "note": "Optional evidence-request planning is proposed. Finalization awaits review of the scheduled-RB comparison."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:14:17.000000",
+          "author": "E06 Riley — Operations engineer",
+          "note": "No load or scheduler evidence beyond the supplied fields is available here. This work package records a proposed request scope, not a submitted request or returned result."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the pending scheduled-RB comparison.",
+        "Prepare and route the optional request matrix for scope review."
+      ],
+      "related_ticket_ids": [
+        "M-0021:doc:workorder:0026"
+      ]
+    },
+    {
+      "ticket_id": "M-0021:doc:workorder:0029",
+      "title": "Review Throughput Measurement Context",
+      "category": "drive_test_measurement_context_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:14:17.000000",
+      "updated_at": "2025-05-07 11:14:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E01 Alex — Drive-test engineer",
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0021:cell:0000277:12",
+        "M-0021:unresolved_serving_pci:553"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:53.000000",
+        "end": "2025-05-07 11:09:02.000000"
+      },
+      "issue_description": "Prepare a measurement-context questionnaire and comparability checklist for the supplied serving MAC downlink throughput observations. Clarify traffic continuity, collection settings, aggregation, and field alignment before interpreting throughput changes as changes in available network capacity. Do not invent traffic interruptions, transport faults, application behavior, or test-tool settings.",
+      "observed_facts": [
+        {
+          "text": "Under serving PCI 433, throughput is 990.26 Mbps at 2025-05-07 11:08:53.000000, followed by 394.01 Mbps at 11:08:54.000000 and 380.95 Mbps at 11:08:55.000000.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "Under serving PCI 553, throughput is 442.65 Mbps at 2025-05-07 11:08:56.000000, 432.47 Mbps at 11:08:57.000000, and 993.7 Mbps at 11:08:58.000000.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The supplied throughput field is PCell Layer2 MAC DL Throughput in Mbps. The rows do not provide application goodput, traffic-generator settings, offered traffic, session continuity, or the internal aggregation and alignment rules for the reported fields.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Traffic demand, aggregation, or collection alignment may affect how a throughput comparison should be interpreted. These are measurement-context questions only; the supplied rows do not establish a test interruption, traffic limitation, transport fault, or collection defect.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Review the pending source reconciliation and higher-throughput comparison before finalizing the context checklist.",
+        "Prepare a questionnaire covering traffic direction, protocol, offered load, session continuity, endpoint configuration, and whether collection conditions changed during the source window. Leave responses unknown until supplied.",
+        "Request the collection tool and configuration metadata, timestamp semantics, sampling cadence, aggregation interval, and alignment rules for throughput, serving radio fields, neighbor measurements, GPS, and reported RB values.",
+        "Distinguish reported MAC throughput from application goodput, transport throughput, and available cell capacity. Do not substitute one for another.",
+        "Prepare a comparability matrix for the ten supplied samples, separating known sample fields from unknown setup conditions and preserving both serving contexts.",
+        "Ask whether any documented test pauses, session changes, or collection-setting changes apply to the source window without asserting that such events occurred.",
+        "Preserve higher-throughput observations as within-window comparisons, not as post-change validation or proof of sustained capacity.",
+        "Document the limitations that remain if context cannot be retrieved. Complete the source-only scope review without requiring deferred machine artifacts.",
+        "Submit the questionnaire and comparability criteria for review. Do not initiate a new field test or record a completed context investigation."
+      ],
+      "dependencies": [
+        "M-0021:doc:workorder:0002",
+        "M-0021:doc:workorder:0005"
+      ],
+      "acceptance_criteria": [
+        "The proposed questionnaire covers traffic continuity, offered load, collection settings, aggregation, and timestamp alignment.",
+        "Unavailable setup information remains unknown and is not presented as a confirmed fault.",
+        "The comparability matrix covers all ten source samples without changing measurements or serving-context assignments.",
+        "MAC throughput is not relabeled as application goodput or available cell capacity.",
+        "Within-window higher-throughput observations are not described as verified recovery.",
+        "No test pause, endpoint problem, transport fault, retrieved setup record, or completed repeat test is invented."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:14:17.000000",
+          "status": "open",
+          "note": "Measurement-context review is proposed. Source reconciliation and comparison inputs remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:14:17.000000",
+          "author": "E01 Alex — Drive-test engineer",
+          "note": "The supplied rows support throughput comparisons but do not describe the complete test setup. No questionnaire response, setup retrieval, transport diagnosis, or repeat measurement is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the pending source and higher-throughput comparison inputs.",
+        "Prepare the measurement-context questionnaire and comparability matrix for review."
+      ],
+      "related_ticket_ids": [
+        "M-0021:doc:workorder:0002",
+        "M-0021:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0021:doc:workorder:0030",
+      "title": "Prepare a Source Evidence Manifest",
+      "category": "source_evidence_indexing",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:14:17.000000",
+      "updated_at": "2025-05-07 11:14:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E06 Riley — Operations engineer",
+      "responsible_team": "Operations engineer",
+      "affected_cell_keys": [
+        "M-0021:cell:0000277:24",
+        "M-0021:cell:0000277:2",
+        "M-0021:cell:0000277:26",
+        "M-0021:cell:0000277:28",
+        "M-0021:cell:0000660:3",
+        "M-0021:cell:0000277:12",
+        "M-0021:cell:0000285:15",
+        "M-0021:cell:0000277:25",
+        "M-0021:unresolved_serving_pci:553"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:53.000000",
+        "end": "2025-05-07 11:09:02.000000"
+      },
+      "issue_description": "Prepare a traceable index of the ten supplied metric records and eight engineering records for investigation handoff. Preserve source references, canonical metric-anchor mappings, stable entity keys, and unresolved identities. Keep evidence availability separate from task dependencies, planned artifacts, and configuration validity.",
+      "observed_facts": [
+        {
+          "text": "The supplied metric evidence consists of ten timestamped samples from 2025-05-07 11:08:53.000000 through 11:09:02.000000, identified by S-METRIC-0001 through S-METRIC-0010.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The supplied engineering inventory contains eight rows identified by S-CELL-0001 through S-CELL-0008. Stable engineering keys use the supplied gNodeB and cell identifiers, including their leading zeros.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ]
+        },
+        {
+          "text": "Canonical metric record M-0021:metric:000286 corresponds to S-METRIC-0001, and M-0021:metric:000295 corresponds to S-METRIC-0010. The supplied canonical records represent source anchors, not evidence of a complete extended monitoring series.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "PCI 553 occurs as a measured neighbor and later as the reported serving PCI. PCI 468 occurs as a measured neighbor. Neither has a matching engineering row in the supplied inventory.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0004",
+            "S-METRIC-0010",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A source-level index may reduce ambiguity between measurement identity, engineering identity, and planned follow-up material. Indexing does not resolve missing cell identities or establish configuration applicability.",
+          "supporting_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0004",
+            "S-CELL-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Review the pending source-sample reconciliation and engineering-identifier audit before finalizing the index.",
+        "Prepare exactly ten metric-index rows with source reference, raw source line number, exact timestamp, canonical record ID, frozen serving-context key, and supplied-source location.",
+        "Prepare exactly eight engineering-index rows with source reference, raw source line number, unchanged gNodeB ID, cell ID, stable entity key, and recorded PCI.",
+        "Retain all supplied raw rows and parsed values without silently correcting PCI 1543, removing leading zeros, or assigning identities by proximity.",
+        "Keep unresolved PCI 553 and PCI 468 observations visible in the index notes without inventing engineering source rows.",
+        "Separate observation timestamps from unknown engineering snapshot collection and effective times. Retain timezone as unknown.",
+        "Record the evidence cutoff as 2025-05-07 11:28:17.000000 and distinguish it from the measurement window and index-authoring time.",
+        "Exclude planned requests, unmaterialized artifacts, and parallel collaboration content from the source-evidence inventory. Keep task dependencies outside the evidence rows.",
+        "Prepare reference-resolution and duplicate checks for the 18 supplied records. Do not claim new file-integrity verification, retrieved attachments, or a completed archival transfer.",
+        "Submit the proposed index and unresolved-field register for handoff review."
+      ],
+      "dependencies": [
+        "M-0021:doc:workorder:0002",
+        "M-0021:doc:workorder:0006"
+      ],
+      "acceptance_criteria": [
+        "The proposed source inventory contains exactly ten metric rows and eight engineering rows, each with a unique supplied source reference.",
+        "Every metric row retains its exact source timestamp and canonical anchor mapping.",
+        "Every engineering row preserves gNodeB and cell identifiers, stable keys, and recorded values without correction.",
+        "PCI 553 and PCI 468 remain unresolved engineering identities rather than additional invented inventory rows.",
+        "Unknown snapshot validity and timezone are not inferred from measurement or authoring timestamps.",
+        "No deferred or unmaterialized artifact is represented as an existing source attachment.",
+        "Reference checking is distinguished from independent integrity verification, and no completed archival transfer or operational closure is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:14:17.000000",
+          "status": "open",
+          "note": "Source-evidence indexing is proposed. Finalization awaits source reconciliation and engineering identifier review."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:14:17.000000",
+          "author": "E06 Riley — Operations engineer",
+          "note": "The source references identify supplied records only. No completed evidence index, independent integrity check, attachment creation, or archival transfer is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the pending source and engineering reconciliations.",
+        "Prepare the 18-record source index and unresolved-field register for review."
+      ],
+      "related_ticket_ids": [
+        "M-0021:doc:workorder:0002",
+        "M-0021:doc:workorder:0006"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "approval_status": "caller_accepted_synthetic_draft",
+    "human_review": "pending",
+    "batch_start": 28,
+    "batch_end": 30,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0021:doc:workorder:0028",
+        "json_path": "observed_facts; evidence_refs",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001; S-METRIC-0002; S-METRIC-0003; S-METRIC-0004; S-METRIC-0005; S-METRIC-0006; S-CELL-0001 through S-CELL-0008",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0021:doc:workorder:0029",
+        "json_path": "observed_facts; evidence_refs",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0021:doc:workorder:0030",
+        "json_path": "observed_facts; evidence_refs",
+        "origin": "source_and_deterministic_reconciliation",
+        "source_ref": "case_manifest_json.source_tables; case_manifest_json.entities; canonical_metrics_jsonl",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0021",
+        "json_path": "work_orders[*].title; work_orders[*].assignee; work_orders[*].dependencies; work_orders[*].requested_actions; work_orders[*].acceptance_criteria",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[27:30]; case_manifest_json.speaker_assignment",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0021",
+        "json_path": "work_orders[*].created_at; work_orders[*].updated_at; work_orders[*].status_history; work_orders[*].work_notes",
+        "origin": "synthetic_coordination_metadata",
+        "source_ref": "case_manifest_json.timeline.collaboration_window.start; modality_context_json.previous_tail; modality_context_json.accepted_plan.author_sidecar.time_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0021",
+        "json_path": "work_orders[*].result; work_orders[*].due_at; work_orders[*].closed_at",
+        "origin": "unknown",
+        "source_ref": "case_manifest_json.collaboration_policy",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "PRB utilization and network-load percentage",
+      "Scheduler field aggregation semantics and utilization denominator",
+      "Traffic demand and session continuity",
+      "Collection tool settings and cross-field timestamp alignment",
+      "Engineering identity for PCI 553 and PCI 468",
+      "Frequency and bandwidth",
+      "Engineering snapshot collection time and effective interval",
+      "Timezone",
+      "Future evidence availability and request responses",
+      "Task due dates and operational results"
+    ],
+    "derived_rules": [
+      "Preserve source fields without interpolation, correction, or additional radio observations.",
+      "Keep reported RB values distinct from PRB utilization and cell load.",
+      "Treat absence of a field as unavailable evidence, not proof of a fault.",
+      "Index all ten supplied metric anchors and eight engineering rows without treating canonical numbering as a complete extended series.",
+      "Use ticket dependencies for workflow coordination only; they do not establish completed outputs or source evidence.",
+      "Keep all tasks open, results null, and future retrieval or validation proposed."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0028, 0029, and 0030 are returned. No base documents or earlier tickets are repeated."
+      },
+      {
+        "check": "Continuation",
+        "status": "passed",
+        "detail": "Numbering continues from checkpoint 0027. Titles, assignees, and dependencies follow the accepted plan."
+      },
+      {
+        "check": "Evidence coverage and isolation",
+        "status": "passed",
+        "detail": "All ten metric samples and eight engineering records were considered. Evidence references use supplied source records only; no parallel collaboration artifacts are cited."
+      },
+      {
+        "check": "Temporal and operational boundaries",
+        "status": "passed",
+        "detail": "Authoring metadata uses the established collaboration start before the evidence cutoff. No executed retrieval, new measurement, configuration change, validation result, or closure is asserted."
+      },
+      {
+        "check": "Unknown parameter handling",
+        "status": "passed",
+        "detail": "Missing load, utilization, traffic context, identities, and configuration metadata remain unknown. No RB-to-utilization conversion is performed."
+      },
+      {
+        "check": "Language and disclosure",
+        "status": "passed",
+        "detail": "All authored content is English. No source answer, diagnosis label, or answer-selection instruction is included."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids_this_batch": [
+      "M-0021:doc:workorder:0028",
+      "M-0021:doc:workorder:0029",
+      "M-0021:doc:workorder:0030"
+    ],
+    "next_ticket_number": 31,
+    "complete": false,
+    "issues": [
+      "Human review remains pending; automatic acceptance permits synthetic drafting, not operational execution.",
+      "Completed_ticket_ids is empty because no operational task is completed. Materialized ticket drafts are listed separately.",
+      "Earlier dependency outputs remain pending inputs and are not represented as completed evidence.",
+      "This response completes only the requested authoring batch; work orders 0031 through 0035 remain outside this batch."
+    ]
+  }
+}

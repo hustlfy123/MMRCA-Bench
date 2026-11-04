@@ -1,0 +1,520 @@
+{
+  "case_id": "M-0012",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0012:doc:workorder:0007",
+      "title": "Summarize Throughput by Serving Cell",
+      "category": "performance_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:10:07.000000",
+      "updated_at": "2025-05-07 11:10:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 | Jordan | Incident coordinator",
+      "assignee": "E04 | Taylor | Performance analyst",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0012:cell:0000277:29",
+        "M-0012:cell:0000277:28"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:43.000000",
+        "end": "2025-05-07 11:02:52.000000"
+      },
+      "issue_description": "Prepare a serving-cell-specific summary of the supplied MAC DL throughput samples. Preserve unequal sample counts and distinguish sequential serving-cell observations from a concurrent comparison of cell capacity.",
+      "observed_facts": [
+        {
+          "text": "The supplied inventory maps serving PCI 745 to gNodeB 0000277, cell 29, and serving PCI 980 to gNodeB 0000277, cell 28. These PCI mappings are unique within the supplied inventory only.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "The three samples served by PCI 745 record MAC DL throughput of 671.26, 261.76 and 249.4 Mbps at 2025-05-07 11:02:43.000000 through 2025-05-07 11:02:45.000000, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "The seven samples served by PCI 980 record MAC DL throughput of 250.94, 252.23, 707.48, 739.08, 700.15, 743.36 and 709.82 Mbps at 2025-05-07 11:02:46.000000 through 2025-05-07 11:02:52.000000, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Both recorded serving cells have samples below and above the 600 Mbps review threshold. The source contains no simultaneous user-throughput measurement on both cells.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0004",
+            "S-METRIC-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Differences between cell-level summaries may reflect unequal sample counts and changing test conditions rather than an intrinsic capacity difference. Neither cell identity alone nor a sequential average establishes which cell would provide higher throughput under matched conditions.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0004",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the engineering-identity and threshold-register inputs are reviewed, group all ten supplied samples by frozen serving entity key.",
+        "Prepare one summary row per serving cell with source references, sample count, observation bounds, minimum, maximum, arithmetic mean and below-threshold sample count.",
+        "Calculate any mean as the unweighted sum of the supplied sample values divided by the corresponding sample count; retain inputs and rounding rules.",
+        "Retain the individual timestamped values alongside aggregates so that the sequential change of serving identity remains visible.",
+        "State that the groups contain three and seven samples and do not represent matched-duration or concurrent cell-capacity tests.",
+        "Keep missing traffic-session and network-load context explicit; do not attribute an aggregate difference to a configuration defect."
+      ],
+      "dependencies": [
+        "M-0012:doc:workorder:0003",
+        "M-0012:doc:workorder:0006"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed summary accounts for exactly three samples on M-0012:cell:0000277:29 and seven on M-0012:cell:0000277:28, with no duplicated or omitted sample.",
+        "The below-600-Mbps counts are two for each serving cell; counts are not presented as continuous impairment duration.",
+        "Every aggregate is reproducible from explicitly linked source values, with its calculation and display precision stated.",
+        "The summary preserves the temporal ordering and unequal group sizes.",
+        "No aggregate is described as proof of superior cell capacity, concurrent neighbor throughput or a confirmed fault."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:10:07.000000",
+          "status": "open",
+          "note": "Serving-cell summary work package registered; preparation remains pending review of identity and threshold inputs."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:10:07.000000",
+          "author": "E04 | Taylor",
+          "text": "Pending: prepare the two-group descriptive summary. Source values establish task scope only; no reviewed summary or comparative capacity finding is claimed."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm readiness of the engineering-identity and threshold-register inputs.",
+        "Prepare the serving-cell summary and submit its calculations and interpretation limits for review."
+      ],
+      "related_ticket_ids": [
+        "M-0012:doc:workorder:0003",
+        "M-0012:doc:workorder:0006"
+      ]
+    },
+    {
+      "ticket_id": "M-0012:doc:workorder:0008",
+      "title": "Compare Recorded Speed and Throughput",
+      "category": "performance_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:10:27.000000",
+      "updated_at": "2025-05-07 11:10:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 | Jordan | Incident coordinator",
+      "assignee": "E04 | Taylor | Performance analyst",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0012:cell:0000277:29",
+        "M-0012:cell:0000277:28"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:43.000000",
+        "end": "2025-05-07 11:02:52.000000"
+      },
+      "issue_description": "Prepare a descriptive comparison of recorded GPS speed and MAC DL throughput across the ten supplied samples. Evaluate the observed association while retaining channel-quality caveats and avoiding a causal conclusion from this short observational sequence.",
+      "observed_facts": [
+        {
+          "text": "The samples at 2025-05-07 11:02:44.000000 through 2025-05-07 11:02:47.000000 pair recorded speeds of 62, 47, 48 and 74 km/h with MAC DL throughput of 261.76, 249.4, 250.94 and 252.23 Mbps, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The other six samples pair recorded speeds of 25, 20, 22, 0, 19 and 16 km/h with MAC DL throughput of 671.26, 707.48, 739.08, 700.15, 743.36 and 709.82 Mbps, respectively, in source timestamp order.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The source rows provide a shared row timestamp for speed and throughput but do not provide separate channel acquisition times, GPS fix quality or KPI aggregation intervals.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0008",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Recorded mobility may be associated with throughput variation in this source window. The sample sequence supports a descriptive association but cannot isolate vehicle speed from timing, radio, traffic-session or other changing conditions.",
+          "supporting_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the channel-consistency and threshold-register inputs are reviewed, prepare a ten-row table of source_ref, timestamp, serving entity, recorded GPS speed and MAC DL throughput.",
+        "Cross-tabulate the strict conditions recorded GPS speed > 40 km/h and MAC DL throughput < 600 Mbps, preserving the exact comparison operators.",
+        "Retain all samples, including the recorded zero-speed row; carry unresolved timing and speed-quality questions as caveats rather than editing values.",
+        "Preserve timestamp order and serving identity to expose possible confounding by sequence and cell changes.",
+        "Document the comparison as descriptive and source-window-specific; do not estimate a universal speed limit, causal effect or expected recovery.",
+        "List the controls and metadata that would be needed before proposing an independent mobility-effect test."
+      ],
+      "dependencies": [
+        "M-0012:doc:workorder:0005",
+        "M-0012:doc:workorder:0006"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed comparison includes all ten original speed-throughput pairs without substitution, interpolation or removal.",
+        "The cross-tabulation is reproducible from the source and distinguishes four samples above 40 km/h from six samples at or below 40 km/h.",
+        "The analysis reports the observed sample association without presenting it as an independently verified causal mechanism.",
+        "Unknown channel alignment, GPS quality and traffic context remain explicit limitations.",
+        "No repeat-test measurement, operational speed instruction or throughput-restoration result is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:10:27.000000",
+          "status": "open",
+          "note": "Speed-throughput comparison work package registered; preparation remains pending channel-consistency and threshold inputs."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:10:27.000000",
+          "author": "E04 | Taylor",
+          "text": "Pending: prepare the paired-sample comparison and its limitations. The recorded speed channel remains unchanged; no causal validation or controlled test is claimed."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm readiness of the channel-consistency and threshold-register inputs.",
+        "Prepare the descriptive table and cross-tabulation for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0012:doc:workorder:0005",
+        "M-0012:doc:workorder:0006"
+      ]
+    },
+    {
+      "ticket_id": "M-0012:doc:workorder:0009",
+      "title": "Assess Within-Cell Throughput Variation",
+      "category": "radio_performance_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:10:47.000000",
+      "updated_at": "2025-05-07 11:10:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 | Jordan | Incident coordinator",
+      "assignee": "E02 | Morgan | Radio optimization engineer",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0012:cell:0000277:29",
+        "M-0012:cell:0000277:28"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:43.000000",
+        "end": "2025-05-07 11:02:52.000000"
+      },
+      "issue_description": "Prepare within-serving-cell comparisons to determine whether cell identity alone adequately describes the sampled throughput variation. Separate the observed variation from unverified explanations involving mobility, radio conditions, scheduling or traffic behavior.",
+      "observed_facts": [
+        {
+          "text": "With serving PCI 745 unchanged, the first two samples record 671.26 Mbps at 25 km/h and 261.76 Mbps at 62 km/h. Their serving SS-RSRP values are -86.52 and -86.86 dBm, and serving SS-SINR values are 7.68 and 8.21 dB, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002"
+          ]
+        },
+        {
+          "text": "With serving PCI 980 unchanged, the samples at 2025-05-07 11:02:47.000000 and 2025-05-07 11:02:48.000000 record 252.23 and 707.48 Mbps at 74 and 20 km/h. Serving SS-RSRP changes from -89.59 to -85.92 dBm, and serving SS-SINR changes from 7.02 to 6.7 dB.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The DL RB counts including zero for those two PCI 980 samples are 210.71 and 210.65. These values are scheduled RB counts, not PRB utilization percentages.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The supplied rows contain no per-sample traffic-server state, terminal configuration history or protocol-confirmed mobility outcome.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Changing conditions within a serving-cell sequence may contribute to the observed variation, so a fixed cell-specific explanation may be incomplete. Within-cell pairing reduces the serving-identity difference but does not control speed, position, radio conditions, timing or traffic behavior.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the serving-cell summary and speed-throughput comparison inputs are reviewed, prepare separate chronological comparison panels for each recorded serving cell.",
+        "Include every within-cell sample with timestamp, throughput, recorded speed, serving SS-RSRP, serving SS-SINR and scheduled RB count.",
+        "Use adjacent within-cell pairs to identify changing and unchanged recorded fields; do not imply that an unchanged field controls all unobserved conditions.",
+        "Compare the interpretation of the PCI 745 sequence with the PCI 980 sequence without merging their different observation periods.",
+        "Record remaining confounders and specify which independent evidence would be needed to discriminate among candidate mechanisms.",
+        "Submit the comparison for review without recommending a configuration adjustment on the basis of these pairs alone."
+      ],
+      "dependencies": [
+        "M-0012:doc:workorder:0007",
+        "M-0012:doc:workorder:0008"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed panels retain all three PCI 745 samples and all seven PCI 980 samples in chronological order.",
+        "Each comparison uses the original serving measurement quantities and preserves scheduled RB counts without conversion to utilization.",
+        "The assessment distinguishes within-cell variation from a controlled experiment and does not attribute causation to a single changing field.",
+        "The assessment identifies missing traffic, timing and protocol context rather than treating those conditions as constant.",
+        "No confirmed handover effect, configuration defect, executed change or validation outcome is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:10:47.000000",
+          "status": "open",
+          "note": "Within-cell review work package registered; analysis remains pending review of the two descriptive comparison inputs."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:10:47.000000",
+          "author": "E02 | Morgan",
+          "text": "Pending: prepare within-cell comparison panels and evidence limitations after prerequisite inputs are reviewed. Registration does not indicate that either prerequisite is complete."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm availability and review readiness of the serving-cell and speed-throughput summaries.",
+        "Prepare within-cell panels and submit qualified interpretations and unresolved questions."
+      ],
+      "related_ticket_ids": [
+        "M-0012:doc:workorder:0007",
+        "M-0012:doc:workorder:0008"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "approval_mode": "automatic",
+    "human_review": "pending",
+    "batch_start": 7,
+    "batch_end": 9,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0012:doc:workorder:0007",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "detail": "Source values are preserved. Sample grouping and counts use recorded serving identity; threshold classifications use strict throughput < 600 Mbps.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0012:doc:workorder:0008",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "detail": "Speed-throughput pairs are copied from supplied rows. No replacement speed or channel alignment is inferred.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0012:doc:workorder:0009",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "detail": "Selected within-cell pairs preserve throughput, recorded speed, serving SS-RSRP, serving SS-SINR and scheduled RB counts. Missing contextual fields remain unavailable.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0012:doc:workorder:0007",
+          "M-0012:doc:workorder:0008",
+          "M-0012:doc:workorder:0009"
+        ],
+        "json_path": "$",
+        "origin": "synthetic_administrative_metadata",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan",
+        "detail": "Titles, assignments and dependency numbers follow accepted plan items 7–9. Creation and update times continue the prior batch's twenty-second registration cadence within the collaboration window. Status notes, proposed actions and acceptance criteria are planning content, not historical execution evidence.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Timezone, channel synchronization and KPI aggregation intervals.",
+      "GPS fix quality and speed-estimation metadata.",
+      "Traffic-session, terminal and server context.",
+      "PRB utilization and independently measured network load.",
+      "Frequency, bandwidth and configuration validity intervals.",
+      "Protocol-confirmed mobility events and outcomes.",
+      "Task completion, operational approval and future validation results."
+    ],
+    "derived_rules": [
+      "Group samples by frozen serving entity key without assuming global PCI uniqueness.",
+      "Use strict throughput < 600 Mbps and recorded speed > 40 km/h only for descriptive sample classification.",
+      "Preserve all ten source rows and their timestamp order.",
+      "Treat shared serving identity as a grouping condition, not proof that all other conditions were controlled.",
+      "Do not infer distance, substitute speed, equate scheduled RB count with utilization or introduce extended observations."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0007–0009 are emitted; documents and earlier tickets are not repeated."
+      },
+      {
+        "check": "Continuation and dependencies",
+        "status": "passed",
+        "detail": "Dependencies preserve accepted plan numbering. References resolve to supplied prior tickets or tickets materialized in this batch; none is represented as completed."
+      },
+      {
+        "check": "Administrative timing",
+        "status": "passed",
+        "detail": "Registration times follow the previous batch and lie within the collaboration window before the evidence cutoff. Measurement-window bounds remain unchanged."
+      },
+      {
+        "check": "Evidence boundaries",
+        "status": "passed",
+        "detail": "Only supplied source measurements, engineering records and current-task tickets are referenced. No deferred or parallel artifacts are claimed."
+      },
+      {
+        "check": "Operational state",
+        "status": "passed",
+        "detail": "All three tickets remain open with null results, due dates and closure times. No action, approval, repair or validation is claimed."
+      },
+      {
+        "check": "Draft acceptance",
+        "status": "passed",
+        "detail": "Caller acceptance permits synthetic draft authoring; human review and operational authorization remain pending."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0012:doc:workorder:0007",
+      "M-0012:doc:workorder:0008",
+      "M-0012:doc:workorder:0009"
+    ],
+    "next_ticket_number": 10,
+    "complete": false,
+    "completion_scope": "Requested batch 7–9 is materialized. The full 35-work-order package is not complete.",
+    "issues": []
+  }
+}

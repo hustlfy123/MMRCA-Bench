@@ -1,0 +1,595 @@
+{
+  "case_id": "M-0001",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0001:doc:workorder:0004",
+      "title": "Define the Below-Threshold Sample Interval",
+      "category": "performance_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:27:17.000000",
+      "updated_at": "2025-05-07 11:27:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0001:cell:0000285:5",
+        "M-0001:cell:0000285:2"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:21:53.000000",
+        "end": "2025-05-07 11:22:02.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an auditable classification of the supplied MAC DL throughput samples against the 600 Mbps investigation threshold. Identify the observed below-threshold sequence without treating sample timestamps as exact impairment onset and recovery times or inferring a continuous outage duration.",
+      "observed_facts": [
+        {
+          "text": "The samples at 2025-05-07 11:21:55.000000 and 2025-05-07 11:21:56.000000 report MAC DL throughput of 286.92 Mbps and 239.44 Mbps, respectively, with serving PCI 434.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "The samples at 2025-05-07 11:21:57.000000 and 2025-05-07 11:21:58.000000 report MAC DL throughput of 279.41 Mbps and 209.76 Mbps, respectively, with serving PCI 591.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The immediately preceding supplied sample reports 771.01 Mbps at 2025-05-07 11:21:54.000000; the immediately following supplied sample reports 774.03 Mbps at 2025-05-07 11:21:59.000000. Both exceed 600 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The four consecutive below-threshold samples form a bounded observation sequence spanning both reported serving identities. This alone does not establish one continuous impairment mechanism or attribute the condition to the serving-cell change.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0007"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After acceptance of the source-to-canonical reconciliation, classify each of the ten supplied samples using the strict comparison MAC DL throughput < 600 Mbps.",
+        "For each classified sample, retain its timestamp, throughput, reported serving PCI and canonical serving cell key.",
+        "List the four below-threshold observations and their immediately adjacent supplied above-threshold samples.",
+        "Distinguish the three-second separation between the first and last below-threshold timestamps from an unmeasured continuous impairment duration.",
+        "Preserve the serving identity change within the sequence as an observation only; do not label it a protocol-confirmed handover or a demonstrated cause.",
+        "Submit the classification for review without describing the later source samples as post-change validation."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0001:doc:workorder:0002",
+          "required_condition": "Source-to-canonical reconciliation reviewed and accepted for threshold classification.",
+          "completion_status": "not_established"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed classification contains exactly ten source-referenced entries and applies the same strict 600 Mbps threshold to every entry.",
+        "Exactly four supplied observations are classified below threshold: 286.92, 239.44, 279.41 and 209.76 Mbps at their original timestamps.",
+        "The first and last below-threshold sample timestamps are identified without asserting exact impairment onset, recovery or continuous outage duration.",
+        "The classification retains both serving identities and makes no causal or post-fix validation claim."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "status": "open",
+          "note": "Threshold classification task proposed; execution awaits acceptance of the source-to-canonical reconciliation."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "author_engineer_id": "E04",
+          "note": "The requested classification and reviewer decision remain pending. Source samples bound the available observations but do not establish continuous service behavior between timestamps."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm acceptance of the reconciliation dependency.",
+        "Prepare the ten-entry classification and submit its temporal interpretation for review."
+      ],
+      "related_ticket_ids": [
+        "M-0001:doc:workorder:0002"
+      ]
+    },
+    {
+      "ticket_id": "M-0001:doc:workorder:0005",
+      "title": "Reconcile Serving PCI and Stable Cell Keys",
+      "category": "identity_reconciliation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:27:17.000000",
+      "updated_at": "2025-05-07 11:27:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0001:cell:0000285:5",
+        "M-0001:cell:0000285:2"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:21:53.000000",
+        "end": "2025-05-07 11:22:02.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a serving-identity reconciliation linking the reported PCIs to stable gNodeB and Cell ID keys in the supplied engineering inventory. Check the canonical identity assignments without assuming global PCI uniqueness, configured neighbor relations or physical colocation.",
+      "observed_facts": [
+        {
+          "text": "Engineering record S-CELL-0005 associates PCI 434 with gNodeB ID 0000285 and Cell ID 5, represented by stable key M-0001:cell:0000285:5.",
+          "evidence_refs": [
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "Engineering record S-CELL-0008 associates PCI 591 with gNodeB ID 0000285 and Cell ID 2, represented by stable key M-0001:cell:0000285:2.",
+          "evidence_refs": [
+            "S-CELL-0008"
+          ]
+        },
+        {
+          "text": "Adjacent samples report serving PCI 434 at 2025-05-07 11:21:56.000000 and serving PCI 591 at 2025-05-07 11:21:57.000000. Their canonical records use the corresponding stable keys.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "M-0001:metric:000289",
+            "M-0001:metric:000290"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The unique matches for PCIs 434 and 591 within the supplied nine-row inventory support the canonical serving-identity assignments. The limited inventory does not independently establish global uniqueness or the operational validity period of these assignments.",
+          "supporting_refs": [
+            "S-CELL-0005",
+            "S-CELL-0008",
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After acceptance of the source-to-canonical reconciliation, search all nine supplied engineering records for each reported serving PCI and document the candidate count.",
+        "Prepare a ten-sample mapping from reported serving PCI to the supplied gNodeB ID, Cell ID and frozen stable cell key.",
+        "Preserve gNodeB identifier 0000285 as a string with its leading zeros and retain Cell IDs 5 and 2 as distinct identifiers.",
+        "Compare the proposed mapping with every canonical metric entity_id and record any discrepancy without modifying frozen inputs.",
+        "State that matches are unique only within the supplied inventory; leave operational validity dates and external identity confirmation unknown.",
+        "Do not infer physical colocation from the shared gNodeB ID or treat identity matching as proof of a configured or successful handover."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0001:doc:workorder:0002",
+          "required_condition": "Source-to-canonical reconciliation reviewed and accepted for serving-identity analysis.",
+          "completion_status": "not_established"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "M-0001:metric:000286",
+        "M-0001:metric:000287",
+        "M-0001:metric:000288",
+        "M-0001:metric:000289",
+        "M-0001:metric:000290",
+        "M-0001:metric:000291",
+        "M-0001:metric:000292",
+        "M-0001:metric:000293",
+        "M-0001:metric:000294",
+        "M-0001:metric:000295"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed reconciliation evaluates all nine supplied engineering records and documents one inventory-local candidate for each of serving PCIs 434 and 591.",
+        "All ten samples retain their original serving PCI and canonical stable key, with any discrepancy explicitly referenced rather than silently corrected.",
+        "The mapping assigns the first four samples to M-0001:cell:0000285:5 and the remaining six to M-0001:cell:0000285:2, preserving identifier leading zeros.",
+        "Global PCI uniqueness, operational validity dates, physical colocation and protocol-confirmed handover remain unestablished."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "status": "open",
+          "note": "Serving-identity reconciliation proposed; execution awaits acceptance of the source-to-canonical reconciliation."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "author_engineer_id": "E05",
+          "note": "Source inventory associations are available for review. No live-network identity lookup, configuration retrieval or operational validity confirmation is asserted."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm readiness of the reconciliation dependency.",
+        "Prepare the inventory candidate counts and ten-sample identity mapping for review."
+      ],
+      "related_ticket_ids": [
+        "M-0001:doc:workorder:0002"
+      ]
+    },
+    {
+      "ticket_id": "M-0001:doc:workorder:0006",
+      "title": "Request a Traceable Configuration Export",
+      "category": "configuration_retrieval",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:27:17.000000",
+      "updated_at": "2025-05-07 11:27:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0001:cell:0000285:5",
+        "M-0001:cell:0000285:2"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:21:53.000000",
+        "end": "2025-05-07 11:22:02.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a pending request for a traceable configuration export covering the two supplied serving identities. Seek provenance, export timing and configuration validity evidence while keeping the existing engineering rows as an undated source snapshot rather than a verified historical or live-network export.",
+      "observed_facts": [
+        {
+          "text": "The supplied record for gNodeB 0000285, Cell ID 5, reports PCI 434, mechanical downtilt 5, raw digital tilt 9 and beam scenario DEFAULT.",
+          "evidence_refs": [
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "The supplied record for gNodeB 0000285, Cell ID 2, reports PCI 591, mechanical downtilt 5, raw digital tilt 10 and beam scenario SCENARIO_2.",
+          "evidence_refs": [
+            "S-CELL-0008"
+          ]
+        },
+        {
+          "text": "Neither supplied engineering row contains an export timestamp, configuration version, effective interval or change reference. The row values alone do not establish when the configuration became effective.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A traceable export with validity information could clarify whether the supplied snapshot represents configuration applicable to the measurement window. No configuration mismatch, recent adjustment or historical change is established by the current records.",
+          "supporting_refs": [
+            "S-CELL-0005",
+            "S-CELL-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After acceptance of the serving-identity mapping, prepare a configuration retrieval request scoped to gNodeB 0000285, Cell IDs 5 and 2.",
+        "Request the export source identifier, acquisition timestamp, stated timezone, operational configuration version and any available effective-from and effective-to information.",
+        "Request available provenance or change references supporting applicability to the original measurement window; distinguish historical applicability from the time an export is acquired.",
+        "Request preservation of the original parameter names, raw values and declared units, without combining mechanical and digital angles or assigning unspecified height and power units.",
+        "If an export is later obtained, require a field-level comparison with the supplied engineering records and an explicit disposition for discrepancies; do not overwrite the frozen snapshot.",
+        "Keep unavailable metadata null and register no attachment until an actual export has been supplied and verified.",
+        "Treat retrieval as an optional pending investigation action, not a prerequisite for producing the source-only analysis."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0001:doc:workorder:0005",
+          "required_condition": "Serving-identity mapping accepted so that the export request identifies the intended gNodeB and Cell IDs unambiguously.",
+          "completion_status": "not_established"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0005",
+        "S-CELL-0008"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed retrieval request identifies both stable cell keys and their original gNodeB and Cell IDs without inventing an export identifier or vendor command.",
+        "The request distinguishes acquisition time, configuration effective interval and applicability to the measurement window.",
+        "Requested provenance includes export source, timestamp, timezone, operational version and available change references, with unavailable fields explicitly allowed to remain null.",
+        "No export completion, received attachment, configuration change or historical validity confirmation is claimed."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "status": "open",
+          "note": "Traceable configuration retrieval request proposed; dispatch and retrieval remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "author_engineer_id": "E05",
+          "note": "No configuration export has been obtained under this task. The supplied engineering rows remain the available source snapshot; their operational validity dates are unknown."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm acceptance of the serving-identity dependency.",
+        "Submit the proposed retrieval scope for review without assigning an unsupported completion date.",
+        "Retain unknown provenance fields and empty attachment references until verified material becomes available."
+      ],
+      "related_ticket_ids": [
+        "M-0001:doc:workorder:0005"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 4,
+    "batch_end": 6,
+    "target_work_order_count": 35,
+    "human_review": "pending",
+    "approval_scope": "Automatic acceptance permits this synthetic authoring draft only; it does not establish operational approval, human acceptance or completed work.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0001:doc:workorder:0004",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0002 through S-METRIC-0007: timestamp, serving_pci and mac_dl_throughput_mbps",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0004",
+        "json_path": "$.acceptance_criteria",
+        "origin": "deterministic_derivation_and_proposed_review_requirements",
+        "source_ref": "All ten supplied metric rows; strict comparison mac_dl_throughput_mbps < 600",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0005",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-CELL-0005, S-CELL-0008, S-METRIC-0004, S-METRIC-0005 and corresponding canonical records",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0005",
+        "json_path": "$.acceptance_criteria",
+        "origin": "deterministic_derivation_and_proposed_review_requirements",
+        "source_ref": "All nine engineering records and ten supplied metric rows; inventory-local PCI matching",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0006",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_evidence_availability_classification",
+        "source_ref": "S-CELL-0005 and S-CELL-0008: supplied values and absence of configuration provenance fields",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0001:doc:workorder:0004",
+          "M-0001:doc:workorder:0005",
+          "M-0001:doc:workorder:0006"
+        ],
+        "json_path": "$.requester, $.assignee",
+        "origin": "frozen_manifest_assignment",
+        "source_ref": "speaker_assignment and accepted_plan.work_order_plan entries 4 through 6",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0001:doc:workorder:0004",
+          "M-0001:doc:workorder:0005",
+          "M-0001:doc:workorder:0006"
+        ],
+        "json_path": "$.created_at, $.updated_at, $.status_history, $.work_notes",
+        "origin": "controlled_synthetic_workflow_metadata",
+        "source_ref": "Accepted workflow rules, prior-batch timestamp convention and timeline.collaboration_window.start",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0001:doc:workorder:0004",
+          "M-0001:doc:workorder:0005",
+          "M-0001:doc:workorder:0006"
+        ],
+        "json_path": "$.requested_actions, $.dependencies, $.acceptance_criteria, $.next_actions",
+        "origin": "accepted_plan_task_expansion",
+        "source_ref": "accepted_plan.work_order_plan entries 4 through 6; dependencies are workflow gates, not evidence of completion",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "timezone",
+          "responsible_team",
+          "due_at"
+        ],
+        "scope": "All three work orders",
+        "reason": "Source timezone, organizational team identities and accepted due dates were not supplied."
+      },
+      {
+        "fields": [
+          "result",
+          "closed_at"
+        ],
+        "scope": "All three work orders",
+        "reason": "The proposed tasks remain open; no execution result or closure is established."
+      },
+      {
+        "fields": [
+          "dependency completion"
+        ],
+        "scope": "All three work orders",
+        "reason": "Prior work orders and the newly materialized identity task have no supplied accepted completion outcome."
+      },
+      {
+        "fields": [
+          "configuration export source",
+          "export timestamp",
+          "operational configuration version",
+          "effective_from",
+          "effective_to",
+          "change_reference"
+        ],
+        "scope": "Configuration retrieval request",
+        "reason": "Not provided in the available configuration snapshot; retrieval remains proposed."
+      },
+      {
+        "fields": [
+          "frequency",
+          "bandwidth",
+          "PRB utilization",
+          "network load",
+          "mobility parameters",
+          "height unit",
+          "transmit power unit"
+        ],
+        "scope": "Source context",
+        "reason": "These fields are not supplied or have unspecified units and are not inferred by this batch."
+      }
+    ],
+    "derived_rules": [
+      {
+        "name": "strict_throughput_threshold",
+        "rule": "Compare each supplied MAC DL throughput value with 600 Mbps using a strict less-than test. Only S-METRIC-0003 through S-METRIC-0006 qualify."
+      },
+      {
+        "name": "sample_time_bounds",
+        "rule": "The first and last below-threshold sample timestamps are separated by three seconds. This is not a continuous outage duration or an exact onset-to-recovery interval."
+      },
+      {
+        "name": "inventory_local_serving_identity",
+        "rule": "Search all nine supplied engineering records for each serving PCI. PCI 434 uniquely matches M-0001:cell:0000285:5 and PCI 591 uniquely matches M-0001:cell:0000285:2 within this inventory only."
+      },
+      {
+        "name": "metadata_time_boundary",
+        "rule": "Use the established collaboration-window start for synthetic ticket metadata, without treating it as a network observation or action execution time."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0004 through 0006 are emitted; documents and previously generated work orders are not repeated."
+      },
+      {
+        "check": "Continuation integrity",
+        "status": "passed",
+        "detail": "Ticket titles, assignees and dependency numbers follow the accepted plan. No predecessor status is changed or represented as completed."
+      },
+      {
+        "check": "Evidence integrity",
+        "status": "passed",
+        "detail": "Evidence references resolve to supplied source or canonical records. Ticket references identify prior records or a work order materialized in this batch; no parallel artifacts are referenced."
+      },
+      {
+        "check": "Source review",
+        "status": "passed",
+        "detail": "All ten metric rows and nine engineering records were considered for threshold classification and inventory-local serving identity matching."
+      },
+      {
+        "check": "Temporal integrity",
+        "status": "passed",
+        "detail": "All ticket metadata lies within the collaboration window and at or before the evidence cutoff. The original measurement window remains unchanged."
+      },
+      {
+        "check": "Action and outcome boundaries",
+        "status": "passed",
+        "detail": "All tasks remain open with null results and no claimed export, implemented change, validation measurement or incident closure."
+      },
+      {
+        "check": "Language and answer isolation",
+        "status": "passed",
+        "detail": "Generated content is English and contains no source answer label or diagnosis copied from the source answer."
+      },
+      {
+        "check": "Human acceptance",
+        "status": "pending",
+        "detail": "This is an automatically accepted synthetic authoring draft pending human review, not a formal operational approval."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0001:doc:workorder:0004",
+      "M-0001:doc:workorder:0005",
+      "M-0001:doc:workorder:0006"
+    ],
+    "next_ticket_number": 7,
+    "complete": false,
+    "completion_scope": "Requested batch 4 through 6 only; the full 35-work-order package remains incomplete.",
+    "issues": []
+  }
+}

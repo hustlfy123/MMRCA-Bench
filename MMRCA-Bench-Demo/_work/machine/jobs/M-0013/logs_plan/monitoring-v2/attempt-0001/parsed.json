@@ -1,0 +1,259 @@
+{
+  "solver_data": [],
+  "qc_sidecar": {
+    "status": "ok",
+    "model_plan": {
+      "case_id": "M-0013",
+      "plan_version": "monitoring-v2",
+      "manifest_version": "v1",
+      "canonical_version": "v1",
+      "mode": "plan",
+      "execution_status": "draft",
+      "vendor_style": "Simulated Huawei-inspired key-value style; no proprietary event codes claimed",
+      "time_window": {
+        "start": "2025-05-07 10:41:28.000000",
+        "end": "2025-05-07 10:51:07.000000",
+        "timezone": null,
+        "evidence_cutoff": "2025-05-07 11:05:37.000000"
+      },
+      "target_count": 20,
+      "background_ratio": 1.0,
+      "record_scope": "Synthetic monitoring assessment records on registered cell entities only. These records model data-availability monitoring and do not represent original TeleLogs network alarms, measured radio observations, root-cause confirmation, repairs, or operator acknowledgements.",
+      "source_processes": [
+        {
+          "component": "CarrierSnapshotMonitor",
+          "level_quota": {
+            "INFO": 7,
+            "DEBUG": 0,
+            "WARN": 0,
+            "ERROR": 0
+          },
+          "event_code": "SYN-CARRIER-SNAPSHOT-INCOMPLETE",
+          "assessment_kind": "carrier_snapshot_availability",
+          "source_origin": "synthetic"
+        },
+        {
+          "component": "HandoverParameterMonitor",
+          "level_quota": {
+            "INFO": 7,
+            "DEBUG": 0,
+            "WARN": 0,
+            "ERROR": 0
+          },
+          "event_code": "SYN-HANDOVER-SNAPSHOT-INCOMPLETE",
+          "assessment_kind": "handover_snapshot_availability",
+          "source_origin": "synthetic"
+        },
+        {
+          "component": "SourceCoverageMonitor",
+          "level_quota": {
+            "INFO": 6,
+            "DEBUG": 0,
+            "WARN": 0,
+            "ERROR": 0
+          },
+          "event_code": "SYN-SOURCE-COVERAGE-LIMITED",
+          "assessment_kind": "source_sampling_coverage",
+          "source_origin": "synthetic"
+        }
+      ],
+      "level_and_module_quotas": {
+        "INFO": 20,
+        "DEBUG": 0,
+        "WARN": 0,
+        "ERROR": 0
+      },
+      "background_schedule": {
+        "schedule_type": "deterministic_interleaved_assessments",
+        "monitor_scope_count": 18,
+        "lifecycle_behavior": "Each selected monitoring scope raises once or produces a distinct periodic assessment; no clear, acknowledgement, repair, or recovery record is generated.",
+        "time_allocation": "Distribute 20 records across the approved machine window using the frozen monitoring slots supplied at batch generation time. Preserve each slot timestamp and tie-breaker.",
+        "schedule_not_repeated_here": true
+      },
+      "entity_space": {
+        "allowed_entity_ids": [
+          "M-0013:cell:0000570:52",
+          "M-0013:cell:0000570:15",
+          "M-0013:cell:0000285:15",
+          "M-0013:cell:0000255:17",
+          "M-0013:cell:0000285:17",
+          "M-0013:cell:0000570:49"
+        ],
+        "identity_source": "manifest.entities",
+        "synthetic_ue_or_session_namespace": "none",
+        "forbidden_identity_types": [
+          "real IMSI",
+          "real IMEI",
+          "telephone number",
+          "user address"
+        ]
+      },
+      "monitor_scope_quota": {
+        "carrier_snapshot_availability": 7,
+        "handover_snapshot_availability": 7,
+        "source_sampling_coverage": 6,
+        "scope_source_refs": "Use only the source_refs registered in caller_monitoring_policy for the selected monitor scope."
+      },
+      "event_anchors": {
+        "registered_source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "metric_anchor_policy": "No metric reference is required unless present in the frozen monitoring slot. Do not invent metric_refs or measured values.",
+        "event_refs_allowed": [],
+        "alert_refs_allowed": "Only frozen alert IDs may be used if explicitly present in the generation request; none are required by this plan.",
+        "key_observation_boundary": "The plan may describe source-data availability only. It must not convert serving-cell changes or throughput observations into protocol events."
+      },
+      "allowed_protocol_events": [],
+      "forbidden_protocol_claims": [
+        "RRC handover command",
+        "A3 measurement report",
+        "handover failure",
+        "Xn message",
+        "successful handover counter",
+        "carrier frequency",
+        "bandwidth",
+        "A3 offset",
+        "hysteresis",
+        "time-to-trigger",
+        "PRB utilization",
+        "hardware failure",
+        "transport failure",
+        "configuration change",
+        "repair",
+        "throughput recovery"
+      ],
+      "sampling_and_aggregation": {
+        "method": "One log record per frozen monitoring slot; no interpolation, extrapolation, or radio KPI aggregation.",
+        "radio_measurement_handling": "Do not create new radio measurements. If a slot includes source metric references, copy only the supplied values and preserve their canonical metric IDs.",
+        "availability_assessment_handling": "Describe the applicable missing-input condition, assessment sequence, assessment window, and monitoring scope. Repeated assessments are workload records, not independent network faults.",
+        "counter_policy": "No radio counters, utilization counters, reset counters, or monotonic operational counters are generated."
+      },
+      "rendering_rules": {
+        "record_id_format": "M-0013:log:{global_index:06d}",
+        "required_fields": [
+          "record_id",
+          "case_id",
+          "timestamp",
+          "entity_id",
+          "level",
+          "component",
+          "event_code",
+          "message",
+          "values",
+          "metric_refs",
+          "rendered_text"
+        ],
+        "rendered_text_style": "Huawei-inspired simulated format using NE, Cell, Module, Event, and Detail key-value terms.",
+        "custom_event_code_rule": "Every custom event_code must start with SYN-.",
+        "newline_policy": "rendered_text must contain no newline.",
+        "language": "English only",
+        "source_answer_policy": "Do not include source answer labels, root-cause labels, question choices, or diagnostic conclusions."
+      },
+      "ordering_and_deduplication": {
+        "stable_sort": [
+          "timestamp",
+          "tie_breaker",
+          "global_index"
+        ],
+        "global_indexing": "Use one-based inclusive global numbering across batches.",
+        "duplicate_rule": "Do not duplicate complete正文 templates. Distinct records must differ in assessment scope, sequence, interval, entity, timestamp, or applicable values.",
+        "cross_batch_rule": "Preserve frozen checkpoint, previous tail, global IDs, timestamps, and session/process state. Do not renumber prior records."
+      },
+      "batch_boundaries": [
+        {
+          "start": 1,
+          "end": 5
+        },
+        {
+          "start": 6,
+          "end": 10
+        },
+        {
+          "start": 11,
+          "end": 15
+        },
+        {
+          "start": 16,
+          "end": 20
+        }
+      ],
+      "generation_constraints": {
+        "required_input_for_generate_batch": [
+          "accepted_plan.runtime_policy or caller_monitoring_policy",
+          "monitoring_slots for the requested inclusive range",
+          "batch_start",
+          "batch_end",
+          "target_count",
+          "previous_tail or checkpoint when continuing"
+        ],
+        "capacity_rule": "Return INSUFFICIENT_PLANNED_LOG_CAPACITY if the requested range exceeds this plan or if frozen monitoring slots are unavailable.",
+        "metric_requirement": "Canonical metrics are already available and frozen; logs must not modify them.",
+        "solver_data_origin": "synthetic for every newly generated record",
+        "field_origin_policy": {
+          "copied_source_fields": "source",
+          "derived_fields": "derived",
+          "monitoring_schedule_fields": "synthetic",
+          "unobserved_or_simulated_fields": "synthetic"
+        },
+        "human_review": "pending; automatic acceptance is not human approval or production release."
+      },
+      "validation_plan": {
+        "exact_count": "not_executed_until_batch_generation",
+        "id_and_reference_resolution": "not_executed_until_batch_generation",
+        "timestamp_order_and_cutoff": "not_executed_until_batch_generation",
+        "level_and_component_quotas": "not_executed_until_batch_generation",
+        "background_ratio": "not_executed_until_batch_generation",
+        "duplicate_rendered_text_ratio": "not_executed_until_batch_generation",
+        "session_and_counter_continuity": "not_applicable_for_this_plan; verify absence of unauthorized counters",
+        "canonical_measurement_consistency": "not_executed_until_batch_generation",
+        "field_origin_statistics": "not_executed_until_batch_generation",
+        "english_only_check": "not_executed_until_batch_generation",
+        "source_answer_and_root_cause_leakage_check": "not_executed_until_batch_generation",
+        "version_consistency": "not_executed_until_batch_generation"
+      },
+      "checkpoint_requirements": {
+        "fields": [
+          "next_index",
+          "last_record_id",
+          "last_timestamp",
+          "session_state",
+          "counter_state",
+          "manifest_version",
+          "canonical_version",
+          "plan_version"
+        ],
+        "initial_next_index": 1,
+        "session_state": {},
+        "counter_state": {}
+      }
+    },
+    "plan_provenance": {
+      "record_origin": "synthetic",
+      "source_manifest_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "policy_origin": "synthetic",
+      "evidence_basis": "Original source observations and registered engineering records only; no new radio observations authorized."
+    },
+    "checkpoint": {
+      "next_index": 1,
+      "last_record_id": null,
+      "last_timestamp": null,
+      "session_state": {},
+      "counter_state": {},
+      "manifest_version": "v1",
+      "canonical_version": "v1",
+      "plan_version": "monitoring-v2"
+    }
+  }
+}

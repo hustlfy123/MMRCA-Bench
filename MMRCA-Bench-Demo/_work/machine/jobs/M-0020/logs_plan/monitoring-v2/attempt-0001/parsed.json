@@ -1,0 +1,212 @@
+{
+  "solver_data": [],
+  "qc_sidecar": {
+    "status": "draft",
+    "model_plan": {
+      "case_id": "M-0020",
+      "mode": "plan",
+      "plan_version": "monitoring-v2",
+      "manifest_version": "v1",
+      "canonical_version": "v1",
+      "vendor_style": "Ericsson simulated style",
+      "target_count": 20,
+      "generation_status": "draft",
+      "authorization_scope": "Synthetic low-severity monitoring records for existing cell entities only. Records model monitoring workflow and source-availability assessment, not real operator alarms, radio observations, root-cause confirmation, repair, or human approval.",
+      "source_processes": [
+        "SourceSnapshotMonitor",
+        "HandoverSnapshotMonitor",
+        "CoverageSamplingMonitor"
+      ],
+      "levels": {
+        "INFO": 20,
+        "DEBUG": 0,
+        "WARN": 0,
+        "ERROR": 0
+      },
+      "component_quotas": {
+        "SourceSnapshotMonitor": 7,
+        "HandoverSnapshotMonitor": 7,
+        "CoverageSamplingMonitor": 6
+      },
+      "event_code_quotas": {
+        "SYN-CARRIER-SNAPSHOT-INCOMPLETE": 7,
+        "SYN-HANDOVER-SNAPSHOT-INCOMPLETE": 7,
+        "SYN-SOURCE-COVERAGE-LIMITED": 6
+      },
+      "background_ratio": 1.0,
+      "severity_policy": {
+        "informational": 20,
+        "minor": 0,
+        "major": 0,
+        "critical": 0
+      },
+      "time_window": {
+        "start": "2025-05-07 10:28:29.000000",
+        "end": "2025-05-07 10:38:08.000000"
+      },
+      "timezone": null,
+      "timestamp_policy": "Use the frozen monitoring_slots timestamps at their declared precision. Generated timestamps are synthetic schedule times and are not reconstructed device timing.",
+      "entity_scope": [
+        "M-0020:cell:0000258:24",
+        "M-0020:cell:0000277:12",
+        "M-0020:cell:0000258:5",
+        "M-0020:cell:0000570:15",
+        "M-0020:cell:0000258:25",
+        "M-0020:cell:0000255:25",
+        "M-0020:cell:0000258:26"
+      ],
+      "monitor_scope_allocation": {
+        "M-0020:cell:0000258:24": [
+          "carrier_snapshot_availability",
+          "handover_snapshot_availability",
+          "source_sampling_coverage"
+        ],
+        "M-0020:cell:0000277:12": [
+          "carrier_snapshot_availability",
+          "handover_snapshot_availability",
+          "source_sampling_coverage"
+        ],
+        "M-0020:cell:0000258:5": [
+          "carrier_snapshot_availability",
+          "handover_snapshot_availability",
+          "source_sampling_coverage"
+        ],
+        "M-0020:cell:0000570:15": [
+          "carrier_snapshot_availability",
+          "handover_snapshot_availability",
+          "source_sampling_coverage"
+        ],
+        "M-0020:cell:0000258:25": [
+          "carrier_snapshot_availability",
+          "handover_snapshot_availability",
+          "source_sampling_coverage"
+        ],
+        "M-0020:cell:0000255:25": [
+          "carrier_snapshot_availability",
+          "handover_snapshot_availability",
+          "source_sampling_coverage"
+        ],
+        "M-0020:cell:0000258:26": [
+          "carrier_snapshot_availability",
+          "handover_snapshot_availability",
+          "source_sampling_coverage"
+        ]
+      },
+      "lifecycle_rules": {
+        "background_records": "Each scheduled monitoring scope raises once and may later emit a distinct update with a new assessment sequence and interval.",
+        "clear_records": 0,
+        "acknowledgement_records": 0,
+        "repair_records": 0,
+        "independent_fault_count_semantics": "The 20 records are monitoring assessments, not 20 independent network faults.",
+        "source_anchor_symptom_records": 0
+      },
+      "message_rules": [
+        "Use English only.",
+        "Use Ericsson-inspired simulated key-value rendering with ManagedElement, Component, Event, and Details fields.",
+        "State source-data availability limitations explicitly.",
+        "Do not add carrier frequency, bandwidth, A3 offset, hysteresis, time-to-trigger, PRB utilization, CPU, temperature, transport failure, or hardware failure values.",
+        "Do not infer radio coverage performance from source_sampling_coverage.",
+        "Do not claim root cause, repair, recovery, acknowledgement, or real operator alarm history.",
+        "Do not cite unprovided metric records or fabricate observations."
+      ],
+      "values_policy": {
+        "allowed_values": [
+          "assessment_kind",
+          "assessment_sequence",
+          "assessment_window",
+          "source_refs",
+          "monitor_scope_id",
+          "availability descriptions"
+        ],
+        "metric_values": "Only include metric_refs and observations when explicitly present in a frozen monitoring slot; otherwise use an empty list.",
+        "missing_value_representation": "Use null where a required field is unavailable; do not replace missing values with zero."
+      },
+      "anchor_policy": {
+        "source_refs": "Reuse existing source references such as S-CELL-0001 through S-CELL-0007 without renumbering.",
+        "metric_refs": "Empty unless explicitly supplied by monitoring_slots.",
+        "event_refs": "Empty because no manifest events are registered.",
+        "alert_refs": "Empty unless an already frozen alert reference is explicitly supplied."
+      },
+      "stable_order": [
+        "timestamp",
+        "tie_breaker",
+        "record_id"
+      ],
+      "record_id_rule": "{case_id}:log:{global_index:06d}",
+      "batch_boundaries": [
+        {
+          "start": 1,
+          "end": 5
+        },
+        {
+          "start": 6,
+          "end": 10
+        },
+        {
+          "start": 11,
+          "end": 15
+        },
+        {
+          "start": 16,
+          "end": 20
+        }
+      ],
+      "batch_policy": "Generate only the requested inclusive batch range. Each monitoring_slots entry is authoritative for timestamp, entity, scope, lifecycle, sequence, assessment window, and source references.",
+      "deduplication_rules": [
+        "Reject duplicate record_id values.",
+        "Reject duplicate timestamp/entity_id/monitor_scope_id/assessment_sequence combinations.",
+        "Do not use record_id changes alone to duplicate identical monitoring events.",
+        "Preserve distinct assessment windows and sequences for periodic updates."
+      ],
+      "session_and_counter_policy": {
+        "session_ids": "No UE, IMSI, IMEI, telephone, or user-address identifiers are required.",
+        "counters": "No radio or hardware counters are generated; assessment_sequence is the only synthetic monitoring sequence.",
+        "cross_batch_continuity": "Use the supplied checkpoint and previous_tail when continuing batches."
+      },
+      "key_event_anchors": [
+        "2025-05-07 10:28:29.000000: monitoring window begins.",
+        "2025-05-07 10:33:15.000000 to 2025-05-07 10:33:16.000000: source throughput observations exist in the supplied evidence, but this logs plan does not create symptom records unless explicitly requested by slot.",
+        "2025-05-07 10:38:08.000000: monitoring window ends."
+      ],
+      "protocol_events": {
+        "allowed": [],
+        "not_authorized": [
+          "RRC handover command",
+          "A3 measurement report",
+          "handover failure",
+          "Xn message",
+          "successful handover counter",
+          "configuration change",
+          "repair or recovery event"
+        ]
+      },
+      "sampling_and_aggregation": "No new radio aggregation is planned. Monitoring records report source-snapshot availability and scheduled assessment intervals only.",
+      "provenance_policy": {
+        "record_origin": "synthetic",
+        "source_copies": "Only explicitly copied source_refs or frozen slot fields may be marked source.",
+        "derived_fields": "Only deterministic formatting or schedule ordering may be marked derived.",
+        "synthetic_fields": "Monitoring assessments, background timing, lifecycle sequence, messages, and rendered text are synthetic."
+      },
+      "sidecar_requirements": [
+        "Report exact generated row count.",
+        "Report record ID and reference resolution.",
+        "Report timestamp ordering and evidence cutoff compliance.",
+        "Report level, component, and event-code quotas.",
+        "Report background ratio and duplicate rendered-text ratio.",
+        "Report session and counter continuity.",
+        "Report per-field source, derived, synthetic, and unknown counts.",
+        "Report English-only check, label-leakage check, and version consistency.",
+        "Use not_executed for checks not actually run."
+      ],
+      "evidence_cutoff": "2025-05-07 10:52:38.000000",
+      "external_validation_required": true
+    },
+    "qc_sidecar_policy": {
+      "record_provenance_origin": "synthetic",
+      "vendor_format_status": "Simulated Ericsson-inspired style; no proprietary format or real vendor event-code claim",
+      "validation_status": "not_executed",
+      "human_review": "pending",
+      "automatic_mode_note": "Automatic acceptance permits draft generation under the supplied runtime policy; it does not represent human approval, real collection, or formal release."
+    }
+  }
+}

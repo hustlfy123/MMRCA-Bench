@@ -1,0 +1,621 @@
+{
+  "case_id": "M-0006",
+  "status": "draft",
+  "documents": [],
+  "work_orders": [],
+  "author_sidecar": {
+    "plan_version": "v1",
+    "mode": "plan",
+    "approval_status": "caller_accepted_synthetic_draft",
+    "human_review": "pending",
+    "target_work_order_count": 35,
+    "scope": "Plan three source-grounded reference documents and 35 proposed work packages for one retrospective investigation. No operational execution or completed investigation is asserted.",
+    "source_window": {
+      "start": "2025-05-07 11:15:23.000000",
+      "end": "2025-05-07 11:15:32.000000"
+    },
+    "collaboration_window": {
+      "start": "2025-05-07 11:20:47.000000",
+      "end": "2025-05-07 11:34:47.000000"
+    },
+    "evidence_cutoff": "2025-05-07 11:34:47.000000",
+    "timezone": null,
+    "base_document_plan": [
+      {
+        "document_id": "M-0006:doc:config:0001",
+        "document_type": "cell_configuration",
+        "title": "Cell Configuration Snapshot",
+        "planned_rows": 9,
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-CELL-0007",
+          "S-CELL-0008",
+          "S-CELL-0009"
+        ],
+        "instructions": [
+          "Preserve stable entity keys, leading zeros, coordinates and all supplied engineering fields.",
+          "Represent one undated configuration snapshot without invented change history.",
+          "Include frequency, bandwidth, effective_from, effective_to and change_reference as null.",
+          "Preserve raw tilt and separately record the source-rule-derived tilt and vertical beamwidth.",
+          "Use unit_not_specified for antenna height and maximum transmit power units."
+        ]
+      },
+      {
+        "document_id": "M-0006:doc:neighbors:0001",
+        "document_type": "neighbor_relationships",
+        "title": "Observed Neighbor Measurements",
+        "planned_rows": 11,
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "instructions": [
+          "Aggregate each distinct directed serving-cell and observed-neighbor-PCI pair.",
+          "Use observed_measurement only; configured relations are not supplied.",
+          "Resolve neighbor keys only through the supplied engineering entities; PCI 676 remains unresolved.",
+          "Retain observed ranks, first and last sample timestamps, and supporting source references.",
+          "Do not infer physical colocation from shared gNodeB identity: the supplied coordinates differ.",
+          "Keep frequency relation and handover permission unknown."
+        ]
+      },
+      {
+        "document_id": "M-0006:doc:handover:0001",
+        "document_type": "handover_parameters",
+        "title": "Handover Configuration Retrieval Register",
+        "planned_rows": 2,
+        "source_refs": [
+          "S-CELL-0004",
+          "S-CELL-0007",
+          "S-METRIC-0007",
+          "S-METRIC-0008"
+        ],
+        "instructions": [
+          "Represent both directions between the two observed serving entities as retrieval scopes, not verified configured handover relations.",
+          "Keep measurement_event, a3_offset_db, hysteresis_db, time_to_trigger_ms, other_offsets and effective dates null.",
+          "Use configuration_status equal to not provided in the available configuration snapshot.",
+          "Keep related_ticket_ids empty in the base document until the relevant tickets are materialized.",
+          "Describe the sampled serving-cell change without asserting an RRC handover procedure or result."
+        ]
+      }
+    ],
+    "work_order_plan": [
+      {
+        "number": 1,
+        "ticket_id": "M-0006:doc:workorder:0001",
+        "title": "Register the Drive-Test Investigation Scope",
+        "assignee": "E03",
+        "task": "Define one investigation, its supplied measurement interval and evidence cutoff.",
+        "output": "Scope and evidence-boundary checklist.",
+        "depends_on": []
+      },
+      {
+        "number": 2,
+        "ticket_id": "M-0006:doc:workorder:0002",
+        "title": "Reconcile Source Samples with Canonical Anchors",
+        "assignee": "E04",
+        "task": "Compare all ten source rows with their canonical records without filling grid gaps.",
+        "output": "Ten-row reconciliation checklist.",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "number": 3,
+        "ticket_id": "M-0006:doc:workorder:0003",
+        "title": "Review Route Coordinates and Speed Metadata",
+        "assignee": "E01",
+        "task": "Check coordinate and speed fields while preserving their separate reported meanings.",
+        "output": "Route metadata review with limitations and no invented road names.",
+        "depends_on": [
+          2
+        ]
+      },
+      {
+        "number": 4,
+        "ticket_id": "M-0006:doc:workorder:0004",
+        "title": "Check Sampling Interval and Timezone Availability",
+        "assignee": "E04",
+        "task": "Verify sample ordering and distinguish unknown timezone from timestamp precision.",
+        "output": "Timestamp interpretation note.",
+        "depends_on": [
+          2
+        ]
+      },
+      {
+        "number": 5,
+        "ticket_id": "M-0006:doc:workorder:0005",
+        "title": "Map Engineering Entities and Serving Identities",
+        "assignee": "E05",
+        "task": "Reconcile all nine engineering rows and the two sampled serving identities.",
+        "output": "Stable-key mapping with leading zeros preserved.",
+        "depends_on": [
+          2
+        ]
+      },
+      {
+        "number": 6,
+        "ticket_id": "M-0006:doc:workorder:0006",
+        "title": "Review Configuration Snapshot Completeness",
+        "assignee": "E05",
+        "task": "Inventory supplied and absent configuration fields without asserting a live export.",
+        "output": "Snapshot completeness checklist.",
+        "depends_on": [
+          5
+        ]
+      },
+      {
+        "number": 7,
+        "ticket_id": "M-0006:doc:workorder:0007",
+        "title": "Validate Electronic Tilt Decoding",
+        "assignee": "E05",
+        "task": "Apply the source rule for raw value 255 and retain mechanical tilt separately.",
+        "output": "Raw-to-derived electronic tilt audit.",
+        "depends_on": [
+          6
+        ]
+      },
+      {
+        "number": 8,
+        "ticket_id": "M-0006:doc:workorder:0008",
+        "title": "Validate Beam Scenario Decoding",
+        "assignee": "E02",
+        "task": "Check the supplied scenario-to-vertical-beamwidth mapping for every entity.",
+        "output": "Scenario decoding checklist.",
+        "depends_on": [
+          6
+        ]
+      },
+      {
+        "number": 9,
+        "ticket_id": "M-0006:doc:workorder:0009",
+        "title": "Identify Samples Below the Throughput Threshold",
+        "assignee": "E04",
+        "task": "Apply the strict below-600-Mbps criterion to the ten supplied samples.",
+        "output": "Sample-level threshold table with source references.",
+        "depends_on": [
+          2,
+          4
+        ]
+      },
+      {
+        "number": 10,
+        "ticket_id": "M-0006:doc:workorder:0010",
+        "title": "Compare Serving Signal Strength Across the Sample Window",
+        "assignee": "E02",
+        "task": "Review serving SS-RSRP before, during and after the sampled throughput decline.",
+        "output": "Source-bound signal-strength comparison.",
+        "depends_on": [
+          9
+        ]
+      },
+      {
+        "number": 11,
+        "ticket_id": "M-0006:doc:workorder:0011",
+        "title": "Review Serving Signal Quality Variation",
+        "assignee": "E02",
+        "task": "Compare serving SS-SINR and throughput without asserting causality.",
+        "output": "Signal-quality assessment and unresolved questions.",
+        "depends_on": [
+          9
+        ]
+      },
+      {
+        "number": 12,
+        "ticket_id": "M-0006:doc:workorder:0012",
+        "title": "Compare Scheduled Resource Counts by Throughput Interval",
+        "assignee": "E04",
+        "task": "Compare supplied DL RB counts for affected and comparison samples with explicit denominators.",
+        "output": "Reproducible scheduled-resource comparison.",
+        "depends_on": [
+          9
+        ]
+      },
+      {
+        "number": 13,
+        "ticket_id": "M-0006:doc:workorder:0013",
+        "title": "Review the Observed Throughput Recovery Sample",
+        "assignee": "E04",
+        "task": "Compare the final source sample with preceding samples without calling it post-fix validation.",
+        "output": "Within-window recovery comparison.",
+        "depends_on": [
+          11,
+          12
+        ]
+      },
+      {
+        "number": 14,
+        "ticket_id": "M-0006:doc:workorder:0014",
+        "title": "Inventory Observed Neighbor PCI Entries",
+        "assignee": "E05",
+        "task": "Aggregate the eleven directed observed PCI pairs and preserve ranks and timestamps.",
+        "output": "Observed-neighbor reconciliation.",
+        "depends_on": [
+          5
+        ]
+      },
+      {
+        "number": 15,
+        "ticket_id": "M-0006:doc:workorder:0015",
+        "title": "Request Engineering Identity for Unmapped PCI 676",
+        "assignee": "E05",
+        "task": "Specify the missing identity information for PCI 676 without assigning a guessed entity.",
+        "output": "Pending identity retrieval request.",
+        "depends_on": [
+          14
+        ]
+      },
+      {
+        "number": 16,
+        "ticket_id": "M-0006:doc:workorder:0016",
+        "title": "Assess Colocation Evidence Limitations",
+        "assignee": "E05",
+        "task": "Separate shared gNodeB identifiers from coordinate-based physical colocation evidence.",
+        "output": "Qualified colocation-status review.",
+        "depends_on": [
+          14
+        ]
+      },
+      {
+        "number": 17,
+        "ticket_id": "M-0006:doc:workorder:0017",
+        "title": "Request Carrier Frequency and Bandwidth Information",
+        "assignee": "E06",
+        "task": "Prepare retrieval requirements for absent frequency and bandwidth values.",
+        "output": "Pending carrier configuration request.",
+        "depends_on": [
+          6,
+          14
+        ]
+      },
+      {
+        "number": 18,
+        "ticket_id": "M-0006:doc:workorder:0018",
+        "title": "Request Configured Neighbor Relation Records",
+        "assignee": "E05",
+        "task": "Specify the configuration evidence needed to establish neighbor relations and permissions.",
+        "output": "Pending relation retrieval request.",
+        "depends_on": [
+          14
+        ]
+      },
+      {
+        "number": 19,
+        "ticket_id": "M-0006:doc:workorder:0019",
+        "title": "Review the Sampled Serving-Cell Transition",
+        "assignee": "E02",
+        "task": "Locate the observed serving change between adjacent source samples and state protocol limitations.",
+        "output": "Serving-cell-change assessment.",
+        "depends_on": [
+          4,
+          5,
+          9
+        ]
+      },
+      {
+        "number": 20,
+        "ticket_id": "M-0006:doc:workorder:0020",
+        "title": "Request Mobility Measurement Configuration",
+        "assignee": "E05",
+        "task": "Prepare requests for measurement event, offsets, hysteresis and trigger duration.",
+        "output": "Pending mobility parameter request with all unknown values retained.",
+        "depends_on": [
+          18,
+          19
+        ]
+      },
+      {
+        "number": 21,
+        "ticket_id": "M-0006:doc:workorder:0021",
+        "title": "Review Mobility Attribution Limits",
+        "assignee": "E02",
+        "task": "Compare anomaly onset with the observed serving change without inferring frequent handovers.",
+        "output": "Mobility hypothesis assessment.",
+        "depends_on": [
+          9,
+          19
+        ]
+      },
+      {
+        "number": 22,
+        "ticket_id": "M-0006:doc:workorder:0022",
+        "title": "Review Coverage Geometry Evidence Requirements",
+        "assignee": "E02",
+        "task": "Assess available antenna fields and list missing inputs needed for defensible coverage geometry.",
+        "output": "Coverage review without unapproved distance calculations.",
+        "depends_on": [
+          3,
+          7,
+          8,
+          10
+        ]
+      },
+      {
+        "number": 23,
+        "ticket_id": "M-0006:doc:workorder:0023",
+        "title": "Assess Neighbor Overlap Evidence Limitations",
+        "assignee": "E02",
+        "task": "Review observed neighbors while distinguishing serving SS-RSRP from filtered Tx BRSRP.",
+        "output": "Qualified overlap assessment with unknown carrier relation.",
+        "depends_on": [
+          10,
+          14,
+          16
+        ]
+      },
+      {
+        "number": 24,
+        "ticket_id": "M-0006:doc:workorder:0024",
+        "title": "Review PCI Remainder Screening",
+        "assignee": "E02",
+        "task": "Calculate PCI modulo 30 for observed pairs as screening only, not proof of interference.",
+        "output": "Referenced remainder table with frequency and identity limitations.",
+        "depends_on": [
+          14,
+          15
+        ]
+      },
+      {
+        "number": 25,
+        "ticket_id": "M-0006:doc:workorder:0025",
+        "title": "Assess Vehicle Speed as a Contributing Factor",
+        "assignee": "E01",
+        "task": "Compare supplied speed values across affected and comparison samples.",
+        "output": "Speed association review without inferred radio effects.",
+        "depends_on": [
+          3,
+          9
+        ]
+      },
+      {
+        "number": 26,
+        "ticket_id": "M-0006:doc:workorder:0026",
+        "title": "Define Resource Counter Interpretation Requirements",
+        "assignee": "E04",
+        "task": "List counter-definition and scheduler-context information needed beyond the supplied RB values.",
+        "output": "Resource-counter interpretation request separating RB counts from utilization.",
+        "depends_on": [
+          12
+        ]
+      },
+      {
+        "number": 27,
+        "ticket_id": "M-0006:doc:workorder:0027",
+        "title": "Define Traffic Demand and Scheduling Context Questions",
+        "assignee": "E06",
+        "task": "Specify questions about offered traffic, queues and scheduling restrictions without inventing answers.",
+        "output": "Pending operational context questionnaire.",
+        "depends_on": [
+          12,
+          26
+        ]
+      },
+      {
+        "number": 28,
+        "ticket_id": "M-0006:doc:workorder:0028",
+        "title": "Assess Cross-Cell Throughput Comparison Feasibility",
+        "assignee": "E04",
+        "task": "Separate sequential serving samples from unavailable simultaneous neighbor throughput measurements.",
+        "output": "Comparison feasibility and evidence-gap note.",
+        "depends_on": [
+          13,
+          14,
+          19
+        ]
+      },
+      {
+        "number": 29,
+        "ticket_id": "M-0006:doc:workorder:0029",
+        "title": "Index the Available Investigation Evidence",
+        "assignee": "E06",
+        "task": "Index supplied source and engineering records without treating planned artifacts as attachments.",
+        "output": "Resolvable evidence index.",
+        "depends_on": [
+          2,
+          5,
+          14
+        ]
+      },
+      {
+        "number": 30,
+        "ticket_id": "M-0006:doc:workorder:0030",
+        "title": "Audit Unknown Fields and Measurement Semantics",
+        "assignee": "E05",
+        "task": "Check units, missing parameters, measurement definitions and source-versus-derived boundaries.",
+        "output": "Unknown-field and terminology audit.",
+        "depends_on": [
+          6,
+          17,
+          20,
+          23,
+          26
+        ]
+      },
+      {
+        "number": 31,
+        "ticket_id": "M-0006:doc:workorder:0031",
+        "title": "Prepare a Balanced Technical Review",
+        "assignee": "E03",
+        "task": "Plan comparison of supported observations, competing hypotheses and unresolved evidence gaps.",
+        "output": "Proposed review agenda, not an asserted meeting outcome.",
+        "depends_on": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          27,
+          28,
+          30
+        ]
+      },
+      {
+        "number": 32,
+        "ticket_id": "M-0006:doc:workorder:0032",
+        "title": "Define Conditional Change Risk Controls",
+        "assignee": "E06",
+        "task": "Specify baseline capture, impact review, approval and rollback requirements for any later proposal.",
+        "output": "Conditional risk checklist without selected configuration changes.",
+        "depends_on": [
+          31
+        ]
+      },
+      {
+        "number": 33,
+        "ticket_id": "M-0006:doc:workorder:0033",
+        "title": "Prepare a Conditional Follow-Up Measurement Plan",
+        "assignee": "E01",
+        "task": "Define future test inputs and comparison criteria without scheduling or claiming new measurements.",
+        "output": "Pending follow-up test proposal.",
+        "depends_on": [
+          31,
+          32
+        ]
+      },
+      {
+        "number": 34,
+        "ticket_id": "M-0006:doc:workorder:0034",
+        "title": "Define Investigation Release and Approval Gates",
+        "assignee": "E03",
+        "task": "Specify evidence review and authorization gates before any operational implementation.",
+        "output": "Pending approval checklist distinguishing draft acceptance from human approval.",
+        "depends_on": [
+          29,
+          30,
+          32,
+          33
+        ]
+      },
+      {
+        "number": 35,
+        "ticket_id": "M-0006:doc:workorder:0035",
+        "title": "Prepare the Open-Item Handover and Closure Criteria",
+        "assignee": "E03",
+        "task": "Define ownership, outstanding retrievals and future closure evidence without closing the incident.",
+        "output": "Proposed open-item handover and closure checklist.",
+        "depends_on": [
+          31,
+          34
+        ]
+      }
+    ],
+    "batch_plan": [
+      {
+        "batch_start": 1,
+        "batch_end": 7
+      },
+      {
+        "batch_start": 8,
+        "batch_end": 14
+      },
+      {
+        "batch_start": 15,
+        "batch_end": 21
+      },
+      {
+        "batch_start": 22,
+        "batch_end": 28
+      },
+      {
+        "batch_start": 29,
+        "batch_end": 35
+      }
+    ],
+    "ticket_authoring_rules": [
+      "Use the manifest-assigned engineers only; organizational team names are not supplied and must not be invented.",
+      "Plan requester E03 for technical work packages and E06 for coordination work packages.",
+      "Do not instantiate creation, update or due timestamps at the planning stage.",
+      "Later synthetic ticket timestamps must remain within the collaboration window and must not imply completed work.",
+      "Use open for proposed tasks and blocked only when a specific required input prevents execution.",
+      "Dependencies describe execution prerequisites, not evidence of completion.",
+      "Populate every required work-order field when materializing a batch.",
+      "Use null results and pending next actions; no completed changes or validation measurements are available.",
+      "Reference only supplied source records, engineering entities, canonical anchors and materialized records from this task's earlier batches."
+    ],
+    "field_provenance": [
+      {
+        "artifact_id": "M-0006",
+        "json_path": "$.author_sidecar.source_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0006",
+        "json_path": "$.author_sidecar.base_document_plan",
+        "origin": "authoring_plan",
+        "source_ref": "case_manifest_json.entities; case_manifest_json.source_rows",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0006",
+        "json_path": "$.author_sidecar.work_order_plan",
+        "origin": "authoring_plan",
+        "source_ref": "case_manifest_json.collaboration_policy; case_manifest_json.speaker_assignment",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Timezone",
+      "Carrier frequency and bandwidth",
+      "Configured neighbor relations and handover permissions",
+      "Mobility measurement events, offsets, hysteresis and trigger duration",
+      "Configuration effective dates and change references",
+      "Antenna height and maximum transmit power units",
+      "Engineering identity for observed PCI 676",
+      "Physical colocation where not established by the supplied data",
+      "PRB utilization and network load",
+      "Scheduler context, traffic demand and counter aggregation definitions",
+      "Approved organizational team names"
+    ],
+    "derived_rules": [
+      {
+        "rule": "A raw electronic tilt value of 255 represents 6 degrees; other supplied values represent degrees.",
+        "source_ref": "source_case_json.question"
+      },
+      {
+        "rule": "DEFAULT and SCENARIO_1 through SCENARIO_5 map to 6 degrees; SCENARIO_6 through SCENARIO_11 map to 12 degrees; SCENARIO_12 and above map to 25 degrees.",
+        "source_ref": "source_case_json.question"
+      },
+      {
+        "rule": "A serving identity difference between adjacent samples supports serving_cell_change_observed only.",
+        "source_ref": "S-METRIC-0007; S-METRIC-0008"
+      },
+      {
+        "rule": "Neighbor aggregation uses directed serving entity and observed PCI pairs, yielding eleven pairs from the supplied ten samples.",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010"
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "All ten metric rows and nine engineering rows are included in the planning scope.",
+      "The 35 ticket identifiers are unique and dependencies point only to earlier planned tickets.",
+      "Plans are not materialized evidence or existing attachments.",
+      "Deferred alerts, logs and extended metrics are not prerequisites.",
+      "No parallel artifact identifiers are referenced.",
+      "No approved configuration changes, completed investigations or post-change measurements are asserted.",
+      "The runtime plan instruction permits a draft plan while human review remains pending.",
+      "No source answer labels are included."
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 1,
+    "complete": false,
+    "issues": [
+      "Formal document and work-order materialization has not been requested in this plan stage.",
+      "Human review remains pending; automatic draft acceptance is not operational approval."
+    ]
+  }
+}

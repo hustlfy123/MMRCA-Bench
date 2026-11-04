@@ -1,0 +1,495 @@
+{
+  "case_id": "M-0004",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0004:doc:workorder:0022",
+      "title": "Bound the Observed Serving-Cell Transition",
+      "category": "serving_transition_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:03:27.000000",
+      "updated_at": "2025-05-07 11:03:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan — Incident coordinator",
+      "assignee": "E01 — Alex — Drive-test engineer",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0004:cell:0000570:40",
+        "M-0004:cell:0000570:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:58:03.000000",
+        "end": "2025-05-07 10:58:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a source-bounded account of the serving identity change from PCI 405 to PCI 454. Identify the adjacent samples that bracket the change without converting their timestamps into an exact protocol event time. Keep the transition classification separate from handover signaling, trigger conditions, interruption duration, and protocol outcome.",
+      "observed_facts": [
+        {
+          "text": "The first four supplied samples record serving PCI 405. The last of these is S-METRIC-0004 at 2025-05-07 10:58:06.000000, with MAC DL throughput of 418.82 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "The next supplied sample, S-METRIC-0005 at 2025-05-07 10:58:07.000000, records serving PCI 454 and MAC DL throughput of 603.08 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "All remaining supplied samples retain serving PCI 454. The sample at 2025-05-07 10:58:08.000000 records 451.97 Mbps, so the observed serving change is not followed by uniformly above-threshold throughput.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Within the supplied engineering inventory, PCI 405 maps to gNodeB 0000570, Cell 40, and PCI 454 maps to gNodeB 0000570, Cell 15. This identity mapping is limited to the supplied inventory.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0004"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The adjacent samples support serving_cell_change_observed and justify a narrowly scoped mobility review. They do not identify the underlying protocol procedure or establish that the change caused either the preceding throughput dip or the subsequent throughput increase.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [
+            "S-METRIC-0006"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the canonical sample reconciliation and engineering identity mapping reviews, or record explicit missing-input assessments.",
+        "Prepare a transition worksheet listing the last PCI 405 sample and first PCI 454 sample, their timestamps, stable cell keys, source references, and canonical record IDs M-0004:metric:000289 and M-0004:metric:000290.",
+        "Describe the sample boundary as bracketed by 2025-05-07 10:58:06.000000 and 2025-05-07 10:58:07.000000. Leave the exact transition time null rather than assigning either sample timestamp to a signaling event.",
+        "Enumerate changes between adjacent supplied serving identities. Record one observed change and no observed reverse change within this source window, without extending that statement beyond the supplied samples.",
+        "Keep protocol procedure, trigger event, signaling sequence, success or failure, and service interruption duration unknown.",
+        "Retain the 451.97 Mbps sample after the identity change when describing performance context; do not characterize the change as a verified remedy.",
+        "Submit the source-bounded worksheet for review without claiming that protocol evidence has been obtained."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0004:doc:workorder:0002",
+          "required_input": "Ten-row canonical sample reconciliation or an explicit missing-input assessment.",
+          "status": "pending"
+        },
+        {
+          "ticket_id": "M-0004:doc:workorder:0004",
+          "required_input": "Reviewed engineering identity mapping or an explicit missing-input assessment.",
+          "status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The worksheet identifies the two bracketing samples with unchanged timestamps, source references, canonical IDs, PCIs, and stable cell keys.",
+        "The classification is serving_cell_change_observed; the exact transition time and protocol outcome remain unknown.",
+        "The adjacent-sample review reports exactly one observed serving identity change and no observed reverse change in the ten supplied samples.",
+        "No one-second handover duration, interruption duration, successful handover, failed handover, or frequent-handover condition is inferred from sample spacing.",
+        "The post-transition 451.97 Mbps sample remains explicit, and no recovery or completed validation is asserted."
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0004"
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:27.000000",
+          "status": "blocked",
+          "note": "Proposed transition review awaiting sample reconciliation and engineering identity review inputs; no completed worksheet or protocol determination is recorded."
+        }
+      ],
+      "work_notes": [
+        "The source timezone is unknown.",
+        "The sample boundary is an observation constraint, not a measured signaling duration.",
+        "Dependency references identify proposed work packages and do not establish predecessor completion.",
+        "No responsible team, due date, or additional protocol evidence is supplied."
+      ],
+      "result": null,
+      "next_actions": [
+        "Alex to obtain the prerequisite reviews or their missing-input assessments and prepare the transition worksheet for review."
+      ],
+      "related_ticket_ids": [
+        "M-0004:doc:workorder:0002",
+        "M-0004:doc:workorder:0004"
+      ]
+    },
+    {
+      "ticket_id": "M-0004:doc:workorder:0023",
+      "title": "Define a Conditional Protocol Evidence Request",
+      "category": "protocol_evidence_request",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:03:27.000000",
+      "updated_at": "2025-05-07 11:03:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan — Incident coordinator",
+      "assignee": "E06 — Riley — Operations engineer",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0004:cell:0000570:40",
+        "M-0004:cell:0000570:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:58:03.000000",
+        "end": "2025-05-07 10:58:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an optional, conditional specification for requesting authorized protocol evidence that could clarify the observed serving identity change. This task defines the questions and evidence requirements only. It does not assert that traces exist, authorize collection, or make deferred machine logs a prerequisite for the current source-based investigation.",
+      "observed_facts": [
+        {
+          "text": "Consecutive samples record serving PCI 405 at 2025-05-07 10:58:06.000000 and serving PCI 454 at 2025-05-07 10:58:07.000000. These records contain radio and throughput fields rather than a protocol signaling sequence.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The corresponding supplied engineering identities are gNodeB 0000570, Cell 40 and gNodeB 0000570, Cell 15. The engineering records do not include protocol transaction identifiers or procedure outcomes.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0004"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "If authorized, time-aligned protocol records are available, they may help distinguish the procedure associated with the observed serving identity change. Their availability, completeness, clock alignment, and ability to resolve an outcome remain unverified.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed transition boundary or an explicit missing-input assessment before finalizing the conditional request specification.",
+        "State the unresolved questions separately: procedure identity, event timing, trigger information if recorded, signaling sequence, and documented outcome.",
+        "Define the source measurement window and the two bracketing timestamps as correlation context. Ask a future authorized evidence provider to document any additional capture interval rather than inventing a preexisting trace window.",
+        "Request capture provenance, clock and timezone information, clock-offset uncertainty, relevant cell and session correlation fields, and a declaration of record completeness where available.",
+        "Require any future interpretation to distinguish an explicit recorded outcome from an inferred outcome or an incomplete sequence. Do not prepopulate messages, timers, transaction IDs, reason codes, or success flags.",
+        "Specify authorization and data-handling review before any retrieval or collection. Do not invent a recipient, claim dispatch, or issue a vendor command.",
+        "Mark the request optional for future investigation. Continue the present review using supplied source observations without requiring deferred synthetic logs, alerts, or extended metrics.",
+        "Keep any later response separately versioned with its availability time and provenance; do not introduce later evidence or outcomes into this cutoff-bounded package."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0004:doc:workorder:0022",
+          "required_input": "Reviewed serving-transition boundary or an explicit missing-input assessment preserving protocol uncertainty.",
+          "status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The specification is explicitly conditional and does not assert that protocol records exist or have been requested, retrieved, or reviewed.",
+        "The two serving identities and sample boundary are traceable to supplied measurement and engineering records.",
+        "Requested correlation metadata includes time basis, uncertainty, provenance, and completeness information.",
+        "No protocol message, timer value, reason code, exact event time, interruption duration, or procedure outcome is fabricated.",
+        "The present investigation remains independent of deferred machine modalities.",
+        "Authorization, retrieval, interpretation, and any later evidence admission remain distinct pending steps."
+      ],
+      "evidence_refs": [
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-CELL-0001",
+        "S-CELL-0004"
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:27.000000",
+          "status": "blocked",
+          "note": "Proposed conditional protocol evidence specification awaiting transition-boundary review; no trace availability, retrieval, or protocol outcome is recorded."
+        }
+      ],
+      "work_notes": [
+        "Blocked status concerns preparation inputs, not a requirement to generate deferred logs.",
+        "No external trace, capture system, session identifier, recipient, responsible team, or delivery deadline is supplied.",
+        "Automatic draft acceptance does not authorize access to operational records.",
+        "The dependency refers to a proposed work package generated in this batch, not a completed evidence artifact."
+      ],
+      "result": null,
+      "next_actions": [
+        "Riley to obtain the transition review or its missing-input assessment and prepare the optional evidence specification for coordinator review."
+      ],
+      "related_ticket_ids": [
+        "M-0004:doc:workorder:0022"
+      ]
+    },
+    {
+      "ticket_id": "M-0004:doc:workorder:0024",
+      "title": "Request Directional Mobility Parameter Configuration",
+      "category": "mobility_configuration_request",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:03:27.000000",
+      "updated_at": "2025-05-07 11:03:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan — Incident coordinator",
+      "assignee": "E05 — Casey — Configuration engineer",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0004:cell:0000570:40",
+        "M-0004:cell:0000570:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:58:03.000000",
+        "end": "2025-05-07 10:58:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a directional configuration retrieval request for the PCI 405-to-454 and PCI 454-to-405 scopes. Measurement event, A3 offset, hysteresis, time to trigger, other mobility offsets, and operational validity metadata are not provided in the available configuration snapshot. Treat both directions as lookup scopes rather than confirmed configured relations or authorized changes.",
+      "observed_facts": [
+        {
+          "text": "The engineering inventory identifies PCI 405 as M-0004:cell:0000570:40 and PCI 454 as M-0004:cell:0000570:15. Their source records contain antenna parameters but no measurement event, A3 offset, hysteresis, or time-to-trigger fields.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "text": "PCI 454 is recorded as a neighbor while PCI 405 serves, and PCI 405 is recorded as a neighbor while PCI 454 serves. Reciprocal visibility does not establish reciprocal configured relations or identical mobility settings.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The supplied serving identity changes from PCI 405 to PCI 454 between the samples at 2025-05-07 10:58:06.000000 and 2025-05-07 10:58:07.000000. The samples do not identify the triggering measurement event.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A time-applicable directional mobility configuration may clarify which event and offsets were applicable, if the relevant relations and permissions existed. Missing parameter values do not establish unreasonable thresholds, and the observed serving change alone does not demonstrate a mobility configuration defect.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0004",
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the configured-relation retrieval specification and transition-boundary review, or document their missing-input assessments.",
+        "Prepare independent request entries for source M-0004:cell:0000570:40 to target M-0004:cell:0000570:15 and for the reverse direction. Do not assume either configured relation exists.",
+        "Request the configured measurement event and its applicability conditions without assuming that A3 is used. Request a3_offset_db only as an applicable field, leaving it null if unavailable or not applicable and preserving that distinction.",
+        "Request hysteresis, time to trigger, and other applicable offsets with units, sign conventions, parameter scope, and documented field meanings. Distinguish cell-level, relation-level, and other applicable settings where supported.",
+        "Request configured relation status, handover permissions, carrier association, operational configuration version, capture time, effective interval, and time basis needed to judge applicability to the source window.",
+        "Preserve separate directional values and provenance if a future response differs by direction. Do not copy one direction into the other.",
+        "Keep unavailable parameter values null and configuration availability unknown. Do not populate random defaults or infer thresholds from neighbor ranks or the observed serving change.",
+        "Prepare the request for coordinator review before authorized retrieval. Any later assessment of a configuration proposal must remain separate from retrieval; this task authorizes no parameter adjustment."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0004:doc:workorder:0014",
+          "required_input": "Configured-neighbor relation retrieval specification or an explicit missing-input assessment.",
+          "status": "pending"
+        },
+        {
+          "ticket_id": "M-0004:doc:workorder:0022",
+          "required_input": "Reviewed serving-transition boundary or an explicit missing-input assessment.",
+          "status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The proposed request contains two separately identified directional lookup scopes with unchanged stable cell keys.",
+        "Measurement event, A3 offset, hysteresis, trigger time, and other offsets remain null unless supported information is supplied and reviewed.",
+        "The request distinguishes unavailable, not applicable, and explicitly configured values rather than substituting defaults.",
+        "Each requested numerical parameter requires units, field meaning, applicability scope, temporal validity, and provenance.",
+        "Configured relation existence and handover permission remain unknown; reciprocal visibility is not treated as configuration evidence.",
+        "No standard violation, unreasonable threshold, completed export, parameter change, successful handover, or recovery result is asserted."
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0004",
+        "S-METRIC-0001",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:27.000000",
+          "status": "blocked",
+          "note": "Proposed directional mobility retrieval request awaiting relation-request and transition-review inputs; no mobility configuration export or approved adjustment is recorded."
+        }
+      ],
+      "work_notes": [
+        "The reverse direction is a retrieval scope only; no reverse serving transition is asserted.",
+        "No vendor command, proprietary export version, or external standards clause is supplied or invented.",
+        "No recipient, responsible team, due date, or operational configuration version is available.",
+        "The task may proceed with documented missing-input assessments, but unavailable configuration must remain unknown."
+      ],
+      "result": null,
+      "next_actions": [
+        "Casey to obtain the prerequisite inputs or their missing-input assessments and prepare the two-direction mobility configuration request for coordinator review."
+      ],
+      "related_ticket_ids": [
+        "M-0004:doc:workorder:0014",
+        "M-0004:doc:workorder:0022"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "batch_start": 22,
+    "batch_end": 24,
+    "approval_status": "Automatically accepted for synthetic drafting only; human review remains pending.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0004:doc:workorder:0022",
+        "json_path": "$.work_orders[0].observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0001; S-CELL-0004",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0022",
+        "json_path": "$.work_orders[0].requested_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[number=22]; canonical_metrics_jsonl",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0023",
+        "json_path": "$.work_orders[1].observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0004; S-METRIC-0005; S-CELL-0001; S-CELL-0004",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0023",
+        "json_path": "$.work_orders[1].requested_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[number=23]; modality_context_json.shared_authoring_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0024",
+        "json_path": "$.work_orders[2].observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001; S-CELL-0004; S-METRIC-0001; S-METRIC-0004; S-METRIC-0005; S-METRIC-0010",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0004:doc:workorder:0024",
+        "json_path": "$.work_orders[2].requested_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[number=24]",
+        "assumption_id": null
+      }
+    ],
+    "workflow_provenance": {
+      "scope": "All three work orders",
+      "origin": "proposed_authoring_plan",
+      "details": [
+        "Titles, assignees, and dependencies follow the accepted work-order plan.",
+        "Creation and update timestamps use the collaboration-window start as a drafting timestamp, consistent with the supplied prior batch; they are not historical operational events.",
+        "Blocked status describes pending review inputs and does not assert that external retrieval has occurred.",
+        "Medium priority is a proposal-level workflow classification consistent with the preceding batch, not a measured service severity.",
+        "Requester and assignee identities follow the frozen speaker assignment."
+      ]
+    },
+    "unknown_fields": [
+      "Source timezone",
+      "Exact serving transition time",
+      "Protocol procedure, trigger, signaling sequence, outcome, and interruption duration",
+      "Availability and completeness of any external protocol evidence",
+      "Configured directional neighbor relations and handover permissions",
+      "Carrier frequency, bandwidth, and frequency relationship",
+      "Measurement event, A3 offset, hysteresis, time to trigger, and other mobility offsets",
+      "Configuration capture time, operational version, and effective interval",
+      "Responsible teams, retrieval recipients, due dates, and external responses"
+    ],
+    "derived_rules": [
+      "Compare adjacent supplied serving identities only; one observed change occurs between S-METRIC-0004 and S-METRIC-0005.",
+      "Map serving PCIs to stable cell keys only within the supplied engineering inventory.",
+      "Treat the bracketing timestamps as sample boundaries, not exact protocol event times or a measured handover duration.",
+      "Observed reciprocal neighbor visibility establishes neither configured relation symmetry nor handover permission.",
+      "Workflow dependencies are not evidence attachments and do not establish completion."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch identity and count",
+        "status": "passed",
+        "detail": "Exactly work orders 0022 through 0024 are emitted; documents is empty and prior work orders are not repeated."
+      },
+      {
+        "check": "Continuation and dependency consistency",
+        "status": "passed",
+        "detail": "The batch continues after checkpoint 0021. Dependencies follow the accepted plan and refer only to preceding work packages or work order 0022 generated earlier in this batch."
+      },
+      {
+        "check": "Source evidence boundaries",
+        "status": "passed",
+        "detail": "Evidence references identify supplied source measurements and engineering records only. No parallel collaboration artifacts or unmaterialized attachments are cited."
+      },
+      {
+        "check": "Temporal consistency",
+        "status": "passed",
+        "detail": "Draft timestamps lie within the collaboration window and precede the evidence cutoff. The measurement window remains unchanged."
+      },
+      {
+        "check": "Operational execution claims",
+        "status": "passed",
+        "detail": "No completed retrieval, protocol determination, configuration change, retest, or incident closure is asserted. All results remain null."
+      },
+      {
+        "check": "Deferred modalities",
+        "status": "passed",
+        "detail": "No deferred alerts, logs, or extended metrics are required. The protocol evidence request is optional and conditional."
+      },
+      {
+        "check": "Human acceptance",
+        "status": "pending",
+        "detail": "Automatic acceptance permits synthetic drafting only; human acceptance and operational authorization remain unasserted."
+      }
+    ],
+    "drafted_ticket_ids": [
+      "M-0004:doc:workorder:0022",
+      "M-0004:doc:workorder:0023",
+      "M-0004:doc:workorder:0024"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 25,
+    "complete": false,
+    "completion_scope": "The requested three-record batch is drafted; the wider 35-work-order package and all operational tasks remain incomplete.",
+    "issues": []
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "case_id": "M-0016",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0016:doc:workorder:0024",
+      "title": "Review Scheduled Downlink RB Samples",
+      "category": "scheduled_resource_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:28:27.000000",
+      "updated_at": "2025-05-07 11:28:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E04 Taylor — Performance analyst",
+      "responsible_team": "Performance analysis",
+      "affected_cell_keys": [
+        "M-0016:cell:0000277:29",
+        "M-0016:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:15:23.000000",
+        "end": "2025-05-07 11:15:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a reproducible review of the supplied Layer1 DL RB Num (Including 0) samples alongside MAC downlink throughput. Preserve the source metric definition and distinguish its numerical summary from PRB utilization, network load and unobserved scheduler behavior. The requested output is a source-window resource comparison for review, not a capacity diagnosis or a resource-configuration change.",
+      "observed_facts": [
+        {
+          "text": "In timestamp order, the ten supplied DL RB Num (Including 0) values are 196.2, 202.85, 209.94, 209.83, 208.81, 211.23, 210.77, 210.68, 196.84 and 200.05. Their sum is 2057.20 and their equal-weight arithmetic mean is 205.72. The minimum is 196.2 and the maximum is 211.23.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The four samples with MAC downlink throughput strictly below 600 Mbps have paired throughput and RB values of 302.26 Mbps and 211.23, 307.73 Mbps and 210.77, 261.01 Mbps and 210.68, and 223.5 Mbps and 196.84. The arithmetic mean of these four RB values is 207.38.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "S-METRIC-0001 reports 1048.74 Mbps with an RB value of 196.2, while S-METRIC-0009 reports 223.5 Mbps with an RB value of 196.84. These samples occur at different times and under different serving entities; similar reported RB values do not establish comparable radio or test-session conditions.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "The canonical records provide no PRB utilization percentage. The serving-cell engineering rows provide no carrier bandwidth or frequency, and the supplied records do not define the internal aggregation interval of the RB metric.",
+          "evidence_refs": [
+            "M-0016:metric:000286",
+            "M-0016:metric:000295",
+            "S-CELL-0004",
+            "S-CELL-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The reported RB values can support a source-window allocation summary, but they do not by themselves explain the throughput variation. Relatively high reported RB values coexist with below-threshold throughput, and similar RB values accompany substantially different throughput. Scheduler efficiency, demand, modulation, retransmissions and resource availability remain unverified rather than established explanations.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed ten-row measurement reconciliation and strict below-600-Mbps sample enumeration. Retain unavailable prerequisite outputs as pending rather than treating their work orders as completed.",
+        "Prepare a ten-row comparison preserving source reference, timestamp, stable serving key, serving PCI, MAC downlink throughput and the exact DL RB Num (Including 0) value, including its fractional precision.",
+        "Calculate the sample count, sum, minimum, maximum and equal-weight arithmetic mean for all ten RB values. State that this is a mean of supplied sample values, not a reconstructed mean over individual scheduling intervals.",
+        "Identify the four strictly below-threshold throughput samples and calculate their RB summary separately. Preserve 600.3 Mbps as above the threshold.",
+        "Compare the paired throughput and RB values without treating unequal times, locations or serving entities as a controlled experiment. Include the similar-RB, different-throughput example in the review.",
+        "Record the unavailable RB aggregation definition, scheduling interval, carrier bandwidth, available-resource denominator and PRB utilization. Do not derive a utilization percentage, network-load category or total cell capacity.",
+        "List any additional metric definitions needed for a later scheduler assessment as proposed retrieval requirements only. Do not claim that scheduler traces, extended metrics or protocol logs exist.",
+        "Submit the comparison, formulas and limitations for performance review. Any later scheduling proposal requires separate supporting evidence, risk review and authorization before implementation."
+      ],
+      "dependencies": [
+        "M-0016:doc:workorder:0002",
+        "M-0016:doc:workorder:0006"
+      ],
+      "acceptance_criteria": [
+        "All ten source RB values retain their timestamps, fractional precision, serving identities and evidence references.",
+        "The full-window summary reports count 10, sum 2057.20, minimum 196.2, maximum 211.23 and equal-weight arithmetic mean 205.72, with the calculation method explicit.",
+        "The low-throughput subset contains exactly S-METRIC-0006 through S-METRIC-0009, with RB sum 829.52 and mean 207.38.",
+        "The strict throughput boundary is preserved: 600.3 Mbps is not classified as below 600 Mbps.",
+        "The source metric name and its Including 0 qualifier are retained; fractional values are not rounded into invented per-slot integer allocations.",
+        "Scheduled RB values are not labeled PRB utilization, converted to percentages or used to assign a network-load category.",
+        "The summary does not establish resource sufficiency, congestion absence, scheduler malfunction or a causal throughput mechanism from RB counts alone.",
+        "Preparation and technical review remain pending. No completed scheduler investigation, configuration adjustment or validation measurement is claimed."
+      ],
+      "attachment_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "M-0016:metric:000286",
+        "M-0016:metric:000295",
+        "S-CELL-0004",
+        "S-CELL-0007"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:28:27.000000",
+          "status": "open",
+          "note": "Scheduled-RB review proposed; prerequisite review outputs, comparison preparation and technical review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:28:27.000000",
+          "author": "E04 Taylor — Performance analyst",
+          "text": "The numerical summaries stated here are deterministic calculations from the supplied ten samples, not results of an executed scheduler investigation. No resource denominator or PRB utilization is available, and no scheduling change is authorized."
+        }
+      ],
+      "result": "not yet available",
+      "next_actions": [
+        "Obtain the reviewed measurement reconciliation and threshold enumeration, or record their pending availability.",
+        "Prepare the source-referenced RB comparison and submit its calculations and evidence limitations for performance review."
+      ],
+      "related_ticket_ids": [
+        "M-0016:doc:workorder:0002",
+        "M-0016:doc:workorder:0006"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "plan_version": "v1",
+    "human_review": "pending",
+    "approval_interpretation": "Automatic acceptance permits this synthetic draft; it does not constitute human acceptance or authorization for network changes.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0016:doc:workorder:0024",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: timestamps, serving identities, mac_dl_throughput_mbps and dl_rb_num_including_zero; canonical PRB utilization fields; S-CELL-0004 and S-CELL-0007: configuration availability",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0016:doc:workorder:0024",
+        "json_path": "$.affected_cell_keys; $.data_window; $.assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.entities; case_manifest_json.timeline.source_window; case_manifest_json.timeline.timezone; case_manifest_json.speaker_assignment",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0016:doc:workorder:0024",
+        "json_path": "$.created_at; $.updated_at; $.status_history; $.work_notes",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.ticket_plan_conventions; previous_tail ticket 0023; case_manifest_json.timeline.collaboration_window",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0016:doc:workorder:0024",
+        "json_path": "$.title; $.dependencies; $.requested_actions; $.acceptance_criteria; $.next_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan: number 24",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "field": "PRB utilization and network-load percentage",
+        "reason": "Not supplied; scheduled RB values do not establish either quantity."
+      },
+      {
+        "field": "RB metric internal aggregation interval and detailed scheduling semantics",
+        "reason": "The source supplies the metric name and sample values but no detailed aggregation definition."
+      },
+      {
+        "field": "Carrier frequency, bandwidth and available-resource denominator",
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "field": "Timezone, due_at and closed_at",
+        "reason": "Timezone is unspecified; no due date or closure event is approved."
+      },
+      {
+        "field": "Investigation result and prerequisite review outputs",
+        "reason": "The work packages remain proposed or pending; their completion is not established."
+      }
+    ],
+    "derived_rules": [
+      "Use only the ten supplied source samples; do not interpolate or extend the measurement window.",
+      "Full-window RB sum is 2057.20; equal-weight mean is 2057.20 divided by 10, or 205.72.",
+      "Strictly below-600-Mbps samples are S-METRIC-0006 through S-METRIC-0009; their RB sum is 829.52 and their equal-weight mean is 207.38.",
+      "Summary arithmetic does not establish PRB utilization, network load, scheduler efficiency or resource sufficiency."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work order 0024 is generated; no base documents or earlier work orders are repeated."
+      },
+      {
+        "check": "Continuation",
+        "status": "passed",
+        "detail": "The ID follows checkpoint 0023, and its proposed creation time follows the preceding ticket by 20 seconds within the collaboration window and before the evidence cutoff."
+      },
+      {
+        "check": "Evidence integrity",
+        "status": "passed",
+        "detail": "Attachments resolve to supplied source, engineering or canonical records. Dependencies identify prior same-task work packages, not completed evidence."
+      },
+      {
+        "check": "Numerical preservation",
+        "status": "passed",
+        "detail": "All ten source RB values and the strict throughput subset were checked; summary arithmetic is reproducible."
+      },
+      {
+        "check": "Execution boundaries",
+        "status": "passed",
+        "detail": "No additional measurement, deferred artifact, completed change, validation result or closure is introduced."
+      },
+      {
+        "check": "Human review",
+        "status": "pending",
+        "detail": "The work order remains a synthetic draft awaiting human review."
+      }
+    ],
+    "completed_ticket_ids": [
+      "M-0016:doc:workorder:0024"
+    ],
+    "completed_ticket_ids_interpretation": "The listed ticket has been fully authored in this batch; its operational status remains open.",
+    "next_ticket_number": 25,
+    "complete": false,
+    "issues": []
+  }
+}

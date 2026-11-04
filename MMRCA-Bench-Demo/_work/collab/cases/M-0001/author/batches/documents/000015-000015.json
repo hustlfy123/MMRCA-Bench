@@ -1,0 +1,357 @@
+{
+  "case_id": "M-0001",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0001:doc:workorder:0015",
+      "title": "Request Identities for Unmapped Neighbor PCIs",
+      "category": "neighbor_identity_retrieval",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:27:17.000000",
+      "updated_at": "2025-05-07 11:27:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0001:cell:0000285:5",
+        "M-0001:cell:0000285:2"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:21:53.000000",
+        "end": "2025-05-07 11:22:02.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an inventory clarification request for observed neighbor PCIs 618, 794, 946 and 149, which have no matching entity in the nine supplied engineering records. Preserve their measurement context and unresolved identities. Seek traceable identity information applicable to the source window without assuming global PCI uniqueness, configured neighbor relations or physical colocation.",
+      "observed_facts": [
+        {
+          "text": "Neighbor PCI 618 appears at source rank 4 at 2025-05-07 11:21:55.000000 with filtered Tx BRSRP -99.39 dBm while serving PCI is 434. It also appears at source rank 5 at 2025-05-07 11:21:57.000000 with -97.38 dBm and source rank 3 at 2025-05-07 11:21:58.000000 with -89.91 dBm while serving PCI is 591.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "Neighbor PCI 794 appears at source rank 5 at 2025-05-07 11:21:59.000000 with filtered Tx BRSRP -102.33 dBm and at 2025-05-07 11:22:02.000000 with -103.0 dBm. Both samples report serving PCI 591.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Neighbor PCI 946 appears at source rank 5 at 2025-05-07 11:22:00.000000 with filtered Tx BRSRP -98.25 dBm and at source rank 4 at 2025-05-07 11:22:01.000000 with -98.01 dBm. Both samples report serving PCI 591.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "Neighbor PCI 149 appears at source rank 4 at 2025-05-07 11:22:02.000000 with filtered Tx BRSRP -96.3 dBm while serving PCI is 591.",
+          "evidence_refs": [
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "None of the nine supplied engineering records contains PCI 618, 794, 946 or 149. Their neighbor cell keys therefore remain unresolved against this inventory; this does not establish that the measurements are invalid or that the corresponding cells do not exist.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The unmatched PCIs may reflect the limited scope of the supplied engineering inventory. Additional traceable inventory information could identify candidates, but the present records do not establish which operational cells produced these measurements.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0010",
+            "S-CELL-0001",
+            "S-CELL-0009"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        },
+        {
+          "description": "Repeated observations of the same PCI can support a contextual identity inquiry, but do not independently establish that every occurrence belongs to one globally unique cell. Candidate resolution would require additional identity and applicability evidence.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After acceptance of the observed neighbor pair inventory, prepare a four-item clarification request covering PCIs 618, 794, 946 and 149.",
+        "For each PCI, include every supplied occurrence with timestamp, serving stable cell key, original neighbor rank and filtered Tx BRSRP. Preserve the source measurement definition and do not substitute serving SS-RSRP.",
+        "Request candidate gNodeB IDs and Cell IDs with identifier leading zeros preserved, plus any available stable operational cell identity, carrier information and evidence of applicability to the measurement window.",
+        "Request the inventory source, acquisition timestamp, stated timezone and validity information so that later material can be distinguished from configuration applicable to the original observations.",
+        "If additional inventory is later supplied, record all candidate matches and the evidence supporting or limiting each candidate. Do not force a unique identity from PCI alone or geographic proximity.",
+        "Retain neighbor_cell_key as null and candidate lists as empty against the currently supplied inventory. If later material yields multiple candidates, preserve those candidates and unresolved status until a supported resolution is reviewed.",
+        "Do not create frozen entity keys for unsupported identities, infer configured relations or handover permission, or interpret an identity match as proof of same-frequency operation, interference or neighbor throughput.",
+        "Keep dispatch, response and external lookup pending. Register no attachment until actual supporting material is supplied and verified.",
+        "Treat this acquisition request as optional follow-up; missing identity responses do not prevent completion of the source-only analysis."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0001:doc:workorder:0014",
+          "required_condition": "Observed neighbor pair inventory reviewed and accepted as the source context for the four unmapped PCI inquiries.",
+          "completion_status": "not_established"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0003",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed request contains exactly four unresolved PCI entries: 618, 794, 946 and 149.",
+        "The occurrence checklist accounts for all eight supplied appearances of these PCIs: three for 618, two for 794, two for 946 and one for 149, with unchanged timestamps, ranks and filtered Tx BRSRP values.",
+        "PCI 618 retains both observed serving-cell contexts; no continuous visibility or globally unique identity is inferred from repeated observations.",
+        "Each requested identity includes provenance and measurement-window applicability requirements. Unavailable identity, carrier and validity fields remain null rather than receiving default values.",
+        "Current neighbor cell keys remain null. Any later ambiguous response must preserve candidate identities and an unresolved status instead of selecting the nearest candidate.",
+        "No completed lookup, received inventory attachment, configured neighbor relation, handover permission or technical fault is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "status": "open",
+          "note": "Unmapped neighbor identity request proposed; preparation awaits acceptance of the observed neighbor pair inventory. Dispatch and responses remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "author_engineer_id": "E05",
+          "note": "Only the supplied measurement and engineering records are available for this inquiry. No external identity lookup, additional inventory retrieval or reviewer acceptance is registered."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm readiness of the observed neighbor pair inventory dependency.",
+        "Prepare the four-item identity clarification request and its eight-occurrence checklist.",
+        "Submit the proposed request for review while retaining null neighbor identities and empty attachment references."
+      ],
+      "related_ticket_ids": [
+        "M-0001:doc:workorder:0014"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "human_review": "pending",
+    "approval_scope": "Automatic acceptance permits this synthetic authoring draft, not operational approval or human acceptance.",
+    "batch_start": 15,
+    "batch_end": 15,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0001:doc:workorder:0015",
+        "json_path": "$.observed_facts[0:4]",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0003",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0015",
+        "json_path": "$.observed_facts[4]",
+        "origin": "deterministic_derivation",
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-CELL-0007",
+          "S-CELL-0008",
+          "S-CELL-0009"
+        ],
+        "rule": "Compare each observed PCI in the requested set against all nine supplied engineering PCI fields; each has zero inventory-local matches.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0015",
+        "json_path": "$.acceptance_criteria[1]",
+        "origin": "deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0003",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "rule": "Count non-null neighbor entries for PCIs 618, 794, 946 and 149 across all ten source samples.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0015",
+        "json_path": "$.dependencies",
+        "origin": "accepted_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=15]; previous_tail[ticket_id=M-0001:doc:workorder:0014]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0015",
+        "json_path": "$.requester; $.assignee",
+        "origin": "manifest_assignment",
+        "source_ref": "case_manifest_json.speaker_assignment; accepted_plan.author_sidecar.work_order_plan[number=15]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0015",
+        "json_path": "$.created_at; $.updated_at; $.status_history; $.work_notes",
+        "origin": "controlled_synthetic_workflow",
+        "source_ref": "Accepted workflow rules, collaboration window and prior-batch timestamp convention",
+        "assumption_id": "M-0001:authoring:workorder:0015"
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "neighbor_cell_key",
+          "candidate_operational_identities"
+        ],
+        "scope": "Observed PCIs 618, 794, 946 and 149",
+        "reason": "No matching engineering entities are supplied. Empty current candidate lists do not establish the absence of candidates outside this inventory."
+      },
+      {
+        "fields": [
+          "frequency",
+          "bandwidth",
+          "configured_relation",
+          "handover_allowed",
+          "colocation_status",
+          "identity_validity_interval"
+        ],
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "fields": [
+          "responsible_team",
+          "due_at",
+          "closed_at",
+          "result",
+          "data_window.timezone"
+        ],
+        "reason": "No approved organizational team, deadline, closure, completed investigation result or source timezone is supplied."
+      }
+    ],
+    "derived_rules": [
+      {
+        "name": "unmapped_pci_occurrences",
+        "rule": "PCI 618 occurs in source samples 0003, 0005 and 0006; PCI 794 in 0007 and 0010; PCI 946 in 0008 and 0009; PCI 149 in 0010. These yield eight source appearances and five directed serving-cell/neighbor-PCI pairs."
+      },
+      {
+        "name": "inventory_local_identity_boundary",
+        "rule": "An observed PCI without a match in the nine supplied engineering records retains a null neighbor key. Repeated observations do not establish global uniqueness."
+      }
+    ],
+    "synthetic_assumptions_used": [
+      {
+        "assumption_id": "M-0001:authoring:workorder:0015",
+        "scope": "Proposed administrative workflow only",
+        "basis": "Caller-accepted synthetic draft policy, accepted work-order plan and prior-batch convention",
+        "description": "The open ticket, proposed actions, medium priority and administrative timestamps represent an authored task proposal, not a historical operational record. Creation and update use the collaboration-window start. No network observation, dispatched request, completed action or approval is synthesized."
+      }
+    ],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work order 0015 is emitted, with no base documents or repeated prior tickets."
+      },
+      {
+        "check": "Evidence integrity",
+        "status": "passed",
+        "detail": "All evidence references resolve to supplied measurement or engineering records. The workflow dependency references an existing prior-batch ticket, not an evidence attachment."
+      },
+      {
+        "check": "Occurrence coverage",
+        "status": "passed",
+        "detail": "All ten source samples and nine engineering records were considered; the four requested PCIs have eight supplied appearances and no engineering matches."
+      },
+      {
+        "check": "Workflow continuity",
+        "status": "passed",
+        "detail": "Ticket 0014 exists in previous_tail with open status. Its completion remains not established; no predecessor state is changed."
+      },
+      {
+        "check": "Time and outcome boundaries",
+        "status": "passed",
+        "detail": "Administrative timestamps lie within the collaboration window and before the evidence cutoff. Measurements remain limited to the source window; no retrieval, repair, validation or closure is claimed."
+      },
+      {
+        "check": "Human acceptance",
+        "status": "pending",
+        "detail": "The generated ticket remains a synthetic draft pending human review."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0001:doc:workorder:0015"
+    ],
+    "next_ticket_number": 16,
+    "complete": false,
+    "issues": [
+      {
+        "severity": "informational",
+        "field": "modality_context_json.checkpoint.last_record_id",
+        "detail": "The checkpoint names work order 0002 as the last record, while previous_tail contains work orders through 0014. The explicit batch request and checkpoint.next_index both specify 15; this response follows that consistent continuation without modifying prior records."
+      }
+    ]
+  }
+}

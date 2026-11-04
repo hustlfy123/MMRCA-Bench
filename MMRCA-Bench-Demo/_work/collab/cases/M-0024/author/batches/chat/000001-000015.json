@@ -1,0 +1,625 @@
+{
+  "case_id": "M-0024",
+  "artifact_type": "engineer_group_chat",
+  "status": "batch_complete",
+  "batch_metadata": {
+    "start_sequence": 1,
+    "end_sequence": 15,
+    "expected_total": 150,
+    "next_sequence": 16
+  },
+  "chat": {
+    "chat_id": "M-0024:chat:main",
+    "group_name": "Drive-test throughput review",
+    "time_basis": null,
+    "participants": [
+      {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "gender": "male",
+        "role": "Drive-test engineer"
+      },
+      {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "gender": "female",
+        "role": "Radio optimization engineer"
+      },
+      {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "gender": "female",
+        "role": "Incident coordinator"
+      },
+      {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "gender": "male",
+        "role": "Performance analyst"
+      },
+      {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "gender": "female",
+        "role": "Configuration engineer"
+      },
+      {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "gender": "male",
+        "role": "Operations engineer"
+      }
+    ],
+    "messages": [
+      {
+        "message_id": "M-0024:chat:000001",
+        "sequence": 1,
+        "sent_at": "2025-05-07 11:07:27.000000",
+        "engineer_id": "E01",
+        "reply_to": null,
+        "message_type": "text",
+        "content": "Looking back at the 11:02:03–11:02:12 extract: throughput falls below 600 Mbps at 11:02:05–11:02:08. This is a retrospective review, not a live feed.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0024:chat:000002",
+        "sequence": 2,
+        "sent_at": "2025-05-07 11:07:32.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0024:chat:000001",
+        "message_type": "text",
+        "content": "Let's pin down the affected samples first, then separate what we measured from possible explanations.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0024:chat:000003",
+        "sequence": 3,
+        "sent_at": "2025-05-07 11:07:38.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0024:chat:000002",
+        "message_type": "text",
+        "content": "The four readings are 391.48, 361.36, 378.78, and 344.71 Mbps, respectively. All four report serving PCI 990.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0024:chat:000004",
+        "sequence": 4,
+        "sent_at": "2025-05-07 11:07:44.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0024:chat:000003",
+        "message_type": "text",
+        "content": "For the lead-in, PCI 440 serves at 11:02:03 and 11:02:04, with 941.59 and 931.44 Mbps.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0024:chat:000005",
+        "sequence": 5,
+        "sent_at": "2025-05-07 11:07:49.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0024:chat:000003",
+        "message_type": "text",
+        "content": "What comes immediately after those four readings? Also, can we put serving RF beside throughput before calling this weak coverage?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0024:chat:000006",
+        "sequence": 6,
+        "sent_at": "2025-05-07 11:07:56.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0024:chat:000005",
+        "message_type": "text",
+        "content": "At 11:02:09, serving PCI is 405 and throughput is 900.25 Mbps. The next three readings are 765.09, 864.19, and 892.56 Mbps.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0024:chat:000007",
+        "sequence": 7,
+        "sent_at": "2025-05-07 11:08:02.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0024:chat:000006",
+        "message_type": "text",
+        "content": "I'll keep the wording to serving PCI changes. We'd need signaling evidence before describing these as completed handovers.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0024:chat:000008",
+        "sequence": 8,
+        "sent_at": "2025-05-07 11:08:07.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0024:chat:000003",
+        "message_type": "text",
+        "content": "The engineering table maps PCI 990 to gNodeB 0000277, cell 24. That's the supplied mapping; I propose verifying it against a configuration snapshot.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0024:chat:000009",
+        "sequence": 9,
+        "sent_at": "2025-05-07 11:08:12.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0024:chat:000005",
+        "message_type": "text",
+        "content": "At 11:02:05, PCI 990 has serving SS-RSRP -82.44 dBm and SS-SINR 31.22 dB, alongside 391.48 Mbps.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0024:chat:000010",
+        "sequence": 10,
+        "sent_at": "2025-05-07 11:08:18.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0024:chat:000009",
+        "message_type": "text",
+        "content": "At 11:02:06: -83.54 dBm, 29.1 dB, and 361.36 Mbps. At 11:02:07: -86.77 dBm, 27.84 dB, and 378.78 Mbps.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0024:chat:000011",
+        "sequence": 11,
+        "sent_at": "2025-05-07 11:08:24.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0024:chat:000010",
+        "message_type": "text",
+        "content": "And 11:02:08 closes that group at -85.86 dBm serving SS-RSRP, 29.4 dB SS-SINR, and 344.71 Mbps.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0024:chat:000012",
+        "sequence": 12,
+        "sent_at": "2025-05-07 11:08:30.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0024:chat:000011",
+        "message_type": "text_with_meme",
+        "content": "The low throughput doesn't come with an obvious serving-SINR collapse in those four samples. Weak coverage isn't established by this comparison. <thinking hard meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0024:chat:000013",
+        "sequence": 13,
+        "sent_at": "2025-05-07 11:08:35.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0024:chat:000012",
+        "message_type": "text",
+        "content": "Could we check scheduling and vehicle speed next? I'd rather test those explanations before requesting broader operational evidence.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0024:chat:000014",
+        "sequence": 14,
+        "sent_at": "2025-05-07 11:08:40.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0024:chat:000013",
+        "message_type": "text",
+        "content": "Taylor, please reconcile all ten rows, including speed and scheduled RB counts. Casey, keep the mapping verification as a pending check.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0024:chat:000015",
+        "sequence": 15,
+        "sent_at": "2025-05-07 11:08:45.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0024:chat:000014",
+        "message_type": "text",
+        "content": "Will do. I'll keep the row-by-row comparison separate from any causal interpretation.",
+        "attachments": []
+      }
+    ],
+    "plain_text_lines": [
+      "[2025-05-07 11:07:27.000000] Engineer 1 (male): \"Looking back at the 11:02:03–11:02:12 extract: throughput falls below 600 Mbps at 11:02:05–11:02:08. This is a retrospective review, not a live feed.\"",
+      "[2025-05-07 11:07:32.000000] Engineer 3 (female): \"Let's pin down the affected samples first, then separate what we measured from possible explanations.\"",
+      "[2025-05-07 11:07:38.000000] Engineer 1 (male): \"The four readings are 391.48, 361.36, 378.78, and 344.71 Mbps, respectively. All four report serving PCI 990.\"",
+      "[2025-05-07 11:07:44.000000] Engineer 4 (male): \"For the lead-in, PCI 440 serves at 11:02:03 and 11:02:04, with 941.59 and 931.44 Mbps.\"",
+      "[2025-05-07 11:07:49.000000] Engineer 2 (female): \"What comes immediately after those four readings? Also, can we put serving RF beside throughput before calling this weak coverage?\"",
+      "[2025-05-07 11:07:56.000000] Engineer 4 (male): \"At 11:02:09, serving PCI is 405 and throughput is 900.25 Mbps. The next three readings are 765.09, 864.19, and 892.56 Mbps.\"",
+      "[2025-05-07 11:08:02.000000] Engineer 6 (male): \"I'll keep the wording to serving PCI changes. We'd need signaling evidence before describing these as completed handovers.\"",
+      "[2025-05-07 11:08:07.000000] Engineer 5 (female): \"The engineering table maps PCI 990 to gNodeB 0000277, cell 24. That's the supplied mapping; I propose verifying it against a configuration snapshot.\"",
+      "[2025-05-07 11:08:12.000000] Engineer 1 (male): \"At 11:02:05, PCI 990 has serving SS-RSRP -82.44 dBm and SS-SINR 31.22 dB, alongside 391.48 Mbps.\"",
+      "[2025-05-07 11:08:18.000000] Engineer 4 (male): \"At 11:02:06: -83.54 dBm, 29.1 dB, and 361.36 Mbps. At 11:02:07: -86.77 dBm, 27.84 dB, and 378.78 Mbps.\"",
+      "[2025-05-07 11:08:24.000000] Engineer 1 (male): \"And 11:02:08 closes that group at -85.86 dBm serving SS-RSRP, 29.4 dB SS-SINR, and 344.71 Mbps.\"",
+      "[2025-05-07 11:08:30.000000] Engineer 2 (female): \"The low throughput doesn't come with an obvious serving-SINR collapse in those four samples. Weak coverage isn't established by this comparison. <thinking hard meme>\"",
+      "[2025-05-07 11:08:35.000000] Engineer 6 (male): \"Could we check scheduling and vehicle speed next? I'd rather test those explanations before requesting broader operational evidence.\"",
+      "[2025-05-07 11:08:40.000000] Engineer 3 (female): \"Taylor, please reconcile all ten rows, including speed and scheduled RB counts. Casey, keep the mapping verification as a pending check.\"",
+      "[2025-05-07 11:08:45.000000] Engineer 4 (male): \"Will do. I'll keep the row-by-row comparison separate from any causal interpretation.\""
+    ],
+    "open_actions": [
+      {
+        "action_id": "M-0024:chat_action:000001",
+        "owner_id": "E05",
+        "description": "Propose verification of the supplied PCI 990 mapping against a configuration snapshot.",
+        "validation_criterion": "Reconcile PCI 990 with gNodeB 0000277 cell 24 using independently obtained configuration evidence; retain pending status until that evidence is available.",
+        "status": "planned"
+      },
+      {
+        "action_id": "M-0024:chat_action:000002",
+        "owner_id": "E04",
+        "description": "Reconcile throughput, serving identity, speed, and scheduled RB counts across all ten original samples.",
+        "validation_criterion": "Account for each original row and identify the four below-600 Mbps samples without treating scheduled RB counts as PRB utilization.",
+        "status": "planned"
+      }
+    ]
+  },
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "message_alignment": [
+      {
+        "message_id": "M-0024:chat:000001",
+        "observed_event_times": [
+          "2025-05-07 11:02:03.000000",
+          "2025-05-07 11:02:05.000000",
+          "2025-05-07 11:02:06.000000",
+          "2025-05-07 11:02:07.000000",
+          "2025-05-07 11:02:08.000000",
+          "2025-05-07 11:02:12.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "timeline.source_window",
+          "source_rows[].timestamp",
+          "source_rows[].mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed",
+          "coordination"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The bounded source window and the four throughput readings.",
+            "provenance": "source"
+          },
+          {
+            "claim": "The four readings are below 600 Mbps.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Retrospective framing of this discussion.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": "2025-05-07 11:07:27.000000",
+        "availability_basis": "Supplied source extract introduced here; this is dialogue availability, not an invented source known_at value."
+      },
+      {
+        "message_id": "M-0024:chat:000002",
+        "observed_event_times": [],
+        "source_refs": [],
+        "field_paths": [],
+        "claim_types": [
+          "coordination",
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:07:32.000000",
+        "availability_basis": "Coordination responding to message 000001."
+      },
+      {
+        "message_id": "M-0024:chat:000003",
+        "observed_event_times": [
+          "2025-05-07 11:02:05.000000",
+          "2025-05-07 11:02:06.000000",
+          "2025-05-07 11:02:07.000000",
+          "2025-05-07 11:02:08.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "source_rows[2:6].timestamp",
+          "source_rows[2:6].mac_dl_throughput_mbps",
+          "source_rows[2:6].serving_pci"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:07:38.000000",
+        "availability_basis": "Alex expands the supplied extract introduced in message 000001."
+      },
+      {
+        "message_id": "M-0024:chat:000004",
+        "observed_event_times": [
+          "2025-05-07 11:02:03.000000",
+          "2025-05-07 11:02:04.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002"
+        ],
+        "field_paths": [
+          "source_rows[0:2].timestamp",
+          "source_rows[0:2].serving_pci",
+          "source_rows[0:2].mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:07:44.000000",
+        "availability_basis": "Taylor reads the preceding rows of the supplied extract."
+      },
+      {
+        "message_id": "M-0024:chat:000005",
+        "observed_event_times": [],
+        "source_refs": [],
+        "field_paths": [],
+        "claim_types": [
+          "coordination",
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:07:49.000000",
+        "availability_basis": "Questions prompted by message 000003; no new observation asserted."
+      },
+      {
+        "message_id": "M-0024:chat:000006",
+        "observed_event_times": [
+          "2025-05-07 11:02:09.000000",
+          "2025-05-07 11:02:10.000000",
+          "2025-05-07 11:02:11.000000",
+          "2025-05-07 11:02:12.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "source_rows[6:10].timestamp",
+          "source_rows[6].serving_pci",
+          "source_rows[6:10].mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:07:56.000000",
+        "availability_basis": "Taylor shares the following rows in response to message 000005."
+      },
+      {
+        "message_id": "M-0024:chat:000007",
+        "observed_event_times": [
+          "2025-05-07 11:02:04.000000",
+          "2025-05-07 11:02:05.000000",
+          "2025-05-07 11:02:08.000000",
+          "2025-05-07 11:02:09.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "source_rows[1].serving_pci",
+          "source_rows[2].serving_pci",
+          "source_rows[5].serving_pci",
+          "source_rows[6].serving_pci"
+        ],
+        "claim_types": [
+          "coordination",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Serving identity changes in the shared sequence.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Require signaling evidence before asserting completed handovers.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": "2025-05-07 11:08:02.000000",
+        "availability_basis": "Uses only the serving identities already shared in messages 000003, 000004, and 000006."
+      },
+      {
+        "message_id": "M-0024:chat:000008",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0004"
+        ],
+        "field_paths": [
+          "entities[3].pci",
+          "entities[3].gnodeb_id",
+          "entities[3].cell_id"
+        ],
+        "claim_types": [
+          "observed",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Supplied mapping of PCI 990 to gNodeB 0000277 cell 24.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Proposed independent configuration verification.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": "2025-05-07 11:08:07.000000",
+        "availability_basis": "Casey introduces the supplied engineering row; no configuration snapshot is claimed available."
+      },
+      {
+        "message_id": "M-0024:chat:000009",
+        "observed_event_times": [
+          "2025-05-07 11:02:05.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003"
+        ],
+        "field_paths": [
+          "source_rows[2].serving_pci",
+          "source_rows[2].serving_ss_rsrp_dbm",
+          "source_rows[2].serving_ss_sinr_db",
+          "source_rows[2].mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:08:12.000000",
+        "availability_basis": "Alex shares serving RF fields from the previously identified sample."
+      },
+      {
+        "message_id": "M-0024:chat:000010",
+        "observed_event_times": [
+          "2025-05-07 11:02:06.000000",
+          "2025-05-07 11:02:07.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005"
+        ],
+        "field_paths": [
+          "source_rows[3:5].serving_ss_rsrp_dbm",
+          "source_rows[3:5].serving_ss_sinr_db",
+          "source_rows[3:5].mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:08:18.000000",
+        "availability_basis": "Taylor continues the serving SS-RSRP, SS-SINR, and throughput field order established in message 000009."
+      },
+      {
+        "message_id": "M-0024:chat:000011",
+        "observed_event_times": [
+          "2025-05-07 11:02:08.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "source_rows[5].serving_ss_rsrp_dbm",
+          "source_rows[5].serving_ss_sinr_db",
+          "source_rows[5].mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:08:24.000000",
+        "availability_basis": "Alex shares the final affected sample's serving RF fields."
+      },
+      {
+        "message_id": "M-0024:chat:000012",
+        "observed_event_times": [
+          "2025-05-07 11:02:05.000000",
+          "2025-05-07 11:02:06.000000",
+          "2025-05-07 11:02:07.000000",
+          "2025-05-07 11:02:08.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "source_rows[2:6].serving_ss_sinr_db",
+          "source_rows[2:6].serving_ss_rsrp_dbm",
+          "source_rows[2:6].mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "hypothesis",
+          "emotive"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Qualitative interpretation of serving SINR versus throughput, without a new threshold or causal finding.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Meme placeholder.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": "2025-05-07 11:08:30.000000",
+        "availability_basis": "Interpretation follows sharing of all four serving RF samples in messages 000009–000011."
+      },
+      {
+        "message_id": "M-0024:chat:000013",
+        "observed_event_times": [],
+        "source_refs": [],
+        "field_paths": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:08:35.000000",
+        "availability_basis": "Proposed next checks; no scheduling result or operational evidence asserted."
+      },
+      {
+        "message_id": "M-0024:chat:000014",
+        "observed_event_times": [],
+        "source_refs": [],
+        "field_paths": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:08:40.000000",
+        "availability_basis": "Assigns proposed checks following messages 000008 and 000013."
+      },
+      {
+        "message_id": "M-0024:chat:000015",
+        "observed_event_times": [],
+        "source_refs": [],
+        "field_paths": [],
+        "claim_types": [
+          "coordination",
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:08:45.000000",
+        "availability_basis": "Acknowledges the assignment in message 000014 without claiming completion."
+      }
+    ],
+    "synthetic_elements": [
+      {
+        "element": "Chat wording, send times, reply relationships, meme, and proposed action assignments.",
+        "provenance": "synthetic",
+        "scope": "Collaboration only; no new network measurements or historical operational events."
+      }
+    ],
+    "limitations": [
+      "This batch contains messages 1–15 only; full-chat message, meme, and conversational-balance targets remain pending.",
+      "Only the ten supplied original samples are available for radio observations.",
+      "Engineering records have no supplied observation timestamp; their observed_event_times remain empty.",
+      "The evidence registry is empty. Existing source_ref values are used directly under the accepted source-only evidence policy.",
+      "No registered attachments are supplied or used.",
+      "No signaling handovers, completed changes, or follow-up test results are established.",
+      "Human review remains pending."
+    ],
+    "quality_checks": {
+      "english_only": true,
+      "total_messages": 15,
+      "expected_total_messages": 150,
+      "participant_count": 6,
+      "all_participants_contributed": true,
+      "meme_message_count": 1,
+      "attachment_count": 0,
+      "all_refs_resolve": true,
+      "chronology_valid": true,
+      "within_approved_phase_window": true,
+      "no_future_evidence": true,
+      "no_answer_label_leakage": true,
+      "plain_text_matches_messages": true,
+      "alignment_count_matches_messages": true,
+      "reply_targets_valid": true,
+      "full_chat_complete": false
+    }
+  }
+}

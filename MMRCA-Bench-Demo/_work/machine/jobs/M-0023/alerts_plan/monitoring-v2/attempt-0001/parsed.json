@@ -1,0 +1,146 @@
+{
+  "solver_data": [],
+  "qc_sidecar": {
+    "status": "draft",
+    "mode": "plan",
+    "case_id": "M-0023",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "monitoring-v2",
+    "vendor_style": "Ericsson",
+    "model_plan": {
+      "target_count": 20,
+      "planned_record_count": 20,
+      "planned_alarm_instance_count": 20,
+      "time_window": {
+        "start": "2025-05-07 10:28:19.000000",
+        "end": "2025-05-07 10:37:58.000000"
+      },
+      "timezone": null,
+      "evidence_cutoff": "2025-05-07 10:52:28.000000",
+      "entity_scope": [
+        "M-0023:cell:0000258:24",
+        "M-0023:cell:0000570:15",
+        "M-0023:cell:0000277:27",
+        "M-0023:cell:0000277:12",
+        "M-0023:cell:0000258:5",
+        "M-0023:cell:0000258:25",
+        "M-0023:cell:0000277:24"
+      ],
+      "quota": {
+        "carrier_snapshot_availability": 6,
+        "handover_snapshot_availability": 6,
+        "source_sampling_coverage": 6,
+        "source_anchor_throughput_threshold": 2,
+        "background_records": 18,
+        "source_anchor_symptom_records": 2
+      },
+      "alarm_instance_count": 20,
+      "lifecycle": {
+        "current_batch": "raise",
+        "allowed_future_lifecycles": [
+          "update"
+        ],
+        "acknowledge_allowed": false,
+        "clear_allowed": false,
+        "initial_active_instances": 0,
+        "clear_policy": "No clear without a new qualifying observation for the same scope."
+      },
+      "background_ratio": {
+        "records": 18,
+        "total": 20,
+        "ratio": 0.9
+      },
+      "monitoring_scopes": {
+        "carrier_snapshot_availability": "Synthetic low-severity assessment that carrier frequency and bandwidth are absent from the available source snapshot; no carrier setting is inferred.",
+        "handover_snapshot_availability": "Synthetic low-severity assessment that A3 offset, hysteresis and time-to-trigger are absent from the available source snapshot; no invalid handover setting is asserted.",
+        "source_sampling_coverage": "Synthetic low-severity assessment that only registered source-anchor observations are available; synthetic extensions are not additional measured evidence.",
+        "source_anchor_throughput_threshold": "Two source-anchored symptom notices for observed downlink throughput strictly below 600 Mbps."
+      },
+      "thresholds": {
+        "throughput_metric": "mac_dl_throughput_mbps",
+        "operator": "<",
+        "threshold": 600,
+        "unit": "Mbps",
+        "source_anchor_records": [
+          "M-0023:metric:000287",
+          "M-0023:metric:000288"
+        ],
+        "source_refs": [
+          "S-METRIC-0002",
+          "S-METRIC-0003"
+        ],
+        "no_prb_utilization_threshold": true
+      },
+      "anchor_mapping": {
+        "metric_plan": "metric_generation_plan",
+        "canonical_metric_ids": [
+          "M-0023:metric:000287",
+          "M-0023:metric:000288"
+        ],
+        "source_refs": [
+          "S-METRIC-0002",
+          "S-METRIC-0003"
+        ],
+        "observation_policy": "Copy source-anchor values exactly when referenced; do not infer additional measurements."
+      },
+      "schedule_rule": "Interleave the 18 background assessments across the registered monitoring scopes according to the frozen monitoring policy schedule, and place the two source-anchor throughput notices at their source observation timestamps. Use timestamp followed by the frozen tie_breaker for global ordering.",
+      "record_rule": "Every generated record is synthetic. Background records use alarm codes with the SYN- prefix and remain low severity. Source-anchor observations may carry source field provenance for copied measurement values.",
+      "rendering_rule": "Use Ericsson-style rendered text with EventType, PerceivedSeverity, ManagedElement and SpecificProblem fields. Custom alarm codes must retain the SYN- prefix.",
+      "forbidden_content": [
+        "Root-cause conclusions",
+        "Gold labels",
+        "PCI mod 30 interference confirmation",
+        "New radio configuration values",
+        "Carrier frequency or bandwidth values",
+        "A3 offset, hysteresis or time-to-trigger values",
+        "PRB utilization percentages",
+        "Hardware, transport, power or synchronization failures",
+        "Acknowledgements, repairs or completed changes",
+        "Unobserved recovery measurements"
+      ],
+      "event_mapping": "No manifest event references are available; event_refs must remain empty.",
+      "metric_mapping": "Only the two registered canonical metric IDs may be referenced by source-anchor symptom records; background records use an empty metric_refs array unless a frozen slot explicitly supplies metric references.",
+      "batch_boundaries": [
+        {
+          "start": 1,
+          "end": 5
+        },
+        {
+          "start": 6,
+          "end": 10
+        },
+        {
+          "start": 11,
+          "end": 15
+        },
+        {
+          "start": 16,
+          "end": 20
+        }
+      ]
+    },
+    "validation": {
+      "exact_count": "not_executed",
+      "id_uniqueness": "not_executed",
+      "lifecycle_legality": "not_executed",
+      "cross_batch_state": "not_executed",
+      "reference_resolution": "not_executed",
+      "canonical_value_consistency": "not_executed",
+      "cutoff_compliance": "not_executed",
+      "english_language_check": "not_executed",
+      "background_quota_check": "not_executed",
+      "duplicate_rate_check": "not_executed",
+      "vendor_code_prefix_check": "not_executed",
+      "provenance_field_statistics": "not_executed",
+      "label_leakage_check": "not_executed"
+    },
+    "checkpoint": null,
+    "generation_readiness": {
+      "status": "draft",
+      "next_step": "Freeze this alert plan in the manifest, then provide an exact monitoring_slots schedule for generate_batch.",
+      "human_review": "pending",
+      "automatic_approval_scope": "Synthetic monitoring draft structure only; not human approval, real collection, root-cause confirmation or final dataset release"
+    }
+  }
+}

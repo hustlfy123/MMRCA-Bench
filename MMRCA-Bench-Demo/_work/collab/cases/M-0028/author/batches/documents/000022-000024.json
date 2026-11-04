@@ -1,0 +1,644 @@
+{
+  "case_id": "M-0028",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0028:doc:workorder:0022",
+      "title": "Request Configured Neighbor Relations",
+      "category": "neighbor_configuration_request",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:44:38.000000",
+      "updated_at": "2025-05-07 10:44:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0028:cell:0000277:17",
+        "M-0028:cell:0000277:0",
+        "M-0028:cell:0000258:24",
+        "M-0028:cell:0000277:27",
+        "M-0028:cell:0000570:15",
+        "M-0028:cell:0000277:12",
+        "M-0028:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:14.000000",
+        "end": "2025-05-07 10:39:23.000000"
+      },
+      "issue_description": "Prepare a read-only request to establish configured neighbor relations and handover permissions for the directed pairs observed in the supplied samples. Keep measured neighbor visibility separate from configuration evidence. This work package defines a request draft; it does not record query submission, a received export or a relation change.",
+      "observed_facts": [
+        {
+          "text": "The six samples served by PCI 455 contain neighbor observations for PCIs 433, 420, 530 and 454. These observations identify four directed retrieval pairs but do not establish configured relations.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The four samples served by PCI 433 contain neighbor observations for PCIs 455, 420, 990, 971 and 454. The reciprocal observations involving PCIs 455 and 433 must remain separate directions.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The seven engineering entries provide snapshot-local PCI candidates but do not provide configured neighbor relation records, administrative relation states or handover permissions.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Applicable relation records may clarify whether the observed neighbor candidates were configured and permitted for mobility during the source window. The absence of such records from the supplied evidence does not establish a missing, disabled or defective relation.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0007",
+            "S-CELL-0004",
+            "S-CELL-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed neighbor candidate crosswalk, retaining its snapshot-local identity qualifications.",
+        "Prepare nine directed retrieval rows: PCI 455 toward 433, 420, 530 and 454; and PCI 433 toward 455, 420, 990, 971 and 454. Include stable source and candidate target keys and supporting source references.",
+        "Request the configured relation identifier, source and target identities, relation existence, administrative state and handover permission for each direction. Request field definitions and distinguish the scopes of relation state and permission.",
+        "Request the originating configuration record, export timestamp, configuration version, effective interval and available change reference needed to establish applicability to the source window.",
+        "Require any eventual response to distinguish a confirmed absent relation from an unavailable record, an unresolved identity and an incomplete export.",
+        "Do not infer reciprocal configuration from one retrieved direction. Do not infer handover permission from neighbor visibility or from the observed serving PCI change.",
+        "Keep configured relation and permission fields null with the note not provided in the available configuration snapshot until supported records are supplied.",
+        "Submit the request draft for review. Any later relation addition, deletion or permission change requires separate assessment and authorization; no vendor command or operational change is part of this task."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0028:doc:workorder:0019",
+          "required_input": "Reviewed neighbor candidate crosswalk retaining stable identities and snapshot-local PCI-match qualifications.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The request includes all nine observed directions with stable source keys, qualified target candidates and resolvable source references.",
+        "Configured relation existence, administrative state and handover permission are distinct requested fields.",
+        "Configuration provenance and applicability to the exact source window are explicit requirements.",
+        "Unknown, confirmed absent and unresolved identity are separate response categories.",
+        "Reciprocal visibility is not treated as proof of reciprocal configuration or permission.",
+        "The deliverable remains a request draft and asserts no received export, relation defect, implemented change or protocol outcome."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "status": "open",
+          "note": "Configured-relation request preparation is proposed; neighbor identity review remains pending. No query or export is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "author_id": "E05",
+          "text": "Pending task: define the directed retrieval scope and response requirements. Observed neighbor entries are not configuration records."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed neighbor identity crosswalk.",
+        "Prepare the nine-direction configuration request and submit its identity and historical-applicability requirements for review."
+      ],
+      "related_ticket_ids": [
+        "M-0028:doc:workorder:0019"
+      ]
+    },
+    {
+      "ticket_id": "M-0028:doc:workorder:0023",
+      "title": "Review Site Association Evidence",
+      "category": "site_association_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:44:38.000000",
+      "updated_at": "2025-05-07 10:44:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0028:cell:0000277:17",
+        "M-0028:cell:0000277:0",
+        "M-0028:cell:0000258:24",
+        "M-0028:cell:0000277:27",
+        "M-0028:cell:0000570:15",
+        "M-0028:cell:0000277:12",
+        "M-0028:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:14.000000",
+        "end": "2025-05-07 10:39:23.000000"
+      },
+      "issue_description": "Prepare a site-association evidence matrix for the supplied engineering entities and observed neighbor directions. Separate shared logical gNodeB identifiers from verified physical site association. Preserve coordinates without calculating distances or assigning unsupported colocated or non-colocated classifications.",
+      "observed_facts": [
+        {
+          "text": "Engineering entries for Cell IDs 17, 0, 27, 12 and 24 share gNodeB ID 0000277. The remaining entries identify gNodeB 0000258 with Cell 24 and gNodeB 0000570 with Cell 15. No physical site identifier is supplied.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "Under gNodeB 0000277, Cell 27 is recorded at longitude 128.142469 and latitude 32.622774, while Cell 12 is recorded at longitude 128.144323 and latitude 32.622157. These are source coordinates, not a verified site-association record.",
+          "evidence_refs": [
+            "S-CELL-0004",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "Cells 12 and 24 under gNodeB 0000277 share the recorded latitude 32.622157 but have longitudes 128.144323 and 128.144379 respectively. Coordinate similarity alone does not establish physical colocation.",
+          "evidence_refs": [
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "The supplied samples observe neighbors that map to both shared and different gNodeB identifiers within the engineering snapshot. Neither category independently establishes physical site association.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0010",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "An authoritative physical site-to-cell association may help scope a later overlap assessment. Logical identifier grouping and coordinate patterns alone are insufficient to classify the observed pairs as physically colocated or non-colocated.",
+          "supporting_refs": [
+            "S-CELL-0004",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed neighbor identity crosswalk before assigning engineering candidates to the site-association matrix.",
+        "Prepare a seven-entity matrix retaining stable cell key, gNodeB ID, Cell ID, PCI, original longitude, original latitude and engineering reference.",
+        "For each of the nine observed directions, record shared or different gNodeB identifier as a logical comparison only; retain physical colocation_status as unknown.",
+        "List the physical site identifier, documented cell-to-site association, coordinate meaning, coordinate reference information and historical applicability as outstanding inputs.",
+        "Define how an eventual authoritative site-association response would be linked to stable cell identities and the source window. Distinguish an absent association record from evidence of physical separation.",
+        "Do not resolve identity by proximity, calculate pairwise distances, invent a site-radius threshold or infer a physical site from matching antenna models.",
+        "Submit the matrix and evidence requirements for review. No field visit, installation verification or site classification is represented as completed."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0028:doc:workorder:0019",
+          "required_input": "Reviewed neighbor identity crosswalk with all seven engineering candidates and explicit snapshot-local qualifications.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-METRIC-0004",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "All seven entities retain their original identifier strings and coordinates.",
+        "Logical gNodeB grouping and physical site association appear as distinct fields.",
+        "Physical colocation remains unknown for every observed direction unless separately supported authoritative input is supplied.",
+        "Required site-association records and their temporal applicability are explicitly identified.",
+        "No coordinate-derived distance, proximity-based identity choice or arbitrary site boundary is introduced.",
+        "The deliverable does not claim a completed site inspection, verified installation or confirmed physical separation."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "status": "open",
+          "note": "Site-association review is proposed; neighbor identity review remains pending. Physical site association is unresolved."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "author_id": "E02",
+          "text": "Pending task: organize logical identifiers and source coordinates without turning either into a physical colocation conclusion."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed candidate crosswalk.",
+        "Prepare the site-association evidence matrix and submit the outstanding physical association requirements for review."
+      ],
+      "related_ticket_ids": [
+        "M-0028:doc:workorder:0019"
+      ]
+    },
+    {
+      "ticket_id": "M-0028:doc:workorder:0024",
+      "title": "Scope Overlap and Interference Investigation",
+      "category": "conditional_radio_investigation_scoping",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:44:38.000000",
+      "updated_at": "2025-05-07 10:44:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0028:cell:0000277:17",
+        "M-0028:cell:0000277:0",
+        "M-0028:cell:0000258:24",
+        "M-0028:cell:0000277:27",
+        "M-0028:cell:0000570:15",
+        "M-0028:cell:0000277:12",
+        "M-0028:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:14.000000",
+        "end": "2025-05-07 10:39:23.000000"
+      },
+      "issue_description": "Prepare conditional investigation requirements for possible overlap or interference contributions to the low-throughput interval. Integrate signal-quality observations, measurement-comparability limits and unresolved carrier and site context. Do not classify any neighbor as a confirmed co-frequency interferer or infer severe overlap from visibility alone.",
+      "observed_facts": [
+        {
+          "text": "The samples at 10:39:18.000000 and 10:39:19.000000 on PCI 455 report SS-SINR values of -0.44 and -1.43 dB with throughputs of 272.23 and 249.74 Mbps. The samples at 10:39:20.000000 and 10:39:21.000000 on PCI 433 report SS-SINR values of 0.5700000000000001 and -2.22 dB with throughputs of 297.99 and 289.18 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "At 10:39:15.000000, PCI 455 reports SS-SINR -1.98 dB while throughput remains 653.83 Mbps. A low SS-SINR sample therefore also exists outside the below-600-Mbps interval.",
+          "evidence_refs": [
+            "S-METRIC-0002"
+          ]
+        },
+        {
+          "text": "At 10:39:20.000000, serving PCI 433 has SS-RSRP -87.97 dBm and neighbor PCI 455 has filtered Tx BRSRP -80.58 dBm. The source fields have different measurement definitions; their numerical ordering is not a verified equivalent signal margin.",
+          "evidence_refs": [
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The final two samples on PCI 433 report SS-SINR 11.71 and 12.75 dB with throughputs of 1126.7 and 1171.31 Mbps while neighbors remain reported. Neighbor visibility by itself does not establish a throughput-limiting condition.",
+          "evidence_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Carrier frequency, bandwidth and physical site association are not established by the seven supplied engineering entries.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Radio-quality degradation may warrant a conditional interference investigation because the four low-throughput samples also have low reported SS-SINR. These observations do not identify an interfering entity, demonstrate frequency equality or establish interference as the cause.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [
+            "S-METRIC-0002"
+          ],
+          "confidence": "tentative"
+        },
+        {
+          "description": "The observed neighbor set can define candidate pairs for later overlap assessment if identities, carrier context, site association and comparable measurement definitions become available. Neighbor visibility alone does not demonstrate severe overlap or harmful interference.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed SS-SINR comparison, measurement-comparability note, carrier information-request scope and site-association review. Their receipt does not imply that the missing carrier or site records have become available.",
+        "Prepare a source-referenced comparison of throughput, SS-SINR, serving identity, reported speed and neighbor observations across the supplied samples. Retain all source values and missing entries without interpolation.",
+        "Include the -1.98 dB sample with throughput 653.83 Mbps and the final two higher-throughput samples as explicit limitations on a simple low-SINR or neighbor-visibility explanation.",
+        "Create a conditional investigation matrix separating observed facts, candidate explanations, required discriminating inputs and conditions under which each question could be assessed.",
+        "Require applicable identity-qualified carrier configuration before assigning any co-frequency or inter-frequency classification. Require authoritative physical site association before assigning colocated or non-colocated status.",
+        "Require compatible signal definitions and an approved assessment criterion before interpreting neighbor-to-serving differences as an overlap margin. Do not subtract filtered Tx BRSRP from SS-RSRP as a verified same-definition metric.",
+        "List any additional interference-specific evidence as a future information requirement only. Do not presume deferred logs, alerts or extended metrics exist, and do not require their generation to complete this scope document.",
+        "Submit the investigation scope for technical review. Any future measurement collection or mitigation must remain conditional on separate authorization; do not propose a specific tilt, power, PCI or mobility setting as an established remedy."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0028:doc:workorder:0010",
+          "required_input": "Reviewed SS-SINR comparison including low-quality samples outside the low-throughput interval.",
+          "satisfaction_status": "pending"
+        },
+        {
+          "ticket_id": "M-0028:doc:workorder:0020",
+          "required_input": "Reviewed serving SS-RSRP and neighbor filtered Tx BRSRP comparability limits.",
+          "satisfaction_status": "pending"
+        },
+        {
+          "ticket_id": "M-0028:doc:workorder:0021",
+          "required_input": "Reviewed carrier configuration request scope and explicit register of unresolved frequency and bandwidth inputs.",
+          "satisfaction_status": "pending"
+        },
+        {
+          "ticket_id": "M-0028:doc:workorder:0023",
+          "required_input": "Reviewed site-association matrix distinguishing logical gNodeB grouping from unknown physical colocation.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The scope distinguishes source observations, tentative explanations and outstanding discriminating inputs.",
+        "The four low-throughput samples and the low-SINR counterexample retain their source references and original values.",
+        "Neighbor visibility during higher-throughput samples is retained as an interpretation limit.",
+        "No pair is classified as co-frequency, physically non-colocated or a confirmed interferer from the current evidence.",
+        "Serving SS-RSRP and neighbor filtered Tx BRSRP remain distinct measurement definitions.",
+        "The scope can be reviewed with missing inputs explicitly recorded; deferred machine-data generation is not a drafting prerequisite.",
+        "No completed investigation, approved mitigation, implemented change or validation result is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "status": "open",
+          "note": "Conditional overlap and interference scoping is proposed; the four input reviews remain pending. No interference source or overlap condition is confirmed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "author_id": "E02",
+          "text": "Pending task: define discriminating evidence and review conditions rather than diagnose an interferer from SS-SINR or neighbor rank. No additional radio observation or mitigation outcome is available."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed input summaries and their unresolved-information lists.",
+        "Prepare the conditional investigation matrix and submit its counterexamples and authorization boundaries for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0028:doc:workorder:0010",
+        "M-0028:doc:workorder:0020",
+        "M-0028:doc:workorder:0021",
+        "M-0028:doc:workorder:0023"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "artifact_scope": "work_orders_0022_through_0024",
+    "human_review": "pending",
+    "approval_scope": "Automatic acceptance permits synthetic draft authoring only; it does not establish human acceptance or authorize operational execution.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0028:doc:workorder:0022",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "Directed non-null neighbor entries in S-METRIC-0001 through S-METRIC-0010, matched by PCI only within S-CELL-0001 through S-CELL-0007.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0023",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "gNodeB ID, Cell ID, Longitude and Latitude fields in S-CELL-0001 through S-CELL-0007; neighbor entries in S-METRIC-0004 and S-METRIC-0010.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0024",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "SS-SINR, throughput, serving SS-RSRP and neighbor filtered Tx BRSRP fields in the individually cited source samples; configuration availability in the seven engineering entries.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0022",
+        "json_path": "$.assignee",
+        "origin": "source",
+        "source_ref": "Manifest speaker_assignment E05 and accepted work_order_plan number 22.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0023",
+        "json_path": "$.assignee",
+        "origin": "source",
+        "source_ref": "Manifest speaker_assignment E02 and accepted work_order_plan number 23.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0024",
+        "json_path": "$.assignee",
+        "origin": "source",
+        "source_ref": "Manifest speaker_assignment E02 and accepted work_order_plan number 24.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0022",
+        "json_path": "$.dependencies",
+        "origin": "authoring_structure",
+        "source_ref": "Accepted work_order_plan number 22; dependency 19 is present in previous_tail.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0023",
+        "json_path": "$.dependencies",
+        "origin": "authoring_structure",
+        "source_ref": "Accepted work_order_plan number 23; dependency 19 is present in previous_tail.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0024",
+        "json_path": "$.dependencies",
+        "origin": "authoring_structure",
+        "source_ref": "Accepted work_order_plan number 24; dependencies 20 and 21 are present in previous_tail, dependency 23 is materialized in this batch, and dependency 10 is a prior planned identifier whose full record is not supplied here.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "json_path": "$.work_orders[*].responsible_team",
+        "reason": "No approved responsible-team names are supplied. Frozen personnel and roles are retained without inventing teams."
+      },
+      {
+        "json_path": "$.work_orders[*].due_at",
+        "reason": "No approved due dates are supplied."
+      },
+      {
+        "json_path": "$.work_orders[*].closed_at",
+        "reason": "All three work packages remain open."
+      },
+      {
+        "json_path": "$.work_orders[*].result",
+        "reason": "Requested work and reviews are pending; no completed investigation or retrieval result is supplied."
+      },
+      {
+        "json_path": "$.work_orders[*].data_window.timezone",
+        "reason": "The manifest timezone is null; timestamps are preserved without adding an offset."
+      },
+      {
+        "json_path": "$.work_orders[0].requested_configuration",
+        "reason": "Configured neighbor relations, administrative states and handover permissions are not provided in the available configuration snapshot."
+      },
+      {
+        "json_path": "$.work_orders[1].physical_site_association",
+        "reason": "No authoritative physical site identifiers or cell-to-site association records are supplied."
+      },
+      {
+        "json_path": "$.work_orders[2].carrier_and_interference_context",
+        "reason": "Carrier frequency, bandwidth and interference-specific evidence are unavailable. Neighbor measurements and SS-SINR do not establish an interference source."
+      }
+    ],
+    "derived_rules": [
+      "Preserve directed serving-to-neighbor pairs; reciprocal observations remain separate.",
+      "Nine directed pairs are derived from all 30 non-null neighbor entries in the ten supplied source samples.",
+      "Neighbor PCI matches are candidates within the seven-entity engineering snapshot, not independent global identity verification.",
+      "Shared or different gNodeB identifiers describe logical grouping only and do not determine physical colocation.",
+      "No distance calculation or coordinate-proximity identity resolution is performed.",
+      "Serving SS-RSRP and neighbor filtered Tx BRSRP remain distinct measurement definitions.",
+      "Low SS-SINR and low throughput may support a tentative investigation question but do not identify causality or an interfering neighbor.",
+      "Creation, update and initial note timestamps continue the prior-batch draft convention at collaboration_window.start. They are authoring timestamps, not historical operational events.",
+      "Dependencies identify pending input requirements and do not imply predecessor completion."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [
+      {
+        "reference_id": "M-0028:doc:workorder:0010",
+        "used_by": "M-0028:doc:workorder:0024",
+        "status": "prior_record_not_supplied_in_current_context",
+        "reason": "The accepted plan reserves this identifier, and earlier supplied tickets also reference it, but its full materialized record is not included in previous_tail. It is retained only as a workflow dependency, not cited as source evidence or an existing attachment. Its state and deliverable receipt are not assumed."
+      }
+    ],
+    "consistency_checks": [
+      "Exactly three work orders are returned for global numbers 22 through 24; documents is empty.",
+      "IDs, titles, assignees and dependency numbers follow the accepted plan.",
+      "All ten metric rows and all seven engineering entities were considered; no additional radio observations were created.",
+      "Every evidence_refs entry resolves to a supplied metric or engineering source record.",
+      "Dependency 23 is included in this batch; dependencies 19, 20 and 21 are supplied in previous_tail.",
+      "The unavailable full record for dependency 10 is disclosed author-side and is not used as measurement evidence.",
+      "No parallel meeting, chat, screenshot or base-document artifact is cited.",
+      "All three tickets remain open with null results, null closure times and pending dependencies.",
+      "All authoring timestamps are within the collaboration window and before the evidence cutoff.",
+      "No frequency, bandwidth, permission, physical site classification or interference outcome is invented.",
+      "No source answer label, final diagnosis, operational command, completed mitigation or validation measurement is included."
+    ],
+    "completed_ticket_ids": [
+      "M-0028:doc:workorder:0022",
+      "M-0028:doc:workorder:0023",
+      "M-0028:doc:workorder:0024"
+    ],
+    "next_ticket_number": 25,
+    "complete": false,
+    "issues": [
+      "completed_ticket_ids lists draft records authored in this batch, not operationally completed work orders.",
+      "Human review remains pending. This batch does not authorize retrieval execution, new measurements or network changes.",
+      "The full prior record for work order 0010 should be reconciled when available; its absence does not block drafting this conditional work package.",
+      "The remaining planned work orders are outside this batch and are not reproduced."
+    ]
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "case_id": "M-0009",
+  "artifact_type": "engineer_group_chat",
+  "status": "draft",
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "plan_version": "v1",
+    "mode": "plan",
+    "chat_plan": {
+      "chat_id": "M-0009:chat:main",
+      "group_name": "Drive-test throughput review",
+      "target_messages": 150,
+      "vendor_style": "Nokia",
+      "time_basis": null,
+      "source_window": {
+        "start": "2025-05-07 11:01:13.000000",
+        "end": "2025-05-07 11:01:22.000000"
+      },
+      "machine_window": {
+        "start": "2025-05-07 10:56:28.000000",
+        "end": "2025-05-07 11:06:07.000000"
+      },
+      "collaboration_window": {
+        "start": "2025-05-07 11:06:37.000000",
+        "end": "2025-05-07 11:20:37.000000"
+      },
+      "evidence_cutoff": "2025-05-07 11:20:37.000000",
+      "participants": [
+        {
+          "engineer_id": "E01",
+          "name": "Alex",
+          "gender": "female",
+          "role": "Drive-test engineer"
+        },
+        {
+          "engineer_id": "E02",
+          "name": "Morgan",
+          "gender": "male",
+          "role": "Radio optimization engineer"
+        },
+        {
+          "engineer_id": "E03",
+          "name": "Jordan",
+          "gender": "male",
+          "role": "Incident coordinator"
+        },
+        {
+          "engineer_id": "E04",
+          "name": "Taylor",
+          "gender": "male",
+          "role": "Performance analyst"
+        },
+        {
+          "engineer_id": "E05",
+          "name": "Casey",
+          "gender": "male",
+          "role": "Configuration engineer"
+        },
+        {
+          "engineer_id": "E06",
+          "name": "Riley",
+          "gender": "female",
+          "role": "Operations engineer"
+        }
+      ],
+      "stages": [
+        {
+          "sequence_start": 1,
+          "sequence_end": 25,
+          "purpose": "Report the retrospective throughput issue and establish the available sample window.",
+          "discussion": [
+            "Alex introduces the supplied drive-test samples rather than reporting live measurements.",
+            "Taylor identifies the four consecutive samples below 600 Mbps at 11:01:18 through 11:01:21.",
+            "Jordan separates the measurement window from the discussion timeline.",
+            "Riley clarifies that no alarm or signaling evidence is available in this review."
+          ],
+          "source_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "sequence_start": 26,
+          "sequence_end": 55,
+          "purpose": "Cross-check throughput, radio measurements, speed, scheduled RBs, and the serving PCI transition.",
+          "discussion": [
+            "Taylor compares the low-throughput samples with the preceding high-throughput samples and the final 1069.66 Mbps sample.",
+            "Alex confirms that the observed serving PCI changes from 745 to 865 at 11:01:20.",
+            "Riley distinguishes a serving-cell change from a proven completed signaling handover.",
+            "The group keeps serving SS-RSRP and neighbor filtered Tx BRSRP explicitly distinct.",
+            "The group checks the speed and scheduled-RB explanations without treating RB counts as utilization."
+          ],
+          "source_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "sequence_start": 56,
+          "sequence_end": 90,
+          "purpose": "Develop and challenge competing coverage, mobility, scheduling, and interference hypotheses.",
+          "discussion": [
+            "Casey reviews the supplied PCI 745 engineering parameters and identifies the missing engineering identity for PCI 865.",
+            "Morgan checks the PCI arithmetic: 745 and 865 both have remainder 25 modulo 30.",
+            "Taylor challenges any claim that matching remainders alone establish interference, especially given high-throughput samples with the same pair present.",
+            "The group does not infer a common carrier, severe co-frequency overlap, or a handover-threshold error from neighbor strength.",
+            "Coverage geometry is considered a proposed check, not a verified downtilt or overshooting diagnosis."
+          ],
+          "source_refs": [
+            "S-CELL-0001",
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "sequence_start": 91,
+          "sequence_end": 120,
+          "purpose": "Narrow unsupported explanations and define the remaining evidence gaps.",
+          "discussion": [
+            "The speed-above-40-km/h explanation is unsupported by the supplied samples.",
+            "All supplied scheduled-RB values exceed 160; this does not establish network load.",
+            "The single observed serving-PCI transition does not support a claim of frequent handovers.",
+            "The final high-throughput sample on PCI 865 does not establish simultaneous neighbor throughput superiority during earlier samples.",
+            "Matching PCI modulo 30 remains an interference investigation lead, not a confirmed diagnosis.",
+            "Casey and Riley define checks for PCI 865 identity, carrier configuration, and time-aligned diagnostic evidence."
+          ],
+          "source_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "sequence_start": 121,
+          "sequence_end": 150,
+          "purpose": "Assign proposed investigations and validation criteria while leaving the incident unresolved.",
+          "discussion": [
+            "Jordan assigns owners and dependencies without inventing issued work orders.",
+            "Morgan proposes checking interference compatibility before considering a controlled PCI change.",
+            "Taylor specifies a repeat-test comparison that accounts for speed, serving cell, scheduled RBs, and radio conditions.",
+            "Alex proposes revisiting the supplied coordinate segment after authorization.",
+            "Riley keeps all collection requests pending and avoids claiming new logs or successful repair.",
+            "The final messages summarize observations, uncertainty, and next checks rather than announcing closure."
+          ],
+          "source_refs": []
+        }
+      ],
+      "style": {
+        "typical_message_words": "4–35",
+        "maximum_occasional_message_words": 60,
+        "meme_message_target": 9,
+        "nontechnical_message_target": 18,
+        "reply_policy": "Reply only to earlier messages in this chat.",
+        "timing_policy": "Use monotonically increasing discussion timestamps within the collaboration window, with short exchanges and longer review gaps.",
+        "knowledge_policy": "Introduce source evidence in the chat before other participants rely on it; never use the supplied answer as engineer knowledge."
+      },
+      "attachments": {
+        "planned_count": 0,
+        "policy": "No registered screenshot or document artifacts are available. Do not attach or reference parallel artifacts. The separate screenshot quota is not a chat attachment entitlement."
+      },
+      "proposed_actions": [
+        {
+          "owner_id": "E05",
+          "description": "Resolve PCI 865 to its engineering identity and request carrier and relevant radio configuration for both observed serving PCIs.",
+          "validation_criterion": "An authorized configuration extract identifies PCI 865 and establishes whether the two cells share a carrier and compatible interference conditions.",
+          "status": "planned"
+        },
+        {
+          "owner_id": "E06",
+          "description": "Request time-aligned signaling and radio diagnostic evidence around the supplied source window.",
+          "validation_criterion": "Evidence availability and time alignment are documented; any mobility or interference interpretation is supported by actual diagnostic fields.",
+          "status": "planned"
+        },
+        {
+          "owner_id": "E02",
+          "description": "Evaluate the matching-modulo interference hypothesis alongside coverage and mobility alternatives.",
+          "validation_criterion": "Document evidence for and against each explanation; require more than PCI arithmetic before proposing a configuration change.",
+          "status": "planned"
+        },
+        {
+          "owner_id": "E04",
+          "description": "Design a matched repeat-test comparison with Alex.",
+          "validation_criterion": "The proposed comparison records throughput against 600 Mbps, serving PCI, speed, scheduled RBs, and radio measurements, with confounders and measurement definitions documented.",
+          "status": "planned"
+        },
+        {
+          "owner_id": "E03",
+          "description": "Coordinate review and authorization before any field test or radio configuration change.",
+          "validation_criterion": "Owners, prerequisites, authorization, and rollback requirements are recorded before execution.",
+          "status": "planned"
+        }
+      ]
+    },
+    "alignment_policy": {
+      "allowed_evidence": "Supplied source metric records, canonical source anchors, and engineering records only.",
+      "reference_resolution": "Use existing S-METRIC and S-CELL source references directly; do not invent evidence-registry entries.",
+      "per_message_requirements": [
+        "Record observed_event_times separately from sent_at.",
+        "Include source_refs and field paths for objective technical assertions.",
+        "Use source provenance for quoted facts, derived provenance for arithmetic and comparisons, and unknown provenance for explicitly unknown configuration.",
+        "Mark proposed checks as planned and interpretations as hypothesis.",
+        "Keep coordination and emotive messages free of fabricated observation references."
+      ]
+    },
+    "limitations": [
+      "This output is an authoring plan, not the 150-message chat.",
+      "Only ten source samples are available; no extended machine-window observations may be implied.",
+      "Frequency, bandwidth, PRB utilization, mobility thresholds, and PCI 865 engineering parameters remain unknown.",
+      "Matching PCI modulo 30 is not sufficient causal evidence.",
+      "Digital Tilt 255 means 6 degrees if discussed; it must not be interpreted as 255 degrees.",
+      "Automatic acceptance does not constitute human review."
+    ],
+    "quality_checks": {
+      "english_only": true,
+      "target_messages_match_frozen_quota": true,
+      "planned_participant_count": 6,
+      "planned_sequence_coverage": "1–150, without gaps or overlaps",
+      "source_answer_used_as_chat_evidence": false,
+      "requires_deferred_machine_artifacts": false,
+      "new_radio_observations_planned": false,
+      "unregistered_attachments_planned": false,
+      "human_review_status": "pending",
+      "message_level_validation": "Pending chat generation."
+    }
+  }
+}

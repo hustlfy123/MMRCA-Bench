@@ -1,0 +1,302 @@
+{
+  "case_id": "M-0002",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0002:doc:workorder:0021",
+      "title": "Locate the Observed Serving PCI Transition",
+      "category": "serving_cell_transition_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:34:38.000000",
+      "updated_at": "2025-05-07 10:34:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E04 Taylor — Performance analyst",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0002:cell:0000277:27",
+        "M-0002:unresolved_serving_pci:575"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:29:14.000000",
+        "end": "2025-05-07 10:29:23.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a source-linked review locating the change in sampled serving PCI within the ten supplied observations. Preserve the adjacent sample timestamps as an observation bracket, not an exact protocol-event time. Compare the supplied throughput samples before and after that bracket without attributing the throughput reduction to a verified handover procedure or treating the later higher-throughput sample as recovery after a change.",
+      "observed_facts": [
+        {
+          "text": "The first seven supplied samples, from 2025-05-07 10:29:14.000000 through 2025-05-07 10:29:20.000000, report serving PCI 455. The final three samples, from 2025-05-07 10:29:21.000000 through 2025-05-07 10:29:23.000000, report serving PCI 575. Comparing adjacent supplied samples yields one observed serving PCI change.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "S-METRIC-0007, canonical record M-0002:metric:000292, reports serving PCI 455 at 2025-05-07 10:29:20.000000 with MAC downlink throughput 370.1 Mbps, serving SS-RSRP -88.02 dBm and serving SS-SINR 3.59 dB. The next supplied sample, S-METRIC-0008, canonical record M-0002:metric:000293, reports serving PCI 575 at 2025-05-07 10:29:21.000000 with throughput 404.9 Mbps, serving SS-RSRP -88.43 dBm and serving SS-SINR 3.56 dB.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "Throughput is already below 600 Mbps in S-METRIC-0006 at 2025-05-07 10:29:19.000000, when the sampled serving PCI remains 455 and throughput is 226.57 Mbps. S-METRIC-0007 also remains below the threshold before the first supplied sample served by PCI 575.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "After the observed PCI change, the supplied throughput values are 404.9, 423.58 and 982.37 Mbps, all with serving PCI 575. The final value belongs to the original source window and is not a post-change validation measurement.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Within the supplied engineering snapshot, PCI 455 maps to gNodeB 0000277, Cell ID 27. None of the ten engineering rows resolves PCI 575; its frozen serving observation identifier remains M-0002:unresolved_serving_pci:575.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009",
+            "S-CELL-0010",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The observed serving PCI change provides a useful boundary for a descriptive mobility review, but its procedure type and contribution to throughput variability remain unverified. Below-threshold throughput precedes the observation bracket, and throughput later exceeds the threshold while PCI 575 remains serving. The sampled sequence therefore does not establish that a handover caused the initial reduction, that frequent handovers occurred, or that a procedure succeeded or failed.",
+          "supporting_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After source-to-canonical reconciliation and timestamp review, inspect all ten supplied samples in timestamp order. Preserve the unknown timezone and each sample's source reference, canonical record ID and serving observation key.",
+        "Prepare an adjacent-sample serving-PCI comparison covering all nine sample pairs. Mark only S-METRIC-0007 to S-METRIC-0008 as serving_cell_change_observed.",
+        "Record 2025-05-07 10:29:20.000000 as the last supplied sample with the previous serving PCI and 2025-05-07 10:29:21.000000 as the first supplied sample with the new serving PCI. Keep exact_transition_time null; do not create an event at either timestamp or at an interpolated midpoint.",
+        "Preserve M-0002:cell:0000277:27 for the supplied PCI 455 mapping and M-0002:unresolved_serving_pci:575 for the new sampled serving context. Do not construct a target engineering identity or configured relation from PCI 575.",
+        "Prepare a descriptive throughput sequence around the bracket, including S-METRIC-0006 through S-METRIC-0010. State that below-threshold observations occur before and after the bracket and that the final higher-throughput observation is not evidence of an executed fix.",
+        "Keep protocol_event_type, protocol_outcome, measurement_event, configured_relation_status and exact procedure timing unknown or null as appropriate. Do not infer a handover command, interruption duration, failure, success, trigger configuration or repeated procedures from these samples.",
+        "List the optional protocol and identity evidence that would be needed for a later procedure-level investigation. Do not make deferred logs, alerts or extended metrics prerequisites for completing this source-based observation review.",
+        "Submit the observation-bracket review for technical review, separating source facts, deterministic comparisons and unresolved procedure questions."
+      ],
+      "dependencies": [
+        "M-0002:doc:workorder:0002",
+        "M-0002:doc:workorder:0003"
+      ],
+      "acceptance_criteria": [
+        "The review covers all ten supplied samples and all nine adjacent sample comparisons without interpolation or additional observations.",
+        "Exactly one adjacent sampled serving-PCI change is identified, from 455 to 575 between S-METRIC-0007 and S-METRIC-0008.",
+        "The bracket retains the exact supplied timestamps and canonical anchors M-0002:metric:000292 and M-0002:metric:000293; exact_transition_time remains null.",
+        "The frozen unresolved serving identifier for PCI 575 is retained without an invented gNodeB ID, Cell ID, carrier value or configured target relation.",
+        "The throughput context includes 226.57 and 370.1 Mbps before the bracket and 404.9, 423.58 and 982.37 Mbps after it, with each value linked to its original sample.",
+        "The deliverable explicitly distinguishes one observed sampled PCI change from a count of actual protocol handovers and does not claim continuous serving-cell stability between samples.",
+        "No protocol success or failure, exact interruption duration, frequent-handover finding, causal diagnosis, completed change or verified recovery is asserted.",
+        "The source-based review can be submitted with unresolved procedure questions; unavailable deferred artifacts are not treated as mandatory inputs."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009",
+        "S-CELL-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "status": "open",
+          "note": "Proposed serving-PCI transition review; source reconciliation and timestamp reviews remain pending. No protocol-level procedure finding is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "author": "E04 Taylor — Performance analyst",
+          "text": "Pending work: prepare the adjacent-sample comparison and throughput context. The source-linked bracket is not an exact handover timestamp, and the facts listed here do not constitute a completed or accepted review."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await predecessor reviews, then submit the serving-PCI observation bracket, sample-aligned throughput context and unresolved protocol questions."
+      ],
+      "related_ticket_ids": [
+        "M-0002:doc:workorder:0002",
+        "M-0002:doc:workorder:0003"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "plan_version": "v1",
+    "batch_start": 21,
+    "batch_end": 21,
+    "human_review": "pending",
+    "release_status": "synthetic_draft_not_human_accepted",
+    "approval_note": "Automatic acceptance permits this proposed documentary draft. It does not constitute human acceptance, task execution or authorization for network changes.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0002:doc:workorder:0021",
+        "json_path": "$.work_orders[0].observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0001 through S-CELL-0010",
+        "assumption_id": null,
+        "note": "Source values are preserved. The transition count is derived by comparing adjacent sampled serving PCI values; engineering identity availability is assessed only within the supplied snapshot."
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0021",
+        "json_path": "$.work_orders[0].data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window; case_manifest_json.timeline.timezone",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0021",
+        "json_path": "$.work_orders[0].assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment; modality_context_json.accepted_plan.author_sidecar.work_order_plan[20]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0021",
+        "json_path": "$.work_orders[0].dependencies",
+        "origin": "accepted_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[20].dependency_numbers",
+        "assumption_id": null,
+        "note": "Identifiers denote proposed predecessor work packages, not evidence of issued or completed tasks."
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0021",
+        "json_path": "$.work_orders[0].created_at",
+        "origin": "synthetic_documentary_metadata",
+        "source_ref": "case_manifest_json.timeline.collaboration_window.start",
+        "assumption_id": null,
+        "note": "Uses the collaboration-window start under the accepted timestamp policy, consistent with the supplied previous batch. This is not a historical ticket-issuance timestamp."
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0021",
+        "json_path": "$.work_orders[0]",
+        "origin": "proposed_workflow_content",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[20]; modality_context_json.accepted_plan.author_sidecar.execution_contract",
+        "assumption_id": null,
+        "note": "Priority, open state, requested actions, acceptance criteria, status note and pending work note are documentary task content. Updated and note timestamps equal the proposed creation timestamp; no execution or later status update is asserted."
+      }
+    ],
+    "unknown_fields": [
+      {
+        "field": "exact_transition_time",
+        "reason": "Adjacent samples bracket a change in sampled serving PCI but do not provide an exact procedure timestamp."
+      },
+      {
+        "field": "protocol_event_type_and_outcome",
+        "reason": "No protocol-level procedure records are supplied."
+      },
+      {
+        "field": "engineering_identity_for_pci_575",
+        "reason": "No matching engineering row is supplied; the frozen unresolved serving key is retained."
+      },
+      {
+        "field": "configured_relation_and_handover_parameters",
+        "reason": "Configured relation, permission, event, offsets, hysteresis and trigger time are not provided in the available configuration snapshot."
+      },
+      {
+        "field": "timezone",
+        "reason": "The frozen timeline timezone is null."
+      },
+      {
+        "field": "due_at_closed_at_and_result",
+        "reason": "No supported due date, closure event or completed investigation result is supplied."
+      }
+    ],
+    "derived_rules": [
+      {
+        "rule": "Compare the serving PCI values of all nine adjacent pairs in the ten timestamp-ordered source samples. Only the seventh-to-eighth pair differs; classify this as serving_cell_change_observed, not a verified protocol handover.",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ]
+      },
+      {
+        "rule": "Use the original timestamps of S-METRIC-0007 and S-METRIC-0008 as observation bounds. Do not interpolate an event time or infer uninterrupted serving-cell occupancy between samples.",
+        "source_refs": [
+          "S-METRIC-0007",
+          "S-METRIC-0008"
+        ]
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly one work order is emitted, numbered 0021, matching the requested inclusive batch interval.",
+      "No base documents or earlier work orders are repeated.",
+      "The accepted title, assignee and predecessor numbers are preserved.",
+      "All ten source metric rows and all ten engineering rows were reviewed for sequence and identity availability.",
+      "All evidence references resolve to supplied source records; no parallel artifact or nonexistent attachment is cited.",
+      "Dependency references are workflow links only and do not assert predecessor completion.",
+      "All documentary timestamps lie within the collaboration window and at or before the evidence cutoff.",
+      "Unknown configuration and protocol fields are not assigned default values.",
+      "The work order remains open with a null result; no implementation, verification measurement or closure is invented.",
+      "All generated natural-language content is English, and no source answer label is reproduced."
+    ],
+    "completed_ticket_ids": [],
+    "generated_ticket_ids": [
+      "M-0002:doc:workorder:0021"
+    ],
+    "next_ticket_number": 22,
+    "complete": false,
+    "issues": [
+      "This response completes only the requested work-order authoring batch. It does not complete the overall 35-work-order package or execute the proposed task.",
+      "Human review remains pending."
+    ]
+  }
+}

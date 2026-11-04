@@ -1,0 +1,269 @@
+{
+  "case_id": "M-0014",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0014:doc:workorder:0027",
+      "title": "Review Neighbor Measurement Comparability",
+      "category": "radio_measurement_interpretation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:55:28.000000",
+      "updated_at": "2025-05-07 10:55:28.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E02",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0014:cell:0000285:17",
+        "M-0014:cell:0000285:2",
+        "M-0014:cell:0000255:17",
+        "M-0014:cell:0000255:28",
+        "M-0014:cell:0000556:38",
+        "M-0014:cell:0000484:5",
+        "M-0014:cell:0000285:28",
+        "M-0014:cell:0000660:28"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:41:24.000000",
+        "end": "2025-05-07 10:41:33.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a measurement-comparability review for the supplied serving and neighbor observations. Preserve the distinction between serving SS-RSRP, serving SS-SINR and neighbor filtered Tx BRSRP. Define which comparisons are supported by the supplied fields and prevent neighbor signal observations from being interpreted as equivalent serving measurements, configured mobility eligibility or simultaneous neighbor throughput.",
+      "observed_facts": [
+        {
+          "text": "The source samples report serving SS-RSRP in dBm and serving SS-SINR in dB. Neighbor Top 1 through Top 5 entries report PCI and filtered Tx BRSRP in dBm. The serving and neighbor power fields have different measurement labels; their common unit does not establish equivalent measurement definitions.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:41:27.000000, serving PCI 697 has SS-RSRP -77.57 dBm, SS-SINR 19.98 dB and MAC DL throughput 378.62 Mbps. The supplied Top 1 neighbor is PCI 591 with filtered Tx BRSRP -90.58 dBm. These values are associated with the same sample timestamp but retain different measurement quantities.",
+          "evidence_refs": [
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:41:29.000000, PCI 591 is serving with SS-RSRP -86.42 dBm, SS-SINR 15.02 dB and MAC DL throughput 371.0 Mbps. PCI 697 is the Top 1 neighbor with filtered Tx BRSRP -95.85 dBm. The change in serving role does not establish a conversion between the two power fields.",
+          "evidence_refs": [
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:41:31.000000, the supplied Top 4 entry is PCI 794 at -119.49 dBm and the Top 5 entry is PCI 926 at -119.1 dBm. The supplied rank order is therefore not a strict descending numerical ordering of the displayed filtered Tx BRSRP values.",
+          "evidence_refs": [
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "PCI 794 and PCI 159 appear in neighbor measurements but have no matching entity in the supplied nine-row engineering snapshot. The available engineering rows also do not provide frequency or bandwidth, so same-frequency relationships are not established.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The neighbor observations may help describe the measured radio environment and identify candidates for further investigation, provided that measurement definitions, supplied rank positions and identity limitations remain explicit.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0006",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative",
+          "limitations": "No measurement-definition equivalence, normalization rule, neighbor SINR or simultaneous neighbor throughput is supplied. Same sample timestamps do not establish identical underlying filtering or acquisition intervals. The observed ranks must not be treated as a documented strongest-signal selection algorithm. These limitations prevent a direct inference of interference severity, preferred serving cell or achievable neighbor throughput."
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed serving SS-RSRP assessment, serving SS-SINR assessment and directed neighbor inventory before accepting the comparability review.",
+        "Prepare a field-definition matrix listing the exact source label, unit, serving or neighbor role, supplied timestamp association and known limitations for SS-RSRP, SS-SINR and filtered Tx BRSRP. Leave unprovided filtering, normalization and acquisition details unknown.",
+        "Prepare a source-aligned worksheet covering all ten samples and all 43 non-null neighbor entries. Preserve neighbor PCI, supplied rank and filtered Tx BRSRP without replacing missing entries with zero or inventing measurements.",
+        "Retain the 13 directed serving-cell and neighbor-PCI observation pairs. Use engineering identities only where matched within the supplied snapshot, and retain null neighbor keys for PCI 794 and PCI 159.",
+        "Keep serving and neighbor power fields in separately labeled columns. Do not compute an equivalent-RSRP margin, apply a common coverage threshold or infer a mobility trigger from their numerical difference without an applicable measurement-definition basis.",
+        "Preserve Top 1 through Top 5 positions exactly as supplied, including the Top 4 and Top 5 entries in S-METRIC-0008. Describe the ordering limitation without re-ranking the source entries or declaring a collection fault.",
+        "Separate within-field observations from cross-field interpretations. Do not derive neighbor SINR, severe overlap, same-frequency interference, configured relation status or neighbor throughput from the supplied power measurements.",
+        "Prepare proposed information requirements for measurement definitions and filtering applicability if quantitative cross-field comparison is later needed. Submit the worksheet and interpretation rules for technical review; leave retrieval and any subsequent operational action pending."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0014:doc:workorder:0008",
+          "dependency_type": "serving_signal_review",
+          "status": "pending",
+          "requirement": "Review the serving SS-RSRP comparison and its coverage interpretation limits before accepting cross-role measurement statements."
+        },
+        {
+          "ticket_id": "M-0014:doc:workorder:0009",
+          "dependency_type": "serving_quality_review",
+          "status": "pending",
+          "requirement": "Review serving SS-SINR observations without treating them as neighbor quality measurements or confirmed interference evidence."
+        },
+        {
+          "ticket_id": "M-0014:doc:workorder:0014",
+          "dependency_type": "neighbor_inventory",
+          "status": "pending",
+          "requirement": "Review directed observation pairs, source ranks and snapshot-limited neighbor identities before accepting the comparability worksheet."
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The field-definition matrix explicitly distinguishes serving SS-RSRP, serving SS-SINR and neighbor filtered Tx BRSRP, including their supplied units and roles.",
+        "The worksheet accounts for all ten samples and 43 non-null neighbor entries without adding observations or converting missing values to zero.",
+        "All 13 directed observation pairs remain traceable to source samples; unresolved neighbor identities remain null.",
+        "Source rank positions are unchanged, and the S-METRIC-0008 ordering limitation is documented without asserting a collection defect.",
+        "No cross-field power margin is presented as equivalent RSRP, a configured trigger condition or proof that a neighbor should serve the device.",
+        "Neighbor SINR, simultaneous neighbor throughput, frequency relationship and configured mobility eligibility remain unavailable or unknown where unsupported.",
+        "Any proposed quantitative cross-field comparison identifies the additional definition and applicability evidence it would require.",
+        "No acquired measurement definition, completed retrieval, executed configuration change or validation result is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:55:28.000000",
+          "status": "open",
+          "note": "Neighbor measurement-comparability review proposed; prerequisite reviews, worksheet preparation and technical review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:55:28.000000",
+          "author": "E02",
+          "text": "A shared dBm unit does not make serving SS-RSRP and neighbor filtered Tx BRSRP interchangeable. Preserve the supplied measurement labels and ranks, and keep signal observations separate from throughput and mobility conclusions."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the serving signal, serving quality and directed neighbor inventory reviews.",
+        "Prepare the field-definition matrix and source-aligned neighbor worksheet for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0014:doc:workorder:0008",
+        "M-0014:doc:workorder:0009",
+        "M-0014:doc:workorder:0014"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "approval_status": "Automatically accepted synthetic draft; human review pending. Not a formally approved operational export.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0014:doc:workorder:0027",
+        "json_path": "observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0001 through S-CELL-0009",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0014:doc:workorder:0027",
+        "json_path": "affected_cell_keys",
+        "origin": "deterministic_derivation",
+        "source_ref": "Serving identities and snapshot-local PCI matches from all ten metric rows and all nine engineering rows; unresolved PCIs excluded from stable cell keys",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0014:doc:workorder:0027",
+        "json_path": "created_at",
+        "origin": "authoring_workflow",
+        "source_ref": "Manifest collaboration window; continuation at 20-second intervals after work order 0026",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0014:doc:workorder:0027",
+        "json_path": "requested_actions",
+        "origin": "proposed_task",
+        "source_ref": "Accepted plan work package 27 and shared authoring policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0014:doc:workorder:0027",
+        "json_path": "dependencies",
+        "origin": "authoring_workflow",
+        "source_ref": "Accepted plan work package 27 dependencies: 8, 9 and 14; no predecessor completion asserted",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Timezone and measurement clock relationships",
+      "Detailed measurement definitions, filtering intervals and cross-field normalization",
+      "Neighbor SINR and simultaneous neighbor throughput",
+      "Frequency and bandwidth",
+      "Configured neighbor relations and handover permissions",
+      "Engineering identities for PCI 794 and PCI 159",
+      "Physical colocation",
+      "Responsible organizational team",
+      "Due date, closure date and investigation result"
+    ],
+    "derived_rules": [
+      "Count only non-null neighbor PCI entries; the ten samples contain 43 such entries.",
+      "Group observations by stable serving-cell identity and neighbor PCI to obtain 13 directed pairs.",
+      "Match neighbor identities only within the supplied engineering snapshot; do not use proximity to resolve identities.",
+      "Preserve supplied rank positions rather than sorting by displayed filtered Tx BRSRP.",
+      "Treat different measurement labels as distinct quantities; no conversion or equivalent-RSRP margin is introduced."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly one work order is emitted for the requested inclusive batch 27 through 27; documents remains empty.",
+      "The ticket title, assignee and dependencies follow the accepted plan.",
+      "The creation and update timestamp follows work order 0026 and lies within the collaboration window before the evidence cutoff.",
+      "All ten source metric rows and all nine engineering rows were considered.",
+      "Evidence references identify supplied source records only; no parallel artifacts or deferred machine data are cited.",
+      "Dependency links are workflow relationships, not evidence of completed predecessor work.",
+      "No new radio observation, configuration value, protocol outcome, operational request submission or completed action is asserted.",
+      "No diagnostic answer label or final causal conclusion is included."
+    ],
+    "completed_ticket_ids": [
+      "M-0014:doc:workorder:0027"
+    ],
+    "next_ticket_number": 28,
+    "complete": false,
+    "issues": [
+      "completed_ticket_ids records authoring completion for this batch only; the operational work order remains open.",
+      "Human review remains pending under the caller-accepted synthetic-draft policy.",
+      "Work orders 28 through 35 remain outside this batch."
+    ]
+  }
+}

@@ -1,0 +1,542 @@
+{
+  "case_id": "M-0015",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0015:doc:workorder:0022",
+      "title": "Review Antenna Orientation Context",
+      "category": "coverage_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:52:38.000000",
+      "updated_at": "2025-05-07 10:52:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E02 — Morgan, Radio optimization engineer",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0015:cell:0000277:17",
+        "M-0015:cell:0000258:1",
+        "M-0015:cell:0000277:27",
+        "M-0015:cell:0000277:4",
+        "M-0015:cell:0000277:0",
+        "M-0015:cell:0000277:28",
+        "M-0015:cell:0000660:3"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:36:44.000000",
+        "end": "2025-05-07 10:36:53.000000"
+      },
+      "issue_description": "Prepare an antenna-orientation context review using the supplied engineering fields and serving signal observations. Keep mechanical azimuth, digital azimuth, mechanical downtilt, decoded electronic tilt, and scenario-derived vertical beamwidth distinct. Execution awaits reviewed serving signal strength and configuration decoding. No combined steering formula, coverage contour, excessive-angle finding, or adjustment is established.",
+      "observed_facts": [
+        {
+          "text": "The engineering entry for gNodeB 0000277 cell 27, PCI 455, lists mechanical azimuth 10 degrees, digital azimuth 0 degrees, mechanical downtilt 0 degrees, raw electronic tilt 255, and Beam Scenario DEFAULT. The frozen entity decodes electronic tilt to 6 degrees and vertical beamwidth to 6 degrees.",
+          "evidence_refs": [
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "text": "The engineering entry for gNodeB 0000277 cell 17, PCI 971, lists mechanical azimuth 190 degrees, digital azimuth 0 degrees, mechanical downtilt 0 degrees, electronic tilt 6 degrees, and Beam Scenario DEFAULT with derived vertical beamwidth 6 degrees.",
+          "evidence_refs": [
+            "S-CELL-0001"
+          ]
+        },
+        {
+          "text": "The PCI 737 entry lists mechanical azimuth 45 degrees, digital azimuth 5 degrees, mechanical downtilt 3 degrees, electronic tilt 7 degrees, and SCENARIO_7 with derived vertical beamwidth 12 degrees. The PCI 530 entry retains digital azimuth -20 degrees separately from mechanical azimuth 230 degrees.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "The four below-600 Mbps samples report serving SS-RSRP values of -87.48, -88.25, -85.27, and -85.57 dBm. These observations span serving PCI 455 and PCI 971 and do not independently establish an antenna-orientation defect.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Antenna orientation and beam settings may provide context for the available serving and neighbor measurements. Their suitability remains unverified because the supplied snapshot does not establish physical beam patterns, configuration-effective intervals, or a validated coverage model.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0005"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After dependency review, prepare a seven-row context matrix retaining stable cell keys, original identifiers, source references, and each original orientation field.",
+        "Include raw electronic tilt, decoded electronic tilt, original Beam Scenario, and derived vertical beamwidth as separate columns. Identify decoding as a case-rule derivation rather than a physical measurement.",
+        "Place the two serving-cell configuration rows alongside the source-linked serving SS-RSRP comparison, retaining serving identity and throughput context for every referenced sample.",
+        "Keep mechanical and electronic angles separate. Do not add mechanical and digital azimuths or downtilts, infer boresight bearings, or draw coverage contours without an approved method and supporting inputs.",
+        "Record configuration-effective-time, physical antenna alignment, and beam-pattern information as unavailable. Preserve height and maximum transmit power without assigning unspecified units.",
+        "Submit the matrix and interpretation limits for technical review. Any later antenna or beam adjustment must remain a separate conditional proposal requiring explicit approval."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0015:doc:workorder:0007",
+          "required_condition": "The serving SS-RSRP comparison and its coverage-interpretation limitations have been documented and reviewed.",
+          "state": "pending"
+        },
+        {
+          "ticket_id": "M-0015:doc:workorder:0020",
+          "required_condition": "The seven-cell electronic tilt decoding matrix has been documented and reviewed.",
+          "state": "pending"
+        },
+        {
+          "ticket_id": "M-0015:doc:workorder:0021",
+          "required_condition": "The seven-cell Beam Scenario decoding matrix has been documented and reviewed.",
+          "state": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008"
+      ],
+      "acceptance_criteria": [
+        "All seven engineering entities retain separate original orientation fields and stable identifiers.",
+        "The raw value 255 remains visible alongside its decoded 6-degree electronic tilt wherever applicable.",
+        "Scenario-derived vertical beamwidth is distinguished from tilt and from measured physical beam characteristics.",
+        "Serving signal observations retain their source references and are not used alone to classify an angle as excessive.",
+        "No undocumented combined angle, coverage contour, physical alignment result, configuration adjustment, or validation result is asserted."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:52:38.000000",
+          "status": "blocked",
+          "note": "Awaiting reviewed serving signal strength and configuration decoding. The antenna-orientation context review remains pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:52:38.000000",
+          "author": "E02 — Morgan, Radio optimization engineer",
+          "text": "Configuration decoding provides interpretable fields, not proof of coverage suitability. Preserve the original angle semantics and avoid numerical tuning recommendations at this stage."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm the three dependency review gates.",
+        "Prepare the seven-cell orientation matrix and submit the qualified context review."
+      ],
+      "related_ticket_ids": [
+        "M-0015:doc:workorder:0007",
+        "M-0015:doc:workorder:0020",
+        "M-0015:doc:workorder:0021"
+      ]
+    },
+    {
+      "ticket_id": "M-0015:doc:workorder:0023",
+      "title": "Assess Coverage Distance Evidence Limits",
+      "category": "coverage_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:53:08.000000",
+      "updated_at": "2025-05-07 10:53:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E02 — Morgan, Radio optimization engineer",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0015:cell:0000277:27",
+        "M-0015:cell:0000277:17"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:36:44.000000",
+        "end": "2025-05-07 10:36:53.000000"
+      },
+      "issue_description": "Prepare an evidence-limit assessment for coverage-distance and overshooting interpretations. Identify the available coordinates and the missing method, provenance, and coverage-context inputs without producing a distance result. Execution awaits reviewed coordinate interpretation, engineering location associations, and antenna-orientation context.",
+      "observed_facts": [
+        {
+          "text": "All ten supplied metric samples retain longitude 128.142657 and latitude 32.623854 while reporting nonzero speeds. The repeated coordinates do not provide a sampled road trajectory.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The engineering coordinates for gNodeB 0000277 cell 27 are longitude 128.142411 and latitude 32.622765. Those for gNodeB 0000277 cell 17 are longitude 128.142612 and latitude 32.625337. Shared gNodeB membership does not resolve the physical site interpretation of these differing coordinates.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0001"
+          ]
+        },
+        {
+          "text": "The reported serving PCI changes from 455 at 2025-05-07 10:36:49.000000 to 971 at 2025-05-07 10:36:50.000000. The two samples retain identical test coordinates and do not establish either cell's coverage boundary.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Coverage extent may be relevant to a future coverage review, but the supplied samples do not establish a coverage boundary or an overshooting condition. No approved distance method or frozen distance result is available, and a point-to-point separation would not by itself demonstrate a coverage footprint.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0003"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After dependency review, prepare a source-linked inventory of the supplied test coordinates and the two serving entities' engineering coordinates without calculating separations.",
+        "Document the difference between point-to-point geographic separation, antenna-to-user propagation distance, sampled route length, and demonstrated coverage extent.",
+        "Record that the frozen inputs contain no approved distance calculation method, unit-bearing result, or result reference. Leave any distance result null.",
+        "Specify prospective clarification needs for coordinate provenance, coordinate reference system, positioning timing, physical antenna location, and intended coverage boundaries. Do not claim these inputs have been retrieved.",
+        "Explain why identical test coordinates cannot be expanded into road sections, a route, or coverage endpoints, and why a serving identity change does not establish a geographic coverage boundary.",
+        "Submit the limitation register for review. Any later distance calculation requires an approved method, explicit input coordinates, units, and a traceable result before use in an operational conclusion."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0015:doc:workorder:0004",
+          "required_condition": "The repeated-coordinate and reported-speed interpretation has been documented and reviewed.",
+          "state": "pending"
+        },
+        {
+          "ticket_id": "M-0015:doc:workorder:0011",
+          "required_condition": "Engineering coordinate differences and gNodeB associations have been documented separately and reviewed.",
+          "state": "pending"
+        },
+        {
+          "ticket_id": "M-0015:doc:workorder:0022",
+          "required_condition": "The antenna-orientation context and its modeling limitations have been documented and reviewed.",
+          "state": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0003"
+      ],
+      "acceptance_criteria": [
+        "The coordinate inventory preserves the original values and their source identities.",
+        "No numerical distance, inferred route, physical site boundary, or coverage contour is introduced.",
+        "Missing method and result provenance are stated explicitly; distance results remain null.",
+        "Point separation is distinguished from coverage extent and from a demonstrated overshooting condition.",
+        "Prospective clarification requirements are not presented as completed retrieval or field verification."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:53:08.000000",
+          "status": "blocked",
+          "note": "Awaiting reviewed coordinate interpretation, engineering location associations, and antenna-orientation context. Coverage-distance evidence assessment remains pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:53:08.000000",
+          "author": "E02 — Morgan, Radio optimization engineer",
+          "text": "This task records what a coverage-distance interpretation would require. It does not calculate distance or infer coverage extent from the repeated sample coordinates."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm the three dependency review gates.",
+        "Prepare the coordinate inventory and distance-evidence limitation register for review."
+      ],
+      "related_ticket_ids": [
+        "M-0015:doc:workorder:0004",
+        "M-0015:doc:workorder:0011",
+        "M-0015:doc:workorder:0022"
+      ]
+    },
+    {
+      "ticket_id": "M-0015:doc:workorder:0024",
+      "title": "Assess Concurrent Coverage Hypotheses",
+      "category": "radio_analysis",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:53:38.000000",
+      "updated_at": "2025-05-07 10:53:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E02 — Morgan, Radio optimization engineer",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0015:cell:0000277:27",
+        "M-0015:cell:0000277:17",
+        "M-0015:cell:0000258:1"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:36:44.000000",
+        "end": "2025-05-07 10:36:53.000000"
+      },
+      "issue_description": "Prepare a timestamp-aligned assessment of concurrent serving and neighbor measurements, focusing on changes in the reported PCI 737 neighbor measurements alongside serving quality and throughput. Execution awaits reviewed serving SS-SINR, neighbor ranks, and engineering location associations. Carrier relationships, physical colocation, and any interference mechanism remain unverified.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 10:36:47.000000, serving PCI 455 reports throughput 924.21 Mbps and SS-SINR 8.11 dB; PCI 737 is neighbor rank 2 with filtered Tx BRSRP -105.19 dBm. At 2025-05-07 10:36:48.000000, throughput is 352.87 Mbps and serving SS-SINR is 6.22 dB; PCI 737 is neighbor rank 1 with filtered Tx BRSRP -89.75 dBm.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:36:49.000000, PCI 737 remains neighbor rank 1 at -90.28 dBm while serving PCI 455 reports throughput 352.06 Mbps and SS-SINR 7.1 dB.",
+          "evidence_refs": [
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:36:50.000000 and 2025-05-07 10:36:51.000000, serving PCI 971 reports throughput 377.31 and 362.81 Mbps and SS-SINR 4.26 and 5.07 dB. PCI 737 is neighbor rank 1 with filtered Tx BRSRP -87.6 and -87.87 dBm respectively.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:36:52.000000 and 2025-05-07 10:36:53.000000, serving PCI remains 971 with throughput 914.32 and 913.44 Mbps and SS-SINR 9.23 and 10.55 dB. PCI 737 is neighbor rank 2 with filtered Tx BRSRP -102.71 and -104.42 dBm respectively.",
+          "evidence_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The engineering snapshot resolves PCI 737 to gNodeB 0000258 cell 1 and serving PCIs 455 and 971 to gNodeB 0000277 cells 27 and 17. These entries provide different coordinates but no carrier frequency, bandwidth, or physical colocation determination.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0001"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The temporal association between stronger reported PCI 737 neighbor measurements and the four lower-throughput samples warrants a qualified concurrent-coverage review. It does not establish a carrier relationship or interference cause. The serving identity also changes within the lower-throughput group, and the supplied sequence is not a controlled experiment.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After dependency review, prepare a ten-row matrix containing full timestamps, source references, serving identity, serving SS-RSRP, serving SS-SINR, throughput, and PCI 737 neighbor rank and filtered Tx BRSRP.",
+        "Retain the complete reported neighbor sets as supporting context so the assessment does not omit changes involving other measured neighbors.",
+        "Compare the earlier, below-threshold, and later samples while keeping within-serving comparisons separate from cross-serving comparisons. Describe temporal association without assigning causality.",
+        "Label serving SS-RSRP and neighbor filtered Tx BRSRP as different measurement definitions. Do not subtract them as a calibrated same-definition signal margin or use neighbor rank to infer neighbor throughput.",
+        "Keep carrier relationship and physical colocation unknown. Specify the configuration provenance and measurement evidence that would be needed to evaluate any proposed interference mechanism.",
+        "Record that later higher-throughput samples are part of the original observation sequence, not post-change validation. Submit the qualified hypothesis matrix for technical review without proposing an immediate parameter change."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0015:doc:workorder:0008",
+          "required_condition": "The serving SS-SINR comparison and correlation limitations have been documented and reviewed.",
+          "state": "pending"
+        },
+        {
+          "ticket_id": "M-0015:doc:workorder:0010",
+          "required_condition": "Neighbor measurement ranks and filtered Tx BRSRP history have been documented and reviewed.",
+          "state": "pending"
+        },
+        {
+          "ticket_id": "M-0015:doc:workorder:0011",
+          "required_condition": "Engineering coordinate associations and unresolved physical colocation have been documented and reviewed.",
+          "state": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003"
+      ],
+      "acceptance_criteria": [
+        "The assessment retains all ten source samples and their serving contexts.",
+        "PCI 737 rank and filtered Tx BRSRP values are traceable to the correct sample, with other reported neighbors retained as context.",
+        "Serving SS-RSRP and neighbor filtered Tx BRSRP remain explicitly distinguished.",
+        "Temporal association is not presented as demonstrated interference, a confirmed carrier relationship, or a physical colocation finding.",
+        "No neighbor-specific throughput, completed change, post-change recovery, or new radio observation is introduced."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:53:38.000000",
+          "status": "blocked",
+          "note": "Awaiting reviewed serving quality, neighbor measurement history, and engineering location associations. Concurrent-coverage hypothesis assessment remains pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:53:38.000000",
+          "author": "E02 — Morgan, Radio optimization engineer",
+          "text": "The reported neighbor pattern is a reason for structured review, not a confirmed interference finding. Missing carrier and physical site information must remain unresolved."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm the three dependency review gates.",
+        "Prepare the timestamp-aligned hypothesis matrix and submit it for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0015:doc:workorder:0008",
+        "M-0015:doc:workorder:0010",
+        "M-0015:doc:workorder:0011"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "scope": "Work orders 22 through 24 only.",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "approval_status": "Automatically accepted synthetic draft; not a formally approved operational record.",
+    "human_review": "pending",
+    "timezone": null,
+    "evidence_cutoff": "2025-05-07 10:56:08.000000",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0015:doc:workorder:0022",
+        "json_path": "$.work_orders[0].observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001, S-CELL-0002, S-CELL-0003, S-CELL-0005; S-METRIC-0005 through S-METRIC-0008; supplied electronic tilt and Beam Scenario decoding rules",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:doc:workorder:0023",
+        "json_path": "$.work_orders[1].observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: repeated coordinates and serving identities; S-CELL-0001 and S-CELL-0003: engineering coordinates",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:doc:workorder:0024",
+        "json_path": "$.work_orders[2].observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0004 through S-METRIC-0010; S-CELL-0001 through S-CELL-0003",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:doc:workorder:0022",
+        "json_path": "$.work_orders[0].requested_actions",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan: number 22; shared_authoring_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:doc:workorder:0023",
+        "json_path": "$.work_orders[1].requested_actions",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan: number 23; shared_authoring_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:doc:workorder:0024",
+        "json_path": "$.work_orders[2].requested_actions",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan: number 24; shared_authoring_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0015:documents:batch:0022-0024",
+        "json_path": "$.work_orders[*]",
+        "origin": "proposed_workflow",
+        "source_ref": "Accepted work-order plan, personnel assignments, previous_tail, checkpoint, and collaboration timeline; timestamps continue the preceding 30-second authoring cadence",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Carrier frequency, bandwidth, and carrier relationships",
+      "Physical site colocation and antenna-location interpretation",
+      "Physical beam patterns and verified antenna alignment",
+      "Configuration versions, effective intervals, and change references",
+      "Approved distance calculation method and traceable distance results",
+      "Coordinate reference system and positioning update provenance",
+      "Height and maximum transmit power units",
+      "Protocol-level serving transition mechanism and outcome",
+      "Demonstrated interference mechanism",
+      "Timezone"
+    ],
+    "derived_rules": [
+      "Raw electronic tilt 255 decodes to 6 degrees; other supplied values represent their actual angles.",
+      "DEFAULT and SCENARIO_1 through SCENARIO_5 map to 6-degree vertical beamwidth; SCENARIO_6 through SCENARIO_11 map to 12 degrees; SCENARIO_12 and above map to 25 degrees.",
+      "Mechanical and digital orientation fields remain separate; no combined steering formula is assumed.",
+      "Repeated coordinates establish repeated reported positions only, not a reconstructed trajectory.",
+      "Serving SS-RSRP and neighbor filtered Tx BRSRP retain different measurement definitions.",
+      "A reported serving identity change does not establish a protocol-level handover outcome.",
+      "Dependency links express pending workflow gates and do not assert completed upstream work."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly three work orders are emitted, numbered 0022 through 0024; no base documents or previous work orders are repeated.",
+      "Titles, assignees, categories, and dependency numbers follow the accepted plan.",
+      "Authoring timestamps continue after work order 0021 and remain within the collaboration window and evidence cutoff.",
+      "All evidence references identify supplied source records; no parallel artifacts or deferred machine records are referenced.",
+      "The within-batch dependency from work order 0023 to work order 0022 resolves to a record emitted in this object.",
+      "All results and closure timestamps remain null; no completed investigation or implementation is implied.",
+      "No distance, coverage contour, carrier assignment, new observation, or validation result is generated.",
+      "No source-answer labels or diagnosis conclusions are included."
+    ],
+    "completed_ticket_ids": [],
+    "generated_ticket_ids": [
+      "M-0015:doc:workorder:0022",
+      "M-0015:doc:workorder:0023",
+      "M-0015:doc:workorder:0024"
+    ],
+    "next_ticket_number": 25,
+    "complete": false,
+    "issues": [
+      "Human review remains pending. Automatic acceptance authorizes synthetic draft generation only.",
+      "Blocked statuses describe pending operational review dependencies, not a failure to generate the requested drafts.",
+      "Work orders 25 through 35 remain outside this batch."
+    ]
+  }
+}

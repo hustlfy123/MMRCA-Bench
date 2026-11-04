@@ -1,0 +1,586 @@
+{
+  "case_id": "M-0028",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0028:doc:workorder:0028",
+      "title": "Define Protocol Evidence Needed for Mobility Review",
+      "category": "protocol_evidence_requirements",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:44:38.000000",
+      "updated_at": "2025-05-07 10:44:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "role": "Operations engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0028:cell:0000277:27",
+        "M-0028:cell:0000277:12"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:14.000000",
+        "end": "2025-05-07 10:39:23.000000"
+      },
+      "issue_description": "Prepare a protocol-evidence checklist for a later mobility review of the sampled serving-cell transition. Define the information needed to distinguish a serving identity change from a confirmed handover procedure, outcome or interruption. No protocol trace is supplied, and preparing this checklist does not require generation of deferred logs, alerts or extended metrics.",
+      "observed_facts": [
+        {
+          "text": "The sample at 2025-05-07 10:39:19.000000 reports serving PCI 455, while the next sample at 2025-05-07 10:39:20.000000 reports serving PCI 433. These samples bound an observed serving identity change but do not identify an exact protocol event time.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The corresponding engineering entries identify PCI 455 as gNodeB 0000277, Cell 27, and PCI 433 as gNodeB 0000277, Cell 12. Shared gNodeB identity does not establish the procedure used for the sampled transition.",
+          "evidence_refs": [
+            "S-CELL-0004",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "Throughput is 272.23 Mbps at 10:39:18.000000 before the observed transition boundary and 289.18 Mbps at 10:39:21.000000 after it. The subsequent samples remain on PCI 433 and report 1126.7 and 1171.31 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The supplied sample fields contain serving identity, radio measurements, throughput, reported speed, position, neighbor measurements and scheduled RB counts. They do not provide procedure messages, transaction identifiers, protocol outcomes or interruption timestamps.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Historically applicable, session-correlated protocol evidence could clarify the nature and timing of the observed serving identity change. The supplied samples alone cannot establish a handover failure, repeated attempts or a mobility-related interruption.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        },
+        {
+          "description": "Mobility-related interruption is a question for later investigation, not an established explanation of the low-rate interval. Low throughput precedes the sampled transition, and higher throughput subsequently occurs without another sampled serving identity change.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed sample-bounded serving transition description, retaining both boundary timestamps and its protocol interpretation limits.",
+        "Prepare a question-to-evidence matrix covering procedure identification, source and target identities, initiation and outcome timing, repeated attempts, and any user-plane interruption.",
+        "For each question, specify the minimum distinguishing information: an identified session, stable cell identities, correlated procedure or transaction identifiers where available, original timestamps and explicit outcome evidence.",
+        "Require clock domain, timezone, timestamp resolution and any documented clock offset before correlating future protocol records with source samples. Keep these requirements unresolved where no supporting input is supplied.",
+        "Separate evidence needed to identify a mobility procedure from evidence needed to quantify a user-plane interruption. Require appropriately aligned packet or bearer activity evidence for the latter rather than treating sample spacing or low throughput as an interruption duration.",
+        "Define response categories for unavailable evidence, incomplete capture, unresolved correlation and an explicitly recorded outcome. Missing messages must not be treated automatically as procedure failure.",
+        "If additional capture is later considered, describe it only as a proposed activity requiring authorization, safe collection arrangements and appropriate handling of session identifiers. Do not assert that a capture has been requested, performed or received.",
+        "Submit the checklist for review using the existing source window as its retrospective scope. Do not create protocol messages, cause codes, timer events or additional radio observations."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0028:doc:workorder:0026",
+          "required_input": "Reviewed serving identity transition description with sample bounds and explicit limits on protocol interpretation.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0004",
+        "S-CELL-0006"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The checklist distinguishes sampled serving identity, protocol procedure, recorded outcome and user-plane interruption as separate questions.",
+        "Every requested evidence category has an explicit purpose and correlation requirement.",
+        "The observed transition remains bounded by the two source samples rather than assigned an invented exact event timestamp.",
+        "Unavailable evidence and incomplete capture are not represented as proof of failure or absence of a procedure.",
+        "No protocol outcome, cause code, interruption duration or frequent-handover conclusion is asserted.",
+        "The checklist can be reviewed without generating deferred machine data or claiming any new capture or observation."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "status": "open",
+          "note": "Protocol evidence checklist preparation is proposed; review of the sampled serving transition remains pending. No protocol capture or outcome is available."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "author_id": "E06",
+          "text": "Pending task: specify evidence that would discriminate mobility procedures and outcomes. The checklist is not a claim that deferred logs exist or that the sampled transition caused an interruption."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed transition description.",
+        "Prepare the question-to-evidence matrix and submit its correlation requirements and unavailable-evidence handling for review."
+      ],
+      "related_ticket_ids": [
+        "M-0028:doc:workorder:0026"
+      ]
+    },
+    {
+      "ticket_id": "M-0028:doc:workorder:0029",
+      "title": "Compare Throughput Within Each Serving Cell",
+      "category": "within_cell_performance_comparison",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:44:38.000000",
+      "updated_at": "2025-05-07 10:44:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0028:cell:0000277:27",
+        "M-0028:cell:0000277:12"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:14.000000",
+        "end": "2025-05-07 10:39:23.000000"
+      },
+      "issue_description": "Prepare a descriptive within-serving-cell comparison of the supplied throughput samples. Preserve the time sequence and concurrent radio, speed and scheduled-resource context so that differences between serving periods are not attributed solely to cell identity. The comparison is retrospective and does not constitute a simultaneous performance comparison between cells.",
+      "observed_facts": [
+        {
+          "text": "On serving PCI 455, the first four samples report throughputs of 719.26, 653.83, 622.19 and 660.95 Mbps with reported speeds of 9, 15, 6 and 13 km/h. The next two samples remain on PCI 455 and report 272.23 and 249.74 Mbps with reported speeds of 47 and 79 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "On serving PCI 433, the first two samples report 297.99 and 289.18 Mbps at reported speeds of 77 and 71 km/h. The final two samples remain on PCI 433 and report 1126.7 and 1171.31 Mbps at reported speeds of 10 and 23 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Both observed serving contexts contain samples below and above 600 Mbps. The source sequence changes serving PCI only between the samples at 10:39:19.000000 and 10:39:20.000000.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "The low-throughput samples on PCI 455 report SS-SINR -0.44 and -1.43 dB and scheduled RB counts 210.67 and 207.17. Those on PCI 433 report SS-SINR 0.5700000000000001 and -2.22 dB and scheduled RB counts 192.0 and 196.0.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Performance variation within each serving context warrants reviewing concurrent speed, radio quality and resource observations rather than attributing the low-rate interval solely to which cell served the test session. These short sequential samples do not isolate any one causal factor.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-METRIC-0007",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        },
+        {
+          "description": "The later higher rates on PCI 433 could invite a cell-performance ranking, but the measurements were collected at different times and under differing reported conditions. They do not establish a simultaneous neighbor throughput advantage.",
+          "supporting_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed before-and-after throughput description and sampled serving transition description. Retain unresolved timestamp and protocol limitations.",
+        "Prepare an ordered ten-row table containing source_ref, canonical record_id, original timestamp, stable serving key, PCI, throughput, reported speed, serving SS-RSRP, serving SS-SINR and scheduled RB count.",
+        "Group the rows by stable serving key without discarding their original sequence. Within each group, identify samples below 600 Mbps and samples at or above 600 Mbps.",
+        "Reconcile the expected sample counts: six samples for PCI 455, including two below threshold, and four samples for PCI 433, including two below threshold.",
+        "Show the adjacent-sample changes within PCI 455 between 10:39:17.000000 and 10:39:18.000000 and within PCI 433 between 10:39:21.000000 and 10:39:22.000000. Present concurrent fields without treating their association as proof of causality.",
+        "If descriptive summaries are included, identify the contributing source rows, sample counts and calculation method. Do not treat either serving period as a matched experimental control.",
+        "Keep scheduled RB counts in their original metric definition. Leave PRB utilization and network load unknown rather than deriving percentages.",
+        "Submit the comparison with explicit limitations: short observation window, unequal group sizes, sequential rather than simultaneous measurements, varying conditions and unavailable session metadata. Do not infer neighbor throughput, a cell defect or a validated recovery."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0028:doc:workorder:0007",
+          "required_input": "Reviewed descriptive throughput comparison before and after the low-rate interval, limited to the supplied samples.",
+          "satisfaction_status": "pending"
+        },
+        {
+          "ticket_id": "M-0028:doc:workorder:0026",
+          "required_input": "Reviewed sample-bounded serving identity transition description.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0004",
+        "S-CELL-0006"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "All ten source samples are retained with stable serving identities and original values.",
+        "The six-sample and four-sample groups each contain exactly two below-600-Mbps samples.",
+        "The comparison explicitly shows throughput variation within both serving contexts.",
+        "Concurrent speed, serving radio measurements and scheduled RB counts are presented without causal attribution or PRB-utilization conversion.",
+        "Any summary is reproducible from its listed source rows and states its sample count.",
+        "No sequential measurement is represented as simultaneous neighbor throughput, a controlled cell ranking or post-change validation."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "status": "open",
+          "note": "Within-cell throughput comparison is proposed; throughput-sequence and serving-transition reviews remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "author_id": "E04",
+          "text": "Pending task: prepare the within-cell comparison with concurrent source fields. Both serving contexts contain low and higher rates; the requested review has not been completed, and no cell ranking or causal finding is established."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed throughput and transition descriptions.",
+        "Prepare the ordered comparison and submit its sample reconciliation and interpretation limits for review."
+      ],
+      "related_ticket_ids": [
+        "M-0028:doc:workorder:0007",
+        "M-0028:doc:workorder:0026"
+      ]
+    },
+    {
+      "ticket_id": "M-0028:doc:workorder:0030",
+      "title": "Review Transfer Session Metadata Gaps",
+      "category": "test_session_context_request",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:44:38.000000",
+      "updated_at": "2025-05-07 10:44:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "role": "Drive-test engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0028:cell:0000277:27",
+        "M-0028:cell:0000277:12"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:39:14.000000",
+        "end": "2025-05-07 10:39:23.000000"
+      },
+      "issue_description": "Prepare a metadata-gap register and proposed inquiry for the transfer test associated with the supplied MAC downlink throughput samples. Establish what session, device and endpoint information would be needed before attributing throughput variation to test conditions. No transfer application record, endpoint measurement or session continuity evidence is supplied.",
+      "observed_facts": [
+        {
+          "text": "The source metric is PCell Layer2 MAC DL Throughput in Mbps. It reports 660.95 Mbps at 10:39:17.000000, followed by 272.23, 249.74, 297.99 and 289.18 Mbps from 10:39:18.000000 through 10:39:21.000000.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The final two source samples report MAC downlink throughputs of 1126.7 and 1171.31 Mbps. These are source observations, not results of a documented repair or controlled repeat test.",
+          "evidence_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The supplied metric rows do not identify a transfer application, application-layer goodput, transport protocol, endpoint, flow count, transfer start or stop, restart, offered traffic profile, device model or test-tool version.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Unrecorded session conditions could affect interpretation of the MAC throughput sequence. The available samples do not demonstrate a transfer restart, endpoint limitation, device limitation or offered-load change.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed below-threshold sample list and preserve the complete ten-sample source window as the inquiry scope.",
+        "Prepare a metadata register with separate fields for session identifier, test application and version, device and modem context, transport protocol, flow count, configured traffic profile, endpoint identification, transfer timing and documented pauses or restarts. Set unavailable values to null with the reason not provided in the source.",
+        "Request existing test-run metadata through the assigned drive-test engineer, subject to review. Do not invent endpoint names, addresses, device models, flow settings or application versions.",
+        "Define correlation requirements for any eventual response: identified test run, relationship to the supplied samples, timestamp basis, timezone and whether the information was recorded during the test or recalled afterward.",
+        "Request the measurement definition and averaging interval for the reported MAC throughput. Keep application goodput distinct and do not infer it by renaming or converting the source metric.",
+        "Distinguish known absence of a pause or restart from absence of a record describing one. Do not claim the transfer was continuous merely because one throughput value appears each second.",
+        "List endpoint-side or device-side evidence only as a conditional future requirement if a corresponding hypothesis is pursued. Do not claim such telemetry exists, and do not require its generation to finish the metadata-gap register.",
+        "Submit the proposed inquiry and unresolved-input register for review without assigning a test-session fault, authorizing a repeat drive or asserting any completed validation."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0028:doc:workorder:0006",
+          "required_input": "Reviewed source-referenced list of samples below 600 Mbps.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The register identifies missing session, device, endpoint and measurement-definition information without supplying invented values.",
+        "The inquiry uses the exact source-window bounds and requires an identified test-run correlation and timestamp basis.",
+        "MAC throughput remains distinct from application goodput and offered traffic.",
+        "Unavailable records are not interpreted as evidence of session continuity, restart, endpoint limitation or device malfunction.",
+        "Higher throughput in the final source samples is not represented as post-fix recovery.",
+        "The deliverable is a proposed inquiry and gap register, with no claim of completed retrieval, new measurement or validation."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "status": "open",
+          "note": "Transfer-session metadata review is proposed; below-threshold sample review remains pending. No session metadata inquiry or response is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:44:38.000000",
+          "author_id": "E01",
+          "text": "Pending task: document missing test-run context and prepare a reviewable inquiry. No application behavior, endpoint bottleneck or transfer restart is established by the source samples."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed below-threshold sample list.",
+        "Prepare the metadata-gap register and proposed inquiry with explicit correlation and measurement-definition requirements."
+      ],
+      "related_ticket_ids": [
+        "M-0028:doc:workorder:0006"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "artifact_scope": "work_orders_0028_through_0030",
+    "human_review": "pending",
+    "approval_scope": "Automatic acceptance permits synthetic draft authoring only; it does not constitute human acceptance, task execution or authorization for network changes.",
+    "evidence_basis": "Original supplied source observations and engineering records only.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0028:doc:workorder:0028",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0005 through S-METRIC-0010 and S-CELL-0004, S-CELL-0006; adjacent serving identities define a sampled change boundary, not a protocol event.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0029",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; group by canonical serving entity and compare throughput against 600 Mbps.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0030",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "Source metric fields and values in S-METRIC-0001 and S-METRIC-0004 through S-METRIC-0010; omitted session fields are not supplied facts.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0028",
+        "json_path": "$.assignee",
+        "origin": "frozen_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan number 28 and case_manifest_json.speaker_assignment E06.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0029",
+        "json_path": "$.assignee",
+        "origin": "frozen_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan number 29 and case_manifest_json.speaker_assignment E04.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0030",
+        "json_path": "$.assignee",
+        "origin": "frozen_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan number 30 and case_manifest_json.speaker_assignment E01.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0028",
+        "json_path": "$.created_at",
+        "origin": "authoring_structure",
+        "source_ref": "Manifest collaboration_window.start, matching the supplied prior-batch convention; a draft workflow timestamp, not a historical operational event.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0029",
+        "json_path": "$.created_at",
+        "origin": "authoring_structure",
+        "source_ref": "Manifest collaboration_window.start, matching the supplied prior-batch convention.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0028:doc:workorder:0030",
+        "json_path": "$.created_at",
+        "origin": "authoring_structure",
+        "source_ref": "Manifest collaboration_window.start, matching the supplied prior-batch convention.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "json_path": "$.work_orders[*].responsible_team",
+        "reason": "No approved responsible-team names are supplied; frozen individual assignments are retained."
+      },
+      {
+        "json_path": "$.work_orders[*].due_at",
+        "reason": "No approved task deadlines are supplied."
+      },
+      {
+        "json_path": "$.work_orders[*].closed_at",
+        "reason": "All tasks remain open; no closure event is supplied."
+      },
+      {
+        "json_path": "$.work_orders[*].result",
+        "reason": "The requested investigations are proposed and their results are not yet available."
+      },
+      {
+        "json_path": "$.work_orders[0].requested_actions",
+        "reason": "Protocol traces, procedure outcomes, clock correlation and interruption evidence are unavailable; actions define future evidence requirements only."
+      },
+      {
+        "json_path": "$.work_orders[1].requested_actions",
+        "reason": "PRB utilization and network load are unknown; scheduled RB counts cannot supply these percentages."
+      },
+      {
+        "json_path": "$.work_orders[2].requested_actions",
+        "reason": "Session identifiers, application and device metadata, endpoints, traffic configuration, transfer events and throughput averaging definitions are not provided."
+      },
+      {
+        "json_path": "$.work_orders[*].data_window",
+        "reason": "The source-window timestamps are preserved, but their timezone is unknown."
+      }
+    ],
+    "derived_rules": [
+      "Treat the PCI difference between S-METRIC-0006 and S-METRIC-0007 as a sampled serving identity change only.",
+      "Group throughput by stable canonical serving key without treating sequential serving periods as matched controls.",
+      "Use throughput strictly below 600 Mbps for below-threshold classification.",
+      "The PCI 455 group contains six supplied samples, two below threshold; the PCI 433 group contains four supplied samples, two below threshold.",
+      "Preserve reported speed and position values without correction, interpolation or additional observations.",
+      "Keep MAC throughput distinct from application goodput and scheduled RB counts distinct from PRB utilization.",
+      "Dependency links describe pending workflow inputs, not evidence of completed predecessor work."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly three work orders are returned, numbered 0028 through 0030; documents is empty.",
+      "Titles, assignees and dependency numbers follow the accepted plan.",
+      "All ten metric rows and seven engineering rows were considered; this batch cites only records relevant to its three tasks.",
+      "All measurement and engineering evidence references resolve to supplied source records.",
+      "No parallel chat, meeting, screenshot, deferred log, alert or extended metric is cited.",
+      "All tasks are open with null results and no claimed completed retrieval, implementation or validation.",
+      "Draft workflow timestamps match the previous batch and fall within the collaboration window before the evidence cutoff.",
+      "No source answer label or final diagnosis is included.",
+      "No prior work order is repeated or assigned an updated state.",
+      "All natural-language content and JSON keys are English."
+    ],
+    "completed_ticket_ids": [
+      "M-0028:doc:workorder:0028",
+      "M-0028:doc:workorder:0029",
+      "M-0028:doc:workorder:0030"
+    ],
+    "next_ticket_number": 31,
+    "complete": false,
+    "issues": [
+      "completed_ticket_ids identifies authoring completion for this batch only; the operational status of every returned work order remains open.",
+      "Human review remains pending under the caller-accepted synthetic draft policy.",
+      "Earlier dependency numbers 0006 and 0007 are retained from the accepted continuation plan; their detailed bodies are not reproduced in the supplied previous tail, and their results are not presumed available.",
+      "The remaining global work-order numbers 0031 through 0035 are outside this batch."
+    ]
+  }
+}

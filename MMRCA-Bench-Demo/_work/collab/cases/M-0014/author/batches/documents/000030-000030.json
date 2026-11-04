@@ -1,0 +1,245 @@
+{
+  "case_id": "M-0014",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0014:doc:workorder:0030",
+      "title": "Assess Neighbor Throughput Evidence Availability",
+      "category": "performance_evidence_availability",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:56:28.000000",
+      "updated_at": "2025-05-07 10:56:28.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0014:cell:0000285:17",
+        "M-0014:cell:0000285:2",
+        "M-0014:cell:0000255:17",
+        "M-0014:cell:0000255:28",
+        "M-0014:cell:0000556:38",
+        "M-0014:cell:0000484:5",
+        "M-0014:cell:0000285:28",
+        "M-0014:cell:0000660:28"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:41:24.000000",
+        "end": "2025-05-07 10:41:33.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an availability assessment for evidence that a measured neighbor could provide different user throughput. Distinguish throughput recorded while a cell is serving from signal observations recorded while that PCI is a neighbor. Define the additional comparison conditions needed before assessing relative throughput, without assigning throughput to neighbors from signal values or treating sequential serving samples as simultaneous alternatives.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 10:41:27.000000, serving PCI 697 has MAC DL throughput 378.62 Mbps. PCI 591 appears as the Top 1 neighbor with filtered Tx BRSRP -90.58 dBm; no separate throughput value is supplied for that neighbor in this sample.",
+          "evidence_refs": [
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:41:28.000000, PCI 697 remains serving with throughput 392.31 Mbps and PCI 591 remains the Top 1 neighbor. At the next supplied sample, PCI 591 is serving with throughput 371.0 Mbps and PCI 697 is the Top 1 neighbor. These are sequential serving measurements, not concurrent throughput tests on the two cells.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "PCI 697 is serving at 2025-05-07 10:41:26.000000 with throughput 1071.69 Mbps. PCI 591 is serving at 2025-05-07 10:41:31.000000 with throughput 953.2 Mbps. Both identities have higher-throughput and below-600-Mbps serving samples within the original window, but neither value establishes what the other cell would have provided at the same location and time.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0006",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The supplied neighbor fields contain rank, PCI and filtered Tx BRSRP rather than neighbor throughput. Serving power is labeled SS-RSRP, which is a different measurement quantity. The engineering snapshot has no matching identity for observed PCI 794 or PCI 159 and provides no frequency, bandwidth or handover-permission information.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A measured neighbor might offer different throughput under comparable test conditions, but the supplied observations do not establish a higher-throughput alternative during the degraded segment.",
+          "supporting_refs": [],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "confidence": "tentative",
+          "limitations": "No simultaneous neighbor throughput or controlled alternative-serving comparison is supplied. The first sample with PCI 591 serving remains below 600 Mbps, which limits a simple claim that the observed serving-cell change immediately provides higher throughput. It does not prove that either cell is generally inferior. Sequential samples differ in time and coordinates, and comparable traffic, device, resource and server-path conditions are unverified."
+        }
+      ],
+      "requested_actions": [
+        "Obtain the reviewed per-serving-cell throughput summaries, directed neighbor inventory and measurement-comparability assessment before accepting the availability statement.",
+        "Prepare a 13-pair availability matrix covering each observed directed serving-cell and neighbor-PCI pair. Include contributing source references, snapshot-matched neighbor identity where available, observed neighbor signal fields and whether a neighbor throughput measurement exists.",
+        "Mark simultaneous neighbor throughput as unavailable for every observed pair. Keep numeric neighbor-throughput fields null; do not populate them from a later serving sample, filtered Tx BRSRP, rank or serving SS-SINR.",
+        "For PCI 697 and PCI 591, separately list samples where each is serving and samples where each is observed as a neighbor. Explain why serving-role measurements at different timestamps cannot establish a same-time alternative-cell throughput advantage.",
+        "Retain unresolved neighbor keys for PCI 794 and PCI 159. Treat other PCI matches as unique within the supplied engineering snapshot rather than globally verified identities.",
+        "Define prospective comparison requirements covering verified cell identity, measurement layer and units, location and timing comparability, traffic demand, device and session conditions, server-path context and resource context. Record any unmet comparability requirement explicitly rather than assuming equivalence.",
+        "Keep frequency relationship, configured neighbor status and handover permission unknown. A future throughput comparison must not be treated as authorization to force a serving-cell change.",
+        "Submit the availability matrix and qualified comparison requirements for technical review using the supplied records only. Leave any additional acquisition, controlled comparison or mobility proposal pending."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0014:doc:workorder:0007",
+          "dependency_type": "serving_cell_comparison",
+          "status": "pending",
+          "requirement": "Review serving-role throughput summaries before distinguishing measured serving performance from unavailable neighbor performance."
+        },
+        {
+          "ticket_id": "M-0014:doc:workorder:0014",
+          "dependency_type": "neighbor_inventory",
+          "status": "pending",
+          "requirement": "Review the 13 directed observation pairs and snapshot-limited identity matches before accepting matrix coverage."
+        },
+        {
+          "ticket_id": "M-0014:doc:workorder:0027",
+          "dependency_type": "measurement_comparability",
+          "status": "pending",
+          "requirement": "Review the distinction between serving SS-RSRP and neighbor filtered Tx BRSRP and the limits of signal-based performance inference."
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The availability matrix covers four directed pairs for serving PCI 697 and nine for serving PCI 591, traceable to all 43 non-null neighbor entries.",
+        "Each pair explicitly identifies simultaneous neighbor throughput as unavailable and retains null numeric neighbor-throughput values.",
+        "Serving-role measurements for PCI 697 and PCI 591 are separated from their neighbor-role observations; sequential samples are not represented as simultaneous performance alternatives.",
+        "The assessment retains the below-threshold first PCI 591 serving sample without claiming either immediate improvement or general cell inferiority.",
+        "PCI 794 and PCI 159 retain null engineering identities, and all other identity matches retain their supplied-snapshot limitation.",
+        "Prospective comparison requirements cover measurement definitions, identities, timing, location, traffic, device, path and resource context without inventing values.",
+        "No neighbor throughput estimate is derived from power measurements or supplied ranks, and no preferred-cell, mobility-eligibility or configuration-change conclusion is asserted.",
+        "No acquired comparison record, executed serving-cell change, repeat-test result or completed mitigation is claimed."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:56:28.000000",
+          "status": "open",
+          "note": "Neighbor-throughput availability assessment proposed; prerequisite reviews, matrix preparation and technical review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:56:28.000000",
+          "author": "E04",
+          "text": "A PCI appearing as a neighbor carries no throughput measurement in these records. Later throughput while that PCI is serving must remain tied to its own timestamp, coordinates and serving role."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the serving-cell summary, neighbor inventory and measurement-comparability reviews.",
+        "Prepare the directed-pair availability matrix and prospective comparison requirements for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0014:doc:workorder:0007",
+        "M-0014:doc:workorder:0014",
+        "M-0014:doc:workorder:0027"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "approval_status": "Automatically accepted synthetic draft; human review pending. Not a formally approved operational export.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0014:doc:workorder:0030",
+        "json_path": "observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0001 through S-CELL-0009: supplied measurement fields, serving roles, neighbor observations and snapshot identity matching",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0014:doc:workorder:0030",
+        "json_path": "requested_actions",
+        "origin": "proposed_task",
+        "source_ref": "Accepted plan v1, work_order_plan ticket_number 30",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0014:doc:workorder:0030",
+        "json_path": "created_at",
+        "origin": "authoring_workflow",
+        "source_ref": "Manifest collaboration_window; continuation of the prior batch's 20-second draft timestamp cadence",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0014:doc:workorder:0030",
+        "json_path": "assignee",
+        "origin": "authoring_workflow",
+        "source_ref": "Accepted plan ticket_number 30; manifest speaker_assignment E04",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Simultaneous neighbor throughput and controlled alternative-serving performance",
+      "Comparable traffic, device, session, server-path and resource conditions",
+      "Engineering identities for observed PCI 794 and PCI 159",
+      "Frequency, bandwidth, configured neighbor relations and handover permissions",
+      "Timezone",
+      "Responsible organizational team",
+      "Due date, closure date and investigation result"
+    ],
+    "derived_rules": [
+      "Associate each supplied MAC DL throughput value only with its recorded serving identity and timestamp.",
+      "Aggregate non-null neighbor observations by directed serving-cell key and neighbor PCI, yielding 13 pairs from 43 entries.",
+      "Resolve neighbor identity only against the supplied engineering snapshot.",
+      "Do not convert neighbor signal observations or sequential serving measurements into simultaneous neighbor throughput."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly one work order is emitted for the requested inclusive batch 30 through 30; documents is empty.",
+      "Ticket numbering continues from checkpoint 29 without repeating earlier work orders.",
+      "Creation and update timestamps fall within the collaboration window and precede the evidence cutoff.",
+      "All evidence references identify supplied source metric or engineering records; dependency links are workflow prerequisites, not evidence of completed work.",
+      "No deferred alerts, logs, extended metrics or parallel artifacts are referenced.",
+      "All actions remain proposed or pending; result is null and no implementation or validation is asserted."
+    ],
+    "completed_ticket_ids": [
+      "M-0014:doc:workorder:0030"
+    ],
+    "next_ticket_number": 31,
+    "complete": false,
+    "issues": [
+      "completed_ticket_ids records authoring completion for this batch only; the operational work order remains open and unexecuted.",
+      "Human review remains pending.",
+      "Work orders 31 through 35 are outside this batch and are not emitted.",
+      "The pre-existing malformed end timestamp in work order 0024 is not propagated or modified by this batch; source-window boundaries here use the frozen manifest."
+    ]
+  }
+}

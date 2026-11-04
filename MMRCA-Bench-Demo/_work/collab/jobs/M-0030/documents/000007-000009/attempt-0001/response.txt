@@ -1,0 +1,551 @@
+{
+  "case_id": "M-0030",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0030:doc:workorder:0007",
+      "title": "Prepare Frequency and Bandwidth Retrieval Scope",
+      "category": "configuration_retrieval_planning",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:03:27.000000",
+      "updated_at": "2025-05-07 11:03:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E05 — Casey, Configuration engineer",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0030:cell:0000570:40",
+        "M-0030:cell:0000570:27",
+        "M-0030:cell:0000277:13",
+        "M-0030:cell:0000570:15",
+        "M-0030:cell:0000258:24",
+        "M-0030:cell:0000570:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:58:03.000000",
+        "end": "2025-05-07 10:58:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a pending configuration request for carrier frequency and bandwidth applicable to the supplied engineering inventory. These parameters are not provided in the available configuration snapshot. The six listed cells define the retrieval scope, not a set of confirmed faulty cells. Execution awaits the reviewed identity register and snapshot provenance note.",
+      "observed_facts": [
+        {
+          "text": "The six engineering rows identify cells, coordinates, antenna fields, PCI and radio hardware context, but provide neither carrier frequency nor bandwidth.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "The supplied serving sequence includes PCI 405, PCI 650 and PCI 454. Neighbor entries also contain PCIs that can be matched locally to engineering rows, but those observations do not establish common carrier frequency.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0003",
+            "S-METRIC-0007",
+            "S-CELL-0001",
+            "S-CELL-0003",
+            "S-CELL-0004"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Carrier configuration applicable to the observation window would allow frequency relationships to be assessed rather than assumed from PCI visibility or serving-cell changes.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0003",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative",
+          "limitations": "No carrier export, bandwidth value, effective configuration interval or frequency relationship is supplied. Neighbor visibility alone cannot determine these fields."
+        }
+      ],
+      "requested_actions": [
+        "After the identity and provenance prerequisites are reviewed, prepare a six-cell request keyed by the supplied gNodeB ID, Cell ID and stable cell key.",
+        "Request carrier frequency and bandwidth with their units, field definitions and any carrier identifiers needed to interpret multiple carriers.",
+        "Request configuration revision and effective-interval evidence sufficient to assess applicability during the original observation window.",
+        "Retain frequency and bandwidth as null until a supported response is available; do not insert vendor defaults.",
+        "Separate requests for the six known engineering entities from unresolved neighbor identity lookups.",
+        "Submit the request scope for review and record dispatch or receipt only if it actually occurs."
+      ],
+      "dependencies": [
+        "M-0030:doc:workorder:0005",
+        "M-0030:doc:workorder:0006"
+      ],
+      "acceptance_criteria": [
+        "The proposed request covers all six supplied engineering identities and preserves identifier strings, including leading zeros.",
+        "Frequency and bandwidth remain null while unavailable, with explicit missing-field explanations.",
+        "Requested values include units, carrier context, revision identifiers and applicability information rather than unsupported scalar defaults.",
+        "No co-frequency or inter-frequency relationship is asserted from the current measurements.",
+        "The request distinguishes prepared, submitted and received states; no retrieval is recorded as completed without supporting evidence."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-METRIC-0001",
+        "S-METRIC-0003",
+        "S-METRIC-0007"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:27.000000",
+          "status": "blocked",
+          "note": "Carrier retrieval planning proposed; execution awaits the reviewed engineering identity register and snapshot provenance note."
+        }
+      ],
+      "work_notes": [],
+      "result": null,
+      "next_actions": [
+        "Await the identity and provenance deliverables.",
+        "Prepare the carrier frequency and bandwidth request without assigning missing values."
+      ],
+      "related_ticket_ids": [
+        "M-0030:doc:workorder:0005",
+        "M-0030:doc:workorder:0006"
+      ]
+    },
+    {
+      "ticket_id": "M-0030:doc:workorder:0008",
+      "title": "Check Antenna Field Semantics",
+      "category": "antenna_configuration_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:03:27.000000",
+      "updated_at": "2025-05-07 11:03:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E02 — Morgan, Radio optimization engineer",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0030:cell:0000570:40",
+        "M-0030:cell:0000570:27",
+        "M-0030:cell:0000277:13",
+        "M-0030:cell:0000570:15",
+        "M-0030:cell:0000258:24",
+        "M-0030:cell:0000570:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:58:03.000000",
+        "end": "2025-05-07 10:58:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a field-semantics review of the antenna configuration for all six supplied engineering rows. Preserve raw mechanical and digital angle fields, distinguish rule-derived beamwidth from source values, and identify unspecified units. This task does not authorize angle changes or establish a coverage defect. Execution awaits the reviewed engineering identity register.",
+      "observed_facts": [
+        {
+          "text": "In engineering source order, Digital Tilt values are 6, 10, 9, 9, 6 and 13. None is the special raw value 255. The supplied decoded digital tilt values therefore retain those respective angles in degrees.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "The supplied Beam Scenario values are SCENARIO_3, DEFAULT, SCENARIO_8, SCENARIO_4, DEFAULT and SCENARIO_2. Under the supplied decoding rule, their vertical beamwidths are respectively 6, 6, 12, 6, 6 and 6 degrees.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "Mechanical Azimuth, Mechanical Downtilt and Digital Azimuth are separate source fields. The source table does not specify a combined-angle formula, and its Height and Max Transmit Power headers do not state units.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A separate raw-field and decoded-field register would reduce interpretation errors in later antenna and coverage reviews.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0003",
+            "S-CELL-0004"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative",
+          "limitations": "Field decoding alone does not determine physical beam direction, propagation behavior or whether an antenna setting is appropriate. Physical installation verification and configuration applicability are not supplied."
+        }
+      ],
+      "requested_actions": [
+        "After identity review, prepare a six-row semantics matrix retaining every original mechanical and digital angle field.",
+        "Check digital_tilt_raw and digital_tilt_deg separately using the supplied rule: raw 255 represents 6 degrees, while other values represent their stated angles.",
+        "Verify vertical beamwidth using the supplied Beam Scenario mapping, retaining the original scenario labels and marking the width as rule-derived.",
+        "Keep mechanical and digital azimuths separate; do not add or normalize them into an asserted physical boresight without an approved interpretation method.",
+        "Keep mechanical and digital downtilts separate rather than inventing a true total tilt.",
+        "Retain Height and Max Transmit Power values with unit_not_specified labels and document any required semantic clarification.",
+        "Submit the matrix for technical review without recommending parameter changes solely from field values."
+      ],
+      "dependencies": [
+        "M-0030:doc:workorder:0005"
+      ],
+      "acceptance_criteria": [
+        "All six engineering rows appear once, with raw antenna values preserved and linked to their source references.",
+        "Decoded digital tilt values are 6, 10, 9, 9, 6 and 13 degrees in source order, without misusing the special 255 rule.",
+        "Derived vertical beamwidth values are 6, 6, 12, 6, 6 and 6 degrees in source order.",
+        "No combined mechanical-plus-digital angle is presented as a measured or confirmed physical angle.",
+        "Height and Max Transmit Power units remain unit_not_specified, with no unsupported conversion.",
+        "The review distinguishes semantic checks from a coverage diagnosis, field inspection or authorized configuration change."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:27.000000",
+          "status": "blocked",
+          "note": "Antenna semantics review proposed; execution awaits the reviewed engineering identity register."
+        }
+      ],
+      "work_notes": [],
+      "result": null,
+      "next_actions": [
+        "Await the engineering identity register.",
+        "Prepare the raw-field and decoded-field semantics matrix for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0030:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0030:doc:workorder:0009",
+      "title": "Review Coordinate and Route Evidence",
+      "category": "drive_test_spatial_context_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:03:27.000000",
+      "updated_at": "2025-05-07 11:03:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E01 — Alex, Drive-test engineer",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0030:cell:0000570:40",
+        "M-0030:cell:0000570:27",
+        "M-0030:cell:0000277:13",
+        "M-0030:cell:0000570:15",
+        "M-0030:cell:0000258:24",
+        "M-0030:cell:0000570:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:58:03.000000",
+        "end": "2025-05-07 10:58:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a coordinate availability and route-evidence review linking the ten supplied sample positions to the six engineering coordinate records. Preserve the provided longitude and latitude values without assigning road names, addresses, coordinate accuracy or calculated coverage distances. Execution awaits source-to-canonical reconciliation and the engineering identity register.",
+      "observed_facts": [
+        {
+          "text": "The first supplied sample records longitude 128.146044 and latitude 32.62097; the last records longitude 128.145735 and latitude 32.621003. Each of the ten samples contains coordinate fields.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Samples at 10:58:10, 10:58:11 and 10:58:12 repeat longitude 128.145735 and latitude 32.621003 while reporting GPS speeds of 22, 36 and 22 km/h, respectively. The supplied data do not explain the coordinate repetition.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "All six engineering rows contain longitude and latitude. The row matching serving PCI 650 records longitude 128.17296 and latitude 32.621934. No approved distance result is supplied for any sample-to-cell pair.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The supplied coordinates can support a source-preserving spatial input register, but route reconstruction and sample-to-cell geometry assessment require additional method and coordinate-context review.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010",
+            "S-CELL-0003"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative",
+          "limitations": "Coordinate reference-system metadata, positioning accuracy, acquisition behavior and an approved distance-calculation method are unavailable. Repeated positions do not establish that the vehicle stopped or that a particular measurement field is faulty."
+        }
+      ],
+      "requested_actions": [
+        "After the prerequisites are reviewed, prepare a ten-row sample coordinate register retaining timestamp, longitude, latitude, source reference and serving cell key.",
+        "Prepare a separate six-row engineering coordinate register preserving stable cell keys and original coordinate values.",
+        "Flag repeated sample coordinate pairs for interpretation review without correcting them or replacing recorded GPS speeds.",
+        "Record missing coordinate reference-system metadata, positioning accuracy and acquisition semantics as clarification items.",
+        "If distance analysis is proposed, specify the required approval of its method, exact input pairs, output units and result-reference scheme before calculating or reporting distances.",
+        "Describe the route only through the supplied sample sequence; do not invent road names, addresses, travel direction between samples or an expanded route.",
+        "Submit the coordinate register and limitations note for drive-test review."
+      ],
+      "dependencies": [
+        "M-0030:doc:workorder:0002",
+        "M-0030:doc:workorder:0005"
+      ],
+      "acceptance_criteria": [
+        "All ten sample coordinate pairs and all six engineering coordinate pairs are retained with resolvable source references.",
+        "Longitude and latitude are not swapped, rounded into replacement values or silently corrected.",
+        "Repeated coordinate pairs are explicitly noted without asserting stationary movement or a confirmed data fault.",
+        "No calculated distance, inferred coverage radius, geographic address or road name is introduced.",
+        "The register distinguishes sample coordinates from engineering coordinates and does not treat shared gNodeB identity as proof of physical colocation.",
+        "Any proposed geometry calculation remains pending an approved method and traceable result specification."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:27.000000",
+          "status": "blocked",
+          "note": "Coordinate and route-evidence review proposed; execution awaits the reviewed sample reconciliation and engineering identity register."
+        }
+      ],
+      "work_notes": [],
+      "result": null,
+      "next_actions": [
+        "Await the reconciliation and identity deliverables.",
+        "Prepare source-preserving coordinate registers and identify spatial interpretation gaps."
+      ],
+      "related_ticket_ids": [
+        "M-0030:doc:workorder:0002",
+        "M-0030:doc:workorder:0005"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "artifact_status": "synthetic_draft",
+    "human_review": "pending",
+    "approval_note": "Automatic acceptance permits proposed-task drafting under the supplied authoring policy. It does not constitute human acceptance, completed investigation or authorization for network changes.",
+    "batch_start": 7,
+    "batch_end": 9,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0030:doc:workorder:0007",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-METRIC-0001",
+          "S-METRIC-0003",
+          "S-METRIC-0007"
+        ],
+        "assumption_id": null,
+        "note": "Carrier fields are absent from the supplied engineering snapshot; serving identities and neighbor visibility are source observations, not frequency evidence."
+      },
+      {
+        "artifact_id": "M-0030:doc:workorder:0008",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "assumption_id": null,
+        "note": "Raw angle and scenario values are source fields. Decoded digital tilt and beamwidth follow the supplied case rules and frozen entity values."
+      },
+      {
+        "artifact_id": "M-0030:doc:workorder:0009",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "assumption_id": null,
+        "note": "Coordinates and GPS speeds are copied from supplied records. Repeated-coordinate identification is an equality comparison, not a movement or distance calculation."
+      },
+      {
+        "artifact_ids": [
+          "M-0030:doc:workorder:0007",
+          "M-0030:doc:workorder:0008",
+          "M-0030:doc:workorder:0009"
+        ],
+        "json_path": "$.requested_actions",
+        "origin": "author_proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan",
+        "assumption_id": null,
+        "note": "Titles, assignments, dependencies and deliverable scopes continue accepted plan entries 7 through 9. Actions describe pending work, not historical execution."
+      },
+      {
+        "artifact_ids": [
+          "M-0030:doc:workorder:0007",
+          "M-0030:doc:workorder:0008",
+          "M-0030:doc:workorder:0009"
+        ],
+        "json_path": "$.created_at",
+        "origin": "author_proposed_workflow",
+        "source_ref": "case_manifest.timeline.collaboration_window.start",
+        "assumption_id": null,
+        "note": "The proposed task-authoring timestamp continues the previous batch convention. It is not an observed operational ticket creation event."
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "responsible_team",
+          "due_at",
+          "closed_at"
+        ],
+        "scope": "All three work orders",
+        "reason": "No approved team names, deadlines or completed closure events are supplied."
+      },
+      {
+        "fields": [
+          "timezone"
+        ],
+        "scope": "All three data windows",
+        "reason": "The source timezone is not supplied."
+      },
+      {
+        "fields": [
+          "carrier_frequency",
+          "bandwidth",
+          "carrier_configuration_revision",
+          "configuration_effective_interval"
+        ],
+        "scope": "Work order 0007",
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "fields": [
+          "height_unit",
+          "max_transmit_power_unit",
+          "combined_angle_interpretation"
+        ],
+        "scope": "Work order 0008",
+        "reason": "Height and power units and a physical angle-combination method are not specified."
+      },
+      {
+        "fields": [
+          "coordinate_reference_system",
+          "positioning_accuracy",
+          "coordinate_acquisition_semantics",
+          "approved_distance_method",
+          "distance_results"
+        ],
+        "scope": "Work order 0009",
+        "reason": "The supplied records provide coordinate values but not these interpretation inputs or approved calculation results."
+      }
+    ],
+    "derived_rules": [
+      "Digital Tilt raw value 255 represents 6 degrees; other supplied values retain their stated angles. No supplied engineering row uses 255.",
+      "DEFAULT and SCENARIO_1 through SCENARIO_5 map to 6-degree vertical beamwidth; SCENARIO_6 through SCENARIO_11 map to 12 degrees; SCENARIO_12 and above map to 25 degrees.",
+      "Repeated coordinates are identified by equality of supplied longitude and latitude values only; no distance, speed or route interpolation is performed.",
+      "Dependencies refer to existing work orders in the supplied previous batch. Their unresolved deliverables keep the new tasks blocked."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly work orders 0007 through 0009 are returned; no base documents or previous work orders are repeated.",
+      "All ten supplied metric rows and all six engineering rows were considered within the batch scope.",
+      "Assignments and dependencies match accepted plan entries 7 through 9.",
+      "Every dependency and related-ticket reference resolves to a supplied previous-batch work order.",
+      "Evidence references use supplied source metric and engineering records only; no parallel artifacts or deferred machine records are referenced.",
+      "All task timestamps lie within the collaboration window and precede the evidence cutoff.",
+      "The original observation window is retained without expansion and timezone remains null.",
+      "No frequency, bandwidth, combined antenna angle, distance, physical colocation or completed retrieval is invented.",
+      "No network change, post-change measurement, completed fix or root-cause answer label is included.",
+      "Responsible-team fields remain null rather than introducing unapproved team names."
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0030:doc:workorder:0007",
+      "M-0030:doc:workorder:0008",
+      "M-0030:doc:workorder:0009"
+    ],
+    "next_ticket_number": 10,
+    "complete": false,
+    "completion_scope": "Requested batch 7 through 9 is fully drafted. The overall 35-work-order package remains incomplete; no operational task is completed.",
+    "issues": [
+      "Human review remains pending.",
+      "Prerequisite work orders remain unresolved in the supplied state, so this batch records blocked proposed tasks.",
+      "Approved responsible-team names are unavailable and must be supplied before formal operational assignment."
+    ]
+  }
+}

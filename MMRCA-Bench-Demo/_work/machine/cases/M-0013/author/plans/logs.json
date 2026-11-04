@@ -1,0 +1,1041 @@
+{
+  "case_id": "M-0013",
+  "status": "ok",
+  "model_plan": {
+    "solver_data": [],
+    "qc_sidecar": {
+      "status": "ok",
+      "model_plan": {
+        "case_id": "M-0013",
+        "plan_version": "monitoring-v2",
+        "manifest_version": "v1",
+        "canonical_version": "v1",
+        "mode": "plan",
+        "execution_status": "draft",
+        "vendor_style": "Simulated Huawei-inspired key-value style; no proprietary event codes claimed",
+        "time_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:51:07.000000",
+          "timezone": null,
+          "evidence_cutoff": "2025-05-07 11:05:37.000000"
+        },
+        "target_count": 20,
+        "background_ratio": 1.0,
+        "record_scope": "Synthetic monitoring assessment records on registered cell entities only. These records model data-availability monitoring and do not represent original TeleLogs network alarms, measured radio observations, root-cause confirmation, repairs, or operator acknowledgements.",
+        "source_processes": [
+          {
+            "component": "CarrierSnapshotMonitor",
+            "level_quota": {
+              "INFO": 7,
+              "DEBUG": 0,
+              "WARN": 0,
+              "ERROR": 0
+            },
+            "event_code": "SYN-CARRIER-SNAPSHOT-INCOMPLETE",
+            "assessment_kind": "carrier_snapshot_availability",
+            "source_origin": "synthetic"
+          },
+          {
+            "component": "HandoverParameterMonitor",
+            "level_quota": {
+              "INFO": 7,
+              "DEBUG": 0,
+              "WARN": 0,
+              "ERROR": 0
+            },
+            "event_code": "SYN-HANDOVER-SNAPSHOT-INCOMPLETE",
+            "assessment_kind": "handover_snapshot_availability",
+            "source_origin": "synthetic"
+          },
+          {
+            "component": "SourceCoverageMonitor",
+            "level_quota": {
+              "INFO": 6,
+              "DEBUG": 0,
+              "WARN": 0,
+              "ERROR": 0
+            },
+            "event_code": "SYN-SOURCE-COVERAGE-LIMITED",
+            "assessment_kind": "source_sampling_coverage",
+            "source_origin": "synthetic"
+          }
+        ],
+        "level_and_module_quotas": {
+          "INFO": 20,
+          "DEBUG": 0,
+          "WARN": 0,
+          "ERROR": 0
+        },
+        "background_schedule": {
+          "schedule_type": "deterministic_interleaved_assessments",
+          "monitor_scope_count": 18,
+          "lifecycle_behavior": "Each selected monitoring scope raises once or produces a distinct periodic assessment; no clear, acknowledgement, repair, or recovery record is generated.",
+          "time_allocation": "Distribute 20 records across the approved machine window using the frozen monitoring slots supplied at batch generation time. Preserve each slot timestamp and tie-breaker.",
+          "schedule_not_repeated_here": true
+        },
+        "entity_space": {
+          "allowed_entity_ids": [
+            "M-0013:cell:0000570:52",
+            "M-0013:cell:0000570:15",
+            "M-0013:cell:0000285:15",
+            "M-0013:cell:0000255:17",
+            "M-0013:cell:0000285:17",
+            "M-0013:cell:0000570:49"
+          ],
+          "identity_source": "manifest.entities",
+          "synthetic_ue_or_session_namespace": "none",
+          "forbidden_identity_types": [
+            "real IMSI",
+            "real IMEI",
+            "telephone number",
+            "user address"
+          ]
+        },
+        "monitor_scope_quota": {
+          "carrier_snapshot_availability": 7,
+          "handover_snapshot_availability": 7,
+          "source_sampling_coverage": 6,
+          "scope_source_refs": "Use only the source_refs registered in caller_monitoring_policy for the selected monitor scope."
+        },
+        "event_anchors": {
+          "registered_source_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ],
+          "metric_anchor_policy": "No metric reference is required unless present in the frozen monitoring slot. Do not invent metric_refs or measured values.",
+          "event_refs_allowed": [],
+          "alert_refs_allowed": "Only frozen alert IDs may be used if explicitly present in the generation request; none are required by this plan.",
+          "key_observation_boundary": "The plan may describe source-data availability only. It must not convert serving-cell changes or throughput observations into protocol events."
+        },
+        "allowed_protocol_events": [],
+        "forbidden_protocol_claims": [
+          "RRC handover command",
+          "A3 measurement report",
+          "handover failure",
+          "Xn message",
+          "successful handover counter",
+          "carrier frequency",
+          "bandwidth",
+          "A3 offset",
+          "hysteresis",
+          "time-to-trigger",
+          "PRB utilization",
+          "hardware failure",
+          "transport failure",
+          "configuration change",
+          "repair",
+          "throughput recovery"
+        ],
+        "sampling_and_aggregation": {
+          "method": "One log record per frozen monitoring slot; no interpolation, extrapolation, or radio KPI aggregation.",
+          "radio_measurement_handling": "Do not create new radio measurements. If a slot includes source metric references, copy only the supplied values and preserve their canonical metric IDs.",
+          "availability_assessment_handling": "Describe the applicable missing-input condition, assessment sequence, assessment window, and monitoring scope. Repeated assessments are workload records, not independent network faults.",
+          "counter_policy": "No radio counters, utilization counters, reset counters, or monotonic operational counters are generated."
+        },
+        "rendering_rules": {
+          "record_id_format": "M-0013:log:{global_index:06d}",
+          "required_fields": [
+            "record_id",
+            "case_id",
+            "timestamp",
+            "entity_id",
+            "level",
+            "component",
+            "event_code",
+            "message",
+            "values",
+            "metric_refs",
+            "rendered_text"
+          ],
+          "rendered_text_style": "Huawei-inspired simulated format using NE, Cell, Module, Event, and Detail key-value terms.",
+          "custom_event_code_rule": "Every custom event_code must start with SYN-.",
+          "newline_policy": "rendered_text must contain no newline.",
+          "language": "English only",
+          "source_answer_policy": "Do not include source answer labels, root-cause labels, question choices, or diagnostic conclusions."
+        },
+        "ordering_and_deduplication": {
+          "stable_sort": [
+            "timestamp",
+            "tie_breaker",
+            "global_index"
+          ],
+          "global_indexing": "Use one-based inclusive global numbering across batches.",
+          "duplicate_rule": "Do not duplicate complete正文 templates. Distinct records must differ in assessment scope, sequence, interval, entity, timestamp, or applicable values.",
+          "cross_batch_rule": "Preserve frozen checkpoint, previous tail, global IDs, timestamps, and session/process state. Do not renumber prior records."
+        },
+        "batch_boundaries": [
+          {
+            "start": 1,
+            "end": 5
+          },
+          {
+            "start": 6,
+            "end": 10
+          },
+          {
+            "start": 11,
+            "end": 15
+          },
+          {
+            "start": 16,
+            "end": 20
+          }
+        ],
+        "generation_constraints": {
+          "required_input_for_generate_batch": [
+            "accepted_plan.runtime_policy or caller_monitoring_policy",
+            "monitoring_slots for the requested inclusive range",
+            "batch_start",
+            "batch_end",
+            "target_count",
+            "previous_tail or checkpoint when continuing"
+          ],
+          "capacity_rule": "Return INSUFFICIENT_PLANNED_LOG_CAPACITY if the requested range exceeds this plan or if frozen monitoring slots are unavailable.",
+          "metric_requirement": "Canonical metrics are already available and frozen; logs must not modify them.",
+          "solver_data_origin": "synthetic for every newly generated record",
+          "field_origin_policy": {
+            "copied_source_fields": "source",
+            "derived_fields": "derived",
+            "monitoring_schedule_fields": "synthetic",
+            "unobserved_or_simulated_fields": "synthetic"
+          },
+          "human_review": "pending; automatic acceptance is not human approval or production release."
+        },
+        "validation_plan": {
+          "exact_count": "not_executed_until_batch_generation",
+          "id_and_reference_resolution": "not_executed_until_batch_generation",
+          "timestamp_order_and_cutoff": "not_executed_until_batch_generation",
+          "level_and_component_quotas": "not_executed_until_batch_generation",
+          "background_ratio": "not_executed_until_batch_generation",
+          "duplicate_rendered_text_ratio": "not_executed_until_batch_generation",
+          "session_and_counter_continuity": "not_applicable_for_this_plan; verify absence of unauthorized counters",
+          "canonical_measurement_consistency": "not_executed_until_batch_generation",
+          "field_origin_statistics": "not_executed_until_batch_generation",
+          "english_only_check": "not_executed_until_batch_generation",
+          "source_answer_and_root_cause_leakage_check": "not_executed_until_batch_generation",
+          "version_consistency": "not_executed_until_batch_generation"
+        },
+        "checkpoint_requirements": {
+          "fields": [
+            "next_index",
+            "last_record_id",
+            "last_timestamp",
+            "session_state",
+            "counter_state",
+            "manifest_version",
+            "canonical_version",
+            "plan_version"
+          ],
+          "initial_next_index": 1,
+          "session_state": {},
+          "counter_state": {}
+        }
+      },
+      "plan_provenance": {
+        "record_origin": "synthetic",
+        "source_manifest_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "policy_origin": "synthetic",
+        "evidence_basis": "Original source observations and registered engineering records only; no new radio observations authorized."
+      },
+      "checkpoint": {
+        "next_index": 1,
+        "last_record_id": null,
+        "last_timestamp": null,
+        "session_state": {},
+        "counter_state": {},
+        "manifest_version": "v1",
+        "canonical_version": "v1",
+        "plan_version": "monitoring-v2"
+      }
+    }
+  },
+  "runtime_policy": {
+    "schema_version": "synthetic-monitoring-policy-v1",
+    "plan_version": "synthetic-monitoring-policy-v1",
+    "case_id": "M-0013",
+    "kind": "logs",
+    "status": "executable_draft",
+    "target_count": 20,
+    "approval": {
+      "status": "accepted_by_generator_for_draft",
+      "approved_by": "caller_generation_policy",
+      "human_review": "pending",
+      "scope": "Synthetic monitoring schedule only; not radio configuration, root-cause confirmation or final dataset release"
+    },
+    "scope": {
+      "entity_ids": [
+        "M-0013:cell:0000570:52",
+        "M-0013:cell:0000570:15",
+        "M-0013:cell:0000285:15",
+        "M-0013:cell:0000255:17",
+        "M-0013:cell:0000285:17",
+        "M-0013:cell:0000570:49"
+      ],
+      "monitor_scopes": [
+        {
+          "monitor_scope_id": "M-0013:monitor:0001",
+          "entity_id": "M-0013:cell:0000570:52",
+          "assessment_kind": "carrier_snapshot_availability",
+          "alarm_code": "SYN-CARRIER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Carrier configuration snapshot incomplete",
+          "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no actual carrier setting is inferred.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0001"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0002",
+          "entity_id": "M-0013:cell:0000570:52",
+          "assessment_kind": "handover_snapshot_availability",
+          "alarm_code": "SYN-HANDOVER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Handover configuration snapshot incomplete",
+          "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0001"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0003",
+          "entity_id": "M-0013:cell:0000570:52",
+          "assessment_kind": "source_sampling_coverage",
+          "alarm_code": "SYN-SOURCE-COVERAGE-LIMITED",
+          "alarm_name": "Source observation coverage limited",
+          "condition": "Only registered source-anchor observations are available as source data; synthetic extensions do not constitute additional measured evidence.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0001"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0004",
+          "entity_id": "M-0013:cell:0000570:15",
+          "assessment_kind": "carrier_snapshot_availability",
+          "alarm_code": "SYN-CARRIER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Carrier configuration snapshot incomplete",
+          "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no actual carrier setting is inferred.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0005",
+          "entity_id": "M-0013:cell:0000570:15",
+          "assessment_kind": "handover_snapshot_availability",
+          "alarm_code": "SYN-HANDOVER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Handover configuration snapshot incomplete",
+          "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0006",
+          "entity_id": "M-0013:cell:0000570:15",
+          "assessment_kind": "source_sampling_coverage",
+          "alarm_code": "SYN-SOURCE-COVERAGE-LIMITED",
+          "alarm_name": "Source observation coverage limited",
+          "condition": "Only registered source-anchor observations are available as source data; synthetic extensions do not constitute additional measured evidence.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0007",
+          "entity_id": "M-0013:cell:0000285:15",
+          "assessment_kind": "carrier_snapshot_availability",
+          "alarm_code": "SYN-CARRIER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Carrier configuration snapshot incomplete",
+          "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no actual carrier setting is inferred.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0008",
+          "entity_id": "M-0013:cell:0000285:15",
+          "assessment_kind": "handover_snapshot_availability",
+          "alarm_code": "SYN-HANDOVER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Handover configuration snapshot incomplete",
+          "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0009",
+          "entity_id": "M-0013:cell:0000285:15",
+          "assessment_kind": "source_sampling_coverage",
+          "alarm_code": "SYN-SOURCE-COVERAGE-LIMITED",
+          "alarm_name": "Source observation coverage limited",
+          "condition": "Only registered source-anchor observations are available as source data; synthetic extensions do not constitute additional measured evidence.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0010",
+          "entity_id": "M-0013:cell:0000255:17",
+          "assessment_kind": "carrier_snapshot_availability",
+          "alarm_code": "SYN-CARRIER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Carrier configuration snapshot incomplete",
+          "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no actual carrier setting is inferred.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0011",
+          "entity_id": "M-0013:cell:0000255:17",
+          "assessment_kind": "handover_snapshot_availability",
+          "alarm_code": "SYN-HANDOVER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Handover configuration snapshot incomplete",
+          "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0012",
+          "entity_id": "M-0013:cell:0000255:17",
+          "assessment_kind": "source_sampling_coverage",
+          "alarm_code": "SYN-SOURCE-COVERAGE-LIMITED",
+          "alarm_name": "Source observation coverage limited",
+          "condition": "Only registered source-anchor observations are available as source data; synthetic extensions do not constitute additional measured evidence.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0013",
+          "entity_id": "M-0013:cell:0000285:17",
+          "assessment_kind": "carrier_snapshot_availability",
+          "alarm_code": "SYN-CARRIER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Carrier configuration snapshot incomplete",
+          "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no actual carrier setting is inferred.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0014",
+          "entity_id": "M-0013:cell:0000285:17",
+          "assessment_kind": "handover_snapshot_availability",
+          "alarm_code": "SYN-HANDOVER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Handover configuration snapshot incomplete",
+          "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0015",
+          "entity_id": "M-0013:cell:0000285:17",
+          "assessment_kind": "source_sampling_coverage",
+          "alarm_code": "SYN-SOURCE-COVERAGE-LIMITED",
+          "alarm_name": "Source observation coverage limited",
+          "condition": "Only registered source-anchor observations are available as source data; synthetic extensions do not constitute additional measured evidence.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0016",
+          "entity_id": "M-0013:cell:0000570:49",
+          "assessment_kind": "carrier_snapshot_availability",
+          "alarm_code": "SYN-CARRIER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Carrier configuration snapshot incomplete",
+          "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no actual carrier setting is inferred.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0017",
+          "entity_id": "M-0013:cell:0000570:49",
+          "assessment_kind": "handover_snapshot_availability",
+          "alarm_code": "SYN-HANDOVER-SNAPSHOT-INCOMPLETE",
+          "alarm_name": "Handover configuration snapshot incomplete",
+          "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "monitor_scope_id": "M-0013:monitor:0018",
+          "entity_id": "M-0013:cell:0000570:49",
+          "assessment_kind": "source_sampling_coverage",
+          "alarm_code": "SYN-SOURCE-COVERAGE-LIMITED",
+          "alarm_name": "Source observation coverage limited",
+          "condition": "Only registered source-anchor observations are available as source data; synthetic extensions do not constitute additional measured evidence.",
+          "origin": "synthetic",
+          "source_refs": [
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "machine_window": {
+        "start": "2025-05-07 10:41:28.000000",
+        "end": "2025-05-07 10:51:07.000000"
+      },
+      "timezone": null
+    },
+    "synthetic_background_policy": {
+      "approval_status": "approved",
+      "approved_by": "caller_generation_policy",
+      "origin": "synthetic",
+      "description": "Generate low-severity data-availability monitoring/advisory records on existing source entities. These records model the synthetic monitoring workflow, not actual operator alarms or additional radio observations.",
+      "allowed_assessment_kinds": [
+        "carrier_snapshot_availability",
+        "handover_snapshot_availability",
+        "source_sampling_coverage"
+      ],
+      "forbidden": [
+        "new radio configuration values",
+        "PRB utilization inferred from RB counts",
+        "hardware or transport failures",
+        "operator acknowledgements",
+        "repairs",
+        "unobserved throughput recovery"
+      ],
+      "distinctness_requirement": "Each update must state its own monitoring scope, assessment sequence and time interval; do not present recurring assessments as independent failures or new measurements.",
+      "scientific_limit": "The requested trace volume is a controlled synthetic workload parameter. Repeated missing-input assessments are background workload and cannot increase causal evidence strength. Their operational realism and final volume require human review."
+    },
+    "rules": {
+      "type_quotas": {
+        "carrier_snapshot_availability": 7,
+        "handover_snapshot_availability": 7,
+        "source_sampling_coverage": 6
+      },
+      "lifecycle_quotas": {
+        "not_applicable": 20
+      },
+      "background_record_count": 20,
+      "source_anchor_symptom_record_count": 0,
+      "initial_active_instances": [],
+      "lifecycle": "Each background monitoring scope raises once and thereafter updates; no clear or human acknowledgement without new approved evidence. Each source symptom is a single-observation notice.",
+      "ordering": [
+        "timestamp",
+        "tie_breaker"
+      ],
+      "count_semantics": "Event records, including periodic updates; not independent network faults"
+    },
+    "alarm_instance_registry": [],
+    "density": {
+      "duration_seconds": 579.0,
+      "records_per_second": 0.03454231433506045,
+      "monitor_scope_count": 18,
+      "approximate_seconds_per_background_scope_assessment": 521.1,
+      "rationale": "Interleave explicitly scheduled monitoring assessments across existing cells and distinct missing-input scopes; the density is synthetic and does not assert an observed alarm rate."
+    },
+    "batch_boundaries": [
+      {
+        "start": 1,
+        "end": 5
+      },
+      {
+        "start": 6,
+        "end": 10
+      },
+      {
+        "start": 11,
+        "end": 15
+      },
+      {
+        "start": 16,
+        "end": 20
+      }
+    ],
+    "schedule": [
+      {
+        "timestamp": "2025-05-07 10:41:28.000000",
+        "entity_id": "M-0013:cell:0000570:52",
+        "monitor_scope_id": "M-0013:monitor:0001",
+        "assessment_kind": "carrier_snapshot_availability",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:41:28.000000"
+        },
+        "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no actual carrier setting is inferred.",
+        "source_refs": [
+          "S-CELL-0001"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "SourceSnapshotReader",
+        "event_code": "SYN-CARRIER-SNAPSHOT-AVAILABILITY",
+        "work_item_sequence": 1,
+        "record_id": "M-0013:log:000001",
+        "tie_breaker": 1
+      },
+      {
+        "timestamp": "2025-05-07 10:41:58.473684",
+        "entity_id": "M-0013:cell:0000570:52",
+        "monitor_scope_id": "M-0013:monitor:0002",
+        "assessment_kind": "handover_snapshot_availability",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:41:58.473684"
+        },
+        "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+        "source_refs": [
+          "S-CELL-0001"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "MeasurementRegistry",
+        "event_code": "SYN-HANDOVER-SNAPSHOT-AVAILABILITY",
+        "work_item_sequence": 2,
+        "record_id": "M-0013:log:000002",
+        "tie_breaker": 2
+      },
+      {
+        "timestamp": "2025-05-07 10:42:28.947368",
+        "entity_id": "M-0013:cell:0000570:52",
+        "monitor_scope_id": "M-0013:monitor:0003",
+        "assessment_kind": "source_sampling_coverage",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:42:28.947368"
+        },
+        "condition": "Only registered source-anchor observations are available as source data; synthetic extensions do not constitute additional measured evidence.",
+        "source_refs": [
+          "S-CELL-0001"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "ConfigurationAvailability",
+        "event_code": "SYN-SOURCE-SAMPLING-COVERAGE",
+        "work_item_sequence": 3,
+        "record_id": "M-0013:log:000003",
+        "tie_breaker": 3
+      },
+      {
+        "timestamp": "2025-05-07 10:42:59.421053",
+        "entity_id": "M-0013:cell:0000570:15",
+        "monitor_scope_id": "M-0013:monitor:0004",
+        "assessment_kind": "carrier_snapshot_availability",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:42:59.421053"
+        },
+        "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no actual carrier setting is inferred.",
+        "source_refs": [
+          "S-CELL-0002"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "EvidenceWindowTracker",
+        "event_code": "SYN-CARRIER-SNAPSHOT-AVAILABILITY",
+        "work_item_sequence": 4,
+        "record_id": "M-0013:log:000004",
+        "tie_breaker": 4
+      },
+      {
+        "timestamp": "2025-05-07 10:43:29.894737",
+        "entity_id": "M-0013:cell:0000570:15",
+        "monitor_scope_id": "M-0013:monitor:0005",
+        "assessment_kind": "handover_snapshot_availability",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:43:29.894737"
+        },
+        "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+        "source_refs": [
+          "S-CELL-0002"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "SourceSnapshotReader",
+        "event_code": "SYN-HANDOVER-SNAPSHOT-AVAILABILITY",
+        "work_item_sequence": 5,
+        "record_id": "M-0013:log:000005",
+        "tie_breaker": 5
+      },
+      {
+        "timestamp": "2025-05-07 10:44:00.368421",
+        "entity_id": "M-0013:cell:0000570:15",
+        "monitor_scope_id": "M-0013:monitor:0006",
+        "assessment_kind": "source_sampling_coverage",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:44:00.368421"
+        },
+        "condition": "Only registered source-anchor observations are available as source data; synthetic extensions do not constitute additional measured evidence.",
+        "source_refs": [
+          "S-CELL-0002"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "MeasurementRegistry",
+        "event_code": "SYN-SOURCE-SAMPLING-COVERAGE",
+        "work_item_sequence": 6,
+        "record_id": "M-0013:log:000006",
+        "tie_breaker": 6
+      },
+      {
+        "timestamp": "2025-05-07 10:44:30.842105",
+        "entity_id": "M-0013:cell:0000285:15",
+        "monitor_scope_id": "M-0013:monitor:0007",
+        "assessment_kind": "carrier_snapshot_availability",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:44:30.842105"
+        },
+        "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no actual carrier setting is inferred.",
+        "source_refs": [
+          "S-CELL-0003"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "ConfigurationAvailability",
+        "event_code": "SYN-CARRIER-SNAPSHOT-AVAILABILITY",
+        "work_item_sequence": 7,
+        "record_id": "M-0013:log:000007",
+        "tie_breaker": 7
+      },
+      {
+        "timestamp": "2025-05-07 10:45:01.315789",
+        "entity_id": "M-0013:cell:0000285:15",
+        "monitor_scope_id": "M-0013:monitor:0008",
+        "assessment_kind": "handover_snapshot_availability",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:45:01.315789"
+        },
+        "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+        "source_refs": [
+          "S-CELL-0003"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "EvidenceWindowTracker",
+        "event_code": "SYN-HANDOVER-SNAPSHOT-AVAILABILITY",
+        "work_item_sequence": 8,
+        "record_id": "M-0013:log:000008",
+        "tie_breaker": 8
+      },
+      {
+        "timestamp": "2025-05-07 10:45:31.789474",
+        "entity_id": "M-0013:cell:0000285:15",
+        "monitor_scope_id": "M-0013:monitor:0009",
+        "assessment_kind": "source_sampling_coverage",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:45:31.789474"
+        },
+        "condition": "Only registered source-anchor observations are available as source data; synthetic extensions do not constitute additional measured evidence.",
+        "source_refs": [
+          "S-CELL-0003"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "SourceSnapshotReader",
+        "event_code": "SYN-SOURCE-SAMPLING-COVERAGE",
+        "work_item_sequence": 9,
+        "record_id": "M-0013:log:000009",
+        "tie_breaker": 9
+      },
+      {
+        "timestamp": "2025-05-07 10:46:02.263158",
+        "entity_id": "M-0013:cell:0000255:17",
+        "monitor_scope_id": "M-0013:monitor:0010",
+        "assessment_kind": "carrier_snapshot_availability",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:46:02.263158"
+        },
+        "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no actual carrier setting is inferred.",
+        "source_refs": [
+          "S-CELL-0004"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "MeasurementRegistry",
+        "event_code": "SYN-CARRIER-SNAPSHOT-AVAILABILITY",
+        "work_item_sequence": 10,
+        "record_id": "M-0013:log:000010",
+        "tie_breaker": 10
+      },
+      {
+        "timestamp": "2025-05-07 10:46:32.736842",
+        "entity_id": "M-0013:cell:0000255:17",
+        "monitor_scope_id": "M-0013:monitor:0011",
+        "assessment_kind": "handover_snapshot_availability",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:46:32.736842"
+        },
+        "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+        "source_refs": [
+          "S-CELL-0004"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "ConfigurationAvailability",
+        "event_code": "SYN-HANDOVER-SNAPSHOT-AVAILABILITY",
+        "work_item_sequence": 11,
+        "record_id": "M-0013:log:000011",
+        "tie_breaker": 11
+      },
+      {
+        "timestamp": "2025-05-07 10:47:03.210526",
+        "entity_id": "M-0013:cell:0000255:17",
+        "monitor_scope_id": "M-0013:monitor:0012",
+        "assessment_kind": "source_sampling_coverage",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:47:03.210526"
+        },
+        "condition": "Only registered source-anchor observations are available as source data; synthetic extensions do not constitute additional measured evidence.",
+        "source_refs": [
+          "S-CELL-0004"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "EvidenceWindowTracker",
+        "event_code": "SYN-SOURCE-SAMPLING-COVERAGE",
+        "work_item_sequence": 12,
+        "record_id": "M-0013:log:000012",
+        "tie_breaker": 12
+      },
+      {
+        "timestamp": "2025-05-07 10:47:33.684211",
+        "entity_id": "M-0013:cell:0000285:17",
+        "monitor_scope_id": "M-0013:monitor:0013",
+        "assessment_kind": "carrier_snapshot_availability",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:47:33.684211"
+        },
+        "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no actual carrier setting is inferred.",
+        "source_refs": [
+          "S-CELL-0005"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "SourceSnapshotReader",
+        "event_code": "SYN-CARRIER-SNAPSHOT-AVAILABILITY",
+        "work_item_sequence": 13,
+        "record_id": "M-0013:log:000013",
+        "tie_breaker": 13
+      },
+      {
+        "timestamp": "2025-05-07 10:48:04.157895",
+        "entity_id": "M-0013:cell:0000285:17",
+        "monitor_scope_id": "M-0013:monitor:0014",
+        "assessment_kind": "handover_snapshot_availability",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:48:04.157895"
+        },
+        "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+        "source_refs": [
+          "S-CELL-0005"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "MeasurementRegistry",
+        "event_code": "SYN-HANDOVER-SNAPSHOT-AVAILABILITY",
+        "work_item_sequence": 14,
+        "record_id": "M-0013:log:000014",
+        "tie_breaker": 14
+      },
+      {
+        "timestamp": "2025-05-07 10:48:34.631579",
+        "entity_id": "M-0013:cell:0000285:17",
+        "monitor_scope_id": "M-0013:monitor:0015",
+        "assessment_kind": "source_sampling_coverage",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:48:34.631579"
+        },
+        "condition": "Only registered source-anchor observations are available as source data; synthetic extensions do not constitute additional measured evidence.",
+        "source_refs": [
+          "S-CELL-0005"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "ConfigurationAvailability",
+        "event_code": "SYN-SOURCE-SAMPLING-COVERAGE",
+        "work_item_sequence": 15,
+        "record_id": "M-0013:log:000015",
+        "tie_breaker": 15
+      },
+      {
+        "timestamp": "2025-05-07 10:49:05.105263",
+        "entity_id": "M-0013:cell:0000570:49",
+        "monitor_scope_id": "M-0013:monitor:0016",
+        "assessment_kind": "carrier_snapshot_availability",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:49:05.105263"
+        },
+        "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no actual carrier setting is inferred.",
+        "source_refs": [
+          "S-CELL-0006"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "EvidenceWindowTracker",
+        "event_code": "SYN-CARRIER-SNAPSHOT-AVAILABILITY",
+        "work_item_sequence": 16,
+        "record_id": "M-0013:log:000016",
+        "tie_breaker": 16
+      },
+      {
+        "timestamp": "2025-05-07 10:49:35.578947",
+        "entity_id": "M-0013:cell:0000570:49",
+        "monitor_scope_id": "M-0013:monitor:0017",
+        "assessment_kind": "handover_snapshot_availability",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:49:35.578947"
+        },
+        "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+        "source_refs": [
+          "S-CELL-0006"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "SourceSnapshotReader",
+        "event_code": "SYN-HANDOVER-SNAPSHOT-AVAILABILITY",
+        "work_item_sequence": 17,
+        "record_id": "M-0013:log:000017",
+        "tie_breaker": 17
+      },
+      {
+        "timestamp": "2025-05-07 10:50:06.052632",
+        "entity_id": "M-0013:cell:0000570:49",
+        "monitor_scope_id": "M-0013:monitor:0018",
+        "assessment_kind": "source_sampling_coverage",
+        "assessment_sequence": 1,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:50:06.052632"
+        },
+        "condition": "Only registered source-anchor observations are available as source data; synthetic extensions do not constitute additional measured evidence.",
+        "source_refs": [
+          "S-CELL-0006"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "MeasurementRegistry",
+        "event_code": "SYN-SOURCE-SAMPLING-COVERAGE",
+        "work_item_sequence": 18,
+        "record_id": "M-0013:log:000018",
+        "tie_breaker": 18
+      },
+      {
+        "timestamp": "2025-05-07 10:50:36.526316",
+        "entity_id": "M-0013:cell:0000570:52",
+        "monitor_scope_id": "M-0013:monitor:0001",
+        "assessment_kind": "carrier_snapshot_availability",
+        "assessment_sequence": 2,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:28.000000",
+          "end": "2025-05-07 10:50:36.526316"
+        },
+        "condition": "The available source snapshot does not provide carrier frequency and bandwidth; no actual carrier setting is inferred.",
+        "source_refs": [
+          "S-CELL-0001"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "ConfigurationAvailability",
+        "event_code": "SYN-CARRIER-SNAPSHOT-AVAILABILITY",
+        "work_item_sequence": 19,
+        "record_id": "M-0013:log:000019",
+        "tie_breaker": 19
+      },
+      {
+        "timestamp": "2025-05-07 10:51:07.000000",
+        "entity_id": "M-0013:cell:0000570:52",
+        "monitor_scope_id": "M-0013:monitor:0002",
+        "assessment_kind": "handover_snapshot_availability",
+        "assessment_sequence": 2,
+        "assessment_window": {
+          "start": "2025-05-07 10:41:58.473684",
+          "end": "2025-05-07 10:51:07.000000"
+        },
+        "condition": "The available source snapshot does not provide A3 offset, hysteresis or time-to-trigger; no invalid setting is asserted.",
+        "source_refs": [
+          "S-CELL-0001"
+        ],
+        "metric_refs": [],
+        "policy_origin": "synthetic",
+        "level": "INFO",
+        "component": "EvidenceWindowTracker",
+        "event_code": "SYN-HANDOVER-SNAPSHOT-AVAILABILITY",
+        "work_item_sequence": 20,
+        "record_id": "M-0013:log:000020",
+        "tie_breaker": 20
+      }
+    ],
+    "policy_sha256": "018c6f10cb1de35dc757c28593063b8f86b1bf4768d74ba7e82b03572a432b6c"
+  },
+  "job_namespace": "monitoring-v2",
+  "plan_version": "monitoring-v2"
+}

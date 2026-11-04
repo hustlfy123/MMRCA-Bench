@@ -1,0 +1,4493 @@
+{
+  "case_id": "M-0014",
+  "artifact_type": "engineer_group_chat",
+  "status": "complete",
+  "batch_metadata": {
+    "start_sequence": 1,
+    "end_sequence": 15,
+    "expected_total": 150,
+    "next_sequence": 16
+  },
+  "chat": {
+    "chat_id": "M-0014:chat:main",
+    "group_name": "Drive-test throughput review",
+    "time_basis": null,
+    "participants": [
+      {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "gender": "male",
+        "role": "Drive-test engineer"
+      },
+      {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "gender": "female",
+        "role": "Radio optimization engineer"
+      },
+      {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "gender": "male",
+        "role": "Incident coordinator"
+      },
+      {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "gender": "female",
+        "role": "Performance analyst"
+      },
+      {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "gender": "male",
+        "role": "Configuration engineer"
+      },
+      {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "gender": "female",
+        "role": "Operations engineer"
+      }
+    ],
+    "messages": [
+      {
+        "message_id": "M-0014:chat:000001",
+        "sequence": 1,
+        "sent_at": "2025-05-07 10:46:48.000000",
+        "engineer_id": "E01",
+        "reply_to": null,
+        "message_type": "text",
+        "content": "Looking back at the drive samples, MAC DL throughput is below 600 Mbps at 10:41:27 through 10:41:30. Can we review that interval?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000002",
+        "sequence": 2,
+        "sent_at": "2025-05-07 10:46:53.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000001",
+        "message_type": "text",
+        "content": "Yes. Keep this retrospective: separate what the samples show from explanations and checks we still need.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000003",
+        "sequence": 3,
+        "sent_at": "2025-05-07 10:46:58.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000001",
+        "message_type": "text",
+        "content": "Could you give the throughput values in timestamp order first? Then let's align serving PCI, RF and scheduled RB counts.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000004",
+        "sequence": 4,
+        "sent_at": "2025-05-07 10:47:04.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000003",
+        "message_type": "text",
+        "content": "At 10:41:27, :28, :29 and :30 respectively: 378.62, 392.31, 371.0 and 340.07 Mbps.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000005",
+        "sequence": 5,
+        "sent_at": "2025-05-07 10:47:09.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000004",
+        "message_type": "text",
+        "content": "Could be coverage, allocation or mobility-related. What's immediately before and after? I'd rather not start by blaming tilt.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000006",
+        "sequence": 6,
+        "sent_at": "2025-05-07 10:47:15.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000005",
+        "message_type": "text",
+        "content": "The adjacent samples are 1071.69 Mbps at 10:41:26 and 953.2 Mbps at 10:41:31. Those are historical comparison points, not retest results.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000007",
+        "sequence": 7,
+        "sent_at": "2025-05-07 10:47:20.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000003",
+        "message_type": "text",
+        "content": "I'll keep scheduled RB counts separate from utilization in our notes. Please don't turn the count into a load percentage.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000008",
+        "sequence": 8,
+        "sent_at": "2025-05-07 10:47:25.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000005",
+        "message_type": "text",
+        "content": "I'll handle the engineering-table cross-check. First, Alex, which serving PCIs appear across the dip?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000009",
+        "sequence": 9,
+        "sent_at": "2025-05-07 10:47:31.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000008",
+        "message_type": "text",
+        "content": "PCI 697 at 10:41:27 and :28; PCI 591 at :29 and :30. So the dip starts before that sampled serving-cell change.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000010",
+        "sequence": 10,
+        "sent_at": "2025-05-07 10:47:36.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000009",
+        "message_type": "text",
+        "content": "That timing matters. A serving-PCI change alone doesn't establish handover signaling or make frequent handovers the explanation here.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000011",
+        "sequence": 11,
+        "sent_at": "2025-05-07 10:47:40.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000010",
+        "message_type": "text_with_meme",
+        "content": "One timeline before six theories, please. <thinking hard meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000012",
+        "sequence": 12,
+        "sent_at": "2025-05-07 10:47:45.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000003",
+        "message_type": "text",
+        "content": "For 10:41:27, the aligned row is PCI 697, SS-RSRP -77.57 dBm, SS-SINR 19.98 dB, throughput 378.62 Mbps and scheduled RB count 102.425.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000013",
+        "sequence": 13,
+        "sent_at": "2025-05-07 10:47:51.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000012",
+        "message_type": "text",
+        "content": "That row doesn't immediately point to weak coverage. Can we compare its RF and allocation with 10:41:26 before drawing a conclusion?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000014",
+        "sequence": 14,
+        "sent_at": "2025-05-07 10:47:56.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000012",
+        "message_type": "text",
+        "content": "Also preserve the field definition: DL RB Num includes zero. Cell PRB utilization is unknown in these supplied records.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000015",
+        "sequence": 15,
+        "sent_at": "2025-05-07 10:48:01.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000013",
+        "message_type": "text",
+        "content": "Taylor, take that comparison next. Alex, check speed alongside it; Casey and Riley, keep configuration and resource questions separate from observed facts.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000016",
+        "sequence": 16,
+        "sent_at": "2025-05-07 10:48:06.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000015",
+        "message_type": "text",
+        "content": "Looking back at 10:41:26: PCI 697, -80.48 dBm SS-RSRP, 19.35 dB SS-SINR, 1071.69 Mbps and 204.11 scheduled RBs.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000017",
+        "sequence": 17,
+        "sent_at": "2025-05-07 10:48:11.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000016",
+        "message_type": "text",
+        "content": "At :27, both RF readings are higher numerically, yet throughput and RB count fall. A simple weak-coverage explanation doesn't fit that transition well.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000018",
+        "sequence": 18,
+        "sent_at": "2025-05-07 10:48:16.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000015",
+        "message_type": "text",
+        "content": "Speed check for the four low-throughput rows: 8, 4, 2 and 12 km/h at 10:41:27 through :30, respectively.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000019",
+        "sequence": 19,
+        "sent_at": "2025-05-07 10:48:20.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000017",
+        "message_type": "text",
+        "content": "Before proposing a tilt change, let's compare the remaining rows. One transition isn't enough to diagnose antenna geometry.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000020",
+        "sequence": 20,
+        "sent_at": "2025-05-07 10:48:25.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000016",
+        "message_type": "text",
+        "content": "Could we also check whether offered traffic stayed comparable? I'd leave demand limitation versus resource restriction open until we have supporting evidence.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000021",
+        "sequence": 21,
+        "sent_at": "2025-05-07 10:48:29.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000020",
+        "message_type": "text",
+        "content": "Keep that as a proposed check, Riley. Taylor, please finish the paired rows before we rank explanations.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000022",
+        "sequence": 22,
+        "sent_at": "2025-05-07 10:48:35.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000021",
+        "message_type": "text_with_meme",
+        "content": "On it. Keeping the columns lined up this time. <spreadsheet concentration meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000023",
+        "sequence": 23,
+        "sent_at": "2025-05-07 10:48:40.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000012",
+        "message_type": "text",
+        "content": "Next historical row, 10:41:28: PCI 697, 392.31 Mbps and 100.575 scheduled RBs; SS-RSRP -78.89 dBm, SS-SINR 18.89 dB.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000024",
+        "sequence": 24,
+        "sent_at": "2025-05-07 10:48:46.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000023",
+        "message_type": "text",
+        "content": "At 10:41:29: PCI 591, 371.0 Mbps and 102.555 scheduled RBs; SS-RSRP -86.42 dBm, SS-SINR 15.02 dB.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000025",
+        "sequence": 25,
+        "sent_at": "2025-05-07 10:48:51.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000024",
+        "message_type": "text",
+        "content": "That confirms the sampled PCI order I mentioned: 697 through :28, then 591 at :29. The low throughput is already present before that change.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000026",
+        "sequence": 26,
+        "sent_at": "2025-05-07 10:48:57.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000024",
+        "message_type": "text",
+        "content": "At 10:41:30: still PCI 591, 340.07 Mbps and 103.455 scheduled RBs; SS-RSRP -81.85 dBm, SS-SINR 16.14 dB.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000027",
+        "sequence": 27,
+        "sent_at": "2025-05-07 10:49:03.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000026",
+        "message_type": "text",
+        "content": "From :29 to :30, RF improves numerically but throughput falls further. RF alone isn't explaining the ordering of those two samples either.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000028",
+        "sequence": 28,
+        "sent_at": "2025-05-07 10:49:07.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000026",
+        "message_type": "text",
+        "content": "All four low-throughput rows have scheduled RB counts below 160. That's an allocation association, not a cell-load percentage or proof of congestion.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000029",
+        "sequence": 29,
+        "sent_at": "2025-05-07 10:49:12.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000028",
+        "message_type": "text",
+        "content": "Please keep that statement scoped to those four rows. It isn't a claim that the entire supplied window averages below 160.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000030",
+        "sequence": 30,
+        "sent_at": "2025-05-07 10:49:16.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000029",
+        "message_type": "text",
+        "content": "Good distinction. Next, compare the historical recovery sample and the other baseline rows; keep the allocation explanation provisional.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000031",
+        "sequence": 31,
+        "sent_at": "2025-05-07 10:49:22.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000030",
+        "message_type": "text",
+        "content": "Looking back at 10:41:31: PCI 591, 953.2 Mbps and 207.14 scheduled RBs; SS-RSRP -78.26 dBm, SS-SINR 22.46 dB.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000032",
+        "sequence": 32,
+        "sent_at": "2025-05-07 10:49:27.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000031",
+        "message_type": "text",
+        "content": "So allocation and RF both improve at :31. Useful comparison, but it doesn't isolate allocation as the only influence.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000033",
+        "sequence": 33,
+        "sent_at": "2025-05-07 10:49:31.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000032",
+        "message_type": "text_with_meme",
+        "content": "Fair challenge. Let's keep both columns in view. <thinking hard meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000034",
+        "sequence": 34,
+        "sent_at": "2025-05-07 10:49:37.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000030",
+        "message_type": "text",
+        "content": "Earlier baseline: 10:41:24 has PCI 697, 923.67 Mbps and 205.21 RBs; 10:41:25 has PCI 697, 911.93 Mbps and 204.72 RBs.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000035",
+        "sequence": 35,
+        "sent_at": "2025-05-07 10:49:42.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000034",
+        "message_type": "text",
+        "content": "Speeds for those two baseline rows are 38 and 16 km/h, respectively. Neither exceeds the supplied 40 km/h candidate.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000036",
+        "sequence": 36,
+        "sent_at": "2025-05-07 10:49:48.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000035",
+        "message_type": "text",
+        "content": "The four low-throughput rows at 10:41:27–10:41:30 show 8, 4, 2 and 12 km/h. Excess speed doesn't fit those samples.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000037",
+        "sequence": 37,
+        "sent_at": "2025-05-07 10:49:53.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000034",
+        "message_type": "text",
+        "content": "Before anyone calls the baseline lightly loaded: PRB utilization is unknown in these records. Those RB numbers are not percentages.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000038",
+        "sequence": 38,
+        "sent_at": "2025-05-07 10:49:58.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000037",
+        "message_type": "text",
+        "content": "I'll propose checking the missing carrier and bandwidth information before attempting any utilization conversion. No denominator assumed.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000039",
+        "sequence": 39,
+        "sent_at": "2025-05-07 10:50:02.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000038",
+        "message_type": "text",
+        "content": "Yes, keep that check pending. Please finish the last two source rows first.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000040",
+        "sequence": 40,
+        "sent_at": "2025-05-07 10:50:08.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000039",
+        "message_type": "text",
+        "content": "At 10:41:32: PCI 591, 897.97 Mbps, 184.69 RBs, SS-RSRP -73.51 dBm and SS-SINR 23.07 dB.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000041",
+        "sequence": 41,
+        "sent_at": "2025-05-07 10:50:14.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000040",
+        "message_type": "text",
+        "content": "Final supplied sample, 10:41:33: PCI 591, 1182.36 Mbps, 207.82 RBs, SS-RSRP -78.17 dBm and SS-SINR 22.24 dB.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000042",
+        "sequence": 42,
+        "sent_at": "2025-05-07 10:50:19.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000041",
+        "message_type": "text",
+        "content": "From :32 to :33, throughput rises despite numerically lower SS-RSRP and SS-SINR. Again, a simple RF-only explanation is inadequate.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000043",
+        "sequence": 43,
+        "sent_at": "2025-05-07 10:50:24.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000041",
+        "message_type": "text",
+        "content": "Speeds at :31, :32 and :33 are 16, 22 and 37 km/h. These are historical samples, not a repeat drive.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000044",
+        "sequence": 44,
+        "sent_at": "2025-05-07 10:50:30.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000042",
+        "message_type": "text",
+        "content": "Could we request offered-traffic evidence alongside scheduler allocation? Lower allocation might reflect lower demand rather than an allocation restriction.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000045",
+        "sequence": 45,
+        "sent_at": "2025-05-07 10:50:35.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000044",
+        "message_type": "text",
+        "content": "Agreed. I'd check demand and any resource restrictions separately; neither should become a confirmed configuration finding from this table alone.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000046",
+        "sequence": 46,
+        "sent_at": "2025-05-07 10:50:40.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000045",
+        "message_type": "text",
+        "content": "For now, the four low-throughput rows all have scheduled RB counts below 160. That's a sample association, not proof of a restriction.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000047",
+        "sequence": 47,
+        "sent_at": "2025-05-07 10:50:46.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000046",
+        "message_type": "text",
+        "content": "And don't extend that statement to the whole-window average. Keep the low-throughput subset explicit.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000048",
+        "sequence": 48,
+        "sent_at": "2025-05-07 10:50:51.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000046",
+        "message_type": "text",
+        "content": "Looking back at :27 and :28, both still serve PCI 697. The dip starts before PCI 591 appears as serving at :29.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000049",
+        "sequence": 49,
+        "sent_at": "2025-05-07 10:50:56.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000048",
+        "message_type": "text",
+        "content": "That establishes a sampled serving-cell change. Without signaling evidence, I'd avoid saying we've confirmed a completed handover or its interruption time.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000050",
+        "sequence": 50,
+        "sent_at": "2025-05-07 10:51:02.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000049",
+        "message_type": "text",
+        "content": "Agreed. Casey, let's review the engineering rows next, without turning parameter values into a diagnosis.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000051",
+        "sequence": 51,
+        "sent_at": "2025-05-07 10:51:08.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000050",
+        "message_type": "text",
+        "content": "I'll take PCI 697 first, then PCI 591. Please challenge any interpretation that goes beyond those rows.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000052",
+        "sequence": 52,
+        "sent_at": "2025-05-07 10:51:15.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000051",
+        "message_type": "text_with_meme",
+        "content": "Ready. Parameter-reading hat on, change-request hat off. <thinking hard meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000053",
+        "sequence": 53,
+        "sent_at": "2025-05-07 10:51:20.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000051",
+        "message_type": "text",
+        "content": "PCI 697 maps to gNodeB 0000285, cell 17: mechanical downtilt 15 degrees, raw Digital Tilt 255, beam scenario DEFAULT.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000054",
+        "sequence": 54,
+        "sent_at": "2025-05-07 10:51:26.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000053",
+        "message_type": "text",
+        "content": "Important decoding point: 255 means the default electronic downtilt of 6 degrees here. It does not mean 255 degrees.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000055",
+        "sequence": 55,
+        "sent_at": "2025-05-07 10:51:31.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000054",
+        "message_type": "text_with_meme",
+        "content": "Good catch to spell out. <careful reading meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000056",
+        "sequence": 56,
+        "sent_at": "2025-05-07 10:51:37.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000053",
+        "message_type": "text",
+        "content": "PCI 591 is gNodeB 0000285, cell 2: mechanical downtilt 5 degrees, digital tilt 10 degrees, beam scenario SCENARIO_2.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000057",
+        "sequence": 57,
+        "sent_at": "2025-05-07 10:51:43.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000056",
+        "message_type": "text",
+        "content": "Under the supplied beam-scenario mapping, DEFAULT and SCENARIO_2 both have 6-degree vertical beamwidth.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000058",
+        "sequence": 58,
+        "sent_at": "2025-05-07 10:51:49.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000057",
+        "message_type": "text",
+        "content": "Those settings alone don't establish weak far-end coverage. At the first dip sample, PCI 697 still has SS-RSRP -77.57 dBm and SS-SINR 19.98 dB.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000059",
+        "sequence": 59,
+        "sent_at": "2025-05-07 10:51:55.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000058",
+        "message_type": "text",
+        "content": "So let's keep geometry review as a proposed check, not jump straight to a tilt change.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000060",
+        "sequence": 60,
+        "sent_at": "2025-05-07 10:52:00.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000059",
+        "message_type": "text",
+        "content": "Yes. Next, compare the neighbor evidence and ask what it actually supports. No configuration change proposed for approval yet.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000061",
+        "sequence": 61,
+        "sent_at": "2025-05-07 10:52:06.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000060",
+        "message_type": "text",
+        "content": "Looking back at 10:41:27, neighbor PCI 591 has filtered Tx BRSRP -90.58 dBm. That row doesn't give its throughput.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000062",
+        "sequence": 62,
+        "sent_at": "2025-05-07 10:52:11.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000061",
+        "message_type": "text",
+        "content": "At 10:41:29, PCI 591 is serving with 371.0 Mbps. At 10:41:31 it's still serving, with 953.2 Mbps.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000063",
+        "sequence": 63,
+        "sent_at": "2025-05-07 10:52:17.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000062",
+        "message_type": "text",
+        "content": "Those are different times and positions, not a simultaneous throughput comparison. They don't establish that the neighbor offered higher throughput during the dip.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000064",
+        "sequence": 64,
+        "sent_at": "2025-05-07 10:52:22.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000063",
+        "message_type": "text",
+        "content": "Could we keep that explanation unverified rather than turn it into a handover-threshold diagnosis?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000065",
+        "sequence": 65,
+        "sent_at": "2025-05-07 10:52:26.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000064",
+        "message_type": "text",
+        "content": "Yes. Keep the question as neighbor throughput; don't substitute a different configuration claim.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000066",
+        "sequence": 66,
+        "sent_at": "2025-05-07 10:52:32.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000060",
+        "message_type": "text",
+        "content": "For the overlap question: PCI 697 and PCI 591 share gNodeB 0000285, but their engineering rows list different antenna coordinates.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000067",
+        "sequence": 67,
+        "sent_at": "2025-05-07 10:52:38.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000066",
+        "message_type": "text",
+        "content": "PCI 240 belongs to gNodeB 0000255; PCI 926 belongs to 0000556. Carrier frequency isn't provided in these engineering rows.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000068",
+        "sequence": 68,
+        "sent_at": "2025-05-07 10:52:44.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000067",
+        "message_type": "text",
+        "content": "Right. A neighbor listing alone doesn't demonstrate severe co-frequency overlap. We'd need carrier confirmation and supporting RF evidence.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000069",
+        "sequence": 69,
+        "sent_at": "2025-05-07 10:52:49.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000061",
+        "message_type": "text",
+        "content": "Also, serving SS-RSRP and neighbor filtered Tx BRSRP are different measurement bases. Please don't subtract them into a like-for-like dominance margin.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000070",
+        "sequence": 70,
+        "sent_at": "2025-05-07 10:52:53.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000069",
+        "message_type": "text_with_meme",
+        "content": "Understood. Keeping those columns separate. <careful comparison meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000071",
+        "sequence": 71,
+        "sent_at": "2025-05-07 10:52:59.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000068",
+        "message_type": "text",
+        "content": "What about PCI modulo 30? Can we check the observed serving pair without assuming interference?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000072",
+        "sequence": 72,
+        "sent_at": "2025-05-07 10:53:05.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000071",
+        "message_type": "text",
+        "content": "697 mod 30 is 7; 591 mod 30 is 21. Those two don't match.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000073",
+        "sequence": 73,
+        "sent_at": "2025-05-07 10:53:12.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000072",
+        "message_type": "text",
+        "content": "That doesn't support a modulo match for this pair. Even a match elsewhere would need additional evidence before attributing interference.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000074",
+        "sequence": 74,
+        "sent_at": "2025-05-07 10:53:18.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000073",
+        "message_type": "text",
+        "content": "Keep any broader interference check pending. Let's finish mobility next, then return to the allocation comparison.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000075",
+        "sequence": 75,
+        "sent_at": "2025-05-07 10:53:25.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000074",
+        "message_type": "text",
+        "content": "The four dip samples at 10:41:27–10:41:30 show speeds of 8, 4, 2 and 12 km/h respectively. None exceeds 40 km/h.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000076",
+        "sequence": 76,
+        "sent_at": "2025-05-07 10:53:31.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000075",
+        "message_type": "text",
+        "content": "Across all ten supplied samples, the highest recorded speed is 38 km/h. The above-40 km/h explanation isn't supported here.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000077",
+        "sequence": 77,
+        "sent_at": "2025-05-07 10:53:37.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000076",
+        "message_type": "text",
+        "content": "Agreed for this sample set. Let's keep that separate from the frequent-handover hypothesis.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000078",
+        "sequence": 78,
+        "sent_at": "2025-05-07 10:53:43.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000077",
+        "message_type": "text",
+        "content": "Looking back at 10:41:24–10:41:33, serving PCI changes once in the sampled sequence: 697 to 591 at 10:41:29.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000079",
+        "sequence": 79,
+        "sent_at": "2025-05-07 10:53:49.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000078",
+        "message_type": "text",
+        "content": "That's a sampled serving-cell change, not a signaling trace. I'd request event evidence before calling it frequent handovers.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000080",
+        "sequence": 80,
+        "sent_at": "2025-05-07 10:53:55.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000078",
+        "message_type": "text",
+        "content": "Also, the dip starts at 10:41:27 on PCI 697. Both 10:41:27 and 10:41:28 are below 600 Mbps before that change.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000081",
+        "sequence": 81,
+        "sent_at": "2025-05-07 10:54:01.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000080",
+        "message_type": "text",
+        "content": "So a handover-only explanation would need to account for those earlier samples too. I wouldn't propose mobility configuration changes yet.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000082",
+        "sequence": 82,
+        "sent_at": "2025-05-07 10:54:07.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000081",
+        "message_type": "text_with_meme",
+        "content": "Let's keep the change proposals parked until we have supporting evidence. <holding the change button meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000083",
+        "sequence": 83,
+        "sent_at": "2025-05-07 10:54:13.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000080",
+        "message_type": "text",
+        "content": "And PCI 591 still records 371.0 and 340.07 Mbps at 10:41:29 and 10:41:30. Changing serving PCI didn't immediately remove the dip.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000084",
+        "sequence": 84,
+        "sent_at": "2025-05-07 10:54:19.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000083",
+        "message_type": "text",
+        "content": "That doesn't establish a neighboring cell's higher throughput under comparable conditions. We only have the sampled serving-cell throughput.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000085",
+        "sequence": 85,
+        "sent_at": "2025-05-07 10:54:25.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000084",
+        "message_type": "text",
+        "content": "Understood. No shortcut from a neighbor listing to a throughput comparison.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000086",
+        "sequence": 86,
+        "sent_at": "2025-05-07 10:54:30.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000085",
+        "message_type": "text",
+        "content": "Taylor, bring us back to the allocation comparison. Please state the interval explicitly so we don't mix it with the whole window.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000087",
+        "sequence": 87,
+        "sent_at": "2025-05-07 10:54:35.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000086",
+        "message_type": "text",
+        "content": "For 10:41:27–10:41:30 only, the scheduled RB values are 102.425, 100.575, 102.555 and 103.455. All four are below 160.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000088",
+        "sequence": 88,
+        "sent_at": "2025-05-07 10:54:41.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000087",
+        "message_type": "text",
+        "content": "Those four values average 102.2525 RBs. That's the dip-subset average, not a claim that the full-window average is below 160.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000089",
+        "sequence": 89,
+        "sent_at": "2025-05-07 10:54:47.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000088",
+        "message_type": "text",
+        "content": "The bracketing samples are 204.11 RBs with 1071.69 Mbps at 10:41:26, and 207.14 RBs with 953.2 Mbps at 10:41:31.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000090",
+        "sequence": 90,
+        "sent_at": "2025-05-07 10:54:53.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000089",
+        "message_type": "text",
+        "content": "Reduced scheduled allocation is my leading explanation for the dip so far. Why allocation fell remains unverified; this comparison doesn't establish congestion.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000091",
+        "sequence": 91,
+        "sent_at": "2025-05-07 10:54:59.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000090",
+        "message_type": "text",
+        "content": "Could lower offered traffic explain fewer scheduled RBs instead? I'd want demand evidence before calling this a resource constraint.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000092",
+        "sequence": 92,
+        "sent_at": "2025-05-07 10:55:04.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000091",
+        "message_type": "text",
+        "content": "Yes, that's a competing hypothesis. Proposed check: align offered traffic and scheduler allocation before deciding which direction the relationship runs.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000093",
+        "sequence": 93,
+        "sent_at": "2025-05-07 10:55:10.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000092",
+        "message_type": "text",
+        "content": "Keep that distinction in the summary: allocation association first, underlying mechanism pending.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000094",
+        "sequence": 94,
+        "sent_at": "2025-05-07 10:55:16.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000089",
+        "message_type": "text",
+        "content": "Looking back at 10:41:30 and 10:41:31, both samples serve PCI 591. Throughput rises from 340.07 to 953.2 Mbps.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000095",
+        "sequence": 95,
+        "sent_at": "2025-05-07 10:55:22.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000094",
+        "message_type": "text",
+        "content": "And scheduled RBs rise from 103.455 to 207.14. Useful same-serving-PCI comparison, though SINR also changes from 16.14 to 22.46 dB.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000096",
+        "sequence": 96,
+        "sent_at": "2025-05-07 10:55:27.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000095",
+        "message_type": "text",
+        "content": "Right, not a controlled comparison. We shouldn't attribute the entire throughput rise to RB allocation alone.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000097",
+        "sequence": 97,
+        "sent_at": "2025-05-07 10:55:33.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000095",
+        "message_type": "text",
+        "content": "The earlier boundary helps: at 10:41:26–10:41:27, PCI stays 697 and SINR rises from 19.35 to 19.98 dB while throughput falls.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000098",
+        "sequence": 98,
+        "sent_at": "2025-05-07 10:55:39.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000097",
+        "message_type": "text",
+        "content": "Specifically, 1071.69 to 378.62 Mbps, alongside 204.11 to 102.425 RBs. That boundary doesn't show a serving SINR collapse.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000099",
+        "sequence": 99,
+        "sent_at": "2025-05-07 10:55:44.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000098",
+        "message_type": "text",
+        "content": "That weakens a simple RF-collapse explanation for the onset. It doesn't eliminate every RF contribution across the dip.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000100",
+        "sequence": 100,
+        "sent_at": "2025-05-07 10:55:50.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000099",
+        "message_type": "text_with_meme",
+        "content": "Good catch on the caveat. Keep it beside the comparison, not buried in the footnotes. <carefully weighing evidence meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000101",
+        "sequence": 101,
+        "sent_at": "2025-05-07 10:55:57.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000091",
+        "message_type": "text",
+        "content": "I'd also request transport and admission evidence for the original interval, if available. Those are proposed checks, not observed faults.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000102",
+        "sequence": 102,
+        "sent_at": "2025-05-07 10:56:03.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000101",
+        "message_type": "text",
+        "content": "For configuration, I propose checking resource restrictions and verifying carrier bandwidth. No utilization conversion until the required denominator is verified.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000103",
+        "sequence": 103,
+        "sent_at": "2025-05-07 10:56:09.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000092",
+        "message_type": "text",
+        "content": "For a repeat drive, I'd capture offered traffic with throughput, RF and allocation on one clock. Would that address the demand ambiguity?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000104",
+        "sequence": 104,
+        "sent_at": "2025-05-07 10:56:16.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000103",
+        "message_type": "text",
+        "content": "It would help. If throughput drops below 600 Mbps without reduced allocation, we'd need to revisit how much this explanation covers.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000105",
+        "sequence": 105,
+        "sent_at": "2025-05-07 10:56:23.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000104",
+        "message_type": "text",
+        "content": "Keep that as an explicit challenge condition. Before assigning the checks, what evidence would distinguish low demand from restricted allocation?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000106",
+        "sequence": 106,
+        "sent_at": "2025-05-07 10:56:29.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000105",
+        "message_type": "text",
+        "content": "I'd request time-aligned offered traffic and scheduler queue evidence, if available. That would help test whether demand remained present during reduced allocation.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000107",
+        "sequence": 107,
+        "sent_at": "2025-05-07 10:56:34.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000106",
+        "message_type": "text",
+        "content": "I'll propose checking availability for the original interval first. If those records aren't available, demand versus restriction stays unresolved.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000108",
+        "sequence": 108,
+        "sent_at": "2025-05-07 10:56:40.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000106",
+        "message_type": "text",
+        "content": "Could we also verify any applicable resource restrictions? I'd want an authorized configuration source before suggesting a setting change.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000109",
+        "sequence": 109,
+        "sent_at": "2025-05-07 10:56:45.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000108",
+        "message_type": "text",
+        "content": "Yes, as a check—not a presumed restriction. Keep RF and mobility alternatives open until we have evidence that separates them.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000110",
+        "sequence": 110,
+        "sent_at": "2025-05-07 10:56:51.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000106",
+        "message_type": "text",
+        "content": "For the proposed repeat, should we document the traffic profile and test endpoint too, rather than just collecting another throughput trace?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000111",
+        "sequence": 111,
+        "sent_at": "2025-05-07 10:56:57.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000110",
+        "message_type": "text",
+        "content": "Please do. I'd compare allocation and throughput only after documenting offered demand and test conditions, with synchronized timestamps.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000112",
+        "sequence": 112,
+        "sent_at": "2025-05-07 10:57:02.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000111",
+        "message_type": "text_with_meme",
+        "content": "That's a useful challenge plan. Let's keep the uncertainty visible as we hand off the checks. <keeping the checklist honest meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000113",
+        "sequence": 113,
+        "sent_at": "2025-05-07 10:57:08.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000107",
+        "message_type": "text",
+        "content": "For my proposed evidence request, I'll separate unavailable records from records that actually contradict a hypothesis. Missing isn't a clean result.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000114",
+        "sequence": 114,
+        "sent_at": "2025-05-07 10:57:14.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000112",
+        "message_type": "text",
+        "content": "Looking back at 10:41:27–10:41:30, all four sub-600 Mbps samples have scheduled RB counts below 160. Reduced allocation remains my leading explanation, not a verified underlying fault.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000115",
+        "sequence": 115,
+        "sent_at": "2025-05-07 10:57:20.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000114",
+        "message_type": "text",
+        "content": "Agreed as a working hypothesis. Let's not turn that interval-specific association into a claim that the whole-window average is below 160.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000116",
+        "sequence": 116,
+        "sent_at": "2025-05-07 10:57:25.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000115",
+        "message_type": "text",
+        "content": "Understood. Moving to ownership now; each check needs a validation condition, and none of these proposals authorizes a network change.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000117",
+        "sequence": 117,
+        "sent_at": "2025-05-07 10:57:30.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000106",
+        "message_type": "text",
+        "content": "Taylor, please own the proposed allocation-versus-demand review. State what would support the hypothesis and what would make us reconsider it.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000118",
+        "sequence": 118,
+        "sent_at": "2025-05-07 10:57:37.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000117",
+        "message_type": "text",
+        "content": "I'll own it. Reduced allocation under verified sustained demand would support an allocation constraint; evidence of falling demand would challenge that interpretation.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000119",
+        "sequence": 119,
+        "sent_at": "2025-05-07 10:57:44.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000113",
+        "message_type": "text",
+        "content": "Riley, please own the availability request for resource, admission and transport evidence. Record coverage of the original interval and any gaps.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000120",
+        "sequence": 120,
+        "sent_at": "2025-05-07 10:57:52.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000119",
+        "message_type": "text",
+        "content": "I'll own that request. Validation means documenting what is actually available and time-aligned; anything unavailable stays unknown, not cleared.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000121",
+        "sequence": 121,
+        "sent_at": "2025-05-07 10:57:59.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000120",
+        "message_type": "text",
+        "content": "Casey, please own the proposed configuration check: resource restrictions, carrier details and bandwidth. Keep requests separate from verified settings.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000122",
+        "sequence": 122,
+        "sent_at": "2025-05-07 10:58:06.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000121",
+        "message_type": "text",
+        "content": "I'll take it. I'd require an authorized configuration record and its effective time before treating any restriction as relevant to this interval.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000123",
+        "sequence": 123,
+        "sent_at": "2025-05-07 10:58:12.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000122",
+        "message_type": "text",
+        "content": "Could you include the resource-counter definition and denominator in that request? Let's avoid turning an allocation count into a utilization percentage.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000124",
+        "sequence": 124,
+        "sent_at": "2025-05-07 10:58:19.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000123",
+        "message_type": "text",
+        "content": "Yes. Proposed acceptance condition: sourced definitions and verified configuration values, with anything unavailable explicitly left unknown.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000125",
+        "sequence": 125,
+        "sent_at": "2025-05-07 10:58:25.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000116",
+        "message_type": "text",
+        "content": "Morgan, please own the competing RF and mobility checks. What evidence would justify moving those ahead of the allocation hypothesis?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000126",
+        "sequence": 126,
+        "sent_at": "2025-05-07 10:58:33.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000125",
+        "message_type": "text",
+        "content": "I'd require time-aligned, comparable RF evidence for a coverage or interference explanation, and signaling evidence before attributing the dip to handovers.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000127",
+        "sequence": 127,
+        "sent_at": "2025-05-07 10:58:40.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000126",
+        "message_type": "text",
+        "content": "Please also test whether an alternative explains the low-throughput samples on both sides of the sampled serving-PCI change.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000128",
+        "sequence": 128,
+        "sent_at": "2025-05-07 10:58:47.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000127",
+        "message_type": "text",
+        "content": "Agreed. Looking back, 10:41:27 and 10:41:28 still serve PCI 697; 10:41:29 and 10:41:30 serve PCI 591.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000129",
+        "sequence": 129,
+        "sent_at": "2025-05-07 10:58:53.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000128",
+        "message_type": "text",
+        "content": "For the proposed repeat drive, I'll request synchronized throughput, RF, serving PCI, scheduled allocation and offered-traffic capture.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000130",
+        "sequence": 130,
+        "sent_at": "2025-05-07 10:59:00.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000129",
+        "message_type": "text",
+        "content": "Please add documented test conditions and an explicit validation condition. This remains a proposal, not a scheduled or completed drive.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000131",
+        "sequence": 131,
+        "sent_at": "2025-05-07 10:59:08.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000130",
+        "message_type": "text",
+        "content": "Proposed validation: assess the 600 Mbps objective under documented demand, then check whether throughput tracks allocation across comparable test conditions.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000132",
+        "sequence": 132,
+        "sent_at": "2025-05-07 10:59:15.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000131",
+        "message_type": "text",
+        "content": "And retain counterexamples. Low throughput with ample allocation, or high throughput with reduced allocation, would make us revisit the explanation.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000133",
+        "sequence": 133,
+        "sent_at": "2025-05-07 10:59:21.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000132",
+        "message_type": "text_with_meme",
+        "content": "Good handoff. I'll keep the configuration request separate from any change proposal. <carefully checking the checklist meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000134",
+        "sequence": 134,
+        "sent_at": "2025-05-07 10:59:28.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000130",
+        "message_type": "text",
+        "content": "I'll request timestamp resolution and interval coverage with each evidence set. Any alignment uncertainty should remain visible in the review.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000135",
+        "sequence": 135,
+        "sent_at": "2025-05-07 10:59:35.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000134",
+        "message_type": "text",
+        "content": "I'll coordinate those requests. Before any closure decision, each owner should report an evidence-based outcome or explicitly identify the remaining gap.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000136",
+        "sequence": 136,
+        "sent_at": "2025-05-07 10:59:39.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000135",
+        "message_type": "text",
+        "content": "I'll distinguish unavailable evidence from a negative finding. No response to a request should become 'no constraint found.'",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000137",
+        "sequence": 137,
+        "sent_at": "2025-05-07 10:59:44.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000136",
+        "message_type": "text",
+        "content": "Yes. Taylor, one final evidence summary, with the inference clearly separated?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000138",
+        "sequence": 138,
+        "sent_at": "2025-05-07 10:59:50.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000137",
+        "message_type": "text",
+        "content": "Looking back at 10:41:27 through 10:41:30, all four supplied samples are below 600 Mbps, with scheduled RB counts below 160.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000139",
+        "sequence": 139,
+        "sent_at": "2025-05-07 10:59:55.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000138",
+        "message_type": "text",
+        "content": "Reduced scheduled allocation remains my leading explanation for the dip. Why allocation fell is still unverified; demand and resource constraints need separate checks.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000140",
+        "sequence": 140,
+        "sent_at": "2025-05-07 11:00:00.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000138",
+        "message_type": "text",
+        "content": "Keep 'below 160' scoped to those four samples, please. It isn't a claim that the entire supplied window averages below 160.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000141",
+        "sequence": 141,
+        "sent_at": "2025-05-07 11:00:05.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000139",
+        "message_type": "text",
+        "content": "I'll keep coverage and mobility as competing checks, not confirmed causes. Any recommendation to change tilt or mobility settings should wait for supporting evidence.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000142",
+        "sequence": 142,
+        "sent_at": "2025-05-07 11:00:10.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000139",
+        "message_type": "text",
+        "content": "Also, the 953.2 Mbps sample at 10:41:31 is part of the original capture, not a successful retest.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000143",
+        "sequence": 143,
+        "sent_at": "2025-05-07 11:00:15.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000140",
+        "message_type": "text",
+        "content": "And cell utilization remains unknown in the supplied samples. I'll request supporting resource evidence rather than relabel scheduled RB counts as utilization.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000144",
+        "sequence": 144,
+        "sent_at": "2025-05-07 11:00:20.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0014:chat:000143",
+        "message_type": "text",
+        "content": "For my proposed configuration check, I'll record verified carrier and bandwidth details with sources before attempting any resource-percentage calculation.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000145",
+        "sequence": 145,
+        "sent_at": "2025-05-07 11:00:25.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000144",
+        "message_type": "text",
+        "content": "Please bring evidence gaps back alongside findings. We're assigning checks here, not authorizing a configuration change.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000146",
+        "sequence": 146,
+        "sent_at": "2025-05-07 11:00:30.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0014:chat:000145",
+        "message_type": "text_with_meme",
+        "content": "Understood. A useful lead, not a fix announcement. <keeping the checklist open meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000147",
+        "sequence": 147,
+        "sent_at": "2025-05-07 11:00:34.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0014:chat:000139",
+        "message_type": "text",
+        "content": "I'll test that lead against verified offered traffic and allocation evidence, and explicitly flag any counterexamples rather than filtering them out.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000148",
+        "sequence": 148,
+        "sent_at": "2025-05-07 11:00:39.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0014:chat:000145",
+        "message_type": "text",
+        "content": "Repeat-drive proposal stays pending. I'll include synchronized capture requirements and documented demand in the proposed test scope.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000149",
+        "sequence": 149,
+        "sent_at": "2025-05-07 11:00:43.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0014:chat:000147",
+        "message_type": "text",
+        "content": "I'll report availability and timing limitations first, then any supported findings. Missing records will remain an explicit gap.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0014:chat:000150",
+        "sequence": 150,
+        "sent_at": "2025-05-07 11:00:48.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0014:chat:000149",
+        "message_type": "text",
+        "content": "Leaving the investigation open pending those checks. No change or validation outcome is established here; we'll review the evidence before deciding next steps.",
+        "attachments": []
+      }
+    ],
+    "plain_text_lines": [
+      "[2025-05-07 10:46:48.000000] Engineer 1 (male): \"Looking back at the drive samples, MAC DL throughput is below 600 Mbps at 10:41:27 through 10:41:30. Can we review that interval?\"",
+      "[2025-05-07 10:46:53.000000] Engineer 3 (male): \"Yes. Keep this retrospective: separate what the samples show from explanations and checks we still need.\"",
+      "[2025-05-07 10:46:58.000000] Engineer 4 (female): \"Could you give the throughput values in timestamp order first? Then let's align serving PCI, RF and scheduled RB counts.\"",
+      "[2025-05-07 10:47:04.000000] Engineer 1 (male): \"At 10:41:27, :28, :29 and :30 respectively: 378.62, 392.31, 371.0 and 340.07 Mbps.\"",
+      "[2025-05-07 10:47:09.000000] Engineer 2 (female): \"Could be coverage, allocation or mobility-related. What's immediately before and after? I'd rather not start by blaming tilt.\"",
+      "[2025-05-07 10:47:15.000000] Engineer 4 (female): \"The adjacent samples are 1071.69 Mbps at 10:41:26 and 953.2 Mbps at 10:41:31. Those are historical comparison points, not retest results.\"",
+      "[2025-05-07 10:47:20.000000] Engineer 6 (female): \"I'll keep scheduled RB counts separate from utilization in our notes. Please don't turn the count into a load percentage.\"",
+      "[2025-05-07 10:47:25.000000] Engineer 5 (male): \"I'll handle the engineering-table cross-check. First, Alex, which serving PCIs appear across the dip?\"",
+      "[2025-05-07 10:47:31.000000] Engineer 1 (male): \"PCI 697 at 10:41:27 and :28; PCI 591 at :29 and :30. So the dip starts before that sampled serving-cell change.\"",
+      "[2025-05-07 10:47:36.000000] Engineer 2 (female): \"That timing matters. A serving-PCI change alone doesn't establish handover signaling or make frequent handovers the explanation here.\"",
+      "[2025-05-07 10:47:40.000000] Engineer 3 (male): \"One timeline before six theories, please. <thinking hard meme>\"",
+      "[2025-05-07 10:47:45.000000] Engineer 4 (female): \"For 10:41:27, the aligned row is PCI 697, SS-RSRP -77.57 dBm, SS-SINR 19.98 dB, throughput 378.62 Mbps and scheduled RB count 102.425.\"",
+      "[2025-05-07 10:47:51.000000] Engineer 2 (female): \"That row doesn't immediately point to weak coverage. Can we compare its RF and allocation with 10:41:26 before drawing a conclusion?\"",
+      "[2025-05-07 10:47:56.000000] Engineer 6 (female): \"Also preserve the field definition: DL RB Num includes zero. Cell PRB utilization is unknown in these supplied records.\"",
+      "[2025-05-07 10:48:01.000000] Engineer 3 (male): \"Taylor, take that comparison next. Alex, check speed alongside it; Casey and Riley, keep configuration and resource questions separate from observed facts.\"",
+      "[2025-05-07 10:48:06.000000] Engineer 4 (female): \"Looking back at 10:41:26: PCI 697, -80.48 dBm SS-RSRP, 19.35 dB SS-SINR, 1071.69 Mbps and 204.11 scheduled RBs.\"",
+      "[2025-05-07 10:48:11.000000] Engineer 2 (female): \"At :27, both RF readings are higher numerically, yet throughput and RB count fall. A simple weak-coverage explanation doesn't fit that transition well.\"",
+      "[2025-05-07 10:48:16.000000] Engineer 1 (male): \"Speed check for the four low-throughput rows: 8, 4, 2 and 12 km/h at 10:41:27 through :30, respectively.\"",
+      "[2025-05-07 10:48:20.000000] Engineer 5 (male): \"Before proposing a tilt change, let's compare the remaining rows. One transition isn't enough to diagnose antenna geometry.\"",
+      "[2025-05-07 10:48:25.000000] Engineer 6 (female): \"Could we also check whether offered traffic stayed comparable? I'd leave demand limitation versus resource restriction open until we have supporting evidence.\"",
+      "[2025-05-07 10:48:29.000000] Engineer 3 (male): \"Keep that as a proposed check, Riley. Taylor, please finish the paired rows before we rank explanations.\"",
+      "[2025-05-07 10:48:35.000000] Engineer 4 (female): \"On it. Keeping the columns lined up this time. <spreadsheet concentration meme>\"",
+      "[2025-05-07 10:48:40.000000] Engineer 4 (female): \"Next historical row, 10:41:28: PCI 697, 392.31 Mbps and 100.575 scheduled RBs; SS-RSRP -78.89 dBm, SS-SINR 18.89 dB.\"",
+      "[2025-05-07 10:48:46.000000] Engineer 4 (female): \"At 10:41:29: PCI 591, 371.0 Mbps and 102.555 scheduled RBs; SS-RSRP -86.42 dBm, SS-SINR 15.02 dB.\"",
+      "[2025-05-07 10:48:51.000000] Engineer 1 (male): \"That confirms the sampled PCI order I mentioned: 697 through :28, then 591 at :29. The low throughput is already present before that change.\"",
+      "[2025-05-07 10:48:57.000000] Engineer 4 (female): \"At 10:41:30: still PCI 591, 340.07 Mbps and 103.455 scheduled RBs; SS-RSRP -81.85 dBm, SS-SINR 16.14 dB.\"",
+      "[2025-05-07 10:49:03.000000] Engineer 2 (female): \"From :29 to :30, RF improves numerically but throughput falls further. RF alone isn't explaining the ordering of those two samples either.\"",
+      "[2025-05-07 10:49:07.000000] Engineer 6 (female): \"All four low-throughput rows have scheduled RB counts below 160. That's an allocation association, not a cell-load percentage or proof of congestion.\"",
+      "[2025-05-07 10:49:12.000000] Engineer 5 (male): \"Please keep that statement scoped to those four rows. It isn't a claim that the entire supplied window averages below 160.\"",
+      "[2025-05-07 10:49:16.000000] Engineer 3 (male): \"Good distinction. Next, compare the historical recovery sample and the other baseline rows; keep the allocation explanation provisional.\"",
+      "[2025-05-07 10:49:22.000000] Engineer 4 (female): \"Looking back at 10:41:31: PCI 591, 953.2 Mbps and 207.14 scheduled RBs; SS-RSRP -78.26 dBm, SS-SINR 22.46 dB.\"",
+      "[2025-05-07 10:49:27.000000] Engineer 2 (female): \"So allocation and RF both improve at :31. Useful comparison, but it doesn't isolate allocation as the only influence.\"",
+      "[2025-05-07 10:49:31.000000] Engineer 3 (male): \"Fair challenge. Let's keep both columns in view. <thinking hard meme>\"",
+      "[2025-05-07 10:49:37.000000] Engineer 4 (female): \"Earlier baseline: 10:41:24 has PCI 697, 923.67 Mbps and 205.21 RBs; 10:41:25 has PCI 697, 911.93 Mbps and 204.72 RBs.\"",
+      "[2025-05-07 10:49:42.000000] Engineer 1 (male): \"Speeds for those two baseline rows are 38 and 16 km/h, respectively. Neither exceeds the supplied 40 km/h candidate.\"",
+      "[2025-05-07 10:49:48.000000] Engineer 1 (male): \"The four low-throughput rows at 10:41:27–10:41:30 show 8, 4, 2 and 12 km/h. Excess speed doesn't fit those samples.\"",
+      "[2025-05-07 10:49:53.000000] Engineer 6 (female): \"Before anyone calls the baseline lightly loaded: PRB utilization is unknown in these records. Those RB numbers are not percentages.\"",
+      "[2025-05-07 10:49:58.000000] Engineer 5 (male): \"I'll propose checking the missing carrier and bandwidth information before attempting any utilization conversion. No denominator assumed.\"",
+      "[2025-05-07 10:50:02.000000] Engineer 3 (male): \"Yes, keep that check pending. Please finish the last two source rows first.\"",
+      "[2025-05-07 10:50:08.000000] Engineer 4 (female): \"At 10:41:32: PCI 591, 897.97 Mbps, 184.69 RBs, SS-RSRP -73.51 dBm and SS-SINR 23.07 dB.\"",
+      "[2025-05-07 10:50:14.000000] Engineer 4 (female): \"Final supplied sample, 10:41:33: PCI 591, 1182.36 Mbps, 207.82 RBs, SS-RSRP -78.17 dBm and SS-SINR 22.24 dB.\"",
+      "[2025-05-07 10:50:19.000000] Engineer 2 (female): \"From :32 to :33, throughput rises despite numerically lower SS-RSRP and SS-SINR. Again, a simple RF-only explanation is inadequate.\"",
+      "[2025-05-07 10:50:24.000000] Engineer 1 (male): \"Speeds at :31, :32 and :33 are 16, 22 and 37 km/h. These are historical samples, not a repeat drive.\"",
+      "[2025-05-07 10:50:30.000000] Engineer 6 (female): \"Could we request offered-traffic evidence alongside scheduler allocation? Lower allocation might reflect lower demand rather than an allocation restriction.\"",
+      "[2025-05-07 10:50:35.000000] Engineer 5 (male): \"Agreed. I'd check demand and any resource restrictions separately; neither should become a confirmed configuration finding from this table alone.\"",
+      "[2025-05-07 10:50:40.000000] Engineer 4 (female): \"For now, the four low-throughput rows all have scheduled RB counts below 160. That's a sample association, not proof of a restriction.\"",
+      "[2025-05-07 10:50:46.000000] Engineer 2 (female): \"And don't extend that statement to the whole-window average. Keep the low-throughput subset explicit.\"",
+      "[2025-05-07 10:50:51.000000] Engineer 1 (male): \"Looking back at :27 and :28, both still serve PCI 697. The dip starts before PCI 591 appears as serving at :29.\"",
+      "[2025-05-07 10:50:56.000000] Engineer 6 (female): \"That establishes a sampled serving-cell change. Without signaling evidence, I'd avoid saying we've confirmed a completed handover or its interruption time.\"",
+      "[2025-05-07 10:51:02.000000] Engineer 3 (male): \"Agreed. Casey, let's review the engineering rows next, without turning parameter values into a diagnosis.\"",
+      "[2025-05-07 10:51:08.000000] Engineer 5 (male): \"I'll take PCI 697 first, then PCI 591. Please challenge any interpretation that goes beyond those rows.\"",
+      "[2025-05-07 10:51:15.000000] Engineer 2 (female): \"Ready. Parameter-reading hat on, change-request hat off. <thinking hard meme>\"",
+      "[2025-05-07 10:51:20.000000] Engineer 5 (male): \"PCI 697 maps to gNodeB 0000285, cell 17: mechanical downtilt 15 degrees, raw Digital Tilt 255, beam scenario DEFAULT.\"",
+      "[2025-05-07 10:51:26.000000] Engineer 5 (male): \"Important decoding point: 255 means the default electronic downtilt of 6 degrees here. It does not mean 255 degrees.\"",
+      "[2025-05-07 10:51:31.000000] Engineer 1 (male): \"Good catch to spell out. <careful reading meme>\"",
+      "[2025-05-07 10:51:37.000000] Engineer 5 (male): \"PCI 591 is gNodeB 0000285, cell 2: mechanical downtilt 5 degrees, digital tilt 10 degrees, beam scenario SCENARIO_2.\"",
+      "[2025-05-07 10:51:43.000000] Engineer 5 (male): \"Under the supplied beam-scenario mapping, DEFAULT and SCENARIO_2 both have 6-degree vertical beamwidth.\"",
+      "[2025-05-07 10:51:49.000000] Engineer 2 (female): \"Those settings alone don't establish weak far-end coverage. At the first dip sample, PCI 697 still has SS-RSRP -77.57 dBm and SS-SINR 19.98 dB.\"",
+      "[2025-05-07 10:51:55.000000] Engineer 6 (female): \"So let's keep geometry review as a proposed check, not jump straight to a tilt change.\"",
+      "[2025-05-07 10:52:00.000000] Engineer 3 (male): \"Yes. Next, compare the neighbor evidence and ask what it actually supports. No configuration change proposed for approval yet.\"",
+      "[2025-05-07 10:52:06.000000] Engineer 1 (male): \"Looking back at 10:41:27, neighbor PCI 591 has filtered Tx BRSRP -90.58 dBm. That row doesn't give its throughput.\"",
+      "[2025-05-07 10:52:11.000000] Engineer 4 (female): \"At 10:41:29, PCI 591 is serving with 371.0 Mbps. At 10:41:31 it's still serving, with 953.2 Mbps.\"",
+      "[2025-05-07 10:52:17.000000] Engineer 2 (female): \"Those are different times and positions, not a simultaneous throughput comparison. They don't establish that the neighbor offered higher throughput during the dip.\"",
+      "[2025-05-07 10:52:22.000000] Engineer 6 (female): \"Could we keep that explanation unverified rather than turn it into a handover-threshold diagnosis?\"",
+      "[2025-05-07 10:52:26.000000] Engineer 3 (male): \"Yes. Keep the question as neighbor throughput; don't substitute a different configuration claim.\"",
+      "[2025-05-07 10:52:32.000000] Engineer 5 (male): \"For the overlap question: PCI 697 and PCI 591 share gNodeB 0000285, but their engineering rows list different antenna coordinates.\"",
+      "[2025-05-07 10:52:38.000000] Engineer 5 (male): \"PCI 240 belongs to gNodeB 0000255; PCI 926 belongs to 0000556. Carrier frequency isn't provided in these engineering rows.\"",
+      "[2025-05-07 10:52:44.000000] Engineer 2 (female): \"Right. A neighbor listing alone doesn't demonstrate severe co-frequency overlap. We'd need carrier confirmation and supporting RF evidence.\"",
+      "[2025-05-07 10:52:49.000000] Engineer 4 (female): \"Also, serving SS-RSRP and neighbor filtered Tx BRSRP are different measurement bases. Please don't subtract them into a like-for-like dominance margin.\"",
+      "[2025-05-07 10:52:53.000000] Engineer 1 (male): \"Understood. Keeping those columns separate. <careful comparison meme>\"",
+      "[2025-05-07 10:52:59.000000] Engineer 6 (female): \"What about PCI modulo 30? Can we check the observed serving pair without assuming interference?\"",
+      "[2025-05-07 10:53:05.000000] Engineer 5 (male): \"697 mod 30 is 7; 591 mod 30 is 21. Those two don't match.\"",
+      "[2025-05-07 10:53:12.000000] Engineer 2 (female): \"That doesn't support a modulo match for this pair. Even a match elsewhere would need additional evidence before attributing interference.\"",
+      "[2025-05-07 10:53:18.000000] Engineer 3 (male): \"Keep any broader interference check pending. Let's finish mobility next, then return to the allocation comparison.\"",
+      "[2025-05-07 10:53:25.000000] Engineer 1 (male): \"The four dip samples at 10:41:27–10:41:30 show speeds of 8, 4, 2 and 12 km/h respectively. None exceeds 40 km/h.\"",
+      "[2025-05-07 10:53:31.000000] Engineer 4 (female): \"Across all ten supplied samples, the highest recorded speed is 38 km/h. The above-40 km/h explanation isn't supported here.\"",
+      "[2025-05-07 10:53:37.000000] Engineer 2 (female): \"Agreed for this sample set. Let's keep that separate from the frequent-handover hypothesis.\"",
+      "[2025-05-07 10:53:43.000000] Engineer 1 (male): \"Looking back at 10:41:24–10:41:33, serving PCI changes once in the sampled sequence: 697 to 591 at 10:41:29.\"",
+      "[2025-05-07 10:53:49.000000] Engineer 6 (female): \"That's a sampled serving-cell change, not a signaling trace. I'd request event evidence before calling it frequent handovers.\"",
+      "[2025-05-07 10:53:55.000000] Engineer 4 (female): \"Also, the dip starts at 10:41:27 on PCI 697. Both 10:41:27 and 10:41:28 are below 600 Mbps before that change.\"",
+      "[2025-05-07 10:54:01.000000] Engineer 5 (male): \"So a handover-only explanation would need to account for those earlier samples too. I wouldn't propose mobility configuration changes yet.\"",
+      "[2025-05-07 10:54:07.000000] Engineer 3 (male): \"Let's keep the change proposals parked until we have supporting evidence. <holding the change button meme>\"",
+      "[2025-05-07 10:54:13.000000] Engineer 2 (female): \"And PCI 591 still records 371.0 and 340.07 Mbps at 10:41:29 and 10:41:30. Changing serving PCI didn't immediately remove the dip.\"",
+      "[2025-05-07 10:54:19.000000] Engineer 6 (female): \"That doesn't establish a neighboring cell's higher throughput under comparable conditions. We only have the sampled serving-cell throughput.\"",
+      "[2025-05-07 10:54:25.000000] Engineer 1 (male): \"Understood. No shortcut from a neighbor listing to a throughput comparison.\"",
+      "[2025-05-07 10:54:30.000000] Engineer 3 (male): \"Taylor, bring us back to the allocation comparison. Please state the interval explicitly so we don't mix it with the whole window.\"",
+      "[2025-05-07 10:54:35.000000] Engineer 4 (female): \"For 10:41:27–10:41:30 only, the scheduled RB values are 102.425, 100.575, 102.555 and 103.455. All four are below 160.\"",
+      "[2025-05-07 10:54:41.000000] Engineer 5 (male): \"Those four values average 102.2525 RBs. That's the dip-subset average, not a claim that the full-window average is below 160.\"",
+      "[2025-05-07 10:54:47.000000] Engineer 4 (female): \"The bracketing samples are 204.11 RBs with 1071.69 Mbps at 10:41:26, and 207.14 RBs with 953.2 Mbps at 10:41:31.\"",
+      "[2025-05-07 10:54:53.000000] Engineer 2 (female): \"Reduced scheduled allocation is my leading explanation for the dip so far. Why allocation fell remains unverified; this comparison doesn't establish congestion.\"",
+      "[2025-05-07 10:54:59.000000] Engineer 6 (female): \"Could lower offered traffic explain fewer scheduled RBs instead? I'd want demand evidence before calling this a resource constraint.\"",
+      "[2025-05-07 10:55:04.000000] Engineer 4 (female): \"Yes, that's a competing hypothesis. Proposed check: align offered traffic and scheduler allocation before deciding which direction the relationship runs.\"",
+      "[2025-05-07 10:55:10.000000] Engineer 3 (male): \"Keep that distinction in the summary: allocation association first, underlying mechanism pending.\"",
+      "[2025-05-07 10:55:16.000000] Engineer 1 (male): \"Looking back at 10:41:30 and 10:41:31, both samples serve PCI 591. Throughput rises from 340.07 to 953.2 Mbps.\"",
+      "[2025-05-07 10:55:22.000000] Engineer 4 (female): \"And scheduled RBs rise from 103.455 to 207.14. Useful same-serving-PCI comparison, though SINR also changes from 16.14 to 22.46 dB.\"",
+      "[2025-05-07 10:55:27.000000] Engineer 2 (female): \"Right, not a controlled comparison. We shouldn't attribute the entire throughput rise to RB allocation alone.\"",
+      "[2025-05-07 10:55:33.000000] Engineer 5 (male): \"The earlier boundary helps: at 10:41:26–10:41:27, PCI stays 697 and SINR rises from 19.35 to 19.98 dB while throughput falls.\"",
+      "[2025-05-07 10:55:39.000000] Engineer 4 (female): \"Specifically, 1071.69 to 378.62 Mbps, alongside 204.11 to 102.425 RBs. That boundary doesn't show a serving SINR collapse.\"",
+      "[2025-05-07 10:55:44.000000] Engineer 2 (female): \"That weakens a simple RF-collapse explanation for the onset. It doesn't eliminate every RF contribution across the dip.\"",
+      "[2025-05-07 10:55:50.000000] Engineer 3 (male): \"Good catch on the caveat. Keep it beside the comparison, not buried in the footnotes. <carefully weighing evidence meme>\"",
+      "[2025-05-07 10:55:57.000000] Engineer 6 (female): \"I'd also request transport and admission evidence for the original interval, if available. Those are proposed checks, not observed faults.\"",
+      "[2025-05-07 10:56:03.000000] Engineer 5 (male): \"For configuration, I propose checking resource restrictions and verifying carrier bandwidth. No utilization conversion until the required denominator is verified.\"",
+      "[2025-05-07 10:56:09.000000] Engineer 1 (male): \"For a repeat drive, I'd capture offered traffic with throughput, RF and allocation on one clock. Would that address the demand ambiguity?\"",
+      "[2025-05-07 10:56:16.000000] Engineer 4 (female): \"It would help. If throughput drops below 600 Mbps without reduced allocation, we'd need to revisit how much this explanation covers.\"",
+      "[2025-05-07 10:56:23.000000] Engineer 3 (male): \"Keep that as an explicit challenge condition. Before assigning the checks, what evidence would distinguish low demand from restricted allocation?\"",
+      "[2025-05-07 10:56:29.000000] Engineer 4 (female): \"I'd request time-aligned offered traffic and scheduler queue evidence, if available. That would help test whether demand remained present during reduced allocation.\"",
+      "[2025-05-07 10:56:34.000000] Engineer 6 (female): \"I'll propose checking availability for the original interval first. If those records aren't available, demand versus restriction stays unresolved.\"",
+      "[2025-05-07 10:56:40.000000] Engineer 5 (male): \"Could we also verify any applicable resource restrictions? I'd want an authorized configuration source before suggesting a setting change.\"",
+      "[2025-05-07 10:56:45.000000] Engineer 2 (female): \"Yes, as a check—not a presumed restriction. Keep RF and mobility alternatives open until we have evidence that separates them.\"",
+      "[2025-05-07 10:56:51.000000] Engineer 1 (male): \"For the proposed repeat, should we document the traffic profile and test endpoint too, rather than just collecting another throughput trace?\"",
+      "[2025-05-07 10:56:57.000000] Engineer 4 (female): \"Please do. I'd compare allocation and throughput only after documenting offered demand and test conditions, with synchronized timestamps.\"",
+      "[2025-05-07 10:57:02.000000] Engineer 3 (male): \"That's a useful challenge plan. Let's keep the uncertainty visible as we hand off the checks. <keeping the checklist honest meme>\"",
+      "[2025-05-07 10:57:08.000000] Engineer 6 (female): \"For my proposed evidence request, I'll separate unavailable records from records that actually contradict a hypothesis. Missing isn't a clean result.\"",
+      "[2025-05-07 10:57:14.000000] Engineer 4 (female): \"Looking back at 10:41:27–10:41:30, all four sub-600 Mbps samples have scheduled RB counts below 160. Reduced allocation remains my leading explanation, not a verified underlying fault.\"",
+      "[2025-05-07 10:57:20.000000] Engineer 2 (female): \"Agreed as a working hypothesis. Let's not turn that interval-specific association into a claim that the whole-window average is below 160.\"",
+      "[2025-05-07 10:57:25.000000] Engineer 3 (male): \"Understood. Moving to ownership now; each check needs a validation condition, and none of these proposals authorizes a network change.\"",
+      "[2025-05-07 10:57:30.000000] Engineer 3 (male): \"Taylor, please own the proposed allocation-versus-demand review. State what would support the hypothesis and what would make us reconsider it.\"",
+      "[2025-05-07 10:57:37.000000] Engineer 4 (female): \"I'll own it. Reduced allocation under verified sustained demand would support an allocation constraint; evidence of falling demand would challenge that interpretation.\"",
+      "[2025-05-07 10:57:44.000000] Engineer 3 (male): \"Riley, please own the availability request for resource, admission and transport evidence. Record coverage of the original interval and any gaps.\"",
+      "[2025-05-07 10:57:52.000000] Engineer 6 (female): \"I'll own that request. Validation means documenting what is actually available and time-aligned; anything unavailable stays unknown, not cleared.\"",
+      "[2025-05-07 10:57:59.000000] Engineer 3 (male): \"Casey, please own the proposed configuration check: resource restrictions, carrier details and bandwidth. Keep requests separate from verified settings.\"",
+      "[2025-05-07 10:58:06.000000] Engineer 5 (male): \"I'll take it. I'd require an authorized configuration record and its effective time before treating any restriction as relevant to this interval.\"",
+      "[2025-05-07 10:58:12.000000] Engineer 6 (female): \"Could you include the resource-counter definition and denominator in that request? Let's avoid turning an allocation count into a utilization percentage.\"",
+      "[2025-05-07 10:58:19.000000] Engineer 5 (male): \"Yes. Proposed acceptance condition: sourced definitions and verified configuration values, with anything unavailable explicitly left unknown.\"",
+      "[2025-05-07 10:58:25.000000] Engineer 3 (male): \"Morgan, please own the competing RF and mobility checks. What evidence would justify moving those ahead of the allocation hypothesis?\"",
+      "[2025-05-07 10:58:33.000000] Engineer 2 (female): \"I'd require time-aligned, comparable RF evidence for a coverage or interference explanation, and signaling evidence before attributing the dip to handovers.\"",
+      "[2025-05-07 10:58:40.000000] Engineer 4 (female): \"Please also test whether an alternative explains the low-throughput samples on both sides of the sampled serving-PCI change.\"",
+      "[2025-05-07 10:58:47.000000] Engineer 2 (female): \"Agreed. Looking back, 10:41:27 and 10:41:28 still serve PCI 697; 10:41:29 and 10:41:30 serve PCI 591.\"",
+      "[2025-05-07 10:58:53.000000] Engineer 1 (male): \"For the proposed repeat drive, I'll request synchronized throughput, RF, serving PCI, scheduled allocation and offered-traffic capture.\"",
+      "[2025-05-07 10:59:00.000000] Engineer 3 (male): \"Please add documented test conditions and an explicit validation condition. This remains a proposal, not a scheduled or completed drive.\"",
+      "[2025-05-07 10:59:08.000000] Engineer 1 (male): \"Proposed validation: assess the 600 Mbps objective under documented demand, then check whether throughput tracks allocation across comparable test conditions.\"",
+      "[2025-05-07 10:59:15.000000] Engineer 4 (female): \"And retain counterexamples. Low throughput with ample allocation, or high throughput with reduced allocation, would make us revisit the explanation.\"",
+      "[2025-05-07 10:59:21.000000] Engineer 5 (male): \"Good handoff. I'll keep the configuration request separate from any change proposal. <carefully checking the checklist meme>\"",
+      "[2025-05-07 10:59:28.000000] Engineer 6 (female): \"I'll request timestamp resolution and interval coverage with each evidence set. Any alignment uncertainty should remain visible in the review.\"",
+      "[2025-05-07 10:59:35.000000] Engineer 3 (male): \"I'll coordinate those requests. Before any closure decision, each owner should report an evidence-based outcome or explicitly identify the remaining gap.\"",
+      "[2025-05-07 10:59:39.000000] Engineer 6 (female): \"I'll distinguish unavailable evidence from a negative finding. No response to a request should become 'no constraint found.'\"",
+      "[2025-05-07 10:59:44.000000] Engineer 3 (male): \"Yes. Taylor, one final evidence summary, with the inference clearly separated?\"",
+      "[2025-05-07 10:59:50.000000] Engineer 4 (female): \"Looking back at 10:41:27 through 10:41:30, all four supplied samples are below 600 Mbps, with scheduled RB counts below 160.\"",
+      "[2025-05-07 10:59:55.000000] Engineer 4 (female): \"Reduced scheduled allocation remains my leading explanation for the dip. Why allocation fell is still unverified; demand and resource constraints need separate checks.\"",
+      "[2025-05-07 11:00:00.000000] Engineer 5 (male): \"Keep 'below 160' scoped to those four samples, please. It isn't a claim that the entire supplied window averages below 160.\"",
+      "[2025-05-07 11:00:05.000000] Engineer 2 (female): \"I'll keep coverage and mobility as competing checks, not confirmed causes. Any recommendation to change tilt or mobility settings should wait for supporting evidence.\"",
+      "[2025-05-07 11:00:10.000000] Engineer 1 (male): \"Also, the 953.2 Mbps sample at 10:41:31 is part of the original capture, not a successful retest.\"",
+      "[2025-05-07 11:00:15.000000] Engineer 6 (female): \"And cell utilization remains unknown in the supplied samples. I'll request supporting resource evidence rather than relabel scheduled RB counts as utilization.\"",
+      "[2025-05-07 11:00:20.000000] Engineer 5 (male): \"For my proposed configuration check, I'll record verified carrier and bandwidth details with sources before attempting any resource-percentage calculation.\"",
+      "[2025-05-07 11:00:25.000000] Engineer 3 (male): \"Please bring evidence gaps back alongside findings. We're assigning checks here, not authorizing a configuration change.\"",
+      "[2025-05-07 11:00:30.000000] Engineer 2 (female): \"Understood. A useful lead, not a fix announcement. <keeping the checklist open meme>\"",
+      "[2025-05-07 11:00:34.000000] Engineer 4 (female): \"I'll test that lead against verified offered traffic and allocation evidence, and explicitly flag any counterexamples rather than filtering them out.\"",
+      "[2025-05-07 11:00:39.000000] Engineer 1 (male): \"Repeat-drive proposal stays pending. I'll include synchronized capture requirements and documented demand in the proposed test scope.\"",
+      "[2025-05-07 11:00:43.000000] Engineer 6 (female): \"I'll report availability and timing limitations first, then any supported findings. Missing records will remain an explicit gap.\"",
+      "[2025-05-07 11:00:48.000000] Engineer 3 (male): \"Leaving the investigation open pending those checks. No change or validation outcome is established here; we'll review the evidence before deciding next steps.\""
+    ],
+    "open_actions": [
+      {
+        "action_id": "M-0014:chat_action:000001",
+        "owner_id": "E04",
+        "description": "Compare the historical 10:41:26 and 10:41:27 samples across throughput, serving PCI, RF and scheduled RB count.",
+        "validation_criterion": "Report the paired source values with their original timestamps and distinguish observations from interpretation.",
+        "status": "planned"
+      },
+      {
+        "action_id": "M-0014:chat_action:000002",
+        "owner_id": "E01",
+        "description": "Check recorded vehicle speeds alongside the throughput dip.",
+        "validation_criterion": "Use the original GPS speed fields and assess the supplied 40 km/h candidate without inferring unrecorded motion.",
+        "status": "planned"
+      },
+      {
+        "action_id": "M-0014:chat_action:000003",
+        "owner_id": "E05",
+        "description": "Cross-check serving-cell identities against the supplied engineering table.",
+        "validation_criterion": "Identify the corresponding source engineering rows and preserve raw configuration values and supplied parameter interpretations.",
+        "status": "planned"
+      },
+      {
+        "action_id": "M-0014:chat_action:000004",
+        "owner_id": "E06",
+        "description": "Track resource questions separately from observed scheduled RB counts.",
+        "validation_criterion": "Keep utilization and unsupported resource explanations unknown unless supporting evidence becomes available.",
+        "status": "planned"
+      }
+    ]
+  },
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "message_alignment": [
+      {
+        "message_id": "M-0014:chat:000001",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "timestamp",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed",
+          "coordination"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000002",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000003",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000004",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "timestamp",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000005",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "hypothesis",
+          "planned"
+        ],
+        "provenance": "unknown",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000006",
+        "observed_event_times": [
+          "2025-05-07 10:41:26.000000",
+          "2025-05-07 10:41:31.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003",
+          "S-METRIC-0008"
+        ],
+        "field_paths": [
+          "timestamp",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000007",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000008",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000009",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "timestamp",
+          "serving_pci",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Serving PCI is 697 in the first two low-throughput samples and 591 in the following two.",
+            "provenance": "source"
+          },
+          {
+            "claim": "The throughput dip begins before the sampled serving-cell change.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000010",
+        "observed_event_times": [
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "timestamp",
+          "serving_pci"
+        ],
+        "claim_types": [
+          "hypothesis"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000011",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000012",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004"
+        ],
+        "field_paths": [
+          "timestamp",
+          "serving_pci",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db",
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000013",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004"
+        ],
+        "field_paths": [
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db"
+        ],
+        "claim_types": [
+          "hypothesis",
+          "planned"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000014",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004"
+        ],
+        "field_paths": [
+          "SOURCE_CASE_JSON.question:5G KPI PCell Layer1 DL RB Num (Including 0)",
+          "CANONICAL_METRICS_JSONL[S-METRIC-0004].prb_utilization_pct"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The supplied DL RB count field includes zero.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Cell PRB utilization is unknown.",
+            "provenance": "unknown"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000015",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000016",
+        "observed_event_times": [
+          "2025-05-07 10:41:26.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db",
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000017",
+        "observed_event_times": [
+          "2025-05-07 10:41:26.000000",
+          "2025-05-07 10:41:27.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003",
+          "S-METRIC-0004"
+        ],
+        "field_paths": [
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db",
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "RF readings increase numerically while throughput and scheduled RB count decrease between the two rows.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "A simple weak-coverage explanation fits this transition poorly.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000018",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "timestamp",
+          "gps_speed_kmh",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000019",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000020",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "hypothesis"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000021",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000022",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000023",
+        "observed_event_times": [
+          "2025-05-07 10:41:28.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0005"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000024",
+        "observed_event_times": [
+          "2025-05-07 10:41:29.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000025",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "timestamp",
+          "serving_pci",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000026",
+        "observed_event_times": [
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000027",
+        "observed_event_times": [
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000028",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero",
+          "prb_utilization_pct"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Each of the four low-throughput rows has a scheduled RB count below 160.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "The association does not establish utilization or congestion.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000029",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000030",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000031",
+        "observed_event_times": [
+          "2025-05-07 10:41:31.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0008"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000032",
+        "observed_event_times": [
+          "2025-05-07 10:41:30.000000",
+          "2025-05-07 10:41:31.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0007",
+          "S-METRIC-0008"
+        ],
+        "field_paths": [
+          "dl_rb_num_including_zero",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000033",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000034",
+        "observed_event_times": [
+          "2025-05-07 10:41:24.000000",
+          "2025-05-07 10:41:25.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000035",
+        "observed_event_times": [
+          "2025-05-07 10:41:24.000000",
+          "2025-05-07 10:41:25.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002"
+        ],
+        "field_paths": [
+          "gps_speed_kmh",
+          "SOURCE_CASE_JSON.question.C7"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The two speeds are 38 and 16 km/h.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Neither speed exceeds the supplied candidate threshold.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000036",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "gps_speed_kmh",
+          "mac_dl_throughput_mbps",
+          "SOURCE_CASE_JSON.question.C7"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The four speeds are 8, 4, 2 and 12 km/h.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Exceeding 40 km/h is unsupported for these low-throughput samples.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000037",
+        "observed_event_times": [
+          "2025-05-07 10:41:24.000000",
+          "2025-05-07 10:41:25.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002"
+        ],
+        "field_paths": [
+          "prb_utilization_pct",
+          "dl_rb_num_including_zero"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "PRB utilization is unknown.",
+            "provenance": "unknown"
+          },
+          {
+            "claim": "The supplied RB field is a count, not a utilization percentage.",
+            "provenance": "source"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000038",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000039",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000040",
+        "observed_event_times": [
+          "2025-05-07 10:41:32.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0009"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000041",
+        "observed_event_times": [
+          "2025-05-07 10:41:33.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "timestamp",
+          "serving_pci",
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000042",
+        "observed_event_times": [
+          "2025-05-07 10:41:32.000000",
+          "2025-05-07 10:41:33.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "mac_dl_throughput_mbps",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000043",
+        "observed_event_times": [
+          "2025-05-07 10:41:31.000000",
+          "2025-05-07 10:41:32.000000",
+          "2025-05-07 10:41:33.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "timestamp",
+          "gps_speed_kmh"
+        ],
+        "claim_types": [
+          "observed",
+          "coordination"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000044",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Request time-aligned offered-traffic evidence.",
+            "provenance": "synthetic"
+          },
+          {
+            "claim": "Lower demand is an unverified alternative explanation.",
+            "provenance": "unknown"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000045",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000046",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "All four low-throughput samples have scheduled RB counts below 160.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "The association does not establish an allocation restriction.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000047",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000048",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "timestamp",
+          "serving_pci",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "PCI 697 serves the first two low-throughput samples; PCI 591 serves the next sample.",
+            "provenance": "source"
+          },
+          {
+            "claim": "The sampled dip begins before the sampled serving-cell change.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000049",
+        "observed_event_times": [
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "serving_pci"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The rows establish a sampled serving-cell change only.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Handover completion and interruption duration remain unverified.",
+            "provenance": "unknown"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000050",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000051",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000052",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000053",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0002"
+        ],
+        "field_paths": [
+          "gnodeb_id",
+          "cell_id",
+          "pci",
+          "mechanical_downtilt",
+          "digital_tilt_raw",
+          "beam_scenario"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000054",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0002"
+        ],
+        "field_paths": [
+          "digital_tilt_raw",
+          "digital_tilt_deg"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Raw Digital Tilt 255 represents the default electronic downtilt of 6 degrees under the supplied interpretation.",
+            "provenance": "source"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000055",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000056",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0004"
+        ],
+        "field_paths": [
+          "gnodeb_id",
+          "cell_id",
+          "pci",
+          "mechanical_downtilt",
+          "digital_tilt_deg",
+          "beam_scenario"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000057",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0002",
+          "S-CELL-0004"
+        ],
+        "field_paths": [
+          "beam_scenario",
+          "vertical_beamwidth_deg"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000058",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000"
+        ],
+        "source_refs": [
+          "S-CELL-0002",
+          "S-CELL-0004",
+          "S-METRIC-0004"
+        ],
+        "field_paths": [
+          "mechanical_downtilt",
+          "digital_tilt_deg",
+          "vertical_beamwidth_deg",
+          "serving_pci",
+          "serving_ss_rsrp_dbm",
+          "serving_ss_sinr_db"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The first low-throughput sample serves PCI 697 with SS-RSRP -77.57 dBm and SS-SINR 19.98 dB.",
+            "provenance": "source"
+          },
+          {
+            "claim": "The listed engineering settings alone do not establish weak far-end coverage.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000059",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000060",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000061",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004"
+        ],
+        "field_paths": [
+          "neighbors[0].pci",
+          "neighbors[0].filtered_tx_brsrp_dbm"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Neighbor PCI and filtered Tx BRSRP value.",
+            "provenance": "source"
+          },
+          {
+            "claim": "The row contains no neighbor throughput measurement.",
+            "provenance": "source"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000062",
+        "observed_event_times": [
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:31.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006",
+          "S-METRIC-0008"
+        ],
+        "field_paths": [
+          "timestamp",
+          "serving_pci",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000063",
+        "observed_event_times": [
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:31.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006",
+          "S-METRIC-0008"
+        ],
+        "field_paths": [
+          "timestamp",
+          "longitude",
+          "latitude",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000064",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000065",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000066",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0002",
+          "S-CELL-0004"
+        ],
+        "field_paths": [
+          "pci",
+          "gnodeb_id",
+          "longitude",
+          "latitude"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000067",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0003",
+          "S-CELL-0006"
+        ],
+        "field_paths": [
+          "pci",
+          "gnodeb_id",
+          "source_tables.engineering.parsed_fields"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "PCI-to-gNodeB mappings.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Carrier frequency is absent from the supplied engineering rows.",
+            "provenance": "source"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000068",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-CELL-0003",
+          "S-CELL-0006"
+        ],
+        "field_paths": [
+          "neighbors",
+          "source_tables.engineering.parsed_fields"
+        ],
+        "claim_types": [
+          "hypothesis",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The available neighbor listing does not establish severe co-frequency overlap.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Request carrier confirmation and supporting RF evidence.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000069",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004"
+        ],
+        "field_paths": [
+          "serving_ss_rsrp_dbm",
+          "neighbors[0].filtered_tx_brsrp_dbm"
+        ],
+        "claim_types": [
+          "observed",
+          "coordination"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The source labels identify different serving and neighbor measurement bases.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Do not interpret their subtraction as an equivalent-metric dominance margin.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000070",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000071",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000072",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0002",
+          "S-CELL-0004"
+        ],
+        "field_paths": [
+          "pci"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000073",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0002",
+          "S-CELL-0004"
+        ],
+        "field_paths": [
+          "pci"
+        ],
+        "claim_types": [
+          "hypothesis",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The pair has different modulo-30 remainders.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Require additional evidence before attributing interference to any other match.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000074",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000075",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "timestamp",
+          "gps_speed_kmh"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The four historical speed values.",
+            "provenance": "source"
+          },
+          {
+            "claim": "None of these speeds exceeds 40 km/h.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000076",
+        "observed_event_times": [
+          "2025-05-07 10:41:24.000000",
+          "2025-05-07 10:41:25.000000",
+          "2025-05-07 10:41:26.000000",
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000",
+          "2025-05-07 10:41:31.000000",
+          "2025-05-07 10:41:32.000000",
+          "2025-05-07 10:41:33.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "gps_speed_kmh"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000077",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000078",
+        "observed_event_times": [
+          "2025-05-07 10:41:24.000000",
+          "2025-05-07 10:41:25.000000",
+          "2025-05-07 10:41:26.000000",
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000",
+          "2025-05-07 10:41:31.000000",
+          "2025-05-07 10:41:32.000000",
+          "2025-05-07 10:41:33.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "timestamp",
+          "serving_pci"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000079",
+        "observed_event_times": [
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "serving_pci"
+        ],
+        "claim_types": [
+          "observed",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The samples establish a serving-cell change, not signaling events.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Request event evidence before attributing frequent handovers.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000080",
+        "observed_event_times": [
+          "2025-05-07 10:41:26.000000",
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "timestamp",
+          "serving_pci",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000081",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "hypothesis",
+          "coordination"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "A handover-only explanation must account for the earlier low-throughput samples.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Defer mobility configuration proposals.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000082",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000083",
+        "observed_event_times": [
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "timestamp",
+          "serving_pci",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "PCI 591 records 371.0 and 340.07 Mbps at the stated times.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Low throughput continues in the first samples after the serving-PCI change.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000084",
+        "observed_event_times": [
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "mac_dl_throughput_mbps",
+          "neighbors"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000085",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000086",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000087",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "timestamp",
+          "dl_rb_num_including_zero"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The four scheduled RB values in chronological order.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Each of the four values is below 160.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000088",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "dl_rb_num_including_zero"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "derived",
+        "derivation": "(102.425 + 100.575 + 102.555 + 103.455) / 4 = 102.2525; applies only to the four dip samples.",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000089",
+        "observed_event_times": [
+          "2025-05-07 10:41:26.000000",
+          "2025-05-07 10:41:31.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003",
+          "S-METRIC-0008"
+        ],
+        "field_paths": [
+          "timestamp",
+          "dl_rb_num_including_zero",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000090",
+        "observed_event_times": [
+          "2025-05-07 10:41:26.000000",
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000",
+          "2025-05-07 10:41:31.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008"
+        ],
+        "field_paths": [
+          "dl_rb_num_including_zero",
+          "mac_dl_throughput_mbps",
+          "prb_utilization_pct"
+        ],
+        "claim_types": [
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Reduced scheduled allocation is the leading working explanation based on the paired samples.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "The underlying allocation cause and any congestion attribution remain unverified.",
+            "provenance": "unknown"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000091",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "hypothesis",
+          "planned"
+        ],
+        "provenance": "unknown",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000092",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "hypothesis",
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000093",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000094",
+        "observed_event_times": [
+          "2025-05-07 10:41:30.000000",
+          "2025-05-07 10:41:31.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0007",
+          "S-METRIC-0008"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Both samples serve PCI 591.",
+            "provenance": "source",
+            "fields": [
+              "serving_pci"
+            ]
+          },
+          {
+            "claim": "Throughput rises from 340.07 to 953.2 Mbps.",
+            "provenance": "derived",
+            "fields": [
+              "timestamp",
+              "mac_dl_throughput_mbps"
+            ]
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000095",
+        "observed_event_times": [
+          "2025-05-07 10:41:30.000000",
+          "2025-05-07 10:41:31.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0007",
+          "S-METRIC-0008"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Scheduled RBs rise from 103.455 to 207.14.",
+            "provenance": "derived",
+            "fields": [
+              "dl_rb_num_including_zero"
+            ]
+          },
+          {
+            "claim": "Serving PCI is unchanged and SINR changes from 16.14 to 22.46 dB.",
+            "provenance": "derived",
+            "fields": [
+              "serving_pci",
+              "serving_ss_sinr_db"
+            ]
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000096",
+        "observed_event_times": [
+          "2025-05-07 10:41:30.000000",
+          "2025-05-07 10:41:31.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0007",
+          "S-METRIC-0008"
+        ],
+        "claim_types": [
+          "hypothesis"
+        ],
+        "provenance": "derived",
+        "fields": [
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero",
+          "serving_ss_sinr_db"
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000097",
+        "observed_event_times": [
+          "2025-05-07 10:41:26.000000",
+          "2025-05-07 10:41:27.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003",
+          "S-METRIC-0004"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "derived",
+        "fields": [
+          "timestamp",
+          "serving_pci",
+          "serving_ss_sinr_db",
+          "mac_dl_throughput_mbps"
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000098",
+        "observed_event_times": [
+          "2025-05-07 10:41:26.000000",
+          "2025-05-07 10:41:27.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003",
+          "S-METRIC-0004"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Throughput falls from 1071.69 to 378.62 Mbps and RBs fall from 204.11 to 102.425.",
+            "provenance": "derived",
+            "fields": [
+              "mac_dl_throughput_mbps",
+              "dl_rb_num_including_zero"
+            ]
+          },
+          {
+            "claim": "The boundary does not show a serving SINR collapse.",
+            "provenance": "derived",
+            "fields": [
+              "serving_ss_sinr_db"
+            ]
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000099",
+        "observed_event_times": [
+          "2025-05-07 10:41:26.000000",
+          "2025-05-07 10:41:27.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003",
+          "S-METRIC-0004"
+        ],
+        "claim_types": [
+          "hypothesis"
+        ],
+        "provenance": "derived",
+        "fields": [
+          "serving_ss_sinr_db",
+          "mac_dl_throughput_mbps"
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000100",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000101",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000102",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000103",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000104",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "hypothesis"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000105",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000106",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:56:29.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000107",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "hypothesis"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:56:34.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000108",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:56:40.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000109",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:56:45.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000110",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:56:51.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000111",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:56:57.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000112",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:57:02.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000113",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:57:08.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000114",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "timestamp",
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The four samples from 10:41:27 through 10:41:30 are below 600 Mbps and each has a scheduled RB count below 160.",
+            "provenance": "derived",
+            "source_refs": [
+              "S-METRIC-0004",
+              "S-METRIC-0005",
+              "S-METRIC-0006",
+              "S-METRIC-0007"
+            ],
+            "field_paths": [
+              "timestamp",
+              "mac_dl_throughput_mbps",
+              "dl_rb_num_including_zero"
+            ]
+          },
+          {
+            "claim": "Reduced allocation is the speaker's leading explanation, with the underlying fault unverified.",
+            "provenance": "derived",
+            "source_refs": [
+              "S-METRIC-0004",
+              "S-METRIC-0005",
+              "S-METRIC-0006",
+              "S-METRIC-0007"
+            ],
+            "field_paths": [
+              "mac_dl_throughput_mbps",
+              "dl_rb_num_including_zero"
+            ]
+          }
+        ],
+        "available_at": "2025-05-07 10:57:14.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000115",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "hypothesis",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:57:20.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000116",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:57:25.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000117",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:57:30.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000118",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "hypothesis"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:57:37.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000119",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:57:44.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000120",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:57:52.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000121",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000122",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000123",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000124",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000125",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000126",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000127",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "claim_types": [
+          "planned",
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Low-throughput samples occur on both sides of the sampled serving-PCI change.",
+            "provenance": "derived",
+            "fields": [
+              "timestamp",
+              "serving_pci",
+              "mac_dl_throughput_mbps"
+            ]
+          },
+          {
+            "claim": "Test competing explanations across that interval.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000128",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "fields": [
+          "timestamp",
+          "serving_pci"
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000129",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000130",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000131",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000132",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "hypothesis"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000133",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000134",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000135",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0014:chat:000136",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:59:39.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000137",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 10:59:44.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000138",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "timestamp",
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "derived",
+        "available_at": "2025-05-07 10:59:50.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000139",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero"
+        ],
+        "claim_types": [
+          "hypothesis",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Reduced allocation is the leading explanation.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "The underlying cause remains unverified.",
+            "provenance": "unknown"
+          },
+          {
+            "claim": "Check demand and resource constraints separately.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": "2025-05-07 10:59:55.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000140",
+        "observed_event_times": [
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "dl_rb_num_including_zero"
+        ],
+        "claim_types": [
+          "coordination",
+          "observed"
+        ],
+        "provenance": "derived",
+        "available_at": "2025-05-07 11:00:00.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000141",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "hypothesis",
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:00:05.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000142",
+        "observed_event_times": [
+          "2025-05-07 10:41:31.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0008"
+        ],
+        "field_paths": [
+          "timestamp",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:00:10.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000143",
+        "observed_event_times": [
+          "2025-05-07 10:41:24.000000",
+          "2025-05-07 10:41:25.000000",
+          "2025-05-07 10:41:26.000000",
+          "2025-05-07 10:41:27.000000",
+          "2025-05-07 10:41:28.000000",
+          "2025-05-07 10:41:29.000000",
+          "2025-05-07 10:41:30.000000",
+          "2025-05-07 10:41:31.000000",
+          "2025-05-07 10:41:32.000000",
+          "2025-05-07 10:41:33.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "prb_utilization_pct"
+        ],
+        "claim_types": [
+          "observed",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Cell utilization is unknown in the supplied samples.",
+            "provenance": "unknown"
+          },
+          {
+            "claim": "Request supporting resource evidence without relabeling RB counts.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": "2025-05-07 11:00:15.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000144",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:00:20.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000145",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:00:25.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000146",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:00:30.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000147",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:00:34.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000148",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:00:39.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000149",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:00:43.000000"
+      },
+      {
+        "message_id": "M-0014:chat:000150",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:00:48.000000"
+      }
+    ],
+    "synthetic_elements": [
+      "Collaboration wording, sending timestamps, reply structure, meme placeholder and proposed action assignments."
+    ],
+    "limitations": [
+      "Only sequences 1 through 15 are generated in this batch; the full conversation remains incomplete.",
+      "Only the ten original measurement samples and supplied engineering records are available as network evidence.",
+      "Source availability timestamps are not provided; available_at remains null rather than inventing known_at metadata.",
+      "Source identifiers resolve through the supplied source tables and canonical records; the manifest evidence_registry is empty.",
+      "No screenshot or other registered attachment is available for this chat.",
+      "No alarm, signaling log, completed configuration change or subsequent validation result is asserted.",
+      "Automatic plan acceptance is not human review."
+    ],
+    "quality_checks": {
+      "english_only": true,
+      "total_messages": 15,
+      "expected_total_messages": 150,
+      "requested_batch_count": 15,
+      "batch_message_count_matches_request": true,
+      "participant_count": 6,
+      "all_participants_contribute": true,
+      "meme_message_count": 1,
+      "attachment_count": 0,
+      "all_refs_resolve": true,
+      "chronology_valid": true,
+      "within_collaboration_window": true,
+      "no_future_evidence": true,
+      "no_answer_label_leakage": true,
+      "plain_text_alignment_valid": true,
+      "message_alignment_complete": true,
+      "full_conversation_complete": false,
+      "human_review_complete": false
+    }
+  }
+}

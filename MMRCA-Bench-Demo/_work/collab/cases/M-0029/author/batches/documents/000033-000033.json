@@ -1,0 +1,316 @@
+{
+  "case_id": "M-0029",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0029:doc:workorder:0033",
+      "title": "Prepare a Conditional Repeat-Test Plan",
+      "category": "conditional_repeat_test_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:19:37.000000",
+      "updated_at": "2025-05-07 11:19:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "role": "Drive-test engineer"
+      },
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0029:cell:0000277:29",
+        "M-0029:cell:0000277:28"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:03:33.000000",
+        "end": "2025-05-07 11:03:42.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a conditional repeat-test procedure for comparable sampling of the supplied road-section observations. Define the traffic-test context, position and timing alignment, measurement definitions, configuration applicability, and review requirements needed before execution could be considered. The plan must distinguish an investigation repeat with unchanged configuration from any separately authorized post-change test. No execution date, network change, repeat measurement, or performance recovery is asserted.",
+      "observed_facts": [
+        {
+          "text": "The supplied extract contains ten samples from 2025-05-07 11:03:33.000000 through 2025-05-07 11:03:42.000000 at one-second timestamp spacing. The first coordinate is longitude 128.148154, latitude 32.624705; the last is longitude 128.147945, latitude 32.623935. These samples describe the available positional reference, not a complete surveyed route.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Four supplied samples have MAC DL throughput below 600 Mbps: 188.79, 354.28, 99.24, and 347.59 Mbps at 11:03:34 through 11:03:37 respectively. They are sample-level observations and do not establish a continuous outage duration.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The serving PCI changes from 745 at 11:03:35 to 980 at 11:03:36. Within the supplied engineering inventory these map to gNodeB 0000277 cells 29 and 28 respectively. The samples do not establish a protocol handover outcome or interruption duration.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-CELL-0002",
+            "S-CELL-0001"
+          ]
+        },
+        {
+          "text": "At 11:03:37, serving PCI 980 reports MAC DL throughput 347.59 Mbps, SS-RSRP -62.7 dBm, SS-SINR 28.7 dB, and DL RB Num (Including 0) 209.64. The next sample reports 1350.08 Mbps at a different coordinate. Neither sample is a repeat-test result or post-change validation.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The source contains GPS speed, serving RF, throughput, ranked neighbor measurements, and reported RB counts, but does not provide traffic profile, terminal capability and state, session identifiers, or counter aggregation definitions. Carrier frequency, bandwidth, and configuration effective intervals are also absent from the engineering snapshot.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-METRIC-0010",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A repeat test with documented traffic demand, terminal context, measurement alignment, position, speed, and applicable configuration could help assess whether the observed throughput pattern is reproducible. The existing high-throughput cell 29 sample and strong-RF low-throughput cell 28 sample limit simple interpretations. Reproducibility, causal attribution, and any benefit from a future change remain unverified.",
+          "supporting_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0006"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the test-session metadata request scope, proposed joint technical review package, and conditional optimization option matrix required by the dependencies. Distinguish a request scope from received metadata and a review package from a completed review.",
+        "Prepare separate procedure branches for an investigation repeat with unchanged configuration and a possible post-change verification test. Make the latter conditional on a separately reviewed and authorized change; do not select or assume a change.",
+        "Use all ten original timestamped coordinates as positional references for a proposed comparable traversal. Require route direction, access, safety, and location matching to be reviewed without inventing a road name, route length, distance calculation, or additional source positions.",
+        "Specify proposed one-second sampling to support comparison with the source timestamp spacing, subject to review of instrument capability and original aggregation definitions. Require clock reference, timezone, synchronization uncertainty, sample completeness, and missing-value handling to be documented.",
+        "Require a documented traffic profile, offered traffic, flow count, test-tool settings, terminal capability and state, session continuity, and applicable counter definitions before deciding whether results are comparable. Leave unavailable settings and identifiers pending rather than assigning defaults.",
+        "Specify collection of timestamp, longitude, latitude, GPS speed, stable serving identity, serving PCI, serving SS-RSRP, serving SS-SINR, MAC DL throughput, reported DL RB Num (Including 0), and available ranked neighbor PCI and filtered Tx BRSRP. Keep serving and neighbor signal definitions distinct.",
+        "Require a temporally applicable configuration record for any future run and record configuration differences explicitly. Do not treat the supplied engineering snapshot as a verified future baseline or assume that traffic demand and network conditions can be held identical.",
+        "Define a prospective comparison layout linking location, timing, serving identity, speed, RF, throughput, and reported RB counts. Retain 600 Mbps as the source investigation threshold, while leaving formal pass criteria, run count, location tolerances, and regression limits for explicit review.",
+        "Treat any future serving-identity change as an observation unless independent protocol evidence establishes the procedure. Do not derive handover interruption duration from sampling cadence or convert RB counts into PRB utilization or network-load percentage.",
+        "Submit the conditional procedure and unresolved prerequisites for review. Leave scheduling, execution, results, and any declaration of recovery pending."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0029:doc:workorder:0025",
+          "required_input": "Test-session metadata request scope covering traffic profile, terminal context, session continuity, and measurement definitions; response availability must be tracked separately",
+          "fulfillment_status": "pending"
+        },
+        {
+          "ticket_id": "M-0029:doc:workorder:0028",
+          "required_input": "Proposed technical review agenda and evidence matrix identifying observations, contrary evidence, and unresolved inputs",
+          "fulfillment_status": "pending"
+        },
+        {
+          "ticket_id": "M-0029:doc:workorder:0030",
+          "required_input": "Non-executable optimization option matrix with prerequisites, affected scope, review gates, and hold conditions",
+          "fulfillment_status": "pending"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed procedure distinguishes an unchanged-configuration investigation repeat from a separately authorized post-change test.",
+        "All ten original source positions and timestamps remain available as comparison references without invented route geometry, distance results, or additional measurements.",
+        "Proposed cadence is labeled as a planning choice; clock alignment, original aggregation definitions, and missing-sample handling are explicit prerequisites.",
+        "Traffic profile, terminal context, session continuity, measurement definitions, and configuration applicability are required comparison inputs, not assumed known values.",
+        "The comparison retains serving SS-RSRP and neighbor filtered Tx BRSRP as different measurement definitions and MAC throughput as distinct from application goodput.",
+        "Reported RB counts are not used as PRB utilization, offered traffic, or network-load percentage.",
+        "The 600 Mbps investigation threshold is separated from pending formal acceptance criteria, run count, matching tolerances, and regression limits.",
+        "Original high-throughput samples are not presented as repeat-test outcomes or evidence of recovery.",
+        "No test date, dispatched field activity, approved change, completed traversal, new observation, protocol outcome, or validation result is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:19:37.000000",
+          "status": "open",
+          "note": "Conditional repeat-test planning is proposed; dependency work products, comparability inputs, review, and any execution authorization remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:19:37.000000",
+          "author": "E01",
+          "text": "The proposed procedure will preserve the original samples as reference observations, not repeat-test results. A future comparison will need documented traffic, terminal, measurement, and configuration context before any performance difference can be interpreted."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the three dependency work products and identify which requested metadata remains unavailable.",
+        "Prepare the conditional sampling, traffic-context, and comparison procedure for review without scheduling execution."
+      ],
+      "related_ticket_ids": [
+        "M-0029:doc:workorder:0025",
+        "M-0029:doc:workorder:0028",
+        "M-0029:doc:workorder:0030"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 33,
+    "batch_end": 33,
+    "approval_status": "Automatically accepted synthetic draft; human review remains pending.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0029:doc:workorder:0033",
+        "json_path": "$.title",
+        "origin": "accepted_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=33]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0033",
+        "json_path": "$.assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment[engineer_id=E01]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0033",
+        "json_path": "$.requester",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment[engineer_id=E03]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0033",
+        "json_path": "$.data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window and timeline.timezone",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0033",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "Each fact's evidence_refs",
+        "description": "Preserve supplied measurements and engineering values; derive timestamp spacing, threshold membership, and the adjacent serving-identity change only.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0033",
+        "json_path": "$.dependencies",
+        "origin": "accepted_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=33].depends_on and previous_tail tickets 0025, 0028, 0030",
+        "description": "All three referenced tickets exist in the supplied continuation context and remain open with pending work products.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0033",
+        "json_path": "$.created_at, $.updated_at, $.status_history[*].time, $.work_notes[*].time",
+        "origin": "synthetic_coordination_metadata",
+        "source_ref": "accepted_plan.author_sidecar.execution_contract.timestamp_policy",
+        "description": "Draft timestamp continues the previous ticket's twenty-second authoring cadence within the collaboration window. It is not an operational execution time.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0029:doc:workorder:0033",
+        "json_path": "$.requested_actions, $.acceptance_criteria, $.working_hypotheses, $.next_actions",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=33]",
+        "description": "Conditional planning only. Proposed one-second sampling is not a new measurement or an assumed original counter aggregation interval.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "field": "Future test schedule, execution authorization, run count, positional tolerances, and formal pass criteria",
+        "reason": "No approved repeat-test execution plan is supplied."
+      },
+      {
+        "field": "Traffic profile, offered traffic, terminal context, session identifiers, and aggregation definitions",
+        "reason": "Not provided in the source; the metadata request remains open."
+      },
+      {
+        "field": "Timezone and measurement clock synchronization",
+        "reason": "Not provided in the source."
+      },
+      {
+        "field": "Carrier frequency, bandwidth, configuration effective intervals, and applicable future baseline",
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "field": "PRB utilization and network-load percentage",
+        "reason": "Reported RB counts do not establish these quantities."
+      },
+      {
+        "field": "Protocol procedure, outcome, and interruption duration",
+        "reason": "Adjacent serving-identity observations are not protocol evidence."
+      }
+    ],
+    "derived_rules": [
+      "The ten supplied timestamps are spaced one second apart; this does not establish counter aggregation definitions.",
+      "Strict comparison with 600 Mbps identifies S-METRIC-0002 through S-METRIC-0005 as below threshold.",
+      "Adjacent serving PCI values establish one observed serving-identity change between S-METRIC-0003 and S-METRIC-0004, not a confirmed protocol handover.",
+      "Resolve serving identities only within the supplied engineering inventory while preserving gNodeB leading zeros.",
+      "Treat later high-throughput source samples as original observations, not post-change validation."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly one work order is returned for the requested global interval 33 through 33; documents is empty.",
+      "The title, assignee, and three dependencies match the accepted plan.",
+      "All dependency ticket identifiers are present in previous_tail; none is treated as a completed deliverable.",
+      "All ten metric rows and five engineering entities were considered; evidence references resolve to supplied records.",
+      "The draft timestamp is later than ticket 0032 and lies within the collaboration window before the evidence cutoff.",
+      "No additional radio observations, interpolated metrics, attachments, completed changes, or repeat-test results are introduced.",
+      "Deferred metrics, alerts, and logs are not prerequisites for this draft.",
+      "All operational actions remain proposed or pending, and result remains null.",
+      "Human review and operational investigation remain pending."
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0029:doc:workorder:0033"
+    ],
+    "next_ticket_number": 34,
+    "complete": false,
+    "issues": []
+  }
+}

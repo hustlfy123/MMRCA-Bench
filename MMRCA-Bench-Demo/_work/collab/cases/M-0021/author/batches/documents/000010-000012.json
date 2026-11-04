@@ -1,0 +1,515 @@
+{
+  "case_id": "M-0021",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0021:doc:workorder:0010",
+      "title": "Request Snapshot Validity and Change Metadata",
+      "category": "configuration_metadata_retrieval",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:14:17.000000",
+      "updated_at": "2025-05-07 11:14:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E06 Riley — Operations engineer",
+      "responsible_team": "Operations engineer",
+      "affected_cell_keys": [
+        "M-0021:cell:0000277:12"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:53.000000",
+        "end": "2025-05-07 11:09:02.000000"
+      },
+      "issue_description": "Prepare a read-only request for collection, validity, version, and change-history metadata associated with the supplied engineering snapshot, initially anchored to gNodeB 0000277, cell 12. The snapshot contains configuration values but does not establish when they were collected or whether they were effective during the measurement window. Do not treat measurement timestamps or document versions as configuration validity evidence.",
+      "observed_facts": [
+        {
+          "text": "The engineering record identifies gNodeB 0000277, cell 12, PCI 433, with mechanical downtilt 2 degrees, raw digital tilt 6, and Beam Scenario DEFAULT.",
+          "evidence_refs": [
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "The supplied engineering row does not include a collection timestamp, configuration version, effective-from date, effective-to date, or change reference.",
+          "evidence_refs": [
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "PCI 433 is reported as serving at 2025-05-07 11:08:53.000000 and 2025-05-07 11:08:55.000000. These measurement timestamps do not establish the effective interval of the engineering snapshot.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0003"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The supplied snapshot may describe the configuration applicable to the measurement window, but temporal applicability remains unverified because collection and effective-interval metadata are absent. Missing metadata alone does not demonstrate that the snapshot is stale or that a change occurred.",
+          "supporting_refs": [
+            "S-CELL-0006",
+            "S-METRIC-0001",
+            "S-METRIC-0003"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Review the pending engineering identifier reconciliation before finalizing the metadata request.",
+        "Prepare a read-only request identifying S-CELL-0006, gNodeB 0000277, cell 12, and stable cell key M-0021:cell:0000277:12.",
+        "Request the snapshot collection timestamp, its timezone, configuration version, effective interval, and any available change reference.",
+        "Ask whether the returned metadata applies to the entire supplied engineering extract or only to the identified cell; preserve per-row applicability where necessary.",
+        "Request available change-history evidence relevant to temporal alignment with the source window, without presuming that any parameter was changed.",
+        "Keep unavailable metadata null. Distinguish an explicit response that no change was recorded from the absence of a supplied history.",
+        "If metadata is later supplied, prepare a temporal-applicability assessment for review without replacing the frozen snapshot or inventing a previous configuration version."
+      ],
+      "dependencies": [
+        "M-0021:doc:workorder:0006"
+      ],
+      "acceptance_criteria": [
+        "The prepared request includes the exact composite cell identity and source engineering reference.",
+        "Collection time, timezone, configuration version, validity interval, and change references are requested as separate fields.",
+        "The request distinguishes extract-level metadata from cell-specific metadata.",
+        "The measurement window is used only as the interval against which applicability would be assessed, not as an assigned configuration effective interval.",
+        "Missing history is not reported as proof that no changes occurred.",
+        "No retrieval completion, historical adjustment, or confirmed snapshot applicability is asserted without a supplied response."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-CELL-0006",
+        "S-METRIC-0001",
+        "S-METRIC-0003"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:14:17.000000",
+          "status": "open",
+          "note": "Metadata retrieval is proposed. Engineering identifier reconciliation and any authoritative metadata response remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:14:17.000000",
+          "author": "E06 Riley — Operations engineer",
+          "note": "No request submission, returned metadata, or temporal-applicability review is recorded. The engineering values remain unchanged."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the engineering identifier reconciliation when available.",
+        "Prepare the metadata request for review and retain null values until authoritative information is supplied."
+      ],
+      "related_ticket_ids": [
+        "M-0021:doc:workorder:0006"
+      ]
+    },
+    {
+      "ticket_id": "M-0021:doc:workorder:0011",
+      "title": "Request Frequency and Bandwidth Configuration",
+      "category": "radio_configuration_retrieval",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:14:17.000000",
+      "updated_at": "2025-05-07 11:14:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E05 Casey — Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0021:cell:0000277:12",
+        "M-0021:unresolved_serving_pci:553",
+        "M-0021:cell:0000277:2",
+        "M-0021:cell:0000277:26",
+        "M-0021:cell:0000277:28",
+        "M-0021:cell:0000660:3",
+        "M-0021:cell:0000285:15",
+        "M-0021:cell:0000277:25"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:53.000000",
+        "end": "2025-05-07 11:09:02.000000"
+      },
+      "issue_description": "Prepare an identity-qualified retrieval scope for serving and observed-neighbor frequency and bandwidth configuration. The supplied engineering table contains neither field. Observed neighbor PCIs and a change in serving PCI do not establish co-frequency operation, carrier bandwidth, or an inter-frequency mobility event. Request preparation can begin from the available inventory, but final identity-specific coverage depends on the pending engineering reconciliation and PCI 553 identity request.",
+      "observed_facts": [
+        {
+          "text": "The supplied engineering inventory provides no frequency or bandwidth fields for any of its eight rows.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ]
+        },
+        {
+          "text": "PCI 433 is the reported serving PCI at 2025-05-07 11:08:55.000000; PCI 553 is the reported serving PCI at 2025-05-07 11:08:56.000000. Neither sample supplies serving frequency or bandwidth.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "Across the ten supplied samples, the non-null observed neighbor PCIs are 553, 218, 889, 980, 64, 468, 433, 236, and 977. Their reported ranks and filtered Tx BRSRP measurements do not establish carrier configuration.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The supplied engineering inventory contains no match for observed PCI 553 or PCI 468. Their frequency and bandwidth cannot be assigned through a verified engineering identity from this inventory.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-METRIC-0002",
+            "S-METRIC-0004"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Authoritative carrier configuration may allow later classification of frequency relationships between the observed serving contexts and neighbors. At present, neither same-frequency nor different-frequency operation is established, and no interference or bandwidth-limitation conclusion follows from the missing fields.",
+          "supporting_refs": [
+            "S-CELL-0006",
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Review the engineering identifier reconciliation and the pending identity request for PCI 553 before finalizing identity-specific retrieval rows.",
+        "Prepare one request entry per resolved engineering identity relevant to the supplied serving and neighbor observations, preserving exact gNodeB and cell identifiers.",
+        "Retain separate unresolved request entries for PCI 553 and PCI 468 with their observation timestamps and serving contexts; do not assign a carrier by PCI alone.",
+        "Request authoritative carrier-frequency information, its field definition and unit, configured bandwidth and unit, and any available configuration version and effective interval.",
+        "Require returned values to identify the applicable carrier and cell explicitly; preserve multiple carrier entries or candidates instead of collapsing them into an assumed single value.",
+        "Keep frequency, bandwidth, and frequency relationship null or unknown until supported by an identity-qualified response relevant to the source window.",
+        "Do not infer co-frequency operation from neighbor rank, shared gNodeB membership, signal measurements, or scheduled RB counts.",
+        "Prepare any later frequency-relationship classification as a separate reviewed derivation, without asserting a configured neighbor relation or handover permission."
+      ],
+      "dependencies": [
+        "M-0021:doc:workorder:0006",
+        "M-0021:doc:workorder:0007"
+      ],
+      "acceptance_criteria": [
+        "The prepared scope covers both serving contexts and every non-null neighbor PCI observed across the ten supplied samples.",
+        "Resolved entries use stable engineering keys; PCI 553 and PCI 468 remain explicitly unresolved until authoritative identity evidence is supplied.",
+        "Frequency and bandwidth requests include field semantics, units, carrier identity, and temporal applicability.",
+        "No frequency, bandwidth, or vendor-default value is invented.",
+        "No co-frequency classification, configured relation, handover permission, or interference finding is asserted from measurement observations alone.",
+        "The output is a pending retrieval scope, not a completed configuration export."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:14:17.000000",
+          "status": "open",
+          "note": "Carrier-configuration retrieval is proposed. Final identity-qualified scope depends on pending engineering reconciliation and PCI 553 identity input."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:14:17.000000",
+          "author": "E05 Casey — Configuration engineer",
+          "note": "No frequency or bandwidth response is supplied. Unresolved neighbor observations remain separate from verified engineering identities, and no carrier relationship is recorded as established."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Prepare the request structure using the available engineering identities.",
+        "Review pending identity inputs before finalizing unresolved request entries.",
+        "Submit the proposed retrieval scope for review without assuming carrier configuration."
+      ],
+      "related_ticket_ids": [
+        "M-0021:doc:workorder:0006",
+        "M-0021:doc:workorder:0007",
+        "M-0021:doc:workorder:0008"
+      ]
+    },
+    {
+      "ticket_id": "M-0021:doc:workorder:0012",
+      "title": "Verify Electronic Tilt Decoding",
+      "category": "configuration_parameter_interpretation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:14:17.000000",
+      "updated_at": "2025-05-07 11:14:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E05 Casey — Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0021:cell:0000277:24",
+        "M-0021:cell:0000277:2",
+        "M-0021:cell:0000277:26",
+        "M-0021:cell:0000277:28",
+        "M-0021:cell:0000660:3",
+        "M-0021:cell:0000277:12",
+        "M-0021:cell:0000285:15",
+        "M-0021:cell:0000277:25"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:53.000000",
+        "end": "2025-05-07 11:09:02.000000"
+      },
+      "issue_description": "Prepare an eight-row raw-to-derived electronic tilt audit using the supplied case interpretation rule: raw Digital Tilt 255 represents 6 degrees, while other values represent their actual angle in degrees. Preserve the raw field and the separately derived angle. This task checks parameter interpretation only; it does not determine coverage adequacy, combine mechanical and electronic angles, or authorize antenna adjustment.",
+      "observed_facts": [
+        {
+          "text": "Raw Digital Tilt values in engineering source order are 10, 255, 6, 9, 255, 6, 6, and 1.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008"
+          ]
+        },
+        {
+          "text": "gNodeB 0000277, cell 2 and gNodeB 0000660, cell 3 each record raw Digital Tilt 255. Their frozen normalized electronic tilt is 6 degrees under the supplied case rule; their mechanical downtilts remain separate at 6 and 20 degrees respectively.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "For gNodeB 0000277, cell 12, raw Digital Tilt is 6 and the corresponding normalized electronic tilt is 6 degrees. Its mechanical downtilt is separately recorded as 2 degrees.",
+          "evidence_refs": [
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A raw-to-derived audit may prevent downstream interpretation of 255 as a physical angle or accidental loss of the source encoding. This is a preventive interpretation check; no completed audit, erroneous downstream calculation, or excessive-tilt condition is established.",
+          "supporting_refs": [
+            "S-CELL-0002",
+            "S-CELL-0005"
+          ],
+          "counter_refs": [
+            "S-CELL-0006"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Review the pending engineering identifier reconciliation before finalizing the tilt audit.",
+        "Prepare an eight-row table with stable cell key, source reference, digital_tilt_raw, digital_tilt_deg, interpretation rule, and separately retained mechanical downtilt.",
+        "Apply the supplied rule exactly: map raw 255 to 6 degrees and retain every other raw value as its actual electronic tilt angle in degrees.",
+        "Check that the expected derived electronic tilt sequence in source order is 10, 6, 6, 9, 6, 6, 6, and 1 degrees.",
+        "Preserve both raw 255 entries and label their normalized values as deterministic derivations, not additional field measurements.",
+        "Do not add mechanical and electronic downtilt into a purported actual total angle, and do not derive a combined azimuth formula.",
+        "Keep electronic tilt for unresolved serving PCI 553 unavailable because no corresponding engineering row is supplied.",
+        "Submit the interpretation audit for review without making a coverage diagnosis, changing parameters, or assigning a configuration validity interval."
+      ],
+      "dependencies": [
+        "M-0021:doc:workorder:0006"
+      ],
+      "acceptance_criteria": [
+        "The proposed audit contains exactly eight engineering rows with their original stable keys and source references.",
+        "Both raw 255 values remain visible and each maps to a separately recorded 6-degree electronic tilt.",
+        "The other six derived values match their raw numeric values in degrees.",
+        "Mechanical downtilt remains a separate field, with no unsupported total-angle calculation.",
+        "No engineering tilt is assigned to unresolved PCI 553.",
+        "The reviewed output distinguishes source values from case-rule derivations and makes no adjustment, coverage-fault, or validation claim."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:14:17.000000",
+          "status": "open",
+          "note": "Electronic tilt interpretation audit is proposed. Finalization awaits engineering identifier reconciliation and review."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:14:17.000000",
+          "author": "E05 Casey — Configuration engineer",
+          "note": "The supplied decoding rule defines the expected comparison values. No completed audit, antenna inspection, parameter change, or coverage validation is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the engineering identifier reconciliation when available.",
+        "Prepare the eight-row raw-to-derived comparison and submit it for review."
+      ],
+      "related_ticket_ids": [
+        "M-0021:doc:workorder:0006"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "approval_status": "caller_accepted_synthetic_draft",
+    "human_review": "pending",
+    "batch_start": 10,
+    "batch_end": 12,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0021:doc:workorder:0010",
+        "json_path": "observed_facts",
+        "origin": "source",
+        "source_ref": "S-CELL-0006; S-METRIC-0001; S-METRIC-0003",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0021:doc:workorder:0011",
+        "json_path": "observed_facts",
+        "origin": "source_and_deterministic_inventory_comparison",
+        "source_ref": "S-CELL-0001 through S-CELL-0008; S-METRIC-0001 through S-METRIC-0010",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0021:doc:workorder:0012",
+        "json_path": "observed_facts; requested_actions",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0008; source_case_json.question electronic downtilt rule; case_manifest_json.entities",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0021",
+        "json_path": "work_orders[*].ticket_id; work_orders[*].title; work_orders[*].assignee; work_orders[*].dependencies",
+        "origin": "accepted_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan entries 10 through 12; case_manifest_json.speaker_assignment",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0021",
+        "json_path": "work_orders[*].created_at; work_orders[*].updated_at; work_orders[*].status_history; work_orders[*].work_notes",
+        "origin": "synthetic_coordination_metadata",
+        "source_ref": "case_manifest_json.timeline.collaboration_window; modality_context_json.previous_tail; modality_context_json.shared_authoring_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0021",
+        "json_path": "work_orders[*].requested_actions; work_orders[*].acceptance_criteria; work_orders[*].next_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan; case_manifest_json.collaboration_policy",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Configuration collection timestamp and timezone",
+      "Configuration version, effective interval, and change references",
+      "Frequency, bandwidth, and carrier relationships",
+      "Authoritative engineering identities for PCI 553 and PCI 468",
+      "Electronic tilt and other engineering parameters for unresolved serving PCI 553",
+      "Configured neighbor relations and handover permissions",
+      "Operational request submission, retrieval responses, and review outcomes",
+      "Due dates and closure dates"
+    ],
+    "derived_rules": [
+      "Enumerate all ten metric samples when identifying observed neighbor PCIs; missing neighbor slots do not create request identities.",
+      "Use composite engineering identities rather than treating PCI as globally unique.",
+      "Preserve raw Digital Tilt 255 and derive 6 degrees using the supplied case rule; other raw values represent their actual electronic tilt angle in degrees.",
+      "Retain mechanical and electronic angles separately without an unsupported combination formula.",
+      "Keep measurement-window timestamps distinct from unknown configuration effective dates.",
+      "Dependency links identify proposed workflow prerequisites, not completed work or evidentiary findings."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0010 through 0012 are returned. No base documents or earlier work orders are repeated."
+      },
+      {
+        "check": "Continuation",
+        "status": "passed",
+        "detail": "Numbering continues after checkpoint 0009. Dependencies reference supplied prior work orders, whose states are not changed."
+      },
+      {
+        "check": "Evidence coverage and isolation",
+        "status": "passed",
+        "detail": "All ten supplied metric rows and eight engineering rows were considered. Evidence references use supplied source records only; no parallel artifacts or deferred machine data are cited."
+      },
+      {
+        "check": "Missing configuration",
+        "status": "passed",
+        "detail": "Frequency, bandwidth, validity, and change metadata remain unavailable. No vendor defaults or retrieval responses are invented."
+      },
+      {
+        "check": "Tilt interpretation",
+        "status": "passed",
+        "detail": "The expected electronic tilt sequence is 10, 6, 6, 9, 6, 6, 6, and 1 degrees, with both raw 255 values preserved."
+      },
+      {
+        "check": "Temporal and operational boundaries",
+        "status": "passed",
+        "detail": "Coordination timestamps remain within the collaboration window and before the evidence cutoff. All activities remain proposed, all results and closure dates are null, and no new radio observation is introduced."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids_this_batch": [
+      "M-0021:doc:workorder:0010",
+      "M-0021:doc:workorder:0011",
+      "M-0021:doc:workorder:0012"
+    ],
+    "next_ticket_number": 13,
+    "complete": false,
+    "issues": [
+      "Human review remains pending. Automatic acceptance permits synthetic draft authoring but does not authorize operational execution.",
+      "Creation timestamps are synthetic coordination metadata consistent with the preceding batch, not historical request-submission or discovery times.",
+      "completed_ticket_ids records operational completion and remains empty; materialized_ticket_ids_this_batch records authoring progress only.",
+      "This response completes only the requested batch. The remaining planned work orders are not materialized here."
+    ]
+  }
+}

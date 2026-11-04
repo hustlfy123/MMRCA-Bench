@@ -1,0 +1,587 @@
+{
+  "case_id": "M-0005",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0005:doc:workorder:0028",
+      "title": "Review Adjacent High-Throughput Comparison Samples",
+      "category": "comparative_performance_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:18:07.000000",
+      "updated_at": "2025-05-07 11:18:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0005:cell:0000277:13",
+        "M-0005:cell:0000277:12"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:13.000000",
+        "end": "2025-05-07 11:08:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare within-serving-entity comparisons between the below-600-Mbps samples and adjacent higher-throughput samples. Review signal strength, signal quality, reported speed and scheduled RB counts together, separating descriptive contrasts from controlled comparisons or causal findings.",
+      "observed_facts": [
+        {
+          "text": "With PCI 650 serving, S-METRIC-0004 reports 1178.07 Mbps, speed 31 km/h, serving SS-RSRP -87.31 dBm, serving SS-SINR 14.92 dB and RB count 208.34. The following sample reports 501.67 Mbps, speed 54 km/h, serving SS-RSRP -87.3 dBm, serving SS-SINR 16.16 dB and RB count 201.08.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "With PCI 433 serving, S-METRIC-0008 reports 553.29 Mbps, speed 62 km/h, serving SS-RSRP -80.31 dBm, serving SS-SINR 23.22 dB and RB count 200.91. The following sample reports 1349.64 Mbps, speed 28 km/h, serving SS-RSRP -85.76 dBm, serving SS-SINR 18.88 dB and RB count 191.86.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "S-METRIC-0007 and S-METRIC-0009 both report serving PCI 433 and serving SS-RSRP -85.76 dBm, but throughput is 558.51 and 1349.64 Mbps respectively. Their reported speeds, serving SS-SINR values and RB counts differ.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "The sequence changes from serving PCI 650 in S-METRIC-0006 to serving PCI 433 in S-METRIC-0007. Engineering records resolve these identities to cells 0000277/13 and 0000277/12 within the supplied snapshot.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-CELL-0007",
+            "S-CELL-0002"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Within-serving-entity contrasts may help identify which reported variables coincide with throughput variation. However, changing position, acquisition timing and unresolved traffic context prevent these adjacent samples from establishing an isolated causal effect.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the signal-strength, signal-quality, serving-change, RB-count and speed-association prerequisites, prepare a comparison matrix covering all ten supplied samples.",
+        "Group comparisons by stable serving entity before considering contrasts across the observed serving identity difference.",
+        "Include the adjacent pairs S-METRIC-0004 versus S-METRIC-0005 and S-METRIC-0008 versus S-METRIC-0009, and the equal-reported-SS-RSRP pair S-METRIC-0007 versus S-METRIC-0009.",
+        "Retain timestamp, coordinates, reported speed, serving identity, throughput, serving SS-RSRP, serving SS-SINR, RB count and source reference. Preserve original values without interpolation.",
+        "Explain why equal reported signal strength does not imply otherwise matched conditions, and why higher signal quality or RB count alone does not guarantee higher throughput in this sequence.",
+        "Identify unavailable traffic setup, averaging intervals, acquisition alignment and cell-load context as limitations. Do not calculate PRB utilization from RB counts.",
+        "Keep the serving identity difference classified as serving_cell_change_observed; do not interpret it as a verified protocol outcome or a controlled intervention.",
+        "Submit descriptive comparison findings and unresolved questions for review without claiming a confirmed mechanism, corrective action or post-change recovery."
+      ],
+      "dependencies": [
+        "M-0005:doc:workorder:0015",
+        "M-0005:doc:workorder:0016",
+        "M-0005:doc:workorder:0022",
+        "M-0005:doc:workorder:0025",
+        "M-0005:doc:workorder:0027"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0002",
+        "S-CELL-0007"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The matrix covers all ten source samples and distinguishes the two serving intervals.",
+        "The three specified comparison pairs retain their original measured values and resolvable references.",
+        "Changing conditions and unavailable acquisition or traffic definitions are explicit.",
+        "Serving SS-RSRP, serving SS-SINR, reported speed and RB counts are reviewed jointly without treating any one field as causal proof.",
+        "No utilization estimate, protocol outcome, new measurement, intervention or recovery claim is introduced."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:18:07.000000",
+          "status": "blocked",
+          "note": "Pending review of the five prerequisite deliverables; the comparative review remains proposed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:18:07.000000",
+          "author": "E02",
+          "text": "Proposed output: a source-referenced comparison matrix with within-serving-entity contrasts and explicit confounding factors. The sample values cited here are inputs, not a completed investigation."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await review of the five prerequisite deliverables.",
+        "Then prepare the comparison matrix and submit qualified observations for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0005:doc:workorder:0015",
+        "M-0005:doc:workorder:0016",
+        "M-0005:doc:workorder:0022",
+        "M-0005:doc:workorder:0025",
+        "M-0005:doc:workorder:0027"
+      ]
+    },
+    {
+      "ticket_id": "M-0005:doc:workorder:0029",
+      "title": "Prepare Source Evidence Reference Manifest",
+      "category": "evidence_management",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:18:17.000000",
+      "updated_at": "2025-05-07 11:18:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "role": "Operations engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0005:cell:0000570:15",
+        "M-0005:cell:0000277:12",
+        "M-0005:cell:0000285:15",
+        "M-0005:cell:0000570:40",
+        "M-0005:cell:0000570:13",
+        "M-0005:cell:0000255:17",
+        "M-0005:cell:0000277:13",
+        "M-0005:cell:0000570:27",
+        "M-0005:cell:0000277:24",
+        "M-0005:cell:0000570:25"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:13.000000",
+        "end": "2025-05-07 11:08:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a resolvable inventory of the supplied metric and engineering references for later technical review. Preserve source-to-canonical mappings, stable identities and observation boundaries without creating attachments, extending the measurement window or presenting planned evidence as available.",
+      "observed_facts": [
+        {
+          "text": "The supplied metric sequence contains ten samples, from S-METRIC-0001 at 2025-05-07 11:08:13.000000 through S-METRIC-0010 at 2025-05-07 11:08:22.000000. Their supplied canonical record identifiers run from M-0005:metric:000286 through M-0005:metric:000295.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The engineering snapshot contains ten entities. PCI 440 belongs to cell 0000570/25 but is not reported as a serving or neighbor PCI in the ten supplied samples; its engineering record remains part of the inventory.",
+          "evidence_refs": [
+            "S-CELL-0010",
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "S-METRIC-0010 retains neighbor PCI 818 at rank 2 with a null filtered Tx BRSRP value. Reference indexing must preserve the identity observation and its missing measurement separately.",
+          "evidence_refs": [
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A field-aware reference inventory may reduce accidental substitution of engineering attributes, differently defined signal fields or future records for the supplied observations. This is a proposed evidence-management safeguard, not a finding that existing references are defective.",
+          "supporting_refs": [
+            "S-METRIC-0010",
+            "S-CELL-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of source reconciliation, engineering identity mapping, observed-pair inventory and the bounded serving-change note, prepare the reference inventory.",
+        "Create one entry for each of the ten metric source records, including its exact timestamp, canonical record identifier and stable serving entity key.",
+        "Create one entry for each of the ten engineering source records, preserving leading-zero gNodeB identifiers, Cell IDs, PCIs and stable keys.",
+        "Index the thirteen source-supported directed observed pairs to their contributing metric and engineering records; do not add an unsupported fourteenth pair.",
+        "Distinguish engineering inventory membership from serving or neighbor observation membership. Retain PCI 440 as inventory-only within the supplied sequence.",
+        "Document missing-field markers, including the null signal value for neighbor PCI 818 in the final sample, without substituting values.",
+        "Keep serving SS-RSRP and neighbor filtered Tx BRSRP definitions distinct. Identify RB counts as counts rather than utilization percentages.",
+        "List only supplied records as available evidence. Do not invent file locations, attachment IDs, checksums, logs, alerts, screenshots or extended metric records.",
+        "Submit the inventory with a reference-resolution checklist; do not claim that new evidence has been retrieved or admitted."
+      ],
+      "dependencies": [
+        "M-0005:doc:workorder:0002",
+        "M-0005:doc:workorder:0003",
+        "M-0005:doc:workorder:0011",
+        "M-0005:doc:workorder:0022"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009",
+        "S-CELL-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The inventory covers exactly ten supplied metric records and ten engineering records.",
+        "Each metric entry resolves to its supplied canonical identifier and original timestamp.",
+        "All stable keys and leading-zero identifiers are preserved.",
+        "The pair index contains thirteen directed observed pairs, with PCI 440 retained separately as inventory-only.",
+        "Missing measurements and differing signal definitions remain explicit.",
+        "Every available-evidence entry resolves to supplied data; no fictional attachment or deferred machine record is included."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:18:17.000000",
+          "status": "blocked",
+          "note": "Pending review of the four prerequisite deliverables; the reference inventory has not been produced."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:18:17.000000",
+          "author": "E06",
+          "text": "Proposed output: a field-aware source inventory and reference-resolution checklist. No attachment is represented as materialized by creating this work package."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await review of the prerequisite mappings and observation inventories.",
+        "Then prepare the source-reference inventory and flag unresolved reference questions for review."
+      ],
+      "related_ticket_ids": [
+        "M-0005:doc:workorder:0002",
+        "M-0005:doc:workorder:0003",
+        "M-0005:doc:workorder:0011",
+        "M-0005:doc:workorder:0022"
+      ]
+    },
+    {
+      "ticket_id": "M-0005:doc:workorder:0030",
+      "title": "Consolidate Unresolved Retrieval Requests",
+      "category": "investigation_coordination",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:18:27.000000",
+      "updated_at": "2025-05-07 11:18:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0005:cell:0000277:13",
+        "M-0005:cell:0000277:12"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:08:13.000000",
+        "end": "2025-05-07 11:08:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a prioritized pending-input register consolidating measurement-context questions, unit clarification, configured neighbor relations, carrier metadata, optional protocol evidence, mobility parameters and network-load evidence gaps. Distinguish preparation of requests from their issue, receipt and acceptance; unresolved inputs must not become assumed facts.",
+      "observed_facts": [
+        {
+          "text": "The engineering rows for cells 0000277/13 and 0000277/12 provide identity and antenna attributes but do not provide frequency, bandwidth, configured neighbor permissions, mobility event parameters or configuration effective intervals. Height and Max Transmit Power units are not specified by the source headers.",
+          "evidence_refs": [
+            "S-CELL-0007",
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "The supplied samples provide PCell MAC downlink throughput and RB counts, with null PRB utilization. They do not provide traffic-session configuration or cell-wide demand records.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The consecutive serving identities differ between S-METRIC-0006 and S-METRIC-0007. Neither sample provides protocol messages, a procedure outcome or an event trigger.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Consolidating overlapping information needs may improve review efficiency and prevent unsupported assumptions about applicability or availability. The register can remain useful with unresolved entries and does not require new radio observations or completion of deferred data generation.",
+          "supporting_refs": [
+            "S-CELL-0002",
+            "S-CELL-0007",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the seven prerequisite request specifications and gap assessments, prepare a consolidated register without changing their existing statuses.",
+        "Create separate entries for traffic and sampling context, height and power units, configured relations, carrier metadata, optional protocol evidence, mobility parameters and load evidence.",
+        "For each entry, record the question, affected stable entities, required historical scope, current availability, proposed owner, intended analytical use and consequence of remaining unresolved.",
+        "Use Alex for drive-test acquisition and traffic-context questions, Casey for configuration and unit-definition questions, and Riley for optional protocol and operational evidence specifications. Keep responsible teams null unless explicitly supplied.",
+        "Separate source-window applicability from any future retrieval timestamp. Request timezone and effective-interval metadata where needed without assigning an inferred timezone.",
+        "Propose review priorities based on analytical dependencies and reuse across work packages, not on a presumed diagnosis. Leave due dates null because no accepted delivery schedule is supplied.",
+        "Distinguish request preparation, approval, issue, receipt and technical acceptance as separate states. Do not claim that requests have been issued or responses received.",
+        "Keep unavailable carrier and mobility fields null, physical colocation unverified and load category unknown. Do not substitute vendor defaults or infer utilization from scheduled RB counts.",
+        "Mark protocol traces and other new evidence as optional future inputs requiring an authorized evidence update. Deferred alerts, logs and extended metrics are not prerequisites for producing this register.",
+        "Submit the register for coordination review, retaining unresolved questions rather than treating them as blockers to all source-only analysis."
+      ],
+      "dependencies": [
+        "M-0005:doc:workorder:0007",
+        "M-0005:doc:workorder:0010",
+        "M-0005:doc:workorder:0012",
+        "M-0005:doc:workorder:0013",
+        "M-0005:doc:workorder:0023",
+        "M-0005:doc:workorder:0024",
+        "M-0005:doc:workorder:0026"
+      ],
+      "evidence_refs": [
+        "S-CELL-0002",
+        "S-CELL-0007",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "All seven pending-input categories appear separately with proposed owners and explicit unresolved states.",
+        "Each entry identifies its intended analytical use and historical applicability requirements.",
+        "Prioritization is tied to review dependencies rather than an assumed cause.",
+        "No issued request, received export, protocol trace or accepted response is invented.",
+        "Due dates and responsible teams remain null unless an accepted schedule or team assignment is supplied.",
+        "Unknown configuration and load fields remain unknown; no default values or inferred utilization are inserted.",
+        "The register can be prepared without generating deferred machine data and without admitting new observations into the current evidence set."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:18:27.000000",
+          "status": "blocked",
+          "note": "Pending review of the seven prerequisite request specifications and gap assessments; the consolidated pending-input register remains proposed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:18:27.000000",
+          "author": "E03",
+          "text": "Proposed output: a prioritized pending-input register with owners and applicability checks. Preparing this register does not issue retrieval requests, establish external commitments or resolve missing evidence."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await review of the prerequisite request specifications and evidence-gap assessments.",
+        "Then prepare the consolidated register and submit proposed priorities and ownership for coordination review."
+      ],
+      "related_ticket_ids": [
+        "M-0005:doc:workorder:0007",
+        "M-0005:doc:workorder:0010",
+        "M-0005:doc:workorder:0012",
+        "M-0005:doc:workorder:0013",
+        "M-0005:doc:workorder:0023",
+        "M-0005:doc:workorder:0024",
+        "M-0005:doc:workorder:0026"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "batch_start": 28,
+    "batch_end": 30,
+    "approval_status": "Automatically accepted synthetic draft; human review remains pending.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0005:doc:workorder:0028",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0004 through S-METRIC-0009; S-CELL-0002 and S-CELL-0007",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0029",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; supplied canonical record identifiers; S-CELL-0010",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0030",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-CELL-0002 and S-CELL-0007; S-METRIC-0005 through S-METRIC-0008",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0005:doc:workorder:0029",
+        "json_path": "$.requested_actions[3]",
+        "origin": "deterministic_derivation",
+        "source_ref": "Distinct directed serving-entity and non-null neighbor-PCI pairs in S-METRIC-0001 through S-METRIC-0010",
+        "assumption_id": null
+      }
+    ],
+    "workflow_metadata_provenance": {
+      "origin": "synthetic_proposed_workflow",
+      "authorization": "Caller-accepted authoring policy and accepted work-order plan",
+      "fields": [
+        "titles",
+        "categories",
+        "priorities",
+        "statuses",
+        "created_at",
+        "updated_at",
+        "status_history",
+        "work_notes",
+        "requested_actions",
+        "acceptance_criteria",
+        "next_actions"
+      ],
+      "note": "Creation times continue the prior batch at ten-second intervals within the collaboration window. They are authoring metadata, not source network events. Dependencies preserve the accepted plan; no prerequisite completion is inferred."
+    },
+    "unknown_fields": [
+      {
+        "fields": [
+          "responsible_team",
+          "due_at",
+          "closed_at"
+        ],
+        "reason": "No approved team identity, delivery schedule or closure event is supplied."
+      },
+      {
+        "fields": [
+          "timezone",
+          "frequency",
+          "bandwidth",
+          "configuration_effectivity",
+          "mobility_parameters",
+          "height_unit",
+          "max_transmit_power_unit"
+        ],
+        "reason": "Not specified in the supplied source records or available configuration snapshot."
+      },
+      {
+        "fields": [
+          "traffic_setup",
+          "measurement_alignment",
+          "protocol_outcomes",
+          "prb_utilization_pct",
+          "cell_load"
+        ],
+        "reason": "Supporting acquisition metadata, protocol records and cell-wide utilization evidence are not supplied."
+      },
+      {
+        "fields": [
+          "result"
+        ],
+        "reason": "All three work packages are proposed and pending prerequisite review; no completed deliverable or investigation result is asserted."
+      }
+    ],
+    "derived_rules": [
+      "Compare samples within each stable serving entity before considering cross-entity contrasts.",
+      "Use the supplied source-to-canonical mapping without requiring surrounding extended metrics.",
+      "Aggregate only non-null neighbor identities; the supplied records support thirteen directed observed pairs.",
+      "Preserve a reported neighbor identity when its signal measurement is null.",
+      "Treat the consecutive serving identity difference only as serving_cell_change_observed.",
+      "Keep task dependencies separate from evidence references and do not treat prerequisite tickets as proof of completed work.",
+      "Do not calculate geographic distances, combine differently defined signal fields or convert RB counts into utilization."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "result": "Exactly work orders 0028 through 0030 are emitted; documents is empty."
+      },
+      {
+        "check": "Continuation",
+        "result": "Identifiers, owners and dependencies follow the accepted plan. Prior work-order states are not changed or represented as completed."
+      },
+      {
+        "check": "Time boundary",
+        "result": "All authoring timestamps fall within the collaboration window and before the evidence cutoff. Measurement context remains limited to the original ten samples."
+      },
+      {
+        "check": "Reference integrity",
+        "result": "Evidence references resolve to supplied source or engineering records. Attachment lists are empty; no parallel artifact or deferred machine record is cited."
+      },
+      {
+        "check": "Operational boundary",
+        "result": "No retrieval, configuration change, repeat measurement, repair, validation or closure is claimed."
+      },
+      {
+        "check": "Language and disclosure",
+        "result": "All generated text is English. No answer label or source-answer-derived conclusion is included."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0005:doc:workorder:0028",
+      "M-0005:doc:workorder:0029",
+      "M-0005:doc:workorder:0030"
+    ],
+    "next_ticket_number": 31,
+    "complete": false,
+    "issues": [
+      {
+        "type": "inherited_planning_count_discrepancy",
+        "source_ref": "accepted_plan.author_sidecar.base_document_plan[1].planned_rows",
+        "description": "The accepted plan states fourteen observed directed pairs; the source records support thirteen. This discrepancy was already recorded in the supplied neighbor-document sidecar.",
+        "handling": "Use the thirteen source-supported pairs without modifying frozen inputs or inventing another observation.",
+        "review_status": "pending"
+      }
+    ]
+  }
+}

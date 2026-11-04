@@ -1,0 +1,509 @@
+{
+  "case_id": "M-0013",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0013:doc:workorder:0007",
+      "title": "Review Reported Speed and Position Consistency",
+      "category": "drive_test_position_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:54:37.000000",
+      "updated_at": "2025-05-07 10:54:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E01 — Alex, Drive-test engineer",
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0013:cell:0000285:17",
+        "M-0013:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a reported-speed summary and assess the limitations of interpreting repeated coordinates in the supplied drive-test records. Preserve both measurement fields without deriving travel distance, assigning a road name or treating repeated positions as proof that the vehicle was stationary.",
+      "observed_facts": [
+        {
+          "text": "The ten samples report speeds of 7, 4, 20, 19, 37, 20, 7, 23, 15 and 24 km/h in timestamp order. Their arithmetic mean is 17.6 km/h, and the reported range is 4 to 37 km/h. No supplied speed exceeds 40 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The first three samples repeat longitude 128.145298 and latitude 32.616048 while reporting speeds of 7, 4 and 20 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "Samples at 10:46:19.000000 through 10:46:22.000000 repeat longitude 128.145319 and latitude 32.616067 while reporting speeds of 7, 23, 15 and 24 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The four below-600-Mbps samples report speeds of 37, 20, 7 and 23 km/h, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Repeated recorded positions may limit fine-grained route interpretation. Coordinate update behavior, position accuracy and synchronization with the speed field are not established by the supplied records; neither field should be silently corrected.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        },
+        {
+          "description": "A speed-above-40-km/h explanation is not supported by the supplied reported speeds. This limited finding does not establish that mobility has no effect on performance.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "source_bounded"
+        }
+      ],
+      "requested_actions": [
+        "After source-integrity review is accepted, prepare a ten-row table containing timestamp, reported speed, original longitude, original latitude and source reference.",
+        "Reproduce the reported-speed minimum, maximum and arithmetic mean from the ten supplied values, documenting the sample count and units.",
+        "Identify repeated coordinate groups without interpolation, distance calculation or replacement of source values.",
+        "Document that position accuracy, coordinate update behavior and speed-position synchronization are not established by the supplied inputs.",
+        "Separate the reported-speed threshold check from any causal assessment of throughput. Submit the summary and interpretation caveats for review."
+      ],
+      "dependencies": [
+        "M-0013:doc:workorder:0002"
+      ],
+      "acceptance_criteria": [
+        "All ten original speed and coordinate pairs are preserved with source references.",
+        "The summary reproduces a minimum of 4 km/h, maximum of 37 km/h and arithmetic mean of 17.6 km/h.",
+        "The review states that no supplied reported speed exceeds 40 km/h without generalizing beyond the source window.",
+        "Repeated coordinates are identified without asserting a stationary vehicle, corrupted measurements or a specific positioning-system defect.",
+        "No travel distance, road identity, interpolated location or new measurement is introduced."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:54:37.000000",
+          "status": "blocked",
+          "note": "Awaiting accepted source-integrity review. The proposed speed and position review has not been executed or approved."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:54:37.000000",
+          "author": "E01",
+          "text": "Retain repeated coordinates and changing reported speeds as supplied. A coordinate repetition is an interpretation limitation, not authorization to reconstruct a route."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed source reconciliation.",
+        "Prepare the reported-speed summary and coordinate-consistency caveats for human review."
+      ],
+      "related_ticket_ids": [
+        "M-0013:doc:workorder:0002"
+      ]
+    },
+    {
+      "ticket_id": "M-0013:doc:workorder:0008",
+      "title": "Review Serving Signal Measurements",
+      "category": "serving_rf_analysis",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:55:07.000000",
+      "updated_at": "2025-05-07 10:55:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E02 — Morgan, Radio optimization engineer",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0013:cell:0000285:17",
+        "M-0013:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a serving SS-RSRP and SS-SINR timeline aligned with the supplied MAC DL throughput and serving assignments. Review RF variation without converting a short temporal association into a confirmed coverage or interference diagnosis.",
+      "observed_facts": [
+        {
+          "text": "At 10:46:16.000000, serving PCI 697 has SS-RSRP -74.18 dBm, SS-SINR 5.5 dB and MAC DL throughput 1090.09 Mbps. At 10:46:17.000000, the same serving PCI has SS-RSRP -75.34 dBm, SS-SINR 3.35 dB and throughput 403.4 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "At 10:46:18.000000, serving PCI 236 has SS-RSRP -85.63 dBm, SS-SINR -2.45 dB and throughput 376.99 Mbps. At 10:46:19.000000, serving PCI 697 has SS-RSRP -87.9 dBm, SS-SINR 3.09 dB and throughput 363.13 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "At 10:46:20.000000, serving PCI 236 has SS-RSRP -79.94 dBm, SS-SINR 6.84 dB and throughput 347.59 Mbps. The next sample retains PCI 236 and reports SS-RSRP -79.11 dBm, SS-SINR 4.74 dB and throughput 849.07 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "RF variation may contribute to performance variation, but the supplied samples do not support a simple monotonic SS-SINR-to-throughput explanation. The sample with SS-SINR 6.84 dB remains below 600 Mbps, while the following sample has lower SS-SINR and higher throughput.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After threshold-window verification is accepted, prepare a ten-row timeline of timestamp, serving PCI, SS-RSRP in dBm, SS-SINR in dB, MAC DL throughput in Mbps and source reference.",
+        "Mark the four below-threshold samples using the reviewed classification, retaining the adjacent higher-throughput samples as context.",
+        "Describe RF changes across adjacent samples and identify where serving assignments differ, without asserting protocol-confirmed handovers.",
+        "Keep serving SS-RSRP separate from neighbor filtered Tx BRSRP; do not combine the quantities into a common signal-strength series.",
+        "Record observations that support and limit an RF-based explanation. Do not assign a coverage or interference defect without the necessary evidence.",
+        "Submit the timeline and qualified interpretation for technical review."
+      ],
+      "dependencies": [
+        "M-0013:doc:workorder:0005"
+      ],
+      "acceptance_criteria": [
+        "The timeline includes all ten supplied samples with unchanged RF values, throughput values and serving assignments.",
+        "Serving SS-RSRP and SS-SINR retain their distinct units and measurement semantics.",
+        "The interpretation explicitly includes the contrasting SS-SINR and throughput behavior at 10:46:20.000000 and 10:46:21.000000.",
+        "No neighbor BRSRP value is relabeled as serving SS-RSRP.",
+        "The output introduces no universal RF threshold, confirmed interference mechanism, protocol event or post-repair observation."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:55:07.000000",
+          "status": "blocked",
+          "note": "Awaiting accepted threshold-window verification. The RF analysis deliverable remains pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:55:07.000000",
+          "author": "E02",
+          "text": "Preserve counterexamples to a single-metric explanation. RF variation alone does not establish coverage geometry, carrier relationships or an interference source."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed threshold classification.",
+        "Prepare the serving RF timeline and submit a qualified interpretation for review."
+      ],
+      "related_ticket_ids": [
+        "M-0013:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0013:doc:workorder:0009",
+      "title": "Review Scheduled Resource Block Counts",
+      "category": "scheduled_resource_analysis",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:55:37.000000",
+      "updated_at": "2025-05-07 10:55:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E04 — Taylor, Performance analyst",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0013:cell:0000285:17",
+        "M-0013:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a scheduled DL RB count summary for the supplied samples and compare its timing with the below-threshold throughput cluster. Preserve the source field's Including 0 semantics and distinguish resource counts from PRB utilization, carrier capacity and network load.",
+      "observed_facts": [
+        {
+          "text": "The four below-600-Mbps samples report scheduled DL RB counts of 182.88, 199.0, 177.2 and 199.0, respectively. Each supplied value exceeds 160.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "Across all ten supplied samples, scheduled DL RB counts range from 171.26 to 199.0. The minimum occurs at 10:46:22.000000, when MAC DL throughput is 813.46 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The canonical PRB-utilization field is null in all ten supplied anchors. The scheduled DL RB count is a separate field and does not supply a utilization percentage.",
+          "evidence_refs": [
+            "M-0013:metric:000286",
+            "M-0013:metric:000287",
+            "M-0013:metric:000288",
+            "M-0013:metric:000289",
+            "M-0013:metric:000290",
+            "M-0013:metric:000291",
+            "M-0013:metric:000292",
+            "M-0013:metric:000293",
+            "M-0013:metric:000294",
+            "M-0013:metric:000295"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "An explanation requiring the supplied scheduled-RB sample average to be below 160 is not supported: every supplied value exceeds 160. This arithmetic observation does not establish scheduler health or exclude other resource-related mechanisms.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "source_bounded"
+        }
+      ],
+      "requested_actions": [
+        "After threshold-window verification is accepted, prepare a ten-row table aligning timestamp, serving PCI, DL RB Num Including 0, MAC DL throughput and source reference.",
+        "Calculate the count, minimum, maximum and arithmetic sample mean for the full supplied window and separately for the four low-throughput samples. Document formulas and rounding.",
+        "Preserve the fractional source values rather than converting them into instantaneous integer allocation claims.",
+        "State that the source field includes zero values in its stated measurement semantics; do not infer an undocumented aggregation interval or weighting method.",
+        "Keep PRB utilization and network load unknown. Do not normalize the RB counts into percentages or infer bandwidth from the largest observed value.",
+        "Submit the descriptive comparison with explicit limits on scheduler and capacity conclusions."
+      ],
+      "dependencies": [
+        "M-0013:doc:workorder:0005"
+      ],
+      "acceptance_criteria": [
+        "Every supplied RB count is preserved and aligned to its original timestamp and throughput sample.",
+        "The full-window range is reproduced as 171.26 to 199.0, and the four low-throughput values remain individually traceable.",
+        "Any means are labeled arithmetic sample statistics, not additional measured values or undocumented time-weighted averages.",
+        "The Including 0 field semantics and unknown aggregation details are stated.",
+        "PRB utilization and network load remain unknown; no bandwidth, capacity percentage, congestion diagnosis or scheduler-health conclusion is invented."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "M-0013:metric:000286",
+        "M-0013:metric:000287",
+        "M-0013:metric:000288",
+        "M-0013:metric:000289",
+        "M-0013:metric:000290",
+        "M-0013:metric:000291",
+        "M-0013:metric:000292",
+        "M-0013:metric:000293",
+        "M-0013:metric:000294",
+        "M-0013:metric:000295"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:55:37.000000",
+          "status": "blocked",
+          "note": "Awaiting accepted threshold-window verification. No resource-analysis deliverable or scheduler assessment is recorded as completed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:55:37.000000",
+          "author": "E04",
+          "text": "The largest observed RB count is not a capacity denominator. Keep the supplied resource-count field separate from unavailable utilization and load measurements."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the accepted threshold classification.",
+        "Prepare the scheduled-RB comparison and submit its measurement-semantics limitations for review."
+      ],
+      "related_ticket_ids": [
+        "M-0013:doc:workorder:0005"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 7,
+    "batch_end": 9,
+    "review_status": "human_review_pending",
+    "acceptance_basis": "Caller-accepted synthetic draft policy permits proposed work-package authoring. Automatic acceptance is not human approval, execution evidence or implementation authorization.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0013:doc:workorder:0007",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: timestamps, GPS speed, coordinates and throughput; speed minimum, maximum and arithmetic mean derived from the ten supplied values",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0013:doc:workorder:0008",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0004 through S-METRIC-0009: serving PCI, serving SS-RSRP, serving SS-SINR and MAC DL throughput",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0013:doc:workorder:0009",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: scheduled DL RB counts and throughput; M-0013:metric:000286 through M-0013:metric:000295: null PRB utilization; extrema derived from supplied counts",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0013:workorder_batch:0007-0009",
+        "json_path": "$.work_orders[*].affected_cell_keys",
+        "origin": "source",
+        "source_ref": "Frozen serving entity identities in the source measurements; S-CELL-0003 and S-CELL-0005",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0013:workorder_batch:0007-0009",
+        "json_path": "$.work_orders[*].data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window and timezone",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0013:workorder_batch:0007-0009",
+        "json_path": "$.work_orders[*]",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan entries 7 through 9; work_order_generation_rules; manifest speaker_assignment; shared_authoring_policy",
+        "assumption_id": null,
+        "scope": "Titles, proposed assignments, workflow timestamps, dependencies, blocked status, requested actions, acceptance criteria, status-history notes and work notes are draft workflow content, not historical execution records."
+      }
+    ],
+    "unknown_fields": [
+      "Source timestamp timezone",
+      "Position accuracy, coordinate update behavior and speed-position synchronization",
+      "Scheduled-RB aggregation interval and weighting method",
+      "PRB utilization and network load",
+      "Carrier frequency and bandwidth",
+      "Protocol-confirmed handover events and outcomes",
+      "Completion and human acceptance of prerequisite reviews"
+    ],
+    "derived_rules": [
+      "Reported-speed arithmetic mean equals the sum of the ten supplied speeds divided by ten: 17.6 km/h.",
+      "Reported-speed minimum and maximum are 4 and 37 km/h; none exceeds 40 km/h.",
+      "Repeated coordinates are detected by exact equality of the supplied longitude-latitude pairs; no route distance is calculated.",
+      "The low-throughput sample group uses MAC DL throughput strictly below 600 Mbps and contains S-METRIC-0005 through S-METRIC-0008.",
+      "Scheduled-RB extrema are selected from the supplied values only: minimum 171.26 and maximum 199.0.",
+      "All supplied RB values exceed 160, so their arithmetic sample mean also exceeds 160.",
+      "Serving SS-RSRP and neighbor filtered Tx BRSRP are distinct quantities.",
+      "Scheduled RB counts do not establish utilization, network load or carrier capacity."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly three work orders are returned, numbered 0007 through 0009; no base documents or earlier tickets are repeated.",
+      "Dependencies resolve to supplied earlier work orders 0002 and 0005, both of which remain pending; all three new tasks are blocked.",
+      "Synthetic workflow timestamps follow the preceding batch and remain within the collaboration window and evidence cutoff.",
+      "All six engineering entities and all ten supplied measurement rows were considered; affected entities are limited to the two recorded serving cells.",
+      "Evidence references resolve only to supplied source records or canonical anchors.",
+      "No parallel artifact, deferred extended metric, alarm or network-element log is required or cited.",
+      "No configuration value, radio observation, completed investigation, intervention, validation result or closure is invented.",
+      "No source answer label is included.",
+      "Human review remains pending."
+    ],
+    "completed_ticket_ids": [],
+    "generated_ticket_ids": [
+      "M-0013:doc:workorder:0007",
+      "M-0013:doc:workorder:0008",
+      "M-0013:doc:workorder:0009"
+    ],
+    "next_ticket_number": 10,
+    "complete": false,
+    "issues": []
+  }
+}

@@ -1,0 +1,558 @@
+{
+  "case_id": "M-0024",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0024:doc:workorder:0007",
+      "title": "Review Speed and Stationary Observations",
+      "category": "measurement_validation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:09:27.000000",
+      "updated_at": "2025-05-07 11:09:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "role": "Drive-test engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0024:cell:0000570:25",
+        "M-0024:cell:0000277:24",
+        "M-0024:cell:0000570:40"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:03.000000",
+        "end": "2025-05-07 11:02:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a source-linked review of reported GPS speed and throughput, including the stationary observation. Determine what the supplied speed values support without attributing throughput variation to vehicle motion alone or inferring movement between samples.",
+      "observed_facts": [
+        {
+          "text": "The reported GPS speeds in chronological order are 15, 26, 8, 0, 33, 33, 19, 14, 17 and 11 km/h. Their arithmetic mean is 17.6 km/h and their maximum is 33 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The four below-600-Mbps samples report speeds of 8, 0, 33 and 33 km/h, respectively. At the reported speed of 0 km/h, MAC DL throughput is 361.36 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "No supplied speed value exceeds 40 km/h. The source does not provide GPS speed accuracy, filtering settings or a continuous motion record.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Vehicle motion may be relevant operating context, but the supplied samples do not establish it as the cause of reduced throughput. Reduced throughput is also reported at 0 km/h, and no reported speed exceeds 40 km/h.",
+          "supporting_refs": [],
+          "counter_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Prepare a ten-row table linking source reference, timestamp, reported GPS speed, serving entity and MAC DL throughput.",
+        "Reproduce the minimum, maximum and arithmetic mean speed using only the ten supplied speed values.",
+        "Identify the reported stationary sample and retain its throughput, serving identity and timestamp.",
+        "Compare reported speeds within and outside the below-threshold sample set without treating sequential observations as a controlled speed experiment.",
+        "Record unavailable speed accuracy and filtering information; do not infer acceleration, dwell duration or between-sample speed."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0024:doc:workorder:0002",
+          "required_output": "Field-level source-to-canonical reconciliation checklist.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "All ten supplied samples appear with their original speed and throughput values.",
+        "The speed summary reports a minimum of 0 km/h, maximum of 33 km/h and arithmetic mean of 17.6 km/h.",
+        "The review explicitly identifies S-METRIC-0004 as the reported 0-km/h observation with throughput of 361.36 Mbps.",
+        "The review states that no supplied speed exceeds 40 km/h without extending that statement to unobserved intervals.",
+        "The interpretation distinguishes descriptive association from causal evidence and retains the unknown GPS measurement characteristics."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:09:27.000000",
+          "status": "open",
+          "note": "Speed review is proposed. Source reconciliation remains pending; no completed review is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:09:27.000000",
+          "author_id": "E01",
+          "text": "Proposed output: a sample-level speed and throughput comparison with a separate note on the reported stationary observation. Summary arithmetic does not establish task completion or continuous vehicle behavior."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the pending source reconciliation before finalizing the speed table.",
+        "Submit the descriptive speed assessment with its measurement and causal limitations."
+      ],
+      "related_ticket_ids": [
+        "M-0024:doc:workorder:0002"
+      ]
+    },
+    {
+      "ticket_id": "M-0024:doc:workorder:0008",
+      "title": "Review Serving SS-RSRP During Reduced Throughput",
+      "category": "radio_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:09:47.000000",
+      "updated_at": "2025-05-07 11:09:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0024:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:03.000000",
+        "end": "2025-05-07 11:02:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a serving SS-RSRP assessment focused on the four supplied reduced-throughput samples. Describe the reported signal levels and their limits as coverage evidence without inventing a weak-coverage threshold, geographic coverage boundary or propagation result.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 11:02:05.000000 through 2025-05-07 11:02:08.000000, serving PCI 990 has reported SS-RSRP values of -82.44, -83.54, -86.77 and -85.86 dBm, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The same four samples report MAC DL throughput of 391.48, 361.36, 378.78 and 344.71 Mbps, respectively. Their serving SS-RSRP spans -86.77 to -82.44 dBm.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The lowest reported SS-RSRP in this subset is -86.77 dBm at 11:02:07, whereas the lowest throughput is 344.71 Mbps at 11:02:08. These extrema occur in different samples.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The metric rows label serving signal strength as SS-RSRP and neighbor signal strength as filtered Tx BRSRP. These fields have different measurement bases.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Serving-signal variation may contribute operating context, but these four observations do not establish received signal strength as the throughput-limiting mechanism. The signal-strength and throughput minima do not coincide, and no applicable weak-coverage criterion is supplied.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Prepare a four-row table preserving source reference, timestamp, original coordinates, serving entity, SS-RSRP and MAC DL throughput.",
+        "Report the minimum and maximum serving SS-RSRP and identify their source samples.",
+        "Compare sample-to-sample SS-RSRP and throughput changes descriptively without fitting a causal relationship to four observations.",
+        "State that a coverage-quality classification requires an applicable assessment criterion and additional operating context not supplied here.",
+        "Keep neighbor filtered Tx BRSRP separate from serving SS-RSRP; do not calculate an interchangeable serving-to-neighbor signal margin.",
+        "Do not derive coverage radius, antenna footprint or an effective total tilt from these measurements."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0024:doc:workorder:0005",
+          "required_output": "Source-linked below-threshold membership table covering all ten samples.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The assessment covers exactly S-METRIC-0003 through S-METRIC-0006 as the reduced-throughput subset.",
+        "All four SS-RSRP and throughput values remain traceable to their source rows.",
+        "The reported serving SS-RSRP range is -86.77 to -82.44 dBm.",
+        "No unsupplied weak-coverage threshold or categorical coverage verdict is introduced.",
+        "Serving SS-RSRP is not treated as directly interchangeable with neighbor filtered Tx BRSRP.",
+        "The assessment does not claim a geographic coverage boundary, completed field verification or confirmed causal mechanism."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:09:47.000000",
+          "status": "open",
+          "note": "Serving SS-RSRP assessment is proposed. The sample-membership dependency remains pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:09:47.000000",
+          "author_id": "E02",
+          "text": "Proposed output: a source-linked serving-signal assessment confined to the four reduced-throughput observations. Signal-level descriptions will remain separate from unsupported coverage or antenna-geometry conclusions."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the pending sample-membership output.",
+        "Prepare the four-sample serving SS-RSRP assessment and document the missing classification criteria."
+      ],
+      "related_ticket_ids": [
+        "M-0024:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0024:doc:workorder:0009",
+      "title": "Review Serving SS-SINR Across Segments",
+      "category": "radio_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:10:07.000000",
+      "updated_at": "2025-05-07 11:10:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0024:cell:0000570:25",
+        "M-0024:cell:0000277:24",
+        "M-0024:cell:0000570:40"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:02:03.000000",
+        "end": "2025-05-07 11:02:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a serving SS-SINR comparison across the three consecutive serving-cell segments. Assess whether the reported SINR pattern aligns with reduced throughput while keeping reference-signal observations separate from unprovided data-channel, interference and scheduling context.",
+      "observed_facts": [
+        {
+          "text": "The two PCI 440 samples report SS-SINR of 29.86 and 31.33 dB, with MAC DL throughput of 941.59 and 931.44 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002"
+          ]
+        },
+        {
+          "text": "The four PCI 990 samples report SS-SINR of 31.22, 29.10, 27.84 and 29.40 dB, with MAC DL throughput of 391.48, 361.36, 378.78 and 344.71 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The four PCI 405 samples report SS-SINR of 30.95, 30.99, 29.26 and 26.40 dB, with MAC DL throughput of 900.25, 765.09, 864.19 and 892.56 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The lowest SS-SINR among all ten supplied samples is 26.40 dB at S-METRIC-0010, where throughput is 892.56 Mbps. The reduced-throughput segment instead spans 27.84 to 31.22 dB.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A simple explanation based only on lower reported SS-SINR is insufficient to account for the observed throughput contrast: the lowest reported SS-SINR occurs in an above-threshold sample. This does not exclude interference or establish data-channel quality, because SS-SINR is not a complete characterization of those conditions.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0006",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Prepare a ten-row SS-SINR and throughput comparison grouped by the three consecutive serving-entity segments.",
+        "Report sample counts and minimum and maximum SS-SINR per segment, retaining every contributing source reference.",
+        "Identify the overall SS-SINR minimum and compare its throughput classification with the reduced-throughput subset.",
+        "Describe overlapping SS-SINR ranges without treating the segments as simultaneous or matched-condition measurements.",
+        "List missing context needed for a stronger interference assessment, including frequency assignments and data-channel quality or interference measurements.",
+        "Do not infer modulation, coding, transmission rank, retransmission rates or interference sources from SS-SINR alone."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0024:doc:workorder:0006",
+          "required_output": "Three-segment throughput summary with source membership, sample counts and unmatched-condition caveats.",
+          "satisfaction_status": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The comparison includes all ten supplied samples exactly once across segments containing two, four and four samples.",
+        "SS-SINR ranges are 29.86 to 31.33 dB for PCI 440, 27.84 to 31.22 dB for PCI 990 and 26.40 to 30.99 dB for PCI 405.",
+        "The overall minimum is linked to S-METRIC-0010 and its reported throughput of 892.56 Mbps.",
+        "The interpretation does not claim that interference has been conclusively excluded or that data-channel quality has been measured.",
+        "No frequency relation, interference source or unprovided radio metric is assigned a value.",
+        "Sequential segment comparisons retain their time, position and operating-context limitations."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:10:07.000000",
+          "status": "open",
+          "note": "SS-SINR comparison is proposed. The serving-segment summary dependency remains pending; no completed assessment is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:10:07.000000",
+          "author_id": "E02",
+          "text": "Proposed output: a segment-level SS-SINR comparison with explicit limits on interference interpretation. Reproducible range checks are acceptance targets, not evidence of a completed technical review."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the pending serving-segment summary before finalizing the comparison.",
+        "Submit the SS-SINR assessment with a separate inventory of unavailable interference and data-channel context."
+      ],
+      "related_ticket_ids": [
+        "M-0024:doc:workorder:0006"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "artifact_status": "synthetic_draft",
+    "human_review": "pending",
+    "approval_interpretation": "Automatic acceptance permits draft authoring only; it does not constitute human acceptance, completed investigation work or operational authorization.",
+    "batch_start": 7,
+    "batch_end": 9,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0024:doc:workorder:0007",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: GPS speed, timestamp, serving identity and MAC DL throughput; arithmetic mean, minimum and maximum over supplied speeds only.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0008",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0003 through S-METRIC-0006: serving SS-RSRP, MAC DL throughput, timestamps and neighbor field definitions; extrema selected from supplied values.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0009",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: serving PCI, SS-SINR and MAC DL throughput; segment ranges and overall minimum selected from supplied values.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0007",
+        "json_path": "$.assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment E01 and accepted_plan work-order number 7.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0008",
+        "json_path": "$.assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment E02 and accepted_plan work-order number 8.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0009",
+        "json_path": "$.assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment E02 and accepted_plan work-order number 9.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0007",
+        "json_path": "$.dependencies",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan work-order number 7; dependency 0002 exists in previous_tail and remains open.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0008",
+        "json_path": "$.dependencies",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan work-order number 8; dependency 0005 exists in previous_tail and remains open.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0024:doc:workorder:0009",
+        "json_path": "$.dependencies",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan work-order number 9; dependency 0006 exists in previous_tail and remains open.",
+        "assumption_id": null
+      }
+    ],
+    "workflow_metadata_provenance": {
+      "origin": "proposed_authoring_plan",
+      "source_ref": "accepted_plan.ticket_generation_rules, previous_tail timestamps and case_manifest_json.timeline.collaboration_window",
+      "fields": [
+        "created_at",
+        "updated_at",
+        "priority",
+        "status_history",
+        "work_notes",
+        "requested_actions",
+        "acceptance_criteria",
+        "next_actions"
+      ],
+      "note": "Draft timestamps continue the preceding batch at twenty-second intervals. These are authoring metadata, not historical operational events. Work notes express proposed handling only."
+    },
+    "unknown_fields": [
+      "Timezone",
+      "Responsible team names",
+      "Due dates and closure dates",
+      "GPS speed accuracy and filtering settings",
+      "Applicable weak-coverage assessment criterion",
+      "Frequency and bandwidth",
+      "Data-channel quality and interference measurements",
+      "Network load and PRB utilization",
+      "Completed dependency deliverables",
+      "Investigation results"
+    ],
+    "derived_rules": [
+      "Use only the ten original supplied measurements; do not interpolate or extend the observation window.",
+      "Compute speed minimum, maximum and arithmetic mean from the ten reported GPS speed values.",
+      "Classify reduced throughput using MAC DL throughput strictly below 600 Mbps.",
+      "Select SS-RSRP extrema from the four reduced-throughput samples only.",
+      "Group SS-SINR observations by consecutive serving-entity segments and retain all source membership.",
+      "Treat extrema and descriptive comparisons as deterministic summaries, not completed investigations or causal proof.",
+      "Keep serving SS-RSRP distinct from neighbor filtered Tx BRSRP."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly three work orders are emitted for the requested global interval 7 through 9; documents is empty.",
+      "Identifiers, titles, assignees and dependencies follow the accepted plan.",
+      "All dependency tickets exist in the supplied previous batch and remain pending; no prior state is overwritten.",
+      "Every evidence reference resolves to an original supplied metric record.",
+      "Affected entity keys match the supplied canonical serving identities.",
+      "All proposed creation and update timestamps fall within the collaboration window and precede the evidence cutoff.",
+      "All three tickets remain open with null results, due dates and closure dates.",
+      "No deferred machine data, parallel artifact, completed retrieval, configuration change or post-test observation is referenced.",
+      "No source answer label or final diagnosis is included."
+    ],
+    "materialized_ticket_ids": [
+      "M-0024:doc:workorder:0007",
+      "M-0024:doc:workorder:0008",
+      "M-0024:doc:workorder:0009"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 10,
+    "complete": false,
+    "issues": [
+      "The requested batch is fully authored, but the overall 35-work-order package is not complete.",
+      "Materialization of draft records does not indicate completion of their proposed tasks. Human review and dependency deliverables remain pending."
+    ]
+  }
+}

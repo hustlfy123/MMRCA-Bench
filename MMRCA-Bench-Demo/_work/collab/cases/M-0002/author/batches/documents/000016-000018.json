@@ -1,0 +1,519 @@
+{
+  "case_id": "M-0002",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0002:doc:workorder:0016",
+      "title": "Review Serving Radio Metrics Around Low Throughput",
+      "category": "serving_radio_metric_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:34:38.000000",
+      "updated_at": "2025-05-07 10:34:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E02 Morgan — Radio optimization engineer",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0002:cell:0000277:27",
+        "M-0002:unresolved_serving_pci:575"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:29:14.000000",
+        "end": "2025-05-07 10:29:23.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a sample-aligned comparison of serving SS-RSRP, serving SS-SINR and MAC downlink throughput across the supplied below-threshold and comparison samples. Assess consistency and counterexamples without treating correlation as a verified cause. The final higher-throughput sample is part of the original observation window, not a post-change result.",
+      "observed_facts": [
+        {
+          "text": "The four samples below 600 Mbps report throughput values of 226.57, 370.1, 404.9 and 423.58 Mbps. Their corresponding serving SS-SINR values are 3.48, 3.59, 3.56 and 3.88 dB, and serving SS-RSRP values are -85.39, -88.02, -88.43 and -85.81 dBm.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "S-METRIC-0005 reports 1163.83 Mbps with serving SS-SINR 4.38 dB and serving SS-RSRP -87.68 dBm. S-METRIC-0006 reports 226.57 Mbps with serving SS-SINR 3.48 dB and serving SS-RSRP -85.39 dBm. Both samples are served by PCI 455.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The final two samples are both served by PCI 575. Throughput changes from 423.58 to 982.37 Mbps while sampled serving SS-SINR changes from 3.88 to 1.83 dB.",
+          "evidence_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Serving radio conditions may contribute to throughput variability, but these ten samples do not establish a sufficient or monotonic relationship between sampled SS-SINR, SS-RSRP and throughput. Other unmeasured factors and measurement aggregation effects remain possible and unverified.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the threshold inventory and comparison set, prepare ten source-linked rows containing timestamp, canonical anchor, serving observation key, throughput, serving SS-RSRP and serving SS-SINR.",
+        "Separate the four below-600-Mbps samples from the six at-or-above-threshold samples while retaining original timestamp order and serving identity.",
+        "Review adjacent observations within the same sampled serving PCI before discussing observations across the PCI transition.",
+        "Document the contrasting pairs S-METRIC-0005 versus S-METRIC-0006 and S-METRIC-0009 versus S-METRIC-0010, including why they limit simple signal-quality explanations.",
+        "Keep neighbor filtered Tx BRSRP outside any serving-SS-RSRP aggregate. Do not infer interference type, coverage failure or measurement timing alignment beyond the supplied fields.",
+        "Submit a descriptive comparison with explicit sample-size, aggregation and causality limitations; do not add interpolated observations or statistical significance claims."
+      ],
+      "dependencies": [
+        "M-0002:doc:workorder:0005",
+        "M-0002:doc:workorder:0006"
+      ],
+      "acceptance_criteria": [
+        "The proposed comparison covers all ten supplied samples exactly once and retains their source-to-canonical anchor mapping.",
+        "Threshold subsets contain four and six samples respectively, with no omitted or duplicated observations.",
+        "Every radio value remains associated with its original sample and serving observation key.",
+        "Both specified counterexample pairs are discussed, including the higher throughput at lower sampled SS-SINR in the final sample.",
+        "The deliverable distinguishes descriptive association from causal confirmation and asserts no completed fix or recovery."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "status": "open",
+          "note": "Proposed serving-radio review; threshold-inventory and comparison-set reviews remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "author": "E02 Morgan — Radio optimization engineer",
+          "text": "Pending work: prepare the sample-aligned comparison and counterexample review. Source facts listed here are not a completed analysis or a verified causal finding."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await predecessor reviews, then submit the ten-sample serving-radio comparison for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0002:doc:workorder:0005",
+        "M-0002:doc:workorder:0006"
+      ]
+    },
+    {
+      "ticket_id": "M-0002:doc:workorder:0017",
+      "title": "Review Neighbor Measurement Comparability",
+      "category": "measurement_definition_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:34:38.000000",
+      "updated_at": "2025-05-07 10:34:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E02 Morgan — Radio optimization engineer",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0002:cell:0000277:27",
+        "M-0002:cell:0000258:24",
+        "M-0002:unresolved_serving_pci:575"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:29:14.000000",
+        "end": "2025-05-07 10:29:23.000000",
+        "timezone": null
+      },
+      "issue_description": "Define the permitted use of neighbor filtered Tx BRSRP alongside serving SS-RSRP in the investigation. Preserve measurement definitions, ranks and sample context. Shared dBm units do not establish equivalent reference signals, filtering, normalization or aggregation. The review must prevent measurement visibility from becoming an unsupported strength, throughput or handover conclusion.",
+      "observed_facts": [
+        {
+          "text": "S-METRIC-0004 reports serving PCI 455 with SS-RSRP -88.42 dBm and rank-1 neighbor PCI 575 with filtered Tx BRSRP -87.17 dBm. These values have different source field definitions.",
+          "evidence_refs": [
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "S-METRIC-0003 includes rank-3 neighbor PCI 813 with filtered Tx BRSRP -99.37 dBm, in addition to neighbor PCIs 575 and 420 at ranks 1 and 2.",
+          "evidence_refs": [
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "S-METRIC-0008 reports serving PCI 575 with SS-RSRP -88.43 dBm and rank-1 neighbor PCI 455 with filtered Tx BRSRP -93.61 dBm. The record contains serving-cell throughput but no simultaneous neighbor-cell throughput measurement.",
+          "evidence_refs": [
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Neighbor observations may help scope later radio investigations, but numerical comparisons against serving SS-RSRP require measurement-definition and timing information that is not supplied. Neighbor rank alone cannot demonstrate a preferable serving cell.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the directed neighbor inventory and serving-radio comparison, prepare a measurement-definition matrix separating serving SS-RSRP, serving SS-SINR and neighbor filtered Tx BRSRP.",
+        "For each field, preserve its source label, unit, serving or neighbor context, and available rank linkage. Mark reference-signal equivalence, filtering details, normalization and aggregation alignment as unknown where not supplied.",
+        "Use S-METRIC-0004 as a review example: retain both original values without presenting their numerical difference as an equivalent serving-versus-neighbor RSRP margin.",
+        "Check the five directed observation groups for consistent labeling and retain all 21 non-null neighbor entries without interpreting null positions as measured radio absence.",
+        "Specify that any future visualization must distinguish serving SS-RSRP from neighbor filtered Tx BRSRP in its legend and must not join the two measurement types into one continuous signal-strength series.",
+        "List the additional measurement-definition and alignment evidence needed before attempting a normalized comparison. Keep this as a proposed evidence requirement, not a completed retrieval."
+      ],
+      "dependencies": [
+        "M-0002:doc:workorder:0013",
+        "M-0002:doc:workorder:0016"
+      ],
+      "acceptance_criteria": [
+        "The matrix explicitly distinguishes all three measurement fields and preserves their original units and meanings.",
+        "The S-METRIC-0004 example contains no equivalent-RSRP margin or unsupported claim that the neighbor provides stronger comparable coverage.",
+        "Neighbor ranks remain source-recorded ordering, not inferred throughput or handover preference.",
+        "Unresolved neighbor identities remain unresolved, and missing entries are not treated as proof of absence.",
+        "No configured relation, common frequency, neighbor throughput advantage or protocol outcome is inferred from measurement visibility.",
+        "Proposed display guidance requires distinct labels for the two different power-measurement definitions."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "status": "open",
+          "note": "Proposed measurement-comparability review; neighbor-inventory and serving-radio reviews remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "author": "E02 Morgan — Radio optimization engineer",
+          "text": "Pending work: prepare the definition matrix and interpretation safeguards. No normalized comparison, external definition lookup or neighbor performance test has been completed."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await predecessor reviews, then submit the measurement-definition matrix and remaining comparability questions."
+      ],
+      "related_ticket_ids": [
+        "M-0002:doc:workorder:0013",
+        "M-0002:doc:workorder:0016"
+      ]
+    },
+    {
+      "ticket_id": "M-0002:doc:workorder:0018",
+      "title": "Assess Coverage Geometry Evidence Gaps",
+      "category": "coverage_assessment_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:34:38.000000",
+      "updated_at": "2025-05-07 10:34:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E02 Morgan — Radio optimization engineer",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0002:cell:0000277:27",
+        "M-0002:unresolved_serving_pci:575"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:29:14.000000",
+        "end": "2025-05-07 10:29:23.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare the evidence requirements for assessing coverage geometry along the supplied route observations. Separate available coordinates and antenna settings from unavailable physical reference definitions, configuration validity and engineering identity. No approved distance method or result is supplied, so this task must not report a calculated serving distance, antenna footprint or confirmed coverage defect.",
+      "observed_facts": [
+        {
+          "text": "The supplied engineering row for PCI 455 identifies gNodeB 0000277, Cell ID 27, at longitude 128.142508 and latitude 32.622779. It records mechanical azimuth 90, mechanical downtilt 4, Digital Tilt 255, digital azimuth 0, Beam Scenario DEFAULT and Height 13.0; the height unit is not specified.",
+          "evidence_refs": [
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "text": "Under the supplied decoding rules, Digital Tilt 255 represents 6 degrees and DEFAULT represents a 6-degree vertical beamwidth. These interpretations do not provide a formula for combining mechanical and digital settings into a total physical angle.",
+          "evidence_refs": [
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "text": "The first and final supplied route samples have coordinates 128.143192, 32.622521 and 128.143196, 32.622853 respectively. The final three samples use serving PCI 575, whose engineering location, height and antenna settings are not supplied.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Within the samples served by PCI 455, S-METRIC-0005 reports 1163.83 Mbps at serving SS-RSRP -87.68 dBm, while S-METRIC-0006 reports 226.57 Mbps at -85.39 dBm. These observations limit a simple interpretation that lower sampled serving power alone explains the throughput drop.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Coverage geometry remains a candidate for investigation because antenna settings and route coordinates are available for part of the sampled serving context. Missing physical definitions, validity metadata and the unresolved identity of PCI 575 prevent a confirmed geometry finding; the throughput and serving-power counterexample also requires consideration.",
+          "supporting_refs": [
+            "S-CELL-0004",
+            "S-METRIC-0001",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the route inventory, antenna decoding audit and configuration metadata gaps, prepare a coverage-evidence matrix for the sampled serving contexts.",
+        "For PCI 455, distinguish supplied coordinates and raw antenna settings from decoded tilt and beamwidth. Keep mechanical and digital angles separate.",
+        "For PCI 575, retain the frozen unresolved observation key and list authoritative identity, antenna location and configuration as unavailable. Do not select an engineering row by proximity.",
+        "Record the additional evidence needed for a defensible geometry assessment, including coordinate-reference definitions, antenna-height unit and reference, relevant terrain or route elevation information, antenna-pattern applicability and configuration validity during the source window.",
+        "Require a separately approved calculation method, explicit input coordinates, units and result provenance before reporting any distance, bearing or footprint calculation. Do not perform those calculations under this task.",
+        "Describe the available throughput and serving-power counterexample and distinguish an evidence-gap assessment from a finding that downtilt, range or coverage is incorrect.",
+        "Submit the evidence requirements for technical review without proposing a numerical tilt change or claiming a field inspection has occurred."
+      ],
+      "dependencies": [
+        "M-0002:doc:workorder:0004",
+        "M-0002:doc:workorder:0011",
+        "M-0002:doc:workorder:0012"
+      ],
+      "acceptance_criteria": [
+        "The matrix treats the resolved PCI 455 engineering context separately from unresolved serving PCI 575.",
+        "Source coordinates, raw settings and permitted decoded values remain distinct and traceable.",
+        "Height remains 13.0 with unit_not_specified for S-CELL-0004; no unsupported height or power conversion is introduced.",
+        "No serving distance, combined physical downtilt, footprint, road name or site assignment is invented.",
+        "The deliverable lists physical, identity and temporal evidence requirements and includes the serving-power counterexample.",
+        "The output is a proposed assessment scope, not a confirmed coverage defect, approved antenna adjustment or completed survey."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-CELL-0004",
+        "S-METRIC-0001",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "status": "open",
+          "note": "Proposed coverage-evidence assessment; route, antenna-decoding and configuration-metadata reviews remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "author": "E02 Morgan — Radio optimization engineer",
+          "text": "Pending work: document geometry inputs and unresolved requirements. No distance calculation, antenna survey, parameter adjustment or verified coverage finding is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await predecessor reviews, then submit the coverage-evidence matrix and conditions for any later calculation."
+      ],
+      "related_ticket_ids": [
+        "M-0002:doc:workorder:0004",
+        "M-0002:doc:workorder:0011",
+        "M-0002:doc:workorder:0012"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "plan_version": "v1",
+    "batch_start": 16,
+    "batch_end": 18,
+    "human_review": "pending",
+    "release_status": "synthetic_draft_not_human_accepted",
+    "approval_note": "Automatic acceptance permits this proposed documentary batch under the shared authoring policy. It does not constitute human acceptance, completed investigation work or authorization for network changes.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0002:doc:workorder:0016",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0017",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0003, S-METRIC-0004, S-METRIC-0008",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0018",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_rule_derivation",
+        "source_ref": "S-CELL-0004; S-METRIC-0001; S-METRIC-0005 through S-METRIC-0010; source_case_json.question antenna decoding rules",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0016",
+        "json_path": "$.dependencies",
+        "origin": "accepted_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[15]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0017",
+        "json_path": "$.dependencies",
+        "origin": "accepted_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[16]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0018",
+        "json_path": "$.dependencies",
+        "origin": "accepted_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[17]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0016",
+        "json_path": "$.created_at, $.updated_at, $.status_history[*].time, $.work_notes[*].time",
+        "origin": "synthetic_documentary_metadata",
+        "source_ref": "case_manifest_json.timeline.collaboration_window.start; accepted_plan.author_sidecar.execution_contract.timestamp_policy",
+        "assumption_id": null,
+        "note": "Uses the collaboration-window start consistently with prior batches; this is not an observed historical ticket event."
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0017",
+        "json_path": "$.created_at, $.updated_at, $.status_history[*].time, $.work_notes[*].time",
+        "origin": "synthetic_documentary_metadata",
+        "source_ref": "case_manifest_json.timeline.collaboration_window.start; accepted_plan.author_sidecar.execution_contract.timestamp_policy",
+        "assumption_id": null,
+        "note": "Proposed-task metadata only, not evidence of execution."
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0018",
+        "json_path": "$.created_at, $.updated_at, $.status_history[*].time, $.work_notes[*].time",
+        "origin": "synthetic_documentary_metadata",
+        "source_ref": "case_manifest_json.timeline.collaboration_window.start; accepted_plan.author_sidecar.execution_contract.timestamp_policy",
+        "assumption_id": null,
+        "note": "Proposed-task metadata only, not evidence of execution."
+      }
+    ],
+    "unknown_fields": [
+      {
+        "scope": "All three work orders",
+        "fields": [
+          "data_window.timezone",
+          "due_at",
+          "closed_at",
+          "result"
+        ],
+        "reason": "Timezone and due dates are not supplied; tasks remain proposed and open, with no completion result."
+      },
+      {
+        "scope": "Measurement comparison",
+        "fields": [
+          "filtering_details",
+          "reference_signal_equivalence",
+          "normalization",
+          "aggregation_alignment"
+        ],
+        "reason": "The supplied records name the measurements but do not establish equivalence or detailed temporal aggregation."
+      },
+      {
+        "scope": "Coverage geometry",
+        "fields": [
+          "height_unit",
+          "height_reference",
+          "coordinate_reference_definition",
+          "configuration_validity",
+          "approved_distance_method",
+          "distance_result",
+          "pci_575_engineering_identity"
+        ],
+        "reason": "These inputs or approved derivations are not supplied. No geometry result is calculated."
+      }
+    ],
+    "derived_rules": [
+      {
+        "rule": "Select below-threshold samples using MAC downlink throughput < 600 Mbps; the complementary supplied subset uses >= 600 Mbps.",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010",
+        "result": "Four below-threshold samples and six comparison samples."
+      },
+      {
+        "rule": "Count non-null neighbor entries by directed serving PCI and neighbor PCI without interpolation.",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010",
+        "result": "Five directed groups account for 21 entries."
+      },
+      {
+        "rule": "Retain Digital Tilt 255 as raw encoding and derive 6 degrees; DEFAULT maps to 6-degree vertical beamwidth.",
+        "source_ref": "source_case_json.question; S-CELL-0004",
+        "result": "No total-angle or footprint calculation follows from decoding."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly work orders 0016 through 0018 are emitted; no base documents or previous work orders are repeated.",
+      "Titles, assignees and dependencies follow the accepted plan.",
+      "All tasks remain open, with pending predecessor reviews and null results.",
+      "Dependency identifiers are workflow references, not evidence of completed predecessor deliverables.",
+      "Evidence references resolve only to supplied source metric and engineering records.",
+      "All ten metric rows and all ten engineering rows were reviewed for available context; no new measurements or engineering identities were introduced.",
+      "Serving SS-RSRP and neighbor filtered Tx BRSRP remain different measurement definitions.",
+      "No geometry calculation, configuration change, protocol outcome or post-change verification is asserted.",
+      "Documentary timestamps fall within the collaboration window and before the evidence cutoff.",
+      "No parallel artifacts, deferred machine records, diagnosis labels or original answer are cited."
+    ],
+    "completed_ticket_ids": [],
+    "generated_ticket_ids": [
+      "M-0002:doc:workorder:0016",
+      "M-0002:doc:workorder:0017",
+      "M-0002:doc:workorder:0018"
+    ],
+    "next_ticket_number": 19,
+    "complete": false,
+    "issues": [
+      "This batch completes documentary generation for work orders 0016 through 0018 only; it does not complete their proposed operational tasks.",
+      "The overall 35-work-order package remains incomplete, and human review remains pending."
+    ]
+  }
+}

@@ -1,0 +1,629 @@
+{
+  "case_id": "M-0001",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0001:doc:workorder:0010",
+      "title": "Clarify Engineering Units and Azimuth Semantics",
+      "category": "configuration_clarification",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:27:17.000000",
+      "updated_at": "2025-05-07 11:27:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0001:cell:0000285:5",
+        "M-0001:cell:0000285:2"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:21:53.000000",
+        "end": "2025-05-07 11:22:02.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a clarification request for engineering units and the interpretation of the separate mechanical and digital azimuth fields. Preserve the supplied values without assigning unspecified height or power units or introducing an unsupported azimuth combination formula.",
+      "observed_facts": [
+        {
+          "text": "For gNodeB 0000285, Cell ID 5, the source reports Mechanical Azimuth 290, Digital Azimuth 0, Height 15.0 and Max Transmit Power 34.9.",
+          "evidence_refs": [
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "For gNodeB 0000285, Cell ID 2, the source reports Mechanical Azimuth 60, Digital Azimuth 5, Height 21.5 and Max Transmit Power 34.9.",
+          "evidence_refs": [
+            "S-CELL-0008"
+          ]
+        },
+        {
+          "text": "The supplied engineering headers do not specify Height or Max Transmit Power units. No formula or reference convention for combining Mechanical Azimuth and Digital Azimuth is supplied.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Clarifying units and azimuth reference conventions could improve subsequent coverage interpretation. The current absence of that metadata does not establish an incorrect antenna orientation, power setting or height value.",
+          "supporting_refs": [
+            "S-CELL-0005",
+            "S-CELL-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After acceptance of the engineering inventory completeness review, prepare a clarification checklist for the two serving-cell records.",
+        "Request the declared units and definitions of Height and Max Transmit Power, including what physical quantity each field represents.",
+        "Request the reference direction, sign convention and interpretation of Mechanical Azimuth and Digital Azimuth, including whether the latter is relative or absolute.",
+        "Request traceable support for any proposed combination rule before calculating an effective azimuth; do not assume simple addition or subtraction.",
+        "Retain Height values 15.0 and 21.5 and Max Transmit Power 34.9 with unit_not_specified until supporting metadata is supplied.",
+        "Preserve mechanical and digital azimuth as separate source fields. Record unavailable clarifications as pending rather than filling defaults.",
+        "Keep this optional clarification request separate from the source-only analysis; do not claim that documentation has already been retrieved."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0001:doc:workorder:0007",
+          "required_condition": "Engineering inventory completeness checklist reviewed and accepted as the basis for identifying unresolved units and field semantics.",
+          "completion_status": "not_established"
+        }
+      ],
+      "evidence_refs": [
+        "S-CELL-0005",
+        "S-CELL-0008"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed checklist lists Height, Max Transmit Power, Mechanical Azimuth and Digital Azimuth for each of the two serving cells, preserving their source values.",
+        "Height and power units remain unit_not_specified unless a traceable clarification is supplied.",
+        "The request explicitly addresses azimuth reference direction, sign convention and relative-versus-absolute interpretation.",
+        "No effective azimuth, assumed height unit, assumed power unit or confirmed orientation defect is introduced.",
+        "The clarification request and its pending response are distinguished from a completed documentation retrieval."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "status": "open",
+          "note": "Engineering metadata clarification proposed; dispatch and response remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "author_engineer_id": "E05",
+          "note": "No supporting unit declaration or azimuth interpretation document is registered. The supplied numerical values remain unchanged."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm readiness of the inventory completeness dependency.",
+        "Prepare the field-specific clarification request for review.",
+        "Retain unresolved units and azimuth semantics explicitly until traceable information becomes available."
+      ],
+      "related_ticket_ids": [
+        "M-0001:doc:workorder:0007"
+      ]
+    },
+    {
+      "ticket_id": "M-0001:doc:workorder:0011",
+      "title": "Review Radio Quality Before the Serving Change",
+      "category": "radio_performance_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:27:17.000000",
+      "updated_at": "2025-05-07 11:27:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0001:cell:0000285:5"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:21:53.000000",
+        "end": "2025-05-07 11:21:56.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a retrospective assessment of the four supplied samples with serving PCI 434 before the observed serving identity change. Compare serving SS-RSRP, serving SS-SINR and MAC DL throughput to characterize the reported deterioration without assigning a confirmed coverage or interference mechanism.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 11:21:53.000000, serving PCI 434 reports SS-RSRP -83.62 dBm, SS-SINR 2.15 dB and MAC DL throughput 877.59 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0001"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 11:21:54.000000, the same serving PCI reports SS-RSRP -86.46 dBm, SS-SINR 0.43 dB and MAC DL throughput 771.01 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0002"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 11:21:55.000000, serving PCI 434 reports SS-RSRP -86.02 dBm, SS-SINR -2.71 dB and MAC DL throughput 286.92 Mbps. At 2025-05-07 11:21:56.000000, the corresponding values are -84.29 dBm, -5.23 dB and 239.44 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "Across these four samples, reported SS-SINR decreases at each adjacent timestamp. SS-RSRP does not decrease monotonically: it becomes less negative between the second and fourth samples while SS-SINR and throughput continue to decrease.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "The supplied engineering inventory associates serving PCI 434 with gNodeB 0000285, Cell ID 5, stable key M-0001:cell:0000285:5.",
+          "evidence_refs": [
+            "S-CELL-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The coincident reduction in reported SS-SINR and throughput warrants a radio-quality contribution review. These four observations do not establish causation or identify the physical mechanism.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        },
+        {
+          "description": "A simple explanation based only on monotonically falling serving signal strength would be incomplete because reported SS-RSRP improves between the second and fourth samples while throughput falls.",
+          "supporting_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After acceptance of the threshold classification and serving-identity mapping, prepare a four-row comparison preserving timestamps, serving cell key, SS-RSRP, SS-SINR and MAC DL throughput.",
+        "Identify the two below-600 Mbps samples and compare their radio-quality values with the preceding two supplied samples.",
+        "Describe SS-SINR and SS-RSRP trajectories separately; do not characterize all radio measurements as declining together.",
+        "Separate directly observed values from any proposed explanation, and identify the limited sample count and unavailable carrier and protocol context.",
+        "If neighbor observations are discussed, retain their filtered Tx BRSRP definition and do not treat them as directly equivalent to serving SS-RSRP or as evidence of neighbor throughput.",
+        "Submit a source-bounded assessment for review without asserting confirmed interference, a measured coverage footprint, a configuration defect or an implemented remedy."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0001:doc:workorder:0004",
+          "required_condition": "Below-threshold sample classification reviewed and accepted for the supplied source window.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0005",
+          "required_condition": "Serving-identity mapping reviewed and accepted for PCI 434.",
+          "completion_status": "not_established"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-CELL-0005"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed assessment contains exactly the four supplied PCI 434 samples at their original timestamps and values.",
+        "The assessment identifies 286.92 Mbps and 239.44 Mbps as below 600 Mbps without extending the observed interval.",
+        "The assessment distinguishes the decreasing SS-SINR sequence from the nonmonotonic SS-RSRP sequence.",
+        "Any causal explanation remains tentative and separately identifies unavailable supporting evidence.",
+        "No serving-to-neighbor measurement equivalence, confirmed interference mechanism, completed optimization or validation outcome is claimed."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "status": "open",
+          "note": "Pre-transition radio-quality review proposed; execution awaits acceptance of threshold classification and serving-identity mapping."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "author_engineer_id": "E02",
+          "note": "The four source samples are available as review inputs. No accepted analysis result, additional radio observation or confirmed physical mechanism is registered."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm readiness of both analysis dependencies.",
+        "Prepare the four-sample radio-quality comparison.",
+        "Submit observations and tentative explanations as separate sections for review."
+      ],
+      "related_ticket_ids": [
+        "M-0001:doc:workorder:0004",
+        "M-0001:doc:workorder:0005"
+      ]
+    },
+    {
+      "ticket_id": "M-0001:doc:workorder:0012",
+      "title": "Review Radio Quality After the Serving Change",
+      "category": "radio_performance_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:27:17.000000",
+      "updated_at": "2025-05-07 11:27:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0001:cell:0000285:5",
+        "M-0001:cell:0000285:2"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:21:53.000000",
+        "end": "2025-05-07 11:22:02.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a retrospective comparison centered on the six supplied PCI 591 samples after the observed serving identity change. Distinguish radio-quality improvement from throughput behavior, and ensure that later source samples are not described as post-fix validation or evidence of a successful optimization.",
+      "observed_facts": [
+        {
+          "text": "Adjacent samples report serving PCI 434 at 2025-05-07 11:21:56.000000 and serving PCI 591 at 2025-05-07 11:21:57.000000. They establish an observed serving identity change, not an exact protocol event time or procedure outcome.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The first supplied PCI 591 sample at 2025-05-07 11:21:57.000000 reports SS-RSRP -85.59 dBm, SS-SINR 6.15 dB and MAC DL throughput 279.41 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 11:21:58.000000, PCI 591 reports SS-RSRP -62.23 dBm and SS-SINR 20.66 dB, while MAC DL throughput remains below 600 Mbps at 209.76 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The subsequent four supplied PCI 591 samples report MAC DL throughput of 774.03, 749.39, 840.77 and 805.02 Mbps at 2025-05-07 11:21:59.000000 through 2025-05-07 11:22:02.000000, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The supplied engineering inventory associates PCI 591 with gNodeB 0000285, Cell ID 2, stable key M-0001:cell:0000285:2.",
+          "evidence_refs": [
+            "S-CELL-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The low throughput at 2025-05-07 11:21:58.000000 despite substantially stronger reported serving signal and higher SINR than the preceding sample indicates that radio-quality values alone do not fully describe the short-term throughput sequence. Additional explanations remain unverified.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0007"
+          ],
+          "confidence": "tentative"
+        },
+        {
+          "description": "The later above-threshold samples document improved throughput within the original drive-test sequence, but they do not demonstrate that the serving identity change caused the improvement or that an operational repair occurred.",
+          "supporting_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After acceptance of the threshold classification and serving-identity mapping, prepare a six-row comparison covering every supplied PCI 591 sample.",
+        "Retain timestamp, serving key, SS-RSRP, SS-SINR and MAC DL throughput for each row, with references to the original measurements.",
+        "Use the preceding PCI 434 observations only as source-window comparison context; distinguish the last source-cell sample from the first target-cell sample without inventing protocol timing.",
+        "Identify the first two PCI 591 samples as below 600 Mbps and the subsequent four as above 600 Mbps.",
+        "Highlight the 2025-05-07 11:21:58.000000 divergence between reported radio quality and throughput as an unresolved analysis question, not proof of transport, scheduler or mobility failure.",
+        "State that all compared measurements belong to the original source sequence and are not post-change measurements.",
+        "Submit the retrospective comparison for review without asserting a successful handover, completed repair, sustained service restoration or new validation result."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0001:doc:workorder:0004",
+          "required_condition": "Below-threshold sample classification reviewed and accepted for the supplied source window.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0005",
+          "required_condition": "Serving-identity mapping reviewed and accepted for PCIs 434 and 591.",
+          "completion_status": "not_established"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0005",
+        "S-CELL-0008"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed comparison includes all six PCI 591 samples from 2025-05-07 11:21:57.000000 through 2025-05-07 11:22:02.000000 with unchanged source values.",
+        "The first two PCI 591 samples are distinguished from the four subsequent above-threshold samples without inferring continuous service behavior between them.",
+        "The assessment explicitly preserves the 209.76 Mbps observation alongside SS-RSRP -62.23 dBm and SS-SINR 20.66 dB.",
+        "The serving change is bounded by the adjacent source samples, with protocol procedure, exact event time and outcome left unestablished.",
+        "No later source sample is described as post-fix validation, and no causal improvement or sustained restoration claim is made."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "status": "open",
+          "note": "Post-transition source-sample review proposed; execution awaits acceptance of threshold classification and serving-identity mapping."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "author_engineer_id": "E02",
+          "note": "The title refers to sample order after the observed serving identity change, not to an implemented network change. The requested review and any technical interpretation remain pending."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm readiness of both analysis dependencies.",
+        "Prepare the six-sample comparison with preceding source-window context.",
+        "Submit the radio-quality and throughput divergence for further review without selecting an unsupported mechanism."
+      ],
+      "related_ticket_ids": [
+        "M-0001:doc:workorder:0004",
+        "M-0001:doc:workorder:0005"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 10,
+    "batch_end": 12,
+    "human_review": "pending",
+    "approval_scope": "Automatic acceptance permits this synthetic authoring draft only. It does not constitute human acceptance, operational registration or implementation authorization.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0001:doc:workorder:0010",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_availability_review",
+        "source_refs": [
+          "S-CELL-0005",
+          "S-CELL-0008"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0011",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_comparison",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-CELL-0005"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0012",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_comparison",
+        "source_refs": [
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0008"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0001:doc:workorder:0010",
+          "M-0001:doc:workorder:0011",
+          "M-0001:doc:workorder:0012"
+        ],
+        "json_paths": [
+          "$.ticket_id",
+          "$.title",
+          "$.assignee",
+          "$.dependencies"
+        ],
+        "origin": "accepted_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan entries 10 through 12, with existing dependency records in previous_tail",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0001:doc:workorder:0010",
+          "M-0001:doc:workorder:0011",
+          "M-0001:doc:workorder:0012"
+        ],
+        "json_paths": [
+          "$.created_at",
+          "$.updated_at",
+          "$.status_history",
+          "$.work_notes",
+          "$.requested_actions",
+          "$.acceptance_criteria",
+          "$.next_actions"
+        ],
+        "origin": "policy_authorized_synthetic_workflow",
+        "source_ref": "shared_authoring_policy, accepted_plan workflow_rules and previous_tail timestamp convention",
+        "note": "Workflow timestamps and proposed tasks are authoring metadata, not historical network events or completed engineering work.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "Height units",
+          "Max Transmit Power units",
+          "Azimuth reference conventions",
+          "Azimuth combination rule"
+        ],
+        "scope": "Engineering interpretation",
+        "reason": "Not specified by the supplied engineering headers or case rules."
+      },
+      {
+        "fields": [
+          "Frequency",
+          "Bandwidth",
+          "PRB utilization",
+          "Network load",
+          "Protocol event time",
+          "Handover procedure and outcome"
+        ],
+        "scope": "Radio-performance interpretation",
+        "reason": "Not established by the supplied measurements and engineering snapshot."
+      },
+      {
+        "fields": [
+          "due_at",
+          "responsible_team",
+          "Operational approval authority",
+          "Timezone"
+        ],
+        "scope": "All three work orders",
+        "reason": "No supported values were supplied."
+      }
+    ],
+    "derived_rules": [
+      {
+        "name": "strict_throughput_threshold",
+        "rule": "Classify only supplied samples with MAC DL throughput strictly below 600 Mbps as below threshold."
+      },
+      {
+        "name": "pre_transition_comparison",
+        "rule": "Compare the four PCI 434 samples in timestamp order. SS-SINR decreases at each step, while SS-RSRP does not decrease monotonically."
+      },
+      {
+        "name": "observed_serving_change",
+        "rule": "Adjacent samples at 11:21:56 and 11:21:57 show PCI 434 followed by PCI 591. Do not infer a protocol-confirmed handover."
+      },
+      {
+        "name": "post_transition_sample_grouping",
+        "rule": "The six supplied PCI 591 samples contain two below-threshold observations followed by four above-threshold observations. This grouping establishes neither a repair nor continuous service behavior."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "synthetic_workflow_basis": "Proposed task records and their collaboration-window timestamps are permitted by the accepted authoring policy. No synthetic radio, configuration, protocol or validation values are introduced.",
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0010 through 0012 are emitted, with no base documents or repeated predecessor records."
+      },
+      {
+        "check": "Continuation",
+        "status": "passed",
+        "detail": "Titles, assignees and dependency numbers follow the accepted plan. Every referenced predecessor is present in previous_tail, and no predecessor completion is assumed."
+      },
+      {
+        "check": "Source coverage",
+        "status": "passed",
+        "detail": "All ten metric samples and nine engineering records were considered; each ticket uses its task-specific source subset."
+      },
+      {
+        "check": "Reference integrity",
+        "status": "passed",
+        "detail": "Evidence references resolve to supplied source records. Ticket dependencies refer only to existing current-task predecessor records. Attachment lists are empty."
+      },
+      {
+        "check": "Temporal boundaries",
+        "status": "passed",
+        "detail": "Workflow timestamps remain within the collaboration window and before the evidence cutoff. Measurement descriptions remain within the original source window."
+      },
+      {
+        "check": "Operational outcome boundaries",
+        "status": "passed",
+        "detail": "All tasks remain open with null results. No completed retrieval, review, change, repair, validation or closure is asserted."
+      },
+      {
+        "check": "Language and leakage",
+        "status": "passed",
+        "detail": "Generated text is English and contains no source answer label or confirmed diagnosis."
+      },
+      {
+        "check": "Human acceptance",
+        "status": "pending",
+        "detail": "This batch remains a synthetic draft awaiting human review."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0001:doc:workorder:0010",
+      "M-0001:doc:workorder:0011",
+      "M-0001:doc:workorder:0012"
+    ],
+    "next_ticket_number": 13,
+    "complete": false,
+    "issues": []
+  }
+}

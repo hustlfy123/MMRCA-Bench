@@ -1,0 +1,643 @@
+{
+  "case_id": "M-0009",
+  "artifact_type": "engineer_group_chat",
+  "status": "batch_complete",
+  "batch_metadata": {
+    "start_sequence": 46,
+    "end_sequence": 60,
+    "expected_total": 150,
+    "next_sequence": 61
+  },
+  "chat": {
+    "chat_id": "M-0009:chat:main",
+    "group_name": "Drive-test throughput review",
+    "time_basis": null,
+    "participants": [
+      {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "gender": "female",
+        "role": "Drive-test engineer"
+      },
+      {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "gender": "male",
+        "role": "Radio optimization engineer"
+      },
+      {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "gender": "male",
+        "role": "Incident coordinator"
+      },
+      {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "gender": "male",
+        "role": "Performance analyst"
+      },
+      {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "gender": "male",
+        "role": "Configuration engineer"
+      },
+      {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "gender": "female",
+        "role": "Operations engineer"
+      }
+    ],
+    "messages": [
+      {
+        "message_id": "M-0009:chat:000046",
+        "sequence": 46,
+        "sent_at": "2025-05-07 11:10:56.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0009:chat:000045",
+        "message_type": "text",
+        "content": "Keep that request pending. Before moving into configuration, can we check speed and scheduled RBs against the low-throughput samples?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0009:chat:000047",
+        "sequence": 47,
+        "sent_at": "2025-05-07 11:11:02.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0009:chat:000046",
+        "message_type": "text",
+        "content": "Looking back at 11:01:18 through 11:01:21, GPS speeds are 23, 17, 6, and 27 km/h, respectively.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0009:chat:000048",
+        "sequence": 48,
+        "sent_at": "2025-05-07 11:11:08.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0009:chat:000047",
+        "message_type": "text",
+        "content": "The highest speed in all ten supplied samples is 38 km/h at 11:01:15. That sample delivers 1032.45 Mbps.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0009:chat:000049",
+        "sequence": 49,
+        "sent_at": "2025-05-07 11:11:14.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0009:chat:000048",
+        "message_type": "text",
+        "content": "So speed exceeding 40 km/h isn't supported here. That doesn't rule out every mobility-related effect; it's a narrower finding.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0009:chat:000050",
+        "sequence": 50,
+        "sent_at": "2025-05-07 11:11:20.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0009:chat:000046",
+        "message_type": "text",
+        "content": "For those same four low-throughput samples, DL RB Num (Including 0) is 197.4, 198.88, 204.22, and 197.0.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0009:chat:000051",
+        "sequence": 51,
+        "sent_at": "2025-05-07 11:11:26.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0009:chat:000050",
+        "message_type": "text",
+        "content": "Those are RB counts, not utilization percentages. The supplied PRB utilization fields are null; network load remains unknown.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0009:chat:000052",
+        "sequence": 52,
+        "sent_at": "2025-05-07 11:11:33.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0009:chat:000050",
+        "message_type": "text",
+        "content": "Also, every supplied RB value exceeds 160. The minimum is 160.28 at 11:01:13, so their arithmetic mean cannot be below 160.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0009:chat:000053",
+        "sequence": 53,
+        "sent_at": "2025-05-07 11:11:39.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0009:chat:000052",
+        "message_type": "text",
+        "content": "And the final sample reaches 1069.66 Mbps with 175.0 RBs. A larger scheduled count alone doesn't explain the throughput ordering.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0009:chat:000054",
+        "sequence": 54,
+        "sent_at": "2025-05-07 11:11:46.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0009:chat:000053",
+        "message_type": "text",
+        "content": "I'd propose checking retransmissions and scheduling diagnostics next, if available. Let's not substitute an unmeasured congestion story for the missing evidence.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0009:chat:000055",
+        "sequence": 55,
+        "sent_at": "2025-05-07 11:11:52.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0009:chat:000054",
+        "message_type": "text_with_meme",
+        "content": "That's the distinction we need. Casey, please walk us through the engineering rows next. <careful notes meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0009:chat:000056",
+        "sequence": 56,
+        "sent_at": "2025-05-07 11:12:03.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0009:chat:000055",
+        "message_type": "text",
+        "content": "PCI 745 maps to gNodeB 0000277, cell 29. Its row gives mechanical downtilt 5 degrees, digital tilt 4 degrees, and beam scenario DEFAULT.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0009:chat:000057",
+        "sequence": 57,
+        "sent_at": "2025-05-07 11:12:10.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0009:chat:000056",
+        "message_type": "text",
+        "content": "Can we assess the far-end coverage hypothesis from that row, or do we need a geometry check first?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0009:chat:000058",
+        "sequence": 58,
+        "sent_at": "2025-05-07 11:12:17.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0009:chat:000057",
+        "message_type": "text",
+        "content": "I'd check geometry first. The listed tilt settings alone don't establish excessive downtilt as the cause; let's compare the supplied coordinates before proposing adjustments.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0009:chat:000059",
+        "sequence": 59,
+        "sent_at": "2025-05-07 11:12:24.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0009:chat:000056",
+        "message_type": "text",
+        "content": "One important gap: none of the eight supplied engineering rows identifies PCI 865. Its site identity and antenna configuration remain unknown.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0009:chat:000060",
+        "sequence": 60,
+        "sent_at": "2025-05-07 11:12:31.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0009:chat:000059",
+        "message_type": "text_with_meme",
+        "content": "Let's request that mapping rather than borrow another cell's settings. Please include carrier details for both PCIs in the proposed configuration check. <missing puzzle piece meme>",
+        "attachments": []
+      }
+    ],
+    "plain_text_lines": [
+      "[2025-05-07 11:10:56.000000] Engineer 3 (male): \"Keep that request pending. Before moving into configuration, can we check speed and scheduled RBs against the low-throughput samples?\"",
+      "[2025-05-07 11:11:02.000000] Engineer 1 (female): \"Looking back at 11:01:18 through 11:01:21, GPS speeds are 23, 17, 6, and 27 km/h, respectively.\"",
+      "[2025-05-07 11:11:08.000000] Engineer 4 (male): \"The highest speed in all ten supplied samples is 38 km/h at 11:01:15. That sample delivers 1032.45 Mbps.\"",
+      "[2025-05-07 11:11:14.000000] Engineer 2 (male): \"So speed exceeding 40 km/h isn't supported here. That doesn't rule out every mobility-related effect; it's a narrower finding.\"",
+      "[2025-05-07 11:11:20.000000] Engineer 4 (male): \"For those same four low-throughput samples, DL RB Num (Including 0) is 197.4, 198.88, 204.22, and 197.0.\"",
+      "[2025-05-07 11:11:26.000000] Engineer 6 (female): \"Those are RB counts, not utilization percentages. The supplied PRB utilization fields are null; network load remains unknown.\"",
+      "[2025-05-07 11:11:33.000000] Engineer 4 (male): \"Also, every supplied RB value exceeds 160. The minimum is 160.28 at 11:01:13, so their arithmetic mean cannot be below 160.\"",
+      "[2025-05-07 11:11:39.000000] Engineer 5 (male): \"And the final sample reaches 1069.66 Mbps with 175.0 RBs. A larger scheduled count alone doesn't explain the throughput ordering.\"",
+      "[2025-05-07 11:11:46.000000] Engineer 2 (male): \"I'd propose checking retransmissions and scheduling diagnostics next, if available. Let's not substitute an unmeasured congestion story for the missing evidence.\"",
+      "[2025-05-07 11:11:52.000000] Engineer 3 (male): \"That's the distinction we need. Casey, please walk us through the engineering rows next. <careful notes meme>\"",
+      "[2025-05-07 11:12:03.000000] Engineer 5 (male): \"PCI 745 maps to gNodeB 0000277, cell 29. Its row gives mechanical downtilt 5 degrees, digital tilt 4 degrees, and beam scenario DEFAULT.\"",
+      "[2025-05-07 11:12:10.000000] Engineer 1 (female): \"Can we assess the far-end coverage hypothesis from that row, or do we need a geometry check first?\"",
+      "[2025-05-07 11:12:17.000000] Engineer 2 (male): \"I'd check geometry first. The listed tilt settings alone don't establish excessive downtilt as the cause; let's compare the supplied coordinates before proposing adjustments.\"",
+      "[2025-05-07 11:12:24.000000] Engineer 5 (male): \"One important gap: none of the eight supplied engineering rows identifies PCI 865. Its site identity and antenna configuration remain unknown.\"",
+      "[2025-05-07 11:12:31.000000] Engineer 6 (female): \"Let's request that mapping rather than borrow another cell's settings. Please include carrier details for both PCIs in the proposed configuration check. <missing puzzle piece meme>\""
+    ],
+    "open_actions": [
+      {
+        "action_id": "M-0009:chat_action:000046",
+        "owner_id": "E06",
+        "description": "Propose collecting time-aligned retransmission and scheduling diagnostics, including timestamp and averaging-window definitions.",
+        "validation_criterion": "Document availability and temporal alignment before using diagnostics to explain the supplied throughput samples.",
+        "status": "planned"
+      },
+      {
+        "action_id": "M-0009:chat_action:000047",
+        "owner_id": "E05",
+        "description": "Request an authorized engineering identity mapping for PCI 865 and carrier configuration for both observed serving PCIs.",
+        "validation_criterion": "The extract resolves PCI 865 without borrowing another entity's settings and establishes the carrier relationship.",
+        "status": "planned"
+      },
+      {
+        "action_id": "M-0009:chat_action:000048",
+        "owner_id": "E02",
+        "description": "Check coverage geometry using supplied coordinates before considering any tilt adjustment.",
+        "validation_criterion": "Document geometry assumptions and missing inputs; do not identify excessive downtilt from settings alone.",
+        "status": "planned"
+      }
+    ]
+  },
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "message_alignment": [
+      {
+        "message_id": "M-0009:chat:000046",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:10:56.000000"
+      },
+      {
+        "message_id": "M-0009:chat:000047",
+        "observed_event_times": [
+          "2025-05-07 11:01:18.000000",
+          "2025-05-07 11:01:19.000000",
+          "2025-05-07 11:01:20.000000",
+          "2025-05-07 11:01:21.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009"
+        ],
+        "field_paths": [
+          "gps_speed_kmh",
+          "timestamp"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:11:02.000000"
+      },
+      {
+        "message_id": "M-0009:chat:000048",
+        "observed_event_times": [
+          "2025-05-07 11:01:13.000000",
+          "2025-05-07 11:01:14.000000",
+          "2025-05-07 11:01:15.000000",
+          "2025-05-07 11:01:16.000000",
+          "2025-05-07 11:01:17.000000",
+          "2025-05-07 11:01:18.000000",
+          "2025-05-07 11:01:19.000000",
+          "2025-05-07 11:01:20.000000",
+          "2025-05-07 11:01:21.000000",
+          "2025-05-07 11:01:22.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "gps_speed_kmh",
+          "timestamp",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Maximum speed across the ten samples is 38 km/h.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "The 11:01:15 sample reports 1032.45 Mbps.",
+            "provenance": "source"
+          }
+        ],
+        "available_at": "2025-05-07 11:11:08.000000"
+      },
+      {
+        "message_id": "M-0009:chat:000049",
+        "observed_event_times": [
+          "2025-05-07 11:01:15.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0003"
+        ],
+        "field_paths": [
+          "gps_speed_kmh"
+        ],
+        "claim_types": [
+          "hypothesis"
+        ],
+        "provenance": "derived",
+        "available_at": "2025-05-07 11:11:14.000000",
+        "alignment_note": "Uses the full-window maximum established in message 48; does not exclude other mobility mechanisms."
+      },
+      {
+        "message_id": "M-0009:chat:000050",
+        "observed_event_times": [
+          "2025-05-07 11:01:18.000000",
+          "2025-05-07 11:01:19.000000",
+          "2025-05-07 11:01:20.000000",
+          "2025-05-07 11:01:21.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009"
+        ],
+        "field_paths": [
+          "dl_rb_num_including_zero",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:11:20.000000"
+      },
+      {
+        "message_id": "M-0009:chat:000051",
+        "observed_event_times": [
+          "2025-05-07 11:01:18.000000",
+          "2025-05-07 11:01:19.000000",
+          "2025-05-07 11:01:20.000000",
+          "2025-05-07 11:01:21.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009"
+        ],
+        "field_paths": [
+          "dl_rb_num_including_zero",
+          "prb_utilization_pct"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The quoted field contains RB counts, not utilization percentages.",
+            "provenance": "source"
+          },
+          {
+            "claim": "PRB utilization fields are null.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Network load is unknown.",
+            "provenance": "unknown"
+          }
+        ],
+        "available_at": "2025-05-07 11:11:26.000000"
+      },
+      {
+        "message_id": "M-0009:chat:000052",
+        "observed_event_times": [
+          "2025-05-07 11:01:13.000000",
+          "2025-05-07 11:01:14.000000",
+          "2025-05-07 11:01:15.000000",
+          "2025-05-07 11:01:16.000000",
+          "2025-05-07 11:01:17.000000",
+          "2025-05-07 11:01:18.000000",
+          "2025-05-07 11:01:19.000000",
+          "2025-05-07 11:01:20.000000",
+          "2025-05-07 11:01:21.000000",
+          "2025-05-07 11:01:22.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "dl_rb_num_including_zero",
+          "timestamp"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "derived",
+        "available_at": "2025-05-07 11:11:33.000000"
+      },
+      {
+        "message_id": "M-0009:chat:000053",
+        "observed_event_times": [
+          "2025-05-07 11:01:18.000000",
+          "2025-05-07 11:01:19.000000",
+          "2025-05-07 11:01:20.000000",
+          "2025-05-07 11:01:21.000000",
+          "2025-05-07 11:01:22.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "mac_dl_throughput_mbps",
+          "dl_rb_num_including_zero"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "The final sample reports 1069.66 Mbps and 175.0 RBs.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Higher RB counts do not by themselves explain the observed throughput ordering.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": "2025-05-07 11:11:39.000000"
+      },
+      {
+        "message_id": "M-0009:chat:000054",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:11:46.000000"
+      },
+      {
+        "message_id": "M-0009:chat:000055",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:11:52.000000"
+      },
+      {
+        "message_id": "M-0009:chat:000056",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0001"
+        ],
+        "field_paths": [
+          "gnodeb_id",
+          "cell_id",
+          "pci",
+          "mechanical_downtilt",
+          "digital_tilt_deg",
+          "beam_scenario"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": "2025-05-07 11:12:03.000000"
+      },
+      {
+        "message_id": "M-0009:chat:000057",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "hypothesis"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:12:10.000000"
+      },
+      {
+        "message_id": "M-0009:chat:000058",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0001"
+        ],
+        "field_paths": [
+          "mechanical_downtilt",
+          "digital_tilt_deg",
+          "longitude",
+          "latitude"
+        ],
+        "claim_types": [
+          "hypothesis",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Tilt settings alone do not establish the proposed causal diagnosis.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "Check geometry before proposing adjustments.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": "2025-05-07 11:12:17.000000"
+      },
+      {
+        "message_id": "M-0009:chat:000059",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-CELL-0007",
+          "S-CELL-0008"
+        ],
+        "field_paths": [
+          "pci",
+          "gnodeb_id",
+          "cell_id"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "No supplied engineering row identifies PCI 865.",
+            "provenance": "derived"
+          },
+          {
+            "claim": "PCI 865 site identity and antenna configuration remain unknown.",
+            "provenance": "unknown"
+          }
+        ],
+        "available_at": "2025-05-07 11:12:24.000000"
+      },
+      {
+        "message_id": "M-0009:chat:000060",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": "2025-05-07 11:12:31.000000"
+      }
+    ],
+    "synthetic_elements": [
+      {
+        "element": "Discussion wording, sending timestamps, reply structure, meme placeholders, and proposed actions.",
+        "provenance": "synthetic",
+        "scope": "Messages 46–60 only; no additional network measurements or executed changes."
+      }
+    ],
+    "limitations": [
+      "Only this requested batch of 15 messages is generated; full-chat validation remains pending.",
+      "Only the ten supplied source samples support network observations.",
+      "Source references resolve directly to supplied metric and engineering records under the accepted alignment policy; the evidence registry is empty.",
+      "No registered attachments are available or used.",
+      "Carrier details, PRB utilization, and PCI 865 engineering configuration remain unknown.",
+      "No diagnostic collection, configuration change, or repeat test is claimed as completed.",
+      "Human review remains pending; automatic acceptance is not human approval."
+    ],
+    "quality_checks": {
+      "english_only": true,
+      "total_messages": 15,
+      "expected_total_messages": 150,
+      "participant_count": 6,
+      "all_participants_contribute": true,
+      "meme_message_count": 2,
+      "attachment_count": 0,
+      "requested_sequence_range_complete": true,
+      "plain_text_matches_messages": true,
+      "message_alignment_one_to_one": true,
+      "all_refs_resolve": true,
+      "chronology_valid": true,
+      "no_future_evidence": true,
+      "no_answer_label_leakage": true,
+      "no_new_radio_observations": true,
+      "full_chat_validation": "Pending final batch merge.",
+      "human_review_status": "pending"
+    }
+  }
+}

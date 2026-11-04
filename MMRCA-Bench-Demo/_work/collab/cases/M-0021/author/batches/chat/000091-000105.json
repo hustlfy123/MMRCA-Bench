@@ -1,0 +1,587 @@
+{
+  "case_id": "M-0021",
+  "artifact_type": "engineer_group_chat",
+  "status": "batch_complete",
+  "batch_metadata": {
+    "start_sequence": 91,
+    "end_sequence": 105,
+    "expected_total": 150,
+    "next_sequence": 106
+  },
+  "chat": {
+    "chat_id": "M-0021:chat:main",
+    "group_name": "Drive-test throughput review",
+    "time_basis": null,
+    "participants": [
+      {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "gender": "female",
+        "role": "Drive-test engineer"
+      },
+      {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "gender": "female",
+        "role": "Radio optimization engineer"
+      },
+      {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "gender": "male",
+        "role": "Incident coordinator"
+      },
+      {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "gender": "male",
+        "role": "Performance analyst"
+      },
+      {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "gender": "female",
+        "role": "Configuration engineer"
+      },
+      {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "gender": "male",
+        "role": "Operations engineer"
+      }
+    ],
+    "messages": [
+      {
+        "message_id": "M-0021:chat:000091",
+        "sequence": 91,
+        "sent_at": "2025-05-07 11:22:31.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0021:chat:000090",
+        "message_type": "text",
+        "content": "Looking back at 11:08:58: serving PCI 553, throughput 993.7 Mbps, and neighbor 433 at -100.7 dBm filtered Tx BRSRP.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0021:chat:000092",
+        "sequence": 92,
+        "sent_at": "2025-05-07 11:22:37.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0021:chat:000091",
+        "message_type": "text",
+        "content": "One second earlier, the same serving PCI has 432.47 Mbps; neighbor 433 is -92.68 dBm in that same neighbor field.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0021:chat:000093",
+        "sequence": 93,
+        "sent_at": "2025-05-07 11:22:43.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0021:chat:000092",
+        "message_type": "text",
+        "content": "So the neighbor reading becomes weaker as throughput recovers in those two samples. That's an association worth checking, not proof of interference.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0021:chat:000094",
+        "sequence": 94,
+        "sent_at": "2025-05-07 11:22:49.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0021:chat:000093",
+        "message_type": "text",
+        "content": "And 433 and 553 still share remainder 13. Recovery doesn't remove the modulo match; the arithmetic cannot explain the timing by itself.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0021:chat:000095",
+        "sequence": 95,
+        "sent_at": "2025-05-07 11:22:55.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0021:chat:000094",
+        "message_type": "text",
+        "content": "At 11:08:59, serving 553 records 985.33 Mbps with neighbor 433 at -100.33 dBm filtered Tx BRSRP. Another recovered-throughput sample to retain.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0021:chat:000096",
+        "sequence": 96,
+        "sent_at": "2025-05-07 11:23:01.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0021:chat:000095",
+        "message_type": "text",
+        "content": "Should the proposed diagnostic request cover both the dip and recovery, rather than just the four low-throughput samples?",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0021:chat:000097",
+        "sequence": 97,
+        "sent_at": "2025-05-07 11:23:07.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0021:chat:000096",
+        "message_type": "text",
+        "content": "Yes, request the full supplied interval, 11:08:53–11:09:02. We'd want the higher-throughput samples as controls, not discard them.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0021:chat:000098",
+        "sequence": 98,
+        "sent_at": "2025-05-07 11:23:13.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0021:chat:000097",
+        "message_type": "text_with_meme",
+        "content": "Keep the awkward counterexamples in the review. They're useful. <checking the numbers meme>",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0021:chat:000099",
+        "sequence": 99,
+        "sent_at": "2025-05-07 11:23:19.000000",
+        "engineer_id": "E01",
+        "reply_to": "M-0021:chat:000093",
+        "message_type": "text",
+        "content": "Serving SS-RSRP also changes: -87.3 dBm at 11:08:57, then -83.11 dBm at 11:08:58. Let's not attribute everything to the neighbor.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0021:chat:000100",
+        "sequence": 100,
+        "sent_at": "2025-05-07 11:23:25.000000",
+        "engineer_id": "E04",
+        "reply_to": "M-0021:chat:000099",
+        "message_type": "text",
+        "content": "Serving SS-SINR is 16.79 then 17.0 dB in those samples. That pair doesn't show a large SINR swing alongside the throughput recovery.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0021:chat:000101",
+        "sequence": 101,
+        "sent_at": "2025-05-07 11:23:31.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0021:chat:000094",
+        "message_type": "text",
+        "content": "The supplied engineering table has no carrier frequency or bandwidth fields. Neither can be filled in from the PCI match.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0021:chat:000102",
+        "sequence": 102,
+        "sent_at": "2025-05-07 11:23:37.000000",
+        "engineer_id": "E06",
+        "reply_to": "M-0021:chat:000101",
+        "message_type": "text",
+        "content": "I'll propose requesting authoritative carrier, bandwidth, and reference-signal configuration, plus timestamp-aligned link diagnostics. No retrieved results to report here.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0021:chat:000103",
+        "sequence": 103,
+        "sent_at": "2025-05-07 11:23:43.000000",
+        "engineer_id": "E02",
+        "reply_to": "M-0021:chat:000102",
+        "message_type": "text",
+        "content": "Please include a check of whether the two cells actually share a carrier. Until verified, co-frequency interference stays conditional.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0021:chat:000104",
+        "sequence": 104,
+        "sent_at": "2025-05-07 11:23:49.000000",
+        "engineer_id": "E03",
+        "reply_to": "M-0021:chat:000103",
+        "message_type": "text",
+        "content": "Agreed. Prioritize the PCI-related hypothesis for investigation, but no PCI change proposal should skip identity resolution and configuration review.",
+        "attachments": []
+      },
+      {
+        "message_id": "M-0021:chat:000105",
+        "sequence": 105,
+        "sent_at": "2025-05-07 11:23:55.000000",
+        "engineer_id": "E05",
+        "reply_to": "M-0021:chat:000104",
+        "message_type": "text",
+        "content": "I'll take the identity and configuration check. PCI 553 still has no supplied engineering mapping, so I won't assume its site or antenna settings.",
+        "attachments": []
+      }
+    ],
+    "plain_text_lines": [
+      "[2025-05-07 11:22:31.000000] Engineer 4 (male): \"Looking back at 11:08:58: serving PCI 553, throughput 993.7 Mbps, and neighbor 433 at -100.7 dBm filtered Tx BRSRP.\"",
+      "[2025-05-07 11:22:37.000000] Engineer 1 (female): \"One second earlier, the same serving PCI has 432.47 Mbps; neighbor 433 is -92.68 dBm in that same neighbor field.\"",
+      "[2025-05-07 11:22:43.000000] Engineer 2 (female): \"So the neighbor reading becomes weaker as throughput recovers in those two samples. That's an association worth checking, not proof of interference.\"",
+      "[2025-05-07 11:22:49.000000] Engineer 5 (female): \"And 433 and 553 still share remainder 13. Recovery doesn't remove the modulo match; the arithmetic cannot explain the timing by itself.\"",
+      "[2025-05-07 11:22:55.000000] Engineer 4 (male): \"At 11:08:59, serving 553 records 985.33 Mbps with neighbor 433 at -100.33 dBm filtered Tx BRSRP. Another recovered-throughput sample to retain.\"",
+      "[2025-05-07 11:23:01.000000] Engineer 6 (male): \"Should the proposed diagnostic request cover both the dip and recovery, rather than just the four low-throughput samples?\"",
+      "[2025-05-07 11:23:07.000000] Engineer 2 (female): \"Yes, request the full supplied interval, 11:08:53–11:09:02. We'd want the higher-throughput samples as controls, not discard them.\"",
+      "[2025-05-07 11:23:13.000000] Engineer 3 (male): \"Keep the awkward counterexamples in the review. They're useful. <checking the numbers meme>\"",
+      "[2025-05-07 11:23:19.000000] Engineer 1 (female): \"Serving SS-RSRP also changes: -87.3 dBm at 11:08:57, then -83.11 dBm at 11:08:58. Let's not attribute everything to the neighbor.\"",
+      "[2025-05-07 11:23:25.000000] Engineer 4 (male): \"Serving SS-SINR is 16.79 then 17.0 dB in those samples. That pair doesn't show a large SINR swing alongside the throughput recovery.\"",
+      "[2025-05-07 11:23:31.000000] Engineer 5 (female): \"The supplied engineering table has no carrier frequency or bandwidth fields. Neither can be filled in from the PCI match.\"",
+      "[2025-05-07 11:23:37.000000] Engineer 6 (male): \"I'll propose requesting authoritative carrier, bandwidth, and reference-signal configuration, plus timestamp-aligned link diagnostics. No retrieved results to report here.\"",
+      "[2025-05-07 11:23:43.000000] Engineer 2 (female): \"Please include a check of whether the two cells actually share a carrier. Until verified, co-frequency interference stays conditional.\"",
+      "[2025-05-07 11:23:49.000000] Engineer 3 (male): \"Agreed. Prioritize the PCI-related hypothesis for investigation, but no PCI change proposal should skip identity resolution and configuration review.\"",
+      "[2025-05-07 11:23:55.000000] Engineer 5 (female): \"I'll take the identity and configuration check. PCI 553 still has no supplied engineering mapping, so I won't assume its site or antenna settings.\""
+    ],
+    "open_actions": [
+      {
+        "action_id": "M-0021:chat_action:000001",
+        "owner_id": "E05",
+        "description": "Resolve PCI 553 identity and request authoritative carrier and radio configuration for comparison with PCI 433.",
+        "validation_criterion": "An authoritative mapping and configuration comparison are available, with unresolved fields explicitly retained as unknown.",
+        "status": "planned"
+      },
+      {
+        "action_id": "M-0021:chat_action:000002",
+        "owner_id": "E06",
+        "description": "Request available signaling and timestamp-aligned link diagnostics covering both low and recovered throughput in the supplied source interval.",
+        "validation_criterion": "Any obtained evidence has documented timing and coverage; unavailable diagnostics are explicitly identified rather than inferred.",
+        "status": "planned"
+      },
+      {
+        "action_id": "M-0021:chat_action:000004",
+        "owner_id": "E02",
+        "description": "Assess the PCI-related interference hypothesis against verified carrier configuration and diagnostics, retaining recovered-throughput counterexamples.",
+        "validation_criterion": "Assessment uses evidence beyond modulo arithmetic and explicitly checks whether the cells share a carrier.",
+        "status": "planned"
+      }
+    ]
+  },
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "message_alignment": [
+      {
+        "message_id": "M-0021:chat:000091",
+        "observed_event_times": [
+          "2025-05-07 11:08:58.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "mac_dl_throughput_mbps",
+          "neighbors[0].pci",
+          "neighbors[0].filtered_tx_brsrp_dbm"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0021:chat:000092",
+        "observed_event_times": [
+          "2025-05-07 11:08:57.000000",
+          "2025-05-07 11:08:58.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "timestamp",
+          "serving_pci",
+          "mac_dl_throughput_mbps",
+          "neighbors[0].pci",
+          "neighbors[0].filtered_tx_brsrp_dbm"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0021:chat:000093",
+        "observed_event_times": [
+          "2025-05-07 11:08:57.000000",
+          "2025-05-07 11:08:58.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "mac_dl_throughput_mbps",
+          "neighbors[0].filtered_tx_brsrp_dbm"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0021:chat:000094",
+        "observed_event_times": [
+          "2025-05-07 11:08:57.000000",
+          "2025-05-07 11:08:58.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "neighbors[0].pci",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0021:chat:000095",
+        "observed_event_times": [
+          "2025-05-07 11:08:59.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0007"
+        ],
+        "field_paths": [
+          "serving_pci",
+          "mac_dl_throughput_mbps",
+          "neighbors[0].pci",
+          "neighbors[0].filtered_tx_brsrp_dbm"
+        ],
+        "claim_types": [
+          "observed",
+          "planned"
+        ],
+        "provenance": "source",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0021:chat:000096",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0021:chat:000097",
+        "observed_event_times": [
+          "2025-05-07 11:08:53.000000",
+          "2025-05-07 11:09:02.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0010"
+        ],
+        "field_paths": [
+          "timestamp",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "planned",
+          "observed"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Supplied source interval endpoints and higher-throughput endpoint samples.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Request the full interval and retain comparison samples.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0021:chat:000098",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "coordination",
+          "emotive"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0021:chat:000099",
+        "observed_event_times": [
+          "2025-05-07 11:08:57.000000",
+          "2025-05-07 11:08:58.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "serving_ss_rsrp_dbm"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Serving SS-RSRP values.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Neighbor-only attribution is not established.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0021:chat:000100",
+        "observed_event_times": [
+          "2025-05-07 11:08:57.000000",
+          "2025-05-07 11:08:58.000000"
+        ],
+        "source_refs": [
+          "S-METRIC-0005",
+          "S-METRIC-0006"
+        ],
+        "field_paths": [
+          "serving_ss_sinr_db",
+          "mac_dl_throughput_mbps"
+        ],
+        "claim_types": [
+          "observed",
+          "hypothesis"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "Serving SS-SINR values.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Qualitative comparison of SINR change with throughput recovery; no new threshold asserted.",
+            "provenance": "derived"
+          }
+        ],
+        "available_at": null
+      },
+      {
+        "message_id": "M-0021:chat:000101",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-CELL-0007",
+          "S-CELL-0008"
+        ],
+        "field_paths": [
+          "source_tables.engineering[*].parsed_fields"
+        ],
+        "claim_types": [
+          "observed"
+        ],
+        "provenance": "derived",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0021:chat:000102",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0021:chat:000103",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "hypothesis"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0021:chat:000104",
+        "observed_event_times": [],
+        "source_refs": [],
+        "claim_types": [
+          "planned",
+          "coordination",
+          "hypothesis"
+        ],
+        "provenance": "synthetic",
+        "available_at": null
+      },
+      {
+        "message_id": "M-0021:chat:000105",
+        "observed_event_times": [],
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-CELL-0007",
+          "S-CELL-0008"
+        ],
+        "field_paths": [
+          "source_tables.engineering[*].parsed_fields.PCI",
+          "entities[8].resolution_status"
+        ],
+        "claim_types": [
+          "observed",
+          "planned"
+        ],
+        "claim_provenance": [
+          {
+            "claim": "No supplied engineering mapping for PCI 553.",
+            "provenance": "source"
+          },
+          {
+            "claim": "Casey accepts the proposed identity and configuration check.",
+            "provenance": "synthetic"
+          }
+        ],
+        "available_at": null
+      }
+    ],
+    "synthetic_elements": [
+      {
+        "element": "Message wording, collaboration timestamps, reply links, meme placeholder, and proposed task ownership.",
+        "provenance": "synthetic"
+      }
+    ],
+    "limitations": [
+      "Only global messages 91 through 105 are generated in this batch.",
+      "Source references resolve directly to supplied records; the shared evidence registry is empty.",
+      "available_at is null because source acquisition timestamps were not supplied. Measurement timestamps are not treated as acquisition timestamps.",
+      "No additional observations, retrieved diagnostics, attachments, completed changes, or validation results are asserted.",
+      "Whole-chat participant quotas and meme totals require validation after all batches are merged.",
+      "PCI 553 engineering identity, carrier frequency, bandwidth, and relevant reference-signal configuration remain unknown."
+    ],
+    "quality_checks": {
+      "english_only": true,
+      "total_messages": 15,
+      "expected_full_chat_messages": 150,
+      "participant_count": 6,
+      "meme_message_count": 1,
+      "all_refs_resolve": true,
+      "chronology_valid": true,
+      "no_future_evidence": true,
+      "no_answer_label_leakage": true,
+      "plain_text_matches_messages": true,
+      "alignment_count_matches_messages": true,
+      "batch_range_valid": true,
+      "attachment_count": 0,
+      "full_chat_validation": "Pending batch merge"
+    }
+  }
+}

@@ -1,0 +1,530 @@
+{
+  "case_id": "M-0010",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0010:doc:workorder:0004",
+      "title": "Reconcile Engineering Cell Identities",
+      "category": "configuration_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:43:48.000000",
+      "updated_at": "2025-05-07 10:43:48.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E05",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0010:cell:0000277:12",
+        "M-0010:cell:0000277:13",
+        "M-0010:cell:0000277:24",
+        "M-0010:cell:0000570:40",
+        "M-0010:cell:0000570:15",
+        "M-0010:cell:0000570:27",
+        "M-0010:cell:0000277:25",
+        "M-0010:cell:0000570:13",
+        "M-0010:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:37:54.000000",
+        "end": "2025-05-07 10:38:03.000000"
+      },
+      "issue_description": "Prepare a nine-entity identity map for the supplied engineering snapshot. Preserve gNodeB identifiers as strings, distinguish reused local Cell IDs, and document the scope within which observed serving PCIs can be resolved. The snapshot's applicability interval remains unverified.",
+      "observed_facts": [
+        {
+          "text": "The supplied engineering records contain nine gNodeB and Cell ID pairs: 0000277/12, 0000277/13, 0000277/24, 0000570/40, 0000570/15, 0000570/27, 0000277/25, 0000570/13, and 0000285/15.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "Local Cell ID 13 occurs under gNodeB 0000277 with PCI 650 and under gNodeB 0000570 with PCI 818. Local Cell ID 15 occurs under gNodeB 0000570 with PCI 454 and under gNodeB 0000285 with PCI 236.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0008",
+            "S-CELL-0005",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "The observed serving PCIs 433, 818, and 650 each have exactly one matching engineering entity in the supplied nine-record set. Their respective mappings are 0000277/12, 0000570/13, and 0000277/13.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0004",
+            "S-METRIC-0008",
+            "S-CELL-0001",
+            "S-CELL-0008",
+            "S-CELL-0002"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A composite gNodeB and Cell ID map should prevent accidental merging of entities that share a local Cell ID. Unique PCI matches in this snapshot may support source-scoped resolution, but do not establish global PCI uniqueness or configuration validity at measurement time.",
+          "supporting_refs": [
+            "S-CELL-0002",
+            "S-CELL-0008",
+            "S-CELL-0005",
+            "S-CELL-0009"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Confirm the source-limited intake scope before accepting the identity-map deliverable.",
+        "Prepare one mapping row per supplied engineering entity, including stable cell key, original gNodeB ID, original Cell ID, PCI, coordinates, and engineering source reference.",
+        "Retain leading zeros in every gNodeB identifier and distinguish entities using the composite key rather than local Cell ID alone.",
+        "Check every observed serving PCI against all nine supplied engineering entities and record the candidate count.",
+        "If a subsequent input introduces multiple candidates for a PCI, retain the candidates and mark resolution unresolved rather than selecting by coordinate proximity.",
+        "Record snapshot capture time, effective interval, and global PCI uniqueness as unverified; do not infer physical colocation from a shared gNodeB identifier."
+      ],
+      "dependencies": [
+        "M-0010:doc:workorder:0001"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009",
+        "S-METRIC-0001",
+        "S-METRIC-0004",
+        "S-METRIC-0008"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The identity map contains exactly nine distinct composite keys and a resolvable engineering reference for each row.",
+        "Both occurrences of local Cell ID 13 and both occurrences of local Cell ID 15 remain separate entities.",
+        "Each observed serving PCI has an explicit supplied-set candidate count and mapping scope.",
+        "No leading zeros are lost, and no global uniqueness, physical colocation, or configuration validity interval is asserted without supporting evidence."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:43:48.000000",
+          "status": "open",
+          "note": "Identity reconciliation is proposed; the intake dependency remains open."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:43:48.000000",
+          "author": "E05",
+          "text": "The supplied engineering records define the available identity scope. Preparation and review of the requested map remain pending; no additional configuration export is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm the intake scope, then prepare the nine-entity mapping for review."
+      ],
+      "related_ticket_ids": [
+        "M-0010:doc:workorder:0001"
+      ]
+    },
+    {
+      "ticket_id": "M-0010:doc:workorder:0005",
+      "title": "Define the Below-Threshold Sample Set",
+      "category": "performance_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:43:58.000000",
+      "updated_at": "2025-05-07 10:43:58.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0010:cell:0000570:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:37:54.000000",
+        "end": "2025-05-07 10:38:03.000000"
+      },
+      "issue_description": "Prepare an auditable sample-level selection using MAC downlink throughput strictly below 600 Mbps. Preserve timestamps, serving identities, and source references without treating selected timestamps as a continuous outage interval or an established geographic fault boundary.",
+      "observed_facts": [
+        {
+          "text": "S-METRIC-0004 at 2025-05-07 10:37:57.000000 reports 540.43 Mbps and serving PCI 818; S-METRIC-0005 at 2025-05-07 10:37:58.000000 reports 547.46 Mbps and serving PCI 818.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "S-METRIC-0006 at 2025-05-07 10:37:59.000000 reports 479.49 Mbps and serving PCI 818; S-METRIC-0007 at 2025-05-07 10:38:00.000000 reports 412.72 Mbps and serving PCI 818.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "The other six supplied throughput values are 1452.67, 1347.25, 1354.76, 931.19, 858.23, and 1125.45 Mbps. Each is above 600 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "PCI 818 maps to stable cell key M-0010:cell:0000570:13 within the supplied engineering entity set.",
+          "evidence_refs": [
+            "S-CELL-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The four below-threshold observations form a useful analysis subset associated with one supplied serving entity. This association alone does not identify a cause, prove continuous degradation between samples, or establish persistence outside the source window.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-CELL-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain reviewed source-to-canonical reconciliation and timestamp semantics before accepting the selection output.",
+        "Apply the strict predicate mac_dl_throughput_mbps < 600 to each of the ten supplied samples without rounding before selection.",
+        "Prepare a selection ledger containing source reference, canonical record ID, full timestamp, throughput in Mbps, serving PCI, and stable serving-cell key.",
+        "Retain the six nonselected samples as explicit comparison entries with their measured values and selection outcome.",
+        "Describe 10:37:57.000000 through 10:38:00.000000 as the first and last selected sample timestamps, not as an independently measured outage duration.",
+        "Keep the sample selection separate from any causal assessment or proposed remediation."
+      ],
+      "dependencies": [
+        "M-0010:doc:workorder:0002",
+        "M-0010:doc:workorder:0003"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0008"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The selection ledger accounts for all ten supplied samples and selects exactly S-METRIC-0004 through S-METRIC-0007.",
+        "All four selected entries retain the original throughput values, full timestamps, and stable serving-cell identity.",
+        "The predicate is explicitly strict below 600 Mbps and uses MAC downlink throughput rather than an unrelated KPI.",
+        "The deliverable does not invent continuous outage duration, road boundaries, additional measurements, or a final diagnosis."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:43:58.000000",
+          "status": "open",
+          "note": "Sample-selection preparation is proposed; reconciliation and chronology dependencies remain open."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:43:58.000000",
+          "author": "E04",
+          "text": "The supplied values support a preliminary four-sample selection. The auditable ledger and its review remain pending; this ticket records no completed investigation output."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the reconciliation and chronology inputs, then prepare the threshold-selection ledger."
+      ],
+      "related_ticket_ids": [
+        "M-0010:doc:workorder:0002",
+        "M-0010:doc:workorder:0003"
+      ]
+    },
+    {
+      "ticket_id": "M-0010:doc:workorder:0006",
+      "title": "Prepare Serving-Cell Segment Summaries",
+      "category": "performance_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:44:08.000000",
+      "updated_at": "2025-05-07 10:44:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0010:cell:0000277:12",
+        "M-0010:cell:0000570:13",
+        "M-0010:cell:0000277:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:37:54.000000",
+        "end": "2025-05-07 10:38:03.000000"
+      },
+      "issue_description": "Prepare separate summaries for the three consecutive serving-cell runs in the supplied sequence. Preserve unequal sample counts, source membership, and metric definitions so that later comparisons do not confuse sequential serving measurements with simultaneous neighbor throughput tests.",
+      "observed_facts": [
+        {
+          "text": "The first run contains three samples, S-METRIC-0001 through S-METRIC-0003, with serving PCI 433 at 10:37:54.000000, 10:37:55.000000, and 10:37:56.000000. Their throughput values are 1452.67, 1347.25, and 1354.76 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-CELL-0001"
+          ]
+        },
+        {
+          "text": "The second run contains four samples, S-METRIC-0004 through S-METRIC-0007, with serving PCI 818 at 10:37:57.000000, 10:37:58.000000, 10:37:59.000000, and 10:38:00.000000. Their throughput values are 540.43, 547.46, 479.49, and 412.72 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-CELL-0008"
+          ]
+        },
+        {
+          "text": "The third run contains three samples, S-METRIC-0008 through S-METRIC-0010, with serving PCI 650 at 10:38:01.000000, 10:38:02.000000, and 10:38:03.000000. Their throughput values are 931.19, 858.23, and 1125.45 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010",
+            "S-CELL-0002"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Separate run summaries may help organize the observed performance variation by serving entity. The runs occur at different times and coordinates, so their differences cannot establish intrinsic cell capacity or simultaneous neighbor performance.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0004",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain reviewed identity mapping and threshold-selection inputs before accepting the segment summaries.",
+        "Partition the supplied chronological sequence only where the stable serving-cell key changes.",
+        "For each run, list the stable cell key, serving PCI, source references, sample count, and first and last sample timestamps.",
+        "Prepare sample-based throughput minimum, maximum, and arithmetic mean with explicit units, rounding policy, and input references.",
+        "Summarize serving SS-RSRP, serving SS-SINR, reported GPS speed, and DL RB Num (Including 0) separately, retaining each metric's original definition.",
+        "Report below-threshold sample counts per run without interpreting them as time-weighted availability or outage duration.",
+        "State that the supplied runs are sequential observations, not controlled cross-cell trials or confirmed protocol handover outcomes."
+      ],
+      "dependencies": [
+        "M-0010:doc:workorder:0004",
+        "M-0010:doc:workorder:0005"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0008",
+        "S-CELL-0002"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "Exactly three chronological runs are represented, containing three, four, and three samples respectively; every supplied sample belongs to exactly one run.",
+        "Run membership and timestamps resolve to the supplied source records and stable serving-cell keys.",
+        "Any calculated statistics are labeled sample-based deterministic derivations with formulas, units, rounding policy, and supporting references.",
+        "The below-threshold counts are zero, four, and zero in chronological run order.",
+        "No time-weighted performance, PRB utilization percentage, simultaneous neighbor throughput, protocol handover outcome, or causal mechanism is inferred."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:44:08.000000",
+          "status": "open",
+          "note": "Segment-summary preparation is proposed; identity-map and threshold-selection dependencies remain open."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:44:08.000000",
+          "author": "E04",
+          "text": "Run membership is visible in the supplied sequence. The requested statistical summary and technical review remain pending; differences between runs are not treated as controlled capacity comparisons."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Review the identity and selection deliverables, then prepare source-traceable run summaries for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0010:doc:workorder:0004",
+        "M-0010:doc:workorder:0005"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "plan_version": "v1",
+    "batch_start": 4,
+    "batch_end": 6,
+    "human_review": "pending",
+    "approval_note": "Automatic acceptance permits this synthetic authoring draft only. It does not constitute human acceptance, operational approval, or evidence of executed work.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0010:doc:workorder:0004",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0009; S-METRIC-0001, S-METRIC-0004, S-METRIC-0008",
+        "assumption_id": null,
+        "detail": "Engineering identities are preserved from the source. Reused local IDs and supplied-set PCI candidate counts are obtained by exact identifier comparison."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0005",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0008",
+        "assumption_id": null,
+        "detail": "Values and timestamps are copied from source records. Selection uses the strict comparison of supplied MAC downlink throughput against 600 Mbps."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0006",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0001, S-CELL-0008, S-CELL-0002",
+        "assumption_id": null,
+        "detail": "Run membership and sample counts follow consecutive stable serving identities. No additional observations or completed statistical deliverable are introduced."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0004",
+        "json_path": "$",
+        "origin": "author_proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=4]; previous_tail",
+        "assumption_id": null,
+        "detail": "Title, category, assignee, and dependency follow the accepted plan. Requested actions, acceptance criteria, and notes describe pending work."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0005",
+        "json_path": "$",
+        "origin": "author_proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=5]; previous_tail",
+        "assumption_id": null,
+        "detail": "Dependencies reference existing open tickets 0002 and 0003. No dependency completion is implied."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0006",
+        "json_path": "$",
+        "origin": "author_proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=6]",
+        "assumption_id": null,
+        "detail": "Dependencies reference tickets 0004 and 0005 materialized in this batch. Both remain open."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0004",
+        "json_path": "$.created_at, $.updated_at, $.status_history[*].time, $.work_notes[*].time",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "timeline.collaboration_window; accepted_plan.author_sidecar.work_order_defaults.timestamp_policy",
+        "assumption_id": null,
+        "detail": "Author-assigned coordination timestamp 2025-05-07 10:43:48.000000; not a network observation or historical ticket event."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0005",
+        "json_path": "$.created_at, $.updated_at, $.status_history[*].time, $.work_notes[*].time",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "timeline.collaboration_window; accepted_plan.author_sidecar.work_order_defaults.timestamp_policy",
+        "assumption_id": null,
+        "detail": "Author-assigned coordination timestamp 2025-05-07 10:43:58.000000; not a network observation or historical ticket event."
+      },
+      {
+        "artifact_id": "M-0010:doc:workorder:0006",
+        "json_path": "$.created_at, $.updated_at, $.status_history[*].time, $.work_notes[*].time",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "timeline.collaboration_window; accepted_plan.author_sidecar.work_order_defaults.timestamp_policy",
+        "assumption_id": null,
+        "detail": "Author-assigned coordination timestamp 2025-05-07 10:44:08.000000; not a network observation or historical ticket event."
+      }
+    ],
+    "unknown_fields": [
+      "Source timezone and KPI integration intervals",
+      "Configuration snapshot capture time, revision, and effective interval",
+      "Global PCI uniqueness and physical colocation",
+      "Carrier frequency and bandwidth",
+      "Handover trigger parameters and protocol-confirmed outcomes",
+      "PRB utilization and network load",
+      "Actual execution, review, due, and closure times for the proposed tasks"
+    ],
+    "derived_rules": [
+      {
+        "rule": "Stable identity construction",
+        "definition": "Use the case ID, original gNodeB ID string, and original Cell ID string. Preserve leading zeros and do not use PCI or local Cell ID alone as a global identity."
+      },
+      {
+        "rule": "Threshold selection",
+        "definition": "Select supplied samples whose MAC downlink throughput is strictly less than 600 Mbps, without prior rounding."
+      },
+      {
+        "rule": "Consecutive serving-run partition",
+        "definition": "Partition the timestamp-ordered supplied samples whenever the stable serving entity changes. Counts are sample counts, not inferred durations."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly tickets 0004 through 0006 are emitted. No prior ticket or base document is reproduced."
+      },
+      {
+        "check": "Continuation and dependencies",
+        "status": "passed",
+        "detail": "The batch continues checkpoint next_index 4. Dependencies resolve to supplied earlier tickets or earlier tickets in this batch; all remain open."
+      },
+      {
+        "check": "Evidence integrity",
+        "status": "passed",
+        "detail": "Observed facts reference supplied metric and engineering records only. No parallel artifacts, deferred records, or unmaterialized attachments are cited."
+      },
+      {
+        "check": "Time boundaries",
+        "status": "passed",
+        "detail": "Workflow timestamps fall inside the collaboration window and before the evidence cutoff. Measurement scope remains the original source window."
+      },
+      {
+        "check": "Execution and diagnosis boundaries",
+        "status": "passed",
+        "detail": "All work remains proposed or pending, results are null, and no completed change, validation measurement, closure, or final diagnosis is asserted."
+      }
+    ],
+    "materialized_ticket_ids": [
+      "M-0010:doc:workorder:0004",
+      "M-0010:doc:workorder:0005",
+      "M-0010:doc:workorder:0006"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 7,
+    "complete": false,
+    "completion_scope": "Requested batch 4 through 6 is fully authored. The overall 35-ticket package is incomplete, and no operational ticket is completed.",
+    "issues": []
+  }
+}

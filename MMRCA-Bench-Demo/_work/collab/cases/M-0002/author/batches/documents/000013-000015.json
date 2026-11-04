@@ -1,0 +1,660 @@
+{
+  "case_id": "M-0002",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0002:doc:workorder:0013",
+      "title": "Inventory Observed Neighbor Directions and Ranks",
+      "category": "neighbor_observation_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:34:38.000000",
+      "updated_at": "2025-05-07 10:34:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E04 Taylor — Performance analyst",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0002:cell:0000277:27",
+        "M-0002:cell:0000258:24",
+        "M-0002:unresolved_serving_pci:575"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:29:14.000000",
+        "end": "2025-05-07 10:29:23.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a traceable inventory of directed serving-to-neighbor observations in the ten supplied samples. Group observations by serving PCI and non-null neighbor PCI, retaining sample references, observed ranks and observation bounds. This inventory must distinguish measurement visibility from configured neighbor relations and must not create engineering identities for unmatched PCIs.",
+      "observed_facts": [
+        {
+          "text": "In the first seven samples, serving PCI 455 has neighbor PCI 575 at rank 1 and neighbor PCI 420 at rank 2.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "S-METRIC-0003 additionally records neighbor PCI 813 at rank 3 with filtered Tx BRSRP -99.37 dBm.",
+          "evidence_refs": [
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "In the final three samples, serving PCI 575 has neighbor PCI 455 at rank 1 and neighbor PCI 420 at rank 2.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Within the supplied engineering snapshot, PCI 455 maps to gNodeB 0000277, Cell ID 27, and PCI 420 maps to gNodeB 0000258, Cell ID 24. These are snapshot-limited mappings, not globally unique PCI identities.",
+          "evidence_refs": [
+            "S-CELL-0004",
+            "S-CELL-0002"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A directed observation inventory may provide a reliable scope for later identity and configured-relation queries. Repeated visibility alone cannot establish a configured relation, handover permission, frequency relationship or throughput advantage.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After source reconciliation and engineering mapping review, inspect all five neighbor positions in each of the ten supplied samples and retain every non-null neighbor entry.",
+        "Prepare one inventory row per distinct directed serving-PCI and neighbor-PCI combination. Include serving observation key, neighbor PCI, available engineering mapping, observed ranks, sample count, measurement references and first and last observation timestamps.",
+        "Use relation_kind=observed_measurement for all groups. Keep configured-relation status, frequency relationship, colocation and handover permission unknown.",
+        "Use the supplied stable engineering keys for the snapshot mappings of PCI 455 and PCI 420. Retain M-0002:unresolved_serving_pci:575 when PCI 575 is serving; keep neighbor_cell_key null when unresolved PCI 575 or PCI 813 appears as a neighbor.",
+        "Treat missing neighbor entries as unavailable observations, not proof that a cell was absent. Do not infer continuous visibility between sample timestamps.",
+        "Keep neighbor filtered Tx BRSRP distinct from serving SS-RSRP. Do not use their numerical difference as a directly equivalent signal-strength comparison.",
+        "Submit the inventory with an entry-coverage check and an explicit distinction between observation bounds and configuration effective dates."
+      ],
+      "dependencies": [
+        "M-0002:doc:workorder:0002",
+        "M-0002:doc:workorder:0007"
+      ],
+      "acceptance_criteria": [
+        "Exactly five directed groups are listed: 455 to 575, 455 to 420, 455 to 813, 575 to 455 and 575 to 420.",
+        "The group sample counts are respectively 7, 7, 1, 3 and 3, accounting for all 21 non-null neighbor entries without duplication.",
+        "The respective observed ranks are 1, 2, 3, 1 and 2.",
+        "The first two groups have observation bounds 2025-05-07 10:29:14.000000 through 2025-05-07 10:29:20.000000; the PCI 813 group has only 2025-05-07 10:29:16.000000; the final two groups have bounds 2025-05-07 10:29:21.000000 through 2025-05-07 10:29:23.000000.",
+        "Every group lists its exact source sample references, and unresolved neighbor identities remain null without invented candidate entities.",
+        "The deliverable asserts no configured relation, same-frequency operation, colocation, handover outcome or neighbor throughput superiority."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0002",
+        "S-CELL-0004"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "status": "open",
+          "note": "Proposed neighbor-observation inventory task; source reconciliation and engineering mapping reviews remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "author": "E04 Taylor — Performance analyst",
+          "text": "Pending work: prepare the five-group inventory and source-entry coverage check. Expected counts are deterministic checks on the supplied observations, not a completed or accepted deliverable."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await predecessor reviews, then submit the directed observation inventory and its identity and measurement limitations."
+      ],
+      "related_ticket_ids": [
+        "M-0002:doc:workorder:0002",
+        "M-0002:doc:workorder:0007"
+      ]
+    },
+    {
+      "ticket_id": "M-0002:doc:workorder:0014",
+      "title": "Request Configured Neighbor Relation Records",
+      "category": "neighbor_configuration_request",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:34:38.000000",
+      "updated_at": "2025-05-07 10:34:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E05 Casey — Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0002:cell:0000277:27",
+        "M-0002:cell:0000258:24",
+        "M-0002:unresolved_serving_pci:575"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:29:14.000000",
+        "end": "2025-05-07 10:29:23.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a read-only request specification for authoritative configured neighbor relation records relevant to the observed directions. The supplied measurements establish neighbor visibility only, and the engineering table provides no configured relation records. Request preparation must retain unresolved endpoint identities and must not imply that any relation exists, is missing or permits handover.",
+      "observed_facts": [
+        {
+          "text": "The supplied engineering table contains cell and antenna fields but no configured neighbor relation identifiers, relation states, handover permissions, configuration revisions or effective intervals.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009",
+            "S-CELL-0010"
+          ]
+        },
+        {
+          "text": "The first supplied sample records serving PCI 455 with neighbor PCIs 575 and 420. S-METRIC-0003 additionally records PCI 813 as a neighbor.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "The final three samples record serving PCI 575 with neighbor PCIs 455 and 420. These reverse-direction observations do not establish reciprocal configured relations.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Authoritative directed relation records may clarify whether observed neighbors correspond to configured objects and which permissions applied during the source window. Their existence, contents and temporal applicability remain unverified.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0003",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the configuration retrieval scope and observation inventory, prepare a directed-relation request matrix covering all five observed serving-to-neighbor PCI combinations.",
+        "For each direction, specify the requested authoritative source and target object identifiers, relation identifier, relation status, handover permission, applicable frequency references, configuration revision, effective interval and change provenance.",
+        "Use gNodeB 0000277 and Cell ID 27 to scope the resolved source object for PCI 455 within the supplied snapshot. Use gNodeB 0000258 and Cell ID 24 for the snapshot mapping of PCI 420, without treating either PCI mapping as globally unique.",
+        "Mark directions involving PCI 575 or PCI 813 as requiring authoritative endpoint resolution before selecting a target configuration object. Do not construct a configuration-object identifier from a PCI or unresolved observation key.",
+        "Request each direction independently; do not assume that a source-to-target relation implies its reverse or that a relation grants handover permission.",
+        "Require any returned record to distinguish current configuration from configuration applicable to the measurement window. A later empty response must include query scope, completeness and temporal coverage before it can support any absence claim.",
+        "Prepare the request for review and authorized routing only. Do not issue vendor commands, modify relations or claim that a request or export already exists."
+      ],
+      "dependencies": [
+        "M-0002:doc:workorder:0008",
+        "M-0002:doc:workorder:0013"
+      ],
+      "acceptance_criteria": [
+        "The request matrix covers all five observed directions and labels each as an observation-based query, not an established configured relation.",
+        "Unresolved endpoints are explicitly separated from selectable configuration objects; no engineering identity is invented for PCI 575 or PCI 813.",
+        "Requested fields include directed endpoint identities, relation status, handover permission, revision, temporal applicability and provenance.",
+        "Existing configuration values remain null with the note not provided in the available configuration snapshot.",
+        "Unknown permissions are not converted to false, and missing relation data is not described as a missing or disabled network relation.",
+        "The deliverable is a proposed read-only request specification, with no claim of request issuance, returned records, relation changes or technical approval."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009",
+        "S-CELL-0010",
+        "S-METRIC-0001",
+        "S-METRIC-0003",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "status": "open",
+          "note": "Proposed configured-relation request task; retrieval-scope and observation-inventory reviews remain pending. No request has been issued."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "author": "E05 Casey — Configuration engineer",
+          "text": "Pending work: prepare the directed request matrix. No configured relation export, relation absence finding or handover permission is available."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await review of the retrieval scope and observation inventory, then submit the relation request specification with endpoint-resolution conditions."
+      ],
+      "related_ticket_ids": [
+        "M-0002:doc:workorder:0008",
+        "M-0002:doc:workorder:0013"
+      ]
+    },
+    {
+      "ticket_id": "M-0002:doc:workorder:0015",
+      "title": "Request Frequency and Bandwidth Records",
+      "category": "carrier_configuration_request",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:34:38.000000",
+      "updated_at": "2025-05-07 10:34:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E05 Casey — Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0002:cell:0000277:12",
+        "M-0002:cell:0000258:24",
+        "M-0002:cell:0000277:24",
+        "M-0002:cell:0000277:27",
+        "M-0002:cell:0000570:41",
+        "M-0002:cell:0000570:15",
+        "M-0002:cell:0000570:12",
+        "M-0002:cell:0000570:40",
+        "M-0002:cell:0000277:26",
+        "M-0002:cell:0000570:25",
+        "M-0002:unresolved_serving_pci:575"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:29:14.000000",
+        "end": "2025-05-07 10:29:23.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a read-only frequency and bandwidth retrieval specification for the supplied engineering entities and a separate unresolved-observation section for PCIs 575 and 813. Neither the engineering table nor the supplied measurement fields provides carrier frequency or bandwidth. Preserve unknown frequency relationships until authoritative, temporally applicable endpoint records are available.",
+      "observed_facts": [
+        {
+          "text": "All ten supplied engineering rows omit frequency and bandwidth fields. PCI, antenna settings, TxRx mode and antenna model are present but do not provide those missing carrier values.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009",
+            "S-CELL-0010"
+          ]
+        },
+        {
+          "text": "The first sample reports serving PCI 455 and neighbor PCIs 575 and 420, without a frequency or bandwidth field for any endpoint.",
+          "evidence_refs": [
+            "S-METRIC-0001"
+          ]
+        },
+        {
+          "text": "S-METRIC-0003 records neighbor PCI 813, and S-METRIC-0008 records PCI 575 as serving. These observations do not supply engineering identities or carrier records for those PCIs.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Authoritative carrier records may permit later assessment of frequency relationships and bandwidth context. The supplied observations alone cannot establish same-frequency operation, spectral overlap or bandwidth-constrained performance.",
+          "supporting_refs": [
+            "S-CELL-0002",
+            "S-CELL-0004",
+            "S-METRIC-0001",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After review of the configuration retrieval scope, prepare a ten-entity carrier request matrix preserving each frozen stable key, gNodeB ID, Cell ID and engineering source reference.",
+        "Request authoritative carrier-object linkage, frequency value or encoded frequency identifier, its definition and unit, channel bandwidth and unit, configuration revision, effective interval and provenance.",
+        "Require returned frequency fields to identify their meaning, including whether they describe a carrier reference or a measurement reference. Do not compare differently defined frequency fields as equivalent.",
+        "Create a separate request section for observed PCIs 575 and 813, explicitly requiring identity and carrier-context resolution before associating a configuration object with an observation. Keep the PCI 813 cell key null.",
+        "Retain frequency and bandwidth as null and frequency relationships as unknown in the current evidence inventory. Do not infer them from PCI values, neighboring visibility, antenna model, throughput or scheduled RB counts.",
+        "Require any later comparison to use applicable records for both resolved endpoints and compatible field definitions. Do not treat a current export as proof of configuration during the source window.",
+        "Submit the specification for review and authorized routing without claiming that carrier records have been requested, received or validated."
+      ],
+      "dependencies": [
+        "M-0002:doc:workorder:0008"
+      ],
+      "acceptance_criteria": [
+        "The proposed matrix includes all ten supplied engineering entities and preserves leading zeros in gNodeB and Cell ID strings.",
+        "Observed PCIs 575 and 813 appear in a separate unresolved section, without invented engineering keys, carrier values or candidate identities.",
+        "The requested carrier fields include definitions, units, object linkage, revision, temporal applicability and provenance.",
+        "Current frequency and bandwidth values remain null with the note not provided in the available configuration snapshot.",
+        "No same-frequency relationship, spectral-overlap finding, bandwidth estimate, PRB utilization or network-load percentage is derived from the supplied measurements.",
+        "The deliverable distinguishes specification preparation from request issuance, record receipt and technical validation."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009",
+        "S-CELL-0010",
+        "S-METRIC-0001",
+        "S-METRIC-0003",
+        "S-METRIC-0008"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "status": "open",
+          "note": "Proposed frequency and bandwidth request task; configuration retrieval-scope review remains pending. Carrier values remain unavailable."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "author": "E05 Casey — Configuration engineer",
+          "text": "Pending work: prepare the carrier-field request matrix and unresolved-observation section. No external retrieval or frequency-relationship determination is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await retrieval-scope review, then submit the frequency and bandwidth request specification with identity, unit and validity requirements."
+      ],
+      "related_ticket_ids": [
+        "M-0002:doc:workorder:0008"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "mode": "work_orders",
+    "plan_version": "v1",
+    "batch_start": 13,
+    "batch_end": 15,
+    "human_review": "pending",
+    "release_status": "synthetic_draft_not_human_accepted",
+    "approval_note": "Automatic acceptance permits this proposed-task draft under the supplied collaboration policy. It does not constitute human acceptance, request issuance or authorization for network changes.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0002:doc:workorder:0013",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0002",
+          "S-CELL-0004"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0013",
+        "json_path": "$.acceptance_criteria",
+        "origin": "deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "rule": "Group each non-null neighbor entry by directed serving PCI and neighbor PCI; count entries and collect distinct ranks and timestamp bounds without interpolation.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0014",
+        "json_path": "$.observed_facts",
+        "origin": "source_availability_assessment",
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-CELL-0007",
+          "S-CELL-0008",
+          "S-CELL-0009",
+          "S-CELL-0010",
+          "S-METRIC-0001",
+          "S-METRIC-0003",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "rule": "Distinguish supplied neighbor measurements from configured relation fields absent from the engineering snapshot.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0015",
+        "json_path": "$.observed_facts",
+        "origin": "source_availability_assessment",
+        "source_refs": [
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-CELL-0007",
+          "S-CELL-0008",
+          "S-CELL-0009",
+          "S-CELL-0010",
+          "S-METRIC-0001",
+          "S-METRIC-0003",
+          "S-METRIC-0008"
+        ],
+        "rule": "Inspect supplied fields for carrier frequency, bandwidth and endpoint identity availability without filling missing values.",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0002:doc:workorder:0013",
+          "M-0002:doc:workorder:0014",
+          "M-0002:doc:workorder:0015"
+        ],
+        "json_paths": [
+          "$.ticket_id",
+          "$.title",
+          "$.assignee",
+          "$.dependencies"
+        ],
+        "origin": "accepted_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan",
+        "assumption_id": null,
+        "note": "Dependency links identify proposed predecessor work packages, not evidence of completed predecessor work."
+      },
+      {
+        "artifact_ids": [
+          "M-0002:doc:workorder:0013",
+          "M-0002:doc:workorder:0014",
+          "M-0002:doc:workorder:0015"
+        ],
+        "json_paths": [
+          "$.created_at",
+          "$.updated_at",
+          "$.status_history",
+          "$.work_notes"
+        ],
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "case_manifest_json.timeline.collaboration_window.start",
+        "assumption_id": null,
+        "note": "The collaboration-window start is reused as a documentary proposal timestamp, consistent with prior batches and the accepted timestamp policy. It is not a measured network event or historical ticket-system record."
+      },
+      {
+        "artifact_ids": [
+          "M-0002:doc:workorder:0013",
+          "M-0002:doc:workorder:0014",
+          "M-0002:doc:workorder:0015"
+        ],
+        "json_path": "$.data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window",
+        "assumption_id": null,
+        "note": "Timezone remains null as specified by case_manifest_json.timeline.timezone."
+      },
+      {
+        "artifact_ids": [
+          "M-0002:doc:workorder:0013",
+          "M-0002:doc:workorder:0014",
+          "M-0002:doc:workorder:0015"
+        ],
+        "json_paths": [
+          "$.working_hypotheses",
+          "$.requested_actions",
+          "$.next_actions"
+        ],
+        "origin": "proposed_workflow_content",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.execution_contract",
+        "assumption_id": null,
+        "note": "Prospective tasks and qualified hypotheses only; no execution, returned records, findings or approvals are asserted."
+      }
+    ],
+    "unknown_fields": [
+      {
+        "scope": "All three work orders",
+        "fields": [
+          "due_at",
+          "closed_at",
+          "result"
+        ],
+        "reason": "No due dates, closure events or completed investigation results are supplied."
+      },
+      {
+        "scope": "Observed PCI 575 and PCI 813",
+        "fields": [
+          "resolved_engineering_identity",
+          "carrier_object_identity"
+        ],
+        "reason": "No authoritative engineering or carrier mapping is provided for these observed PCIs."
+      },
+      {
+        "scope": "Observed neighbor directions",
+        "fields": [
+          "configured_relation",
+          "relation_status",
+          "handover_allowed",
+          "frequency_relation",
+          "colocation_status"
+        ],
+        "reason": "Measurement visibility does not establish these properties, and authoritative configuration or site records are not provided."
+      },
+      {
+        "scope": "Carrier configuration and temporal applicability",
+        "fields": [
+          "frequency",
+          "bandwidth",
+          "configuration_revision",
+          "effective_from",
+          "effective_to",
+          "change_reference"
+        ],
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "scope": "Shared source timeline",
+        "fields": [
+          "timezone"
+        ],
+        "reason": "The frozen manifest specifies a null timezone; no offset is inferred."
+      }
+    ],
+    "derived_rules": [
+      {
+        "rule": "The ten samples contain 21 non-null neighbor entries grouped into five directed serving-to-neighbor combinations with counts 7, 7, 1, 3 and 3.",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ]
+      },
+      {
+        "rule": "Observation bounds are the minimum and maximum timestamps of listed samples, not continuous visibility intervals or configuration effective dates."
+      },
+      {
+        "rule": "PCI mappings are limited to the supplied engineering snapshot. Preserve the frozen unresolved serving key for PCI 575 and do not create a cell key for PCI 813."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly three work orders are emitted, numbered 0013 through 0015; no base documents or previous work orders are repeated.",
+      "Titles, assignees and dependency numbers follow the accepted plan.",
+      "All dependency targets are supplied prior work packages or work order 0013 emitted in this batch; none is treated as completed evidence.",
+      "All ten source measurement rows and all ten engineering rows were reviewed for observation grouping, identity availability and missing configuration fields.",
+      "All evidence references resolve to supplied source or engineering records; attachment lists remain empty.",
+      "All work orders remain open with null results and no completed changes, retrievals, tests or approvals.",
+      "Proposal timestamps match the prior-batch convention and remain inside the collaboration window and before the evidence cutoff.",
+      "The source measurement window is not extended to the collaboration window.",
+      "No frequency, bandwidth, configured relation, handover permission, site assignment or new radio observation is invented.",
+      "No parallel artifact, deferred alert, deferred log or extended metric is cited or required.",
+      "The original answer and diagnostic labels are not reproduced.",
+      "Human review remains pending."
+    ],
+    "completed_ticket_ids": [],
+    "generated_ticket_ids": [
+      "M-0002:doc:workorder:0013",
+      "M-0002:doc:workorder:0014",
+      "M-0002:doc:workorder:0015"
+    ],
+    "next_ticket_number": 16,
+    "complete": false,
+    "issues": [
+      "This batch completes only the requested work-order drafts 13 through 15. The overall 35-work-order package remains incomplete.",
+      "Automatic acceptance applies to synthetic draft authoring only; no formal human acceptance or operational execution is asserted."
+    ]
+  }
+}

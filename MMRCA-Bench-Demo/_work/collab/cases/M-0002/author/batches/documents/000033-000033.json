@@ -1,0 +1,347 @@
+{
+  "case_id": "M-0002",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0002:doc:workorder:0033",
+      "title": "Prepare a Controlled Repeat-Test Protocol",
+      "category": "repeat_test_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:34:38.000000",
+      "updated_at": "2025-05-07 10:34:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E01 Alex — Drive-test engineer",
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0002:cell:0000277:27",
+        "M-0002:cell:0000258:24",
+        "M-0002:unresolved_serving_pci:575"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:29:14.000000",
+        "end": "2025-05-07 10:29:23.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a prospective, controlled repeat-test protocol to investigate the supplied throughput variability and support a later review of alternative serving-cell performance where feasible. Define route reconstruction, test controls, required measurements, comparability checks and execution prerequisites. This task prepares a protocol only; it does not schedule or execute a drive test, select a configuration change, or provide post-change verification results.",
+      "observed_facts": [
+        {
+          "text": "The supplied observations span 2025-05-07 10:29:14.000000 through 2025-05-07 10:29:23.000000. The first sample reports longitude 128.143192 and latitude 32.622521; the final sample reports longitude 128.143196 and latitude 32.622853. These coordinates identify sampled positions, not a named road, an authorized route or a complete route trace.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Four supplied samples report MAC downlink throughput below 600 Mbps: 226.57, 370.1, 404.9 and 423.58 Mbps in S-METRIC-0006 through S-METRIC-0009. S-METRIC-0005 reports 1163.83 Mbps and S-METRIC-0010 reports 982.37 Mbps within the same original observation window.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The adjacent samples S-METRIC-0007 and S-METRIC-0008 change sampled serving PCI from 455 to 575 at different timestamps and coordinates. They are sequential serving-cell observations, not controlled alternative-cell measurements or evidence of an exact protocol procedure time.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "S-METRIC-0005 reports throughput for serving PCI 455 and a filtered Tx BRSRP measurement for neighbor PCI 575. S-METRIC-0008 reports throughput for serving PCI 575 and a filtered Tx BRSRP measurement for neighbor PCI 455. Neither sample provides simultaneous throughput for its observed neighbor.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "S-CELL-0004 maps PCI 455 to gNodeB 0000277, Cell ID 27, and S-CELL-0002 maps PCI 420 to gNodeB 0000258, Cell ID 24 within the supplied engineering snapshot. The snapshot provides no frequency, bandwidth or configured handover permission, and no supplied engineering row resolves PCI 575 or PCI 813.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009",
+            "S-CELL-0010",
+            "S-METRIC-0003",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Repeated observations under documented, comparable conditions could help distinguish reproducible position-associated behavior from differences in serving context, traffic generation, device state or measurement conditions. The current short observational sequence does not isolate those factors or establish that a future test will reproduce the throughput pattern.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        },
+        {
+          "description": "A separately authorized, matched alternative-cell comparison might help assess serving-context differences if endpoint identities and applicable carrier records become available. Neighbor visibility and sequential throughput samples alone cannot establish an alternative-cell advantage or justify forced cell selection.",
+          "supporting_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Review the proposed route-field inventory, comparison-feasibility assessment and conditional investigation decision framework when available. Record their actual availability and review status without assuming that predecessor tasks have been completed.",
+        "Prepare a route-reconstruction worksheet using all ten supplied coordinate pairs in timestamp order. Preserve the original coordinates and identify access, route direction and safe operating conditions as items requiring confirmation. Do not invent road names, interpolate a route trace, calculate unapproved distances or reconstruct driving maneuvers.",
+        "Separate a proposed observational repeat pass from any optional matched alternative-cell comparison. State the distinct question each design could address and identify confounders that would remain uncontrolled.",
+        "Specify controls to document for any later test: device and software, antenna arrangement, application and traffic settings, test endpoint, offered traffic, route direction, lawful speed profile, position accuracy, measurement cadence, aggregation definitions and clock interpretation. Leave unprovided settings and numerical tolerances pending review rather than assigning defaults.",
+        "Define a prospective collection schema covering timestamps, coordinates, reported GPS speed, serving identity, serving SS-RSRP, serving SS-SINR, MAC downlink throughput, the reported DL RB statistic including zero, and neighbor PCI, rank and filtered Tx BRSRP. Keep serving and neighbor power definitions distinct. Record gaps and unavailable fields without interpolation.",
+        "Require authoritative endpoint identities and applicable carrier records before selecting alternative-cell comparison targets. Retain PCI 575 as an unresolved observation context and PCI 813 without an engineering key. Do not infer configured relations, handover permission or a permitted test-control method from neighbor visibility.",
+        "Require any optional cell-selection or mobility-control procedure to undergo separate feasibility, safety and authorization review. Do not prescribe vendor commands, alter configuration or assume that alternative serving cells can be selected.",
+        "Define how repeat passes would be grouped and compared by position, serving context and documented test conditions. Leave repetition count, alignment tolerances, aggregation intervals and statistical decision rules pending technical review. Preserve individual observations and disclose unmatched or excluded samples.",
+        "Use 600 Mbps only as the original descriptive screening threshold. Do not define one future sample above that threshold as recovery, and do not label the original higher-throughput samples as a post-change baseline. Leave formal verification and regression acceptance criteria to a separately reviewed work package.",
+        "Include execution-readiness checks for route safety, authorization, equipment readiness, measurement definitions and data handling. Define conditions for pausing a proposed test when safety, identity or comparability requirements cannot be met, without inventing numerical stop thresholds.",
+        "Submit the protocol and unresolved-parameter worksheet for review. Keep execution scheduling, test results and any change-dependent comparison pending. Deferred alerts, logs and extended metrics are not prerequisites for preparing this source-based protocol."
+      ],
+      "dependencies": [
+        "M-0002:doc:workorder:0004",
+        "M-0002:doc:workorder:0027",
+        "M-0002:doc:workorder:0031"
+      ],
+      "acceptance_criteria": [
+        "The protocol distinguishes preparation, review, authorization, scheduling, execution and analysis, with no stage assumed completed.",
+        "The route worksheet preserves all ten source coordinate pairs and their order without invented geography, interpolated positions or unsupported distance results.",
+        "Observational repetition and optional alternative-cell comparison are separate designs with explicit questions, prerequisites and limitations.",
+        "The control worksheet covers device, traffic, endpoint, route, speed, positioning, cadence, aggregation and clock interpretation; unsupported values remain pending.",
+        "The proposed collection schema preserves the source measurement definitions, including the difference between serving SS-RSRP and neighbor filtered Tx BRSRP and the including-zero qualifier of the RB field.",
+        "No RB-based utilization estimate or inferred network-load category is introduced.",
+        "Alternative-cell target selection requires authoritative identities, applicable carrier information and separate authorization. Unresolved PCIs receive no invented configuration objects or engineering keys.",
+        "The comparison plan retains individual samples, documents unmatched conditions and leaves unsupported repetition counts, tolerances and statistical criteria for review.",
+        "The original 600 Mbps threshold remains a descriptive screening value, not a sufficient recovery or closure criterion.",
+        "The deliverable contains a proposed protocol and an unresolved-input worksheet, with no future measurements, executed test, selected configuration change or verified improvement."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009",
+        "S-CELL-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "status": "open",
+          "note": "Proposed repeat-test protocol task; route review, comparison-feasibility assessment and decision-framework review remain pending. No test is scheduled or authorized."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:34:38.000000",
+          "author": "E01 Alex — Drive-test engineer",
+          "text": "Pending work: prepare the repeat-test design, control worksheet and execution-readiness conditions. Source-window comparisons do not constitute repeat-test results or post-change verification."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await predecessor review inputs, then submit the proposed repeat-test protocol with unconfirmed settings, identity requirements and execution authorization explicitly pending."
+      ],
+      "related_ticket_ids": [
+        "M-0002:doc:workorder:0004",
+        "M-0002:doc:workorder:0027",
+        "M-0002:doc:workorder:0031"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "plan_version": "v1",
+    "batch_start": 33,
+    "batch_end": 33,
+    "human_review": "pending",
+    "release_status": "synthetic_draft_not_human_accepted",
+    "approval_note": "Automatic acceptance permits this proposed documentary draft under the shared authoring policy. It does not constitute human acceptance, test authorization or permission to change the network.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0002:doc:workorder:0033",
+        "json_path": "$.work_orders[0].ticket_id",
+        "origin": "accepted_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[32]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0033",
+        "json_path": "$.work_orders[0].assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment[0]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0033",
+        "json_path": "$.work_orders[0].data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window",
+        "assumption_id": null,
+        "note": "Timezone is retained as null from the frozen timeline."
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0033",
+        "json_path": "$.work_orders[0].observed_facts",
+        "origin": "source_preserving_summary",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010",
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006",
+          "S-CELL-0007",
+          "S-CELL-0008",
+          "S-CELL-0009",
+          "S-CELL-0010",
+          "S-METRIC-0003"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0033",
+        "json_path": "$.work_orders[0].created_at",
+        "origin": "synthetic_documentary_metadata",
+        "source_ref": "case_manifest_json.timeline.collaboration_window.start",
+        "assumption_id": null,
+        "note": "The collaboration-window start is used as the proposed ticket timestamp, continuing the supplied prior-batch convention. It is not a historical ticket-issuance observation."
+      },
+      {
+        "artifact_id": "M-0002:doc:workorder:0033",
+        "json_path": "$.work_orders[0].requested_actions",
+        "origin": "prospective_documentary_recommendation",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[32]",
+        "assumption_id": null,
+        "note": "Controls and readiness checks are proposed requirements, not assertions about original test conditions or future execution."
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "due_at",
+          "closed_at",
+          "result"
+        ],
+        "reason": "No deadline, closure event or completed deliverable is supplied."
+      },
+      {
+        "fields": [
+          "timezone",
+          "original_device_settings",
+          "original_traffic_settings",
+          "original_test_endpoint",
+          "position_accuracy",
+          "measurement_aggregation_definitions"
+        ],
+        "reason": "These details are not established by the supplied observations."
+      },
+      {
+        "fields": [
+          "frequency",
+          "bandwidth",
+          "configured_relations",
+          "handover_permissions",
+          "resolved_identity_for_pci_575",
+          "resolved_identity_for_pci_813"
+        ],
+        "reason": "The available engineering snapshot does not provide these records."
+      },
+      {
+        "fields": [
+          "repeat_count",
+          "comparison_tolerances",
+          "test_schedule",
+          "execution_authorization",
+          "future_measurements",
+          "verification_results"
+        ],
+        "reason": "These are pending protocol-review or execution matters; no values or outcomes have been synthesized."
+      }
+    ],
+    "derived_rules": [
+      {
+        "rule": "Classify supplied samples with MAC downlink throughput strictly below 600 Mbps as the descriptive screening subset.",
+        "source_refs": [
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009"
+        ]
+      },
+      {
+        "rule": "A change in serving PCI between adjacent samples supports an observed serving-context change only, not exact protocol timing or outcome.",
+        "source_refs": [
+          "S-METRIC-0007",
+          "S-METRIC-0008"
+        ]
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly one work order is emitted for the requested global interval 33 through 33.",
+      "No base documents or preceding work orders are repeated.",
+      "The ticket title, assignee and dependencies follow the accepted plan.",
+      "Dependency identifiers are workflow references only, not evidence of completed predecessor deliverables.",
+      "All ten source measurements and all ten engineering rows were reviewed for test-planning scope and missing inputs.",
+      "Evidence references resolve only to supplied source records.",
+      "Ticket timestamps continue the supplied prior-batch convention and remain inside the collaboration window and before the evidence cutoff.",
+      "No additional network observations, vendor commands, configuration changes, test results or recovery claims are introduced.",
+      "Human review remains pending."
+    ],
+    "completed_ticket_ids": [
+      "M-0002:doc:workorder:0033"
+    ],
+    "completed_ticket_ids_semantics": "Identifiers whose document generation is complete in this response; operational task status remains open.",
+    "next_ticket_number": 34,
+    "complete": false,
+    "issues": [
+      "This response completes only the requested work-order document for number 33. Work-order documents 34 and 35 remain outside this batch.",
+      "Predecessor review deliverables are not established as completed. Their pending state does not block preparation of this proposed task.",
+      "The repeat-test protocol remains proposed; no scheduling, authorization or execution is asserted."
+    ]
+  }
+}

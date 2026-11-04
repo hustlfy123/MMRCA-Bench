@@ -1,0 +1,638 @@
+{
+  "case_id": "M-0007",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0007:doc:workorder:0019",
+      "title": "Assess Coverage Explanation Limitations",
+      "category": "coverage_hypothesis_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:02:47.000000",
+      "updated_at": "2025-05-07 11:02:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0007:cell:0000570:15",
+        "M-0007:cell:0000570:39"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:51:23.000000",
+        "end": "2025-05-07 10:51:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a qualified review of coverage-related explanations for the throughput dip. Combine the available serving measurements with the limitations of the engineering geometry inputs. Distinguish a possible signal-strength contribution from a confirmed antenna-tilt defect or excessive coverage reach; neither is established by the supplied records.",
+      "observed_facts": [
+        {
+          "text": "For serving PCI 454, the engineering entry records mechanical downtilt 10, digital tilt 9, mechanical azimuth 200, digital azimuth -30 and beam scenario SCENARIO_4. Its height value is 88.0, with no height unit specified in the source header.",
+          "evidence_refs": [
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "text": "For serving PCI 133, the engineering entry records mechanical downtilt 3, digital tilt 4, mechanical azimuth 320, digital azimuth -10 and beam scenario SCENARIO_2. Its height value is 20.0, with no height unit specified in the source header.",
+          "evidence_refs": [
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "The four below-600-Mbps samples report serving SS-RSRP of -85.55, -86.94, -88.03 and -82.87 dBm, with throughput of 351.66, 362.92, 357.47 and 367.05 Mbps respectively. The first two samples use serving PCI 454 and the following two use serving PCI 133.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "S-METRIC-0006 reports serving PCI 133 with SS-RSRP -82.87 dBm and throughput 367.05 Mbps. S-METRIC-0008 reports the same serving PCI with SS-RSRP -83.42 dBm and throughput 925.46 Mbps. The samples have different timestamps and coordinates and are not a controlled comparison.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The lower serving SS-RSRP values in the first three below-threshold samples warrant consideration of coverage conditions. However, the fourth below-threshold sample and a later high-throughput sample on the same serving identity limit a signal-strength-only explanation. The supplied geometry does not independently establish a tilt defect or a coverage-distance boundary.",
+          "supporting_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-CELL-0002",
+            "S-CELL-0003"
+          ],
+          "counter_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0008"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the antenna-geometry limitations and serving signal-strength reviews, prepare a coverage hypothesis matrix with separate entries for a signal-strength contribution, antenna-tilt suitability and excessive coverage reach.",
+        "For each entry, list supporting source observations, limiting observations and the information needed to evaluate it. Do not treat an unavailable input as evidence that the hypothesis is true or false.",
+        "Retain mechanical and electronic tilt separately, and retain both azimuth fields without introducing a combined-angle formula. Treat the case-defined beamwidth decoding as a derived parameter, not a measured coverage footprint.",
+        "Address the S-METRIC-0006 and S-METRIC-0008 comparison explicitly. Preserve differences in time, coordinates and serving context rather than interpreting the samples as controlled tests.",
+        "Document that verified height units, terrain context, antenna-pattern information, configuration applicability and a permitted distance method would be needed for a more specific geometric assessment.",
+        "Do not calculate cell-to-route distance, beam intersections or coverage limits. Do not assert a coverage distance above or below a numerical boundary.",
+        "Submit the matrix for technical review with unresolved coverage questions retained. Any future adjustment must remain a conditional proposal subject to evidence and authorization."
+      ],
+      "dependencies": [
+        "M-0007:doc:workorder:0010",
+        "M-0007:doc:workorder:0016"
+      ],
+      "evidence_refs": [
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed matrix distinguishes signal-strength observations, tilt suitability and coverage reach rather than treating them as one confirmed mechanism.",
+        "Each hypothesis entry contains source references, interpretation limits and explicit information gaps.",
+        "The S-METRIC-0006 and S-METRIC-0008 comparison is included as a limitation of a signal-strength-only explanation.",
+        "Mechanical and electronic angles remain separate, and unspecified height units remain unit_not_specified.",
+        "No distance result, coverage boundary, confirmed antenna defect, completed inspection or authorized parameter adjustment is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:02:47.000000",
+          "status": "open",
+          "note": "Coverage hypothesis review proposed; geometry and serving signal-strength prerequisites and matrix preparation remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:02:47.000000",
+          "author_id": "E02",
+          "text": "The requested review is bounded by the supplied samples and engineering fields. No completed coverage assessment, site visit, distance calculation or configuration adjustment is reported."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the geometry limitations and serving signal-strength reviews, then prepare the qualified coverage hypothesis matrix."
+      ],
+      "related_ticket_ids": [
+        "M-0007:doc:workorder:0010",
+        "M-0007:doc:workorder:0016"
+      ]
+    },
+    {
+      "ticket_id": "M-0007:doc:workorder:0020",
+      "title": "Assess Potential Neighbor Interaction",
+      "category": "neighbor_interaction_hypothesis_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:03:07.000000",
+      "updated_at": "2025-05-07 11:03:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0007:cell:0000570:15",
+        "M-0007:cell:0000570:39",
+        "M-0007:cell:0000255:17",
+        "M-0007:cell:0000570:40",
+        "M-0007:cell:0000570:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:51:23.000000",
+        "end": "2025-05-07 10:51:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a tentative assessment of whether the observed neighbor measurement pattern merits further interaction investigation. Integrate the recorded-location limitations, serving SS-SINR observations and temporal neighbor measurements without declaring a shared carrier, verified physical-site separation or proven interference.",
+      "observed_facts": [
+        {
+          "text": "Neighbor PCI 240 is recorded at rank 1 in each of the four below-600-Mbps samples, with filtered Tx BRSRP values -88.43, -88.96, -90.63 and -85.0 dBm respectively.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "In the two preceding samples, PCI 240 is at rank 2 with filtered Tx BRSRP -100.05 and -101.74 dBm. In the four following samples, it is at rank 2 with values -103.04, -101.45, -102.67 and -106.14 dBm.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Serving SS-SINR during the four below-threshold samples is 9.41, 8.03, 7.43 and 11.2 dB. The next sample reports 10.96 dB with throughput 930.88 Mbps, compared with 367.05 Mbps in the preceding 11.2 dB sample.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "Within the supplied inventory, PCI 240, PCI 133 and PCI 454 map to engineering entries with different recorded coordinates. Carrier frequencies, configured neighbor relations and verified physical-site classifications are not provided in the available configuration snapshot.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The temporal coincidence between the PCI 240 neighbor measurement pattern and the throughput dip warrants further neighbor-interaction review. The available observations do not establish a shared carrier or a causal interference mechanism. Serving SS-SINR does not vary monotonically with throughput across all samples, which limits a simple explanation based solely on instantaneous signal quality.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the recorded-location, serving signal-quality and temporal neighbor-measurement reviews, prepare an interaction evidence matrix organized by observation, possible interpretation, counter-observation and unresolved prerequisite.",
+        "Include the complete ten-sample PCI 240 sequence alongside serving identity, throughput and serving SS-SINR. Retain other observed neighbors as context rather than selecting only measurements consistent with the hypothesis.",
+        "Keep serving SS-RSRP and neighbor filtered Tx BRSRP explicitly identified as different measurement definitions. Do not calculate an equivalent-power margin between them.",
+        "Use different_recorded_locations only for comparisons supported by inventory coordinates. Keep verified physical colocation unresolved and retain unknown engineering locations for PCI 618 and PCI 794.",
+        "Identify applicable carrier mapping and measurement-definition clarification as prerequisites for evaluating a co-channel interaction claim. Keep frequency_relation unknown until supported by additional permitted evidence.",
+        "Explain why rank-1 neighbor observations, distinct recorded locations and temporal association do not by themselves prove interference or establish neighbor throughput.",
+        "Submit a tentative assessment for joint technical review, including evidence that would weaken the hypothesis. Do not propose executable carrier, power, tilt or neighbor-relation changes."
+      ],
+      "dependencies": [
+        "M-0007:doc:workorder:0015",
+        "M-0007:doc:workorder:0017",
+        "M-0007:doc:workorder:0018"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The requested matrix distinguishes supplied observations from interaction hypotheses and missing configuration evidence.",
+        "The complete PCI 240 sequence and other observed neighbor context are retained with resolvable source references.",
+        "The assessment addresses the S-METRIC-0006 and S-METRIC-0007 signal-quality comparison as a limitation.",
+        "Frequency relationships remain unknown, physical colocation remains unverified and unresolved neighbor identities are not invented.",
+        "No equivalent serving-to-neighbor power margin, verified interferer, neighbor throughput advantage, completed mitigation or validation result is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:07.000000",
+          "status": "open",
+          "note": "Neighbor-interaction assessment proposed; prerequisite reviews and evidence-matrix preparation remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:03:07.000000",
+          "author_id": "E02",
+          "text": "This task synthesizes existing source observations into a proposed review. It does not identify a verified interferer or report completed carrier retrieval, network changes or additional measurements."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the three prerequisite reviews, then prepare the interaction evidence matrix with explicit configuration gaps and counter-observations."
+      ],
+      "related_ticket_ids": [
+        "M-0007:doc:workorder:0015",
+        "M-0007:doc:workorder:0017",
+        "M-0007:doc:workorder:0018"
+      ]
+    },
+    {
+      "ticket_id": "M-0007:doc:workorder:0021",
+      "title": "Check PCI Remainder Relationships",
+      "category": "pci_arithmetic_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:03:27.000000",
+      "updated_at": "2025-05-07 11:03:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0007:cell:0000570:15",
+        "M-0007:cell:0000570:39",
+        "M-0007:cell:0000255:17",
+        "M-0007:cell:0000570:40",
+        "M-0007:cell:0000570:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:51:23.000000",
+        "end": "2025-05-07 10:51:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a reproducible PCI modulo 30 comparison for every observed directional serving-cell and neighbor-PCI pair. This is an arithmetic consistency review, not an interference measurement or a global PCI-planning assessment. Preserve unresolved engineering identities without discarding their observed PCI values.",
+      "observed_facts": [
+        {
+          "text": "The four samples served by PCI 454 contain distinct neighbor PCIs 133, 240, 618 and 794.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "The six samples served by PCI 133 contain distinct neighbor PCIs 240, 454, 405, 618, 794 and 818.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Applying integer modulo 30 to the supplied serving PCIs gives 454 mod 30 = 4 and 133 mod 30 = 13. For the other observed neighbor PCIs, the remainders are 240 mod 30 = 0, 405 mod 30 = 15, 618 mod 30 = 18, 794 mod 30 = 14 and 818 mod 30 = 8.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "None of the ten distinct observed directional serving-cell and neighbor-PCI pairs has equal modulo 30 remainders. This result applies only to the reported pairs in the supplied window; unreported neighbors are outside its scope.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A deterministic pair-level remainder check can test whether an equal-remainder pattern occurs among the reported serving and neighbor PCIs. The supplied pairs show no such match. This limited arithmetic finding neither demonstrates interference nor establishes the absence of other radio impairments or unreported matching neighbors.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the neighbor identity review, prepare ten directional comparison entries, one for each distinct observed serving-cell and neighbor-PCI pair.",
+        "Include serving stable cell key, serving PCI, neighbor PCI, inventory-bounded neighbor key where available, both modulo 30 remainders, equality flag and contributing source references.",
+        "Use the nonnegative integer remainder after division by 30. Preserve each original PCI and keep the arithmetic result separate from source measurement fields.",
+        "Check serving PCI 454 against neighbor PCIs 133, 240, 618 and 794, and serving PCI 133 against neighbor PCIs 240, 454, 405, 618, 794 and 818.",
+        "Retain null engineering keys for PCI 618 and PCI 794 while still calculating their remainders from the supplied observed PCI values. Do not invent engineering identities.",
+        "Record that all ten observed pair equality flags are false. Limit that statement to the supplied observations and do not infer network-wide PCI properties from empty neighbor slots.",
+        "Submit the arithmetic checklist for independent review. Do not treat remainder matching or nonmatching as a standalone interference test, and do not request PCI reassignment on this basis alone."
+      ],
+      "dependencies": [
+        "M-0007:doc:workorder:0012"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The requested checklist contains exactly ten distinct directional pairs with contributing source references.",
+        "The PCI remainder lookup is 133:13, 240:0, 454:4, 405:15, 618:18, 794:14 and 818:8.",
+        "All ten observed serving-to-neighbor equality flags are false, without comparisons to neighbors reported only under another serving identity.",
+        "PCI 618 and PCI 794 retain null engineering identities, and PCI is not described as globally unique.",
+        "The deliverable distinguishes arithmetic from RF diagnosis and makes no claim of network-wide interference exclusion, completed PCI audit or authorized reassignment."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:27.000000",
+          "status": "open",
+          "note": "PCI remainder review proposed; neighbor identity review and preparation of the independently checked pair ledger remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:03:27.000000",
+          "author_id": "E04",
+          "text": "The stated remainders are deterministic calculations from supplied PCI values, not additional radio observations. No completed RF diagnosis or PCI-plan change is reported."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await neighbor identity review, then prepare and submit the ten-pair modulo 30 checklist."
+      ],
+      "related_ticket_ids": [
+        "M-0007:doc:workorder:0012"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 19,
+    "batch_end": 21,
+    "release_status": "synthetic_draft_only",
+    "human_review": "pending",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0007:doc:workorder:0019",
+        "json_path": "observed_facts",
+        "origin": "source",
+        "source_ref": "S-CELL-0002; S-CELL-0003; S-METRIC-0003 through S-METRIC-0006; S-METRIC-0008",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0020",
+        "json_path": "observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0001 through S-CELL-0003; coordinate inequality only",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0021",
+        "json_path": "observed_facts[0:2]",
+        "origin": "deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: distinct neighbor PCI values grouped by serving identity",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0021",
+        "json_path": "observed_facts[2:4]",
+        "origin": "deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: integer PCI modulo 30 and directional pair comparison",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0019",
+        "json_path": "requester,assignee,affected_cell_keys",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment; case_manifest_json.entities; accepted_plan.work_order_plan[number=19]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0020",
+        "json_path": "requester,assignee,affected_cell_keys",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment; case_manifest_json.entities; accepted_plan.work_order_plan[number=20]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0021",
+        "json_path": "requester,assignee,affected_cell_keys",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment; case_manifest_json.entities; accepted_plan.work_order_plan[number=21]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0019",
+        "json_path": "created_at,updated_at,status_history,work_notes",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "accepted_plan.author_sidecar.ticket_contract.timestamp_policy; previous_tail ticket 0018; collaboration window",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0020",
+        "json_path": "created_at,updated_at,status_history,work_notes",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "accepted_plan.author_sidecar.ticket_contract.timestamp_policy; continuation at 20-second authoring intervals",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0021",
+        "json_path": "created_at,updated_at,status_history,work_notes",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "accepted_plan.author_sidecar.ticket_contract.timestamp_policy; continuation at 20-second authoring intervals",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0019",
+        "json_path": "working_hypotheses,requested_actions,acceptance_criteria,next_actions",
+        "origin": "author_proposed_workflow",
+        "source_ref": "accepted_plan.work_order_plan[number=19]; supplied source and engineering records",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0020",
+        "json_path": "working_hypotheses,requested_actions,acceptance_criteria,next_actions",
+        "origin": "author_proposed_workflow",
+        "source_ref": "accepted_plan.work_order_plan[number=20]; supplied source and engineering records",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0007:doc:workorder:0021",
+        "json_path": "working_hypotheses,requested_actions,acceptance_criteria,next_actions",
+        "origin": "author_proposed_workflow",
+        "source_ref": "accepted_plan.work_order_plan[number=21]; supplied source and engineering records",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Responsible team names remain null; no organizational mapping is supplied.",
+      "Timezone remains null.",
+      "Carrier frequencies, bandwidths and frequency relationships remain unknown.",
+      "Configured neighbor relations, handover permissions and mobility parameters remain unknown.",
+      "Configuration effective intervals and applicable configuration versions remain unknown.",
+      "Height and maximum transmit power units are not specified by the source headers.",
+      "Verified physical colocation, antenna alignment and coverage extent remain unknown.",
+      "Engineering identities and locations for PCI 618 and PCI 794 remain unresolved.",
+      "Protocol-level mobility events, neighbor throughput and measured PRB utilization are unavailable.",
+      "Due dates, execution results and closure times remain null."
+    ],
+    "derived_rules": [
+      "Classify supplied MAC DL throughput values strictly below 600 Mbps as below threshold; only S-METRIC-0003 through S-METRIC-0006 meet that condition.",
+      "Compare recorded coordinate pairs only; unequal coordinates do not verify separate physical sites or authorize a distance calculation.",
+      "Retain serving SS-RSRP and neighbor filtered Tx BRSRP as different measurement definitions.",
+      "Group non-null neighbor observations by serving stable identity and neighbor PCI, producing ten directional pairs.",
+      "Calculate PCI modulo 30 as the nonnegative integer remainder; compare remainders only within observed directional pairs.",
+      "An arithmetic equality or inequality does not independently establish or exclude RF interference.",
+      "Workflow dependency references identify existing earlier work orders, not completed prerequisites or new evidence."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope and continuity",
+        "status": "passed",
+        "detail": "Exactly work orders 0019 through 0021 are returned, following checkpoint next_index 19. No base documents or earlier work orders are repeated."
+      },
+      {
+        "check": "Accepted plan alignment",
+        "status": "passed",
+        "detail": "Titles, assignees and dependencies match plan entries 19, 20 and 21."
+      },
+      {
+        "check": "Source inspection",
+        "status": "passed",
+        "detail": "All ten metric rows and all five engineering entities were inspected. No additional radio observations were introduced."
+      },
+      {
+        "check": "Dependency availability",
+        "status": "passed",
+        "detail": "Dependencies 0010, 0012, 0015, 0016, 0017 and 0018 are present in the supplied previous records. They remain open and are not treated as completed."
+      },
+      {
+        "check": "Arithmetic",
+        "status": "passed",
+        "detail": "Seven distinct observed neighbor PCIs and two serving identities produce ten observed directional pairs. No observed pair has equal modulo 30 remainders."
+      },
+      {
+        "check": "Timeline",
+        "status": "passed",
+        "detail": "Authored timestamps continue at 20-second intervals from ticket 0018, remain inside the collaboration window and precede the evidence cutoff. They are workflow metadata, not measurement timestamps."
+      },
+      {
+        "check": "Evidence and execution boundaries",
+        "status": "passed",
+        "detail": "Evidence references resolve to supplied metric and engineering records. Attachments remain empty. No retrieval, inspection, change, validation or closure is represented as completed."
+      },
+      {
+        "check": "Review and authorization",
+        "status": "pending",
+        "detail": "Automatic acceptance permits synthetic draft generation only. Human review and operational authorization remain pending."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids_this_batch": [
+      "M-0007:doc:workorder:0019",
+      "M-0007:doc:workorder:0020",
+      "M-0007:doc:workorder:0021"
+    ],
+    "next_ticket_number": 22,
+    "complete": false,
+    "issues": [
+      "Work orders 22 through 35 remain to be generated under the accepted plan.",
+      "All three work orders remain open with null results; materialization does not indicate operational completion.",
+      "Synthetic workflow timestamps and proposed work notes are authorized authoring metadata, not additional network facts or approved configuration assumptions.",
+      "Human review remains pending."
+    ]
+  }
+}

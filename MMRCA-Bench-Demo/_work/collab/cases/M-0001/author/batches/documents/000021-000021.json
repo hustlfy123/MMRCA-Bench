@@ -1,0 +1,318 @@
+{
+  "case_id": "M-0001",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0001:doc:workorder:0021",
+      "title": "Review PCI Modulo Screening Limits",
+      "category": "pci_screening_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:27:17.000000",
+      "updated_at": "2025-07 11:27:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0001:cell:0000285:5",
+        "M-0001:cell:0000285:2",
+        "M-0001:cell:0000255:17"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:21:53.000000",
+        "end": "2025-05-07 11:22:02.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a reproducible PCI modulo-30 screening worksheet for the directed serving-cell and observed neighbor-PCI pairs in the ten supplied samples. Separate arithmetic comparisons from any physical interference interpretation. Carrier parameters are not provided in the available configuration snapshot, so a modulo comparison must not be represented as confirmation of shared-frequency operation, interference or a configuration defect.",
+      "observed_facts": [
+        {
+          "text": "The supplied engineering inventory associates PCI 434 with gNodeB 0000285, Cell ID 5; PCI 591 with gNodeB 0000285, Cell ID 2; and PCI 240 with gNodeB 0000255, Cell ID 17. These are inventory-local identity matches, not globally unique identities established by PCI alone.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0008",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "The arithmetic remainders are 434 mod 30 = 14, 591 mod 30 = 21 and 240 mod 30 = 0. These three supplied PCIs have different remainders. The calculation is a deterministic screening result, not a radio measurement or an interference diagnosis.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0008",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "Across the first four samples, serving PCI 434 has observed neighbor PCIs 591, 240, 208, 236, 618 and 697. Across the remaining six samples, serving PCI 591 has observed neighbor PCIs 434, 240, 697, 840, 618, 794, 454, 946 and 149. These entries establish measurement observations only.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 11:21:55.000000 and 2025-05-07 11:21:56.000000, serving PCI 434 reports SS-SINR -2.71 dB and -5.23 dB, respectively. These low-SINR observations do not identify a PCI-related interference mechanism.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "The supplied engineering records do not provide carrier frequency or bandwidth. Observed neighbor entries do not independently establish frequency relationships, configured relations or handover permissions.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0008",
+            "S-CELL-0006",
+            "S-METRIC-0003",
+            "S-METRIC-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A directed-pair modulo worksheet may help assess whether a proposed PCI-remainder explanation has basic arithmetic support within the supplied observations. Arithmetic agreement, if present, would still require carrier and mechanism-specific evidence before it could support a causal interference interpretation.",
+          "supporting_refs": [
+            "S-CELL-0005",
+            "S-CELL-0008",
+            "S-CELL-0006",
+            "S-METRIC-0003",
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        },
+        {
+          "description": "A shared modulo-30 remainder explanation involving serving PCI 434 and measured neighbor PCI 591 is not supported by their supplied PCI values because their remainders differ. This narrow arithmetic limitation does not exclude other interference mechanisms or explain the throughput sequence.",
+          "supporting_refs": [
+            "S-CELL-0005",
+            "S-CELL-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After acceptance of the observed pair inventory and carrier availability review, prepare one screening row for each unique directed serving-cell and observed neighbor-PCI pair.",
+        "For each row, retain the serving stable cell key, serving PCI, observed neighbor PCI, contributing measurement references and any inventory-local neighbor identity. Preserve unresolved neighbor identities as null.",
+        "Calculate each remainder using r = PCI - 30 * floor(PCI / 30), and record the serving remainder, neighbor remainder and arithmetic equality flag separately from any technical interpretation.",
+        "Check the worksheet against the supplied inventory examples: PCI 434 maps to remainder 14, PCI 591 to 21 and PCI 240 to 0.",
+        "Compare only each observed neighbor with its serving PCI. Do not present equal remainders between two neighbor entries as a serving-neighbor match or create unobserved relationships.",
+        "Keep carrier frequency, bandwidth and frequency relationship unknown unless traceable supporting information is later supplied and reviewed. Acceptance of an availability review does not imply that parameter retrieval has succeeded.",
+        "State that a matching remainder would be a screening observation only, while a nonmatching remainder would limit only that particular arithmetic explanation. Neither result establishes the presence or absence of interference generally.",
+        "Do not infer a physical interference mechanism from low SINR, neighbor visibility or modulo arithmetic alone. Do not propose a PCI replacement value or claim a configuration change.",
+        "Submit the worksheet and its interpretation limits for technical review using the supplied records. Optional carrier clarification must not prevent completion of the source-only screening."
+      ],
+      "dependencies": [
+        {
+          "ticket_id": "M-0001:doc:workorder:0014",
+          "required_condition": "Observed neighbor pair inventory reviewed and accepted, with directed pairs and unresolved identities preserved.",
+          "completion_status": "not_established"
+        },
+        {
+          "ticket_id": "M-0001:doc:workorder:0017",
+          "required_condition": "Carrier availability review accepted, explicitly retaining unknown parameters if no traceable response is available.",
+          "completion_status": "not_established"
+        }
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0005",
+        "S-CELL-0008",
+        "S-CELL-0006"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed worksheet accounts for exactly 15 unique directed observed pairs: six with serving PCI 434 and nine with serving PCI 591, with contributing source measurement references.",
+        "Every remainder is reproducible from the recorded integer PCI using the stated formula, including the checks 434 -> 14, 591 -> 21 and 240 -> 0.",
+        "Arithmetic equality is evaluated only between the serving PCI and the neighbor PCI in each directed row; neighbor-to-neighbor coincidences are not misclassified.",
+        "Unresolved identities remain null, and missing carrier parameters remain unknown rather than being inferred from PCI arithmetic.",
+        "The interpretation distinguishes arithmetic screening from frequency compatibility and causal interference evidence, without treating a nonmatch as exclusion of all interference.",
+        "No received carrier export, completed technical review, PCI adjustment, confirmed fault or validation outcome is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "status": "open",
+          "note": "PCI modulo screening review proposed; execution awaits acceptance of the observed pair inventory and carrier availability review."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:27:17.000000",
+          "author_engineer_id": "E02",
+          "note": "The listed PCI remainders are reproducible arithmetic from supplied inputs. The full screening worksheet, reviewer acceptance and any physical interference interpretation remain pending. No carrier retrieval or configuration adjustment is registered."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm readiness of both dependencies without assuming their completion.",
+        "Prepare the directed-pair modulo worksheet with source provenance.",
+        "Submit the arithmetic checks and interpretation limits for review."
+      ],
+      "related_ticket_ids": [
+        "M-0001:doc:workorder:0014",
+        "M-0001:doc:workorder:0017"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 21,
+    "batch_end": 21,
+    "human_review": "pending",
+    "approval_scope": "Automatic acceptance permits this synthetic authoring draft only; it does not establish operational approval or human acceptance.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0001:doc:workorder:0021",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "Per-fact evidence_refs identify supplied measurement and engineering records; modulo results use the stated integer arithmetic rule.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0021",
+        "json_path": "$.requester",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment: E03",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0021",
+        "json_path": "$.assignee",
+        "origin": "source",
+        "source_ref": "case_manifest_json.speaker_assignment: E02; accepted_plan.work_order_plan[number=21]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0021",
+        "json_path": "$.data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window and timezone",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0021",
+        "json_path": "$.created_at",
+        "origin": "controlled_synthetic_workflow_metadata",
+        "source_ref": "Accepted workflow permits synthetic ticket timestamps within the collaboration window; its start timestamp is reused consistently with previous_tail.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0001:doc:workorder:0021",
+        "json_path": "$.requested_actions",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.work_order_plan[number=21] and shared_authoring_policy",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "fields": [
+          "carrier_frequency",
+          "bandwidth",
+          "frequency_relation"
+        ],
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "fields": [
+          "responsible_team",
+          "due_at",
+          "timezone"
+        ],
+        "reason": "No approved team, due date or timezone was supplied."
+      },
+      {
+        "fields": [
+          "neighbor_cell_key"
+        ],
+        "neighbor_pcis": [
+          618,
+          794,
+          946,
+          149
+        ],
+        "reason": "No matching engineering entity was supplied."
+      },
+      {
+        "fields": [
+          "result",
+          "closed_at"
+        ],
+        "reason": "The proposed task has not been executed or closed."
+      }
+    ],
+    "derived_rules": [
+      {
+        "name": "pci_modulo_30",
+        "rule": "For each integer PCI, compute r = PCI - 30 * floor(PCI / 30). Compare remainders within each directed observed pair only. This arithmetic does not establish a physical interference mechanism."
+      },
+      {
+        "name": "directed_pair_scope",
+        "rule": "Group all non-null neighbor entries by canonical serving cell key and neighbor PCI across the ten supplied samples, yielding 15 directed pairs."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work order 0021 is emitted; no base documents or earlier work orders are repeated."
+      },
+      {
+        "check": "Dependency integrity",
+        "status": "passed",
+        "detail": "Dependencies 0014 and 0017 exist in previous_tail. Their completion remains unestablished."
+      },
+      {
+        "check": "Evidence boundaries",
+        "status": "passed",
+        "detail": "Only supplied source measurements and engineering records support technical facts. No parallel artifacts or deferred modalities are cited."
+      },
+      {
+        "check": "Operational outcome boundaries",
+        "status": "passed",
+        "detail": "No retrieval, approval, configuration change, validation measurement or closure is claimed."
+      },
+      {
+        "check": "Human acceptance",
+        "status": "pending",
+        "detail": "The generated work order remains an authoring draft pending human review."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 22,
+    "complete": false,
+    "issues": []
+  }
+}

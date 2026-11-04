@@ -1,0 +1,270 @@
+{
+  "case_id": "M-0004",
+  "artifact_type": "engineer_group_chat_plan",
+  "status": "draft",
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "plan_version": "v1",
+    "approval_status": "Automatically accepted for draft authoring; human review pending.",
+    "chat_id": "M-0004:chat:main",
+    "group_name": "Drive-test throughput review",
+    "target_messages": 150,
+    "vendor_style": "Huawei",
+    "rng_seed": 20261030,
+    "time_basis": null,
+    "participants": [
+      {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "gender": "female",
+        "role": "Drive-test engineer"
+      },
+      {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "gender": "male",
+        "role": "Radio optimization engineer"
+      },
+      {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "gender": "male",
+        "role": "Incident coordinator"
+      },
+      {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "gender": "male",
+        "role": "Performance analyst"
+      },
+      {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "gender": "female",
+        "role": "Configuration engineer"
+      },
+      {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "gender": "male",
+        "role": "Operations engineer"
+      }
+    ],
+    "timeline": {
+      "source_window": {
+        "start": "2025-05-07 10:58:03.000000",
+        "end": "2025-05-07 10:58:12.000000"
+      },
+      "machine_window": {
+        "start": "2025-05-07 10:53:18.000000",
+        "end": "2025-05-07 11:02:57.000000"
+      },
+      "collaboration_window": {
+        "start": "2025-05-07 11:03:27.000000",
+        "end": "2025-05-07 11:17:27.000000"
+      },
+      "evidence_cutoff": "2025-05-07 11:17:27.000000",
+      "sending_rule": "Use monotonically increasing collaboration timestamps with natural pauses. Discuss measurements retrospectively; the machine window does not establish additional available samples."
+    },
+    "evidence_policy": {
+      "allowed_sources": [
+        "S-METRIC-0001 through S-METRIC-0010 and their supplied canonical record IDs",
+        "S-CELL-0001 through S-CELL-0006 and their supplied entity IDs",
+        "Original question definitions and parameter interpretation rules"
+      ],
+      "availability_rule": "Introduce supplied observations in the chat before other participants rely on that shared finding. Do not invent source delivery timestamps, registered artifacts, or event materialization.",
+      "alignment_rule": "Each eventual message receives one alignment entry with observed_event_times, source_refs, field paths where applicable, claim_types, and claim-level provenance using source, derived, synthetic, or unknown.",
+      "excluded_sources": [
+        "Source answer and answer labels",
+        "Deferred alerts, logs, and extended metrics",
+        "Parallel meeting, screenshot, and document outputs"
+      ]
+    },
+    "stages": [
+      {
+        "message_start": 1,
+        "message_end": 24,
+        "sending_window": {
+          "start": "2025-05-07 11:03:27.000000",
+          "end": "2025-05-07 11:05:27.000000"
+        },
+        "focus": "Report the historical throughput dips and establish the limited observation scope.",
+        "contributions": {
+          "E01": "Introduce the supplied drive-test extract and the below-600 Mbps samples.",
+          "E04": "Check timestamps and distinguish MAC DL throughput from other throughput measures.",
+          "E03": "Assign evidence review without implying a live incident feed.",
+          "E02": "Ask for serving-cell context before selecting an explanation.",
+          "E05": "Identify the relevant engineering rows.",
+          "E06": "Separate available measurements from operational checks still needed."
+        },
+        "anchors": [
+          "S-METRIC-0003: 377.05 Mbps at 10:58:05",
+          "S-METRIC-0004: 418.82 Mbps at 10:58:06",
+          "S-METRIC-0006: 451.97 Mbps at 10:58:08"
+        ]
+      },
+      {
+        "message_start": 25,
+        "message_end": 55,
+        "sending_window": {
+          "start": "2025-05-07 11:05:28.000000",
+          "end": "2025-05-07 11:08:17.000000"
+        },
+        "focus": "Reconstruct the serving-PCI sequence and compare subsequent performance.",
+        "discussion_points": [
+          "PCI 405 serves the first four samples; PCI 454 serves the remaining six.",
+          "The 10:58:07 sample is 603.08 Mbps, not below 600 Mbps.",
+          "PCI 454 still has a dip at 10:58:08 before the higher-throughput samples at 10:58:09 through 10:58:12.",
+          "Serving SS-RSRP and neighbor filtered Tx BRSRP use different measurement definitions and must remain explicitly distinguished.",
+          "A serving-PCI change is observable, but completed handover signaling is not established."
+        ],
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ]
+      },
+      {
+        "message_start": 56,
+        "message_end": 91,
+        "sending_window": {
+          "start": "2025-05-07 11:08:18.000000",
+          "end": "2025-05-07 11:11:47.000000"
+        },
+        "focus": "Challenge competing explanations using the original candidate definitions.",
+        "discussion_points": [
+          "Review tilt and beam scenario without inferring that the configuration is faulty.",
+          "Check the greater-than-1 km overshooting hypothesis against supplied coordinates; any distance calculation must be labeled derived.",
+          "Do not infer co-frequency operation or severe interference from neighbor visibility.",
+          "The ten samples show one serving-PCI transition, not evidence of frequent handovers.",
+          "PCI modulo arithmetic alone cannot establish interference.",
+          "All supplied speeds are below 40 km/h.",
+          "Every supplied scheduled-RB value exceeds 160; scheduled RB counts are not PRB utilization or proof of network load."
+        ],
+        "role_emphasis": {
+          "E02": "Compare radio explanations and articulate uncertainty.",
+          "E05": "Check engineering parameters, cell identities, and beamwidth interpretation.",
+          "E04": "Audit speed, RB, and sequence-based deductions.",
+          "E06": "Specify missing operational evidence without claiming it has been retrieved."
+        }
+      },
+      {
+        "message_start": 92,
+        "message_end": 121,
+        "sending_window": {
+          "start": "2025-05-07 11:11:48.000000",
+          "end": "2025-05-07 11:14:37.000000"
+        },
+        "focus": "Develop a qualified working explanation and design discriminating checks.",
+        "discussion_points": [
+          "Discuss the hypothesis that the neighboring cell offers higher throughput, supported by later samples while PCI 454 serves.",
+          "Keep the comparison qualified because locations and times differ and the 10:58:08 dip remains relevant.",
+          "Do not reinterpret this hypothesis as an observed mobility-threshold error.",
+          "Propose matched-location comparisons and a review of mobility signaling, application continuity, and scheduling evidence.",
+          "Keep frequency, bandwidth, PRB utilization, A3 settings, and other absent configuration values unknown."
+        ]
+      },
+      {
+        "message_start": 122,
+        "message_end": 150,
+        "sending_window": {
+          "start": "2025-05-07 11:14:38.000000",
+          "end": "2025-05-07 11:17:27.000000"
+        },
+        "focus": "Assign proposed checks, agree on validation criteria, and preserve unresolved questions.",
+        "discussion_points": [
+          "Separate the leading explanation from confirmed causality.",
+          "Assign owners for matched-location testing, configuration review, and operational evidence requests.",
+          "Require explicit approval before any proposed configuration change.",
+          "End with pending verification, not a declared fix or incident closure."
+        ]
+      }
+    ],
+    "planned_open_actions": [
+      {
+        "owner_id": "E01",
+        "description": "Propose a repeat comparison at matched locations with serving PCI and application continuity recorded.",
+        "validation_criterion": "Obtain comparable throughput observations for both cells under documented test conditions; assess the 600 Mbps requirement without assuming a successful result.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E02",
+        "description": "Review whether cell selection and radio conditions explain the observed performance difference.",
+        "validation_criterion": "Distinguish higher-throughput neighbor behavior from coverage, interference, and mobility hypotheses using additional evidence.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E04",
+        "description": "Prepare a source-only comparison and retain the 10:58:08 exception.",
+        "validation_criterion": "Reproduce all ten source values exactly and separate direct observations from calculated summaries.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E05",
+        "description": "Request missing frequency, bandwidth, and mobility configuration for review.",
+        "validation_criterion": "Document actual retrieved values and their availability before assessing any configuration proposal.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E06",
+        "description": "Request relevant signaling and scheduling evidence if available.",
+        "validation_criterion": "Establish whether signaling supports a handover interpretation and whether scheduling evidence explains the dips; unavailable records remain unknown.",
+        "status": "planned"
+      },
+      {
+        "owner_id": "E03",
+        "description": "Coordinate pending checks and any subsequent change review.",
+        "validation_criterion": "Track owners and evidence requirements without recording an unexecuted change or unverified recovery as complete.",
+        "status": "planned"
+      }
+    ],
+    "style_plan": {
+      "typical_message_words": "4–35",
+      "maximum_occasional_message_words": 60,
+      "meme_message_target": 8,
+      "meme_examples": [
+        "<thinking hard meme>",
+        "<checking the numbers meme>",
+        "<quietly worried meme>",
+        "<useful clue meme>"
+      ],
+      "nontechnical_message_target": "10–20 percent",
+      "interaction_rules": [
+        "Give every participant substantive technical contributions.",
+        "Use brief questions, traceable replies, occasional split explanations, and limited self-correction.",
+        "Preserve original candidate meanings without exposing answer labels.",
+        "Do not pad the conversation with repeated metrics or empty acknowledgments."
+      ]
+    },
+    "attachment_plan": {
+      "chat_attachment_count": 0,
+      "reason": "No screenshot or other file artifact is registered for chat use. The separate screenshot target does not authorize invented attachments.",
+      "permitted_behavior": "Propose preparation of a source-only plot, but do not claim it is attached or available."
+    },
+    "generation_checks": [
+      "Exactly 150 globally numbered messages with all six frozen participants.",
+      "One matching plain-text line and one alignment entry per message.",
+      "Replies reference only previously sent messages.",
+      "All sending timestamps remain within the collaboration window and evidence cutoff.",
+      "All numeric observations reproduce supplied source records.",
+      "No invented radio observations, historical changes, or recovery measurements.",
+      "Digital Tilt 255, if discussed, means the default electronic downtilt of 6 degrees.",
+      "No answer-label leakage, parallel-artifact references, or unsupported attachments.",
+      "All generated content and quality reporting remain in English."
+    ],
+    "limitations": [
+      "Only ten original measurement samples are available.",
+      "The evidence registry and event list are empty; supplied source records remain directly usable under the accepted authoring policy.",
+      "No registered screenshot attachments are available.",
+      "Higher subsequent throughput on PCI 454 does not establish a controlled same-location comparison or a verified configuration defect.",
+      "This output is an authoring plan, not the completed 150-message conversation."
+    ]
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "case_id": "M-0006",
+  "artifact_type": "engineer_group_chat",
+  "status": "draft",
+  "authoring_sidecar": {
+    "not_for_evaluation_input": true,
+    "plan_version": "v1",
+    "approval_status": "Automatically accepted draft; human review pending.",
+    "chat_plan": {
+      "chat_id": "M-0006:chat:main",
+      "group_name": "Drive-test throughput review",
+      "target_messages": 150,
+      "vendor_style": "Nokia",
+      "time_basis": null,
+      "participants": [
+        {
+          "engineer_id": "E01",
+          "name": "Alex",
+          "gender": "female",
+          "role": "Drive-test engineer",
+          "contribution": "Introduce the historical sample window, verify GPS speeds and positions, and propose repeat-test controls."
+        },
+        {
+          "engineer_id": "E02",
+          "name": "Morgan",
+          "gender": "female",
+          "role": "Radio optimization engineer",
+          "contribution": "Compare radio conditions and neighboring-cell measurements, challenge interference and coverage explanations, and define radio validation checks."
+        },
+        {
+          "engineer_id": "E03",
+          "name": "Jordan",
+          "gender": "male",
+          "role": "Incident coordinator",
+          "contribution": "Coordinate evidence review, separate observations from hypotheses, assign proposed investigations, and keep the incident open pending validation."
+        },
+        {
+          "engineer_id": "E04",
+          "name": "Taylor",
+          "gender": "male",
+          "role": "Performance analyst",
+          "contribution": "Verify throughput and scheduled-RB alignment, compare affected and reference samples, and document limits of causal inference."
+        },
+        {
+          "engineer_id": "E05",
+          "name": "Casey",
+          "gender": "female",
+          "role": "Configuration engineer",
+          "contribution": "Check supplied cell mappings, tilt interpretation and beam scenarios without inventing missing configuration."
+        },
+        {
+          "engineer_id": "E06",
+          "name": "Riley",
+          "gender": "male",
+          "role": "Operations engineer",
+          "contribution": "Identify unavailable operational evidence and propose scheduler, traffic-demand and signaling checks without claiming access to unprovided logs."
+        }
+      ],
+      "timeline": {
+        "source_window": {
+          "start": "2025-05-07 11:15:23.000000",
+          "end": "2025-05-07 11:15:32.000000"
+        },
+        "machine_window": {
+          "start": "2025-05-07 11:10:38.000000",
+          "end": "2025-05-07 11:20:17.000000"
+        },
+        "collaboration_window": {
+          "start": "2025-05-07 11:20:47.000000",
+          "end": "2025-05-07 11:34:47.000000"
+        },
+        "evidence_cutoff": "2025-05-07 11:34:47.000000",
+        "scheduling_policy": "Use monotonically increasing discussion timestamps with varied gaps. All measurements are retrospective; the machine window does not establish additional observations."
+      },
+      "stages": [
+        {
+          "message_start": 1,
+          "message_end": 24,
+          "discussion_window": {
+            "start": "2025-05-07 11:20:47.000000",
+            "end": "2025-05-07 11:22:37.000000"
+          },
+          "purpose": "Report the historical sub-600 Mbps interval and establish the scope of available evidence.",
+          "evidence_focus": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "discussion_points": [
+            "The four supplied samples from 11:15:28 through 11:15:31 are below 600 Mbps.",
+            "The 600.3 Mbps sample at 11:15:24 is above, not below, the stated threshold.",
+            "The supplied sequence ends at 11:15:32; no later network behavior is known."
+          ]
+        },
+        {
+          "message_start": 25,
+          "message_end": 55,
+          "discussion_window": {
+            "start": "2025-05-07 11:22:38.000000",
+            "end": "2025-05-07 11:25:27.000000"
+          },
+          "purpose": "Cross-check throughput, scheduled RBs, serving PCI and radio measurements before favoring an explanation.",
+          "evidence_focus": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "discussion_points": [
+            "Affected samples have scheduled-RB values of 105.615, 105.385, 105.34 and 98.42.",
+            "The low-throughput interval begins while PCI 745 still serves.",
+            "Serving PCI changes to 990 at 11:15:30; this alone does not prove signaling handover completion.",
+            "At 11:15:32, throughput is 625.03 Mbps and scheduled RBs are 200.05, without implying a lasting repair."
+          ]
+        },
+        {
+          "message_start": 56,
+          "message_end": 91,
+          "discussion_window": {
+            "start": "2025-05-07 11:25:28.000000",
+            "end": "2025-05-07 11:28:47.000000"
+          },
+          "purpose": "Evaluate competing coverage, mobility, neighboring-cell and interference explanations.",
+          "evidence_focus": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0007"
+          ],
+          "discussion_points": [
+            "Review supplied serving-cell coordinates and tilts without declaring an excessive-tilt fault.",
+            "Interpret PCI 218 Digital Tilt 255 as the default electronic downtilt of 6 degrees.",
+            "Observed speeds do not exceed 40 km/h.",
+            "Neighboring-cell throughput is unavailable; do not replace that hypothesis with an asserted mobility-threshold error.",
+            "Frequency information is unavailable, so strong neighbors do not establish co-frequency interference.",
+            "Preserve the distinction between serving SS-RSRP and neighbor filtered Tx BRSRP."
+          ]
+        },
+        {
+          "message_start": 92,
+          "message_end": 121,
+          "discussion_window": {
+            "start": "2025-05-07 11:28:48.000000",
+            "end": "2025-05-07 11:31:37.000000"
+          },
+          "purpose": "Prioritize the scheduled-resource association while identifying its unresolved mechanism.",
+          "evidence_focus": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "discussion_points": [
+            "Treat reduced scheduled RBs as the leading evidence-supported explanation, not a proven scheduler defect.",
+            "Distinguish scheduled RB counts from PRB utilization and network load.",
+            "Propose checks of traffic demand, scheduler allocation and relevant radio counters.",
+            "Do not claim that unavailable operational evidence has already been inspected."
+          ]
+        },
+        {
+          "message_start": 122,
+          "message_end": 150,
+          "discussion_window": {
+            "start": "2025-05-07 11:31:38.000000",
+            "end": "2025-05-07 11:34:47.000000"
+          },
+          "purpose": "Assign proposed investigations and define validation conditions without announcing resolution.",
+          "evidence_focus": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "discussion_points": [
+            "Assign distinct owners for resource analysis, configuration checks, signaling review and repeat-test planning.",
+            "Require comparable traffic demand and synchronized throughput, scheduled-RB and radio measurements for future validation.",
+            "Keep configuration changes conditional on evidence and approval.",
+            "End with a working explanation and pending actions, not a completed fix."
+          ]
+        }
+      ],
+      "style_targets": {
+        "meme_messages": 9,
+        "purely_nontechnical_messages": 18,
+        "typical_message_length_words": "4–35",
+        "occasional_maximum_message_length_words": 60,
+        "reply_policy": "Reply only to earlier messages in this chat.",
+        "interaction_policy": "Distribute substantive evidence checks and challenges across all six participants; avoid repetitive metric recitation."
+      },
+      "attachment_policy": {
+        "registered_attachments_available": 0,
+        "planned_chat_attachments": 0,
+        "reason": "No screenshot or other file artifact IDs are supplied. The parallel screenshot quota does not authorize attachments or cross-artifact references."
+      },
+      "alignment_policy": {
+        "allowed_references": "Use supplied S-METRIC source records, canonical record IDs, S-CELL engineering records and explicit source-question definitions.",
+        "registry_limitation": "The evidence registry is empty. Resolve permitted source references directly against the supplied source tables and canonical records; do not invent registry entries or availability timestamps.",
+        "availability_policy": "Introduce evidence through retrospective sharing in the chat before another participant relies on it. Do not claim historical receipt times that are not provided.",
+        "required_fields_per_message": [
+          "message_id",
+          "observed_event_times",
+          "source_refs",
+          "claim_types",
+          "available_at",
+          "claim_provenance"
+        ],
+        "provenance_policy": "Use source for quoted facts, derived for explicit comparisons or calculations, synthetic for authored coordination and proposed activities, and unknown for missing information.",
+        "observation_policy": "Observed event times must refer only to supplied measurement timestamps. Questions, proposed actions and emotional reactions need no invented observation references."
+      },
+      "proposed_action_owners": [
+        {
+          "owner_id": "E04",
+          "description": "Investigate the association between scheduled RBs and throughput.",
+          "validation_criterion": "Separate the observed association from any mechanism requiring additional scheduler or traffic-demand evidence.",
+          "status": "planned"
+        },
+        {
+          "owner_id": "E06",
+          "description": "Request relevant scheduler and signaling evidence.",
+          "validation_criterion": "Any future evidence must identify timestamps, serving entities and collection scope before supporting a conclusion.",
+          "status": "planned"
+        },
+        {
+          "owner_id": "E05",
+          "description": "Check supplied configuration interpretation and identify missing configuration fields.",
+          "validation_criterion": "Retain original engineering values and explicitly mark frequency, bandwidth and mobility thresholds as unknown.",
+          "status": "planned"
+        },
+        {
+          "owner_id": "E02",
+          "description": "Define conditional radio and interference checks.",
+          "validation_criterion": "Require frequency and appropriate radio evidence before attributing interference or recommending radio changes.",
+          "status": "planned"
+        },
+        {
+          "owner_id": "E01",
+          "description": "Prepare a controlled repeat-test proposal.",
+          "validation_criterion": "Specify comparable traffic demand and synchronized measurements without claiming that a repeat test has occurred.",
+          "status": "planned"
+        },
+        {
+          "owner_id": "E03",
+          "description": "Maintain pending ownership and validation gates.",
+          "validation_criterion": "Do not close the issue or authorize a configuration change solely from the short supplied sequence.",
+          "status": "planned"
+        }
+      ]
+    },
+    "limitations": [
+      "This response is an authoring plan, not a generated 150-message chat.",
+      "Only ten original measurement samples are available.",
+      "No additional alerts, logs, extended measurements, registered screenshots or parallel-artifact references are required or permitted.",
+      "No historical fixes, completed changes or post-change validation results are established.",
+      "The source answer is excluded from participant knowledge and will not be quoted in the chat."
+    ],
+    "quality_checks": {
+      "english_only": true,
+      "target_messages_match_frozen_quota": true,
+      "planned_participant_count": 6,
+      "stage_message_ranges_cover_1_through_150": true,
+      "planned_timestamps_within_collaboration_window": true,
+      "time_basis_preserved_as_null": true,
+      "new_radio_observations_planned": false,
+      "unregistered_attachments_planned": false,
+      "deferred_machine_artifacts_required": false,
+      "human_review_complete": false,
+      "message_level_validation": "Pending chat generation."
+    }
+  }
+}

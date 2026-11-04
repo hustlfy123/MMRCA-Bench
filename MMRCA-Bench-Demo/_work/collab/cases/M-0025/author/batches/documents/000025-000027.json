@@ -1,0 +1,510 @@
+{
+  "case_id": "M-0025",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0025:doc:workorder:0025",
+      "title": "Check PCI Modulo Relationships Within the Inventory",
+      "category": "pci_arithmetic_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:18:07.000000",
+      "updated_at": "2025-05-07 11:18:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E05",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0025:cell:0000570:27",
+        "M-0025:cell:0000570:51",
+        "M-0025:cell:0000570:40",
+        "M-0025:cell:0000277:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:04:43.000000",
+        "end": "2025-05-07 11:04:52.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a deterministic PCI modulo-30 worksheet for the four supplied engineering entities. Check arithmetic relationships for inventory-resolved observed serving-neighbor pairs without treating equal or unequal remainders as a standalone interference diagnosis.",
+      "observed_facts": [
+        {
+          "text": "The engineering inventory contains PCI 871 for gNodeB 0000570, Cell 27; PCI 709 for gNodeB 0000570, Cell 51; PCI 405 for gNodeB 0000570, Cell 40; and PCI 650 for gNodeB 0000277, Cell 13.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "text": "Applying integer remainder arithmetic gives 871 mod 30 = 1, 709 mod 30 = 19, 405 mod 30 = 15 and 650 mod 30 = 20. These four inventory values have distinct remainders.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "text": "The supplied samples include PCI 650 as an observed neighbor while PCI 871 is serving and while PCI 405 is serving. PCI 709 is also observed while PCI 871 is serving. Neighbor PCI 578 and PCI 618 have no matching engineering entity in the supplied inventory.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0009",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A shared modulo-30 remainder can be checked as an arithmetic condition for inventory-resolved observed pairs. The supplied inventory does not exhibit that condition among its four PCI values. This finding does not establish carrier relationships, radio-resource collisions or the absence of interference from other mechanisms or unrepresented cells.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004"
+          ],
+          "counter_refs": [],
+          "confidence": "limited_to_supplied_inventory"
+        }
+      ],
+      "requested_actions": [
+        "Confirm the availability and review status of the planned engineering identity register and neighbor identity mapping. Do not assume either prerequisite has been completed.",
+        "Prepare a four-row worksheet containing source reference, frozen cell key, gNodeB ID, Cell ID, PCI, divisor 30 and computed remainder.",
+        "Cross-check inventory-resolved observed serving-neighbor pairs against the source samples, recording the contributing source references rather than assuming every possible inventory pair was observed.",
+        "Retain PCI 578 and PCI 618 as unresolved engineering identities. Do not assign them to nearby coordinates or invent missing inventory rows.",
+        "Separate the deterministic arithmetic finding from any proposed radio interpretation. Do not infer interference, carrier equality, configured relations or handover eligibility from remainder values.",
+        "Submit the arithmetic worksheet and inventory-scope limitations for technical review without proposing PCI changes on this evidence alone."
+      ],
+      "dependencies": [
+        "M-0025:doc:workorder:0003",
+        "M-0025:doc:workorder:0011"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-METRIC-0001",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0009"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The worksheet includes all four supplied engineering entities and preserves leading zeros in gNodeB and Cell identifiers.",
+        "The PCI-to-remainder mapping is exactly 871 to 1, 709 to 19, 405 to 15 and 650 to 20.",
+        "Any observed-pair comparison has supporting source sample references and is distinguished from an unobserved possible pair.",
+        "Unresolved PCI identities remain unresolved; the inventory is not represented as exhaustive network coverage.",
+        "No interference finding, universal exclusion, carrier relationship or operational PCI change is inferred from arithmetic alone."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:18:07.000000",
+          "status": "open",
+          "note": "PCI arithmetic worksheet preparation is pending; no radio interference determination or PCI change is approved."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:18:07.000000",
+          "author": "E05",
+          "text": "Remainders are deterministic derivations from supplied PCI values, not additional radio measurements. PCI identity resolution remains limited to the four supplied engineering entities."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm prerequisite input status and prepare the four-row arithmetic worksheet.",
+        "Submit observed-pair checks and interpretation limits for review."
+      ],
+      "related_ticket_ids": [
+        "M-0025:doc:workorder:0003",
+        "M-0025:doc:workorder:0011"
+      ]
+    },
+    {
+      "ticket_id": "M-0025:doc:workorder:0026",
+      "title": "Assess Coverage-Distance Evidence Requirements",
+      "category": "coverage_geometry_evidence_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:18:27.000000",
+      "updated_at": "2025-05-07 11:18:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E02",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0025:cell:0000570:27",
+        "M-0025:cell:0000570:40"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:04:43.000000",
+        "end": "2025-05-07 11:04:52.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an evidence-gap assessment for any proposed serving-distance or coverage-reach analysis. Identify available coordinate and antenna fields, their applicability limitations and the approved methodology required before calculating distances or interpreting overshooting. This task does not authorize geographic calculations or numerical antenna recommendations.",
+      "observed_facts": [
+        {
+          "text": "The first supplied drive-test sample records longitude 128.147583 and latitude 32.62097. The last records longitude 128.147131 and latitude 32.620962. Coordinates are available at each of the ten source timestamps, but no approved distance results or road identities are supplied.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "For serving PCI 871, the engineering row records longitude 128.147986, latitude 32.621501, mechanical azimuth 210, mechanical downtilt 13, digital tilt 10, digital azimuth 0, beam scenario DEFAULT and height 35.0.",
+          "evidence_refs": [
+            "S-CELL-0001"
+          ]
+        },
+        {
+          "text": "For serving PCI 405, the engineering row records longitude 128.145844, latitude 32.620068, mechanical azimuth 40, mechanical downtilt 10, digital tilt 6, digital azimuth -20, beam scenario SCENARIO_3 and height 90.0. The source headers do not specify height units.",
+          "evidence_refs": [
+            "S-CELL-0003"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "An appropriately authorized geometric assessment could help evaluate serving distance and coverage reach. Coordinates and antenna settings alone do not establish a coverage boundary, excessive reach, antenna-pattern alignment or the cause of throughput degradation. No distance threshold finding is available in the supplied evidence.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010",
+            "S-CELL-0001",
+            "S-CELL-0003"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Confirm the pending route-coordinate review and source-configuration extraction inputs without assuming that their review has been completed.",
+        "Prepare an input-availability register linking each sample to its recorded serving cell key and identifying the corresponding engineering coordinate source.",
+        "Specify the prerequisites for a frozen calculation method: coordinate reference assumptions, selected horizontal or three-dimensional distance definition, algorithm, units, input provenance, precision and reproducible result references.",
+        "Identify missing installation and interpretation context, including authoritative coordinate applicability, height units and reference, antenna-pattern information, terrain or obstruction context and operational configuration effective dates.",
+        "Keep mechanical and digital azimuth and downtilt fields separate. Do not invent a combined orientation formula or a physical total downtilt.",
+        "Do not calculate road length, sample-to-site distance, coverage radius, antenna-footprint boundaries or a comparison against 1 km unless an approved frozen method and results are supplied.",
+        "Submit the gap assessment and proposed calculation prerequisites for review. Leave coverage-distance and overshooting conclusions unresolved."
+      ],
+      "dependencies": [
+        "M-0025:doc:workorder:0004",
+        "M-0025:doc:workorder:0007"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0003"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The register accounts for all ten source samples and their inventory-scoped serving-cell identities.",
+        "Source coordinates and antenna settings remain unchanged, with height units marked unit_not_specified.",
+        "The proposed methodology prerequisites identify inputs, algorithm, distance definition, units, applicability and result provenance.",
+        "No calculated distance, inferred coverage footprint, unsupported orientation combination or distance-threshold classification is included.",
+        "The assessment distinguishes geometric separation from a demonstrated coverage boundary or throughput cause.",
+        "No antenna adjustment, field verification or completed coverage investigation is asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:18:27.000000",
+          "status": "open",
+          "note": "Coverage-distance evidence assessment is pending; no geographic calculation or coverage-reach conclusion is authorized."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:18:27.000000",
+          "author": "E02",
+          "text": "The supplied coordinate pairs are usable inputs for a future approved method, not existing distance results. Shared gNodeB identifiers do not establish physical colocation or a common antenna origin."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm coordinate and configuration input status.",
+        "Prepare the evidence-gap register and submit calculation prerequisites for review."
+      ],
+      "related_ticket_ids": [
+        "M-0025:doc:workorder:0004",
+        "M-0025:doc:workorder:0007"
+      ]
+    },
+    {
+      "ticket_id": "M-0025:doc:workorder:0027",
+      "title": "Check Evidence for Neighbor Throughput Comparisons",
+      "category": "comparative_throughput_evidence_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:18:47.000000",
+      "updated_at": "2025-05-07 11:18:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0025:cell:0000570:27",
+        "M-0025:cell:0000570:40",
+        "M-0025:cell:0000570:51",
+        "M-0025:cell:0000277:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:04:43.000000",
+        "end": "2025-05-07 11:04:52.000000",
+        "timezone": null
+      },
+      "issue_description": "Review whether the supplied records support comparisons between serving-cell throughput and throughput available from observed neighbors. Distinguish neighbor signal observations from throughput tests, and identify the matched measurement conditions needed for a future comparative assessment without inventing alternative-cell performance.",
+      "observed_facts": [
+        {
+          "text": "The supplied throughput field is PCell Layer2 MAC DL Throughput. Neighbor fields contain ranked PCI values and filtered Tx BRSRP measurements, not per-neighbor throughput measurements.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "At 11:04:47, serving PCI 405 has MAC DL throughput 379.97 Mbps while neighbor PCI 650 has filtered Tx BRSRP -78.79 dBm. At 11:04:48, the corresponding values are 348.08 Mbps and -75.52 dBm. Neither sample supplies throughput for PCI 650.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "PCI 405 is observed as a neighbor at 11:04:46 and as the serving PCI at 11:04:47. Its serving-cell throughput at 11:04:49 is 1214.09 Mbps. These observations occur at different source times and coordinates; they are not a matched simultaneous comparison with the earlier serving cell.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "An alternative cell might provide different throughput under matched conditions, but the supplied neighbor signal measurements cannot establish the direction or size of that difference. Later serving-cell throughput on PCI 405 does not prove that it offered higher throughput while it was previously observed as a neighbor.",
+          "supporting_refs": [],
+          "counter_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0007"
+          ],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "Confirm the status of the planned directed neighbor observation register without treating it as a completed attachment.",
+        "Prepare an evidence-availability matrix for the observed neighbor PCIs, separating available rank and filtered Tx BRSRP fields from unavailable neighbor-throughput tests.",
+        "Retain inventory-scoped identity mapping for PCI 405, 650, 709 and 871, and unresolved engineering identities for PCI 578 and PCI 618.",
+        "Document why an observed-neighbor ranking, a less-negative neighbor signal value or a later serving-cell throughput sample cannot substitute for a matched comparative throughput test.",
+        "Define proposed comparison prerequisites: verified cell and carrier identity, comparable route location and timing, test device and traffic profile, measurement layer and aggregation interval, resource and load context, and any required access authorization.",
+        "Keep serving SS-RSRP and neighbor filtered Tx BRSRP separately labeled and do not derive a calibrated signal dominance margin or throughput estimate from them.",
+        "Submit the availability matrix and proposed comparison requirements for review. Do not select a preferred serving cell, schedule field activity or assert a performance gain."
+      ],
+      "dependencies": [
+        "M-0025:doc:workorder:0012"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The matrix covers all six observed neighbor PCI values: 405, 650, 618, 578, 709 and 871.",
+        "Neighbor throughput is marked unavailable rather than populated from serving throughput or signal-power fields.",
+        "The assessment explicitly distinguishes later serving throughput on PCI 405 from a matched earlier neighbor comparison.",
+        "Proposed comparison requirements include identity, temporal and location matching, traffic conditions, measurement definitions and resource context.",
+        "No preferred-cell conclusion, predicted throughput gain, completed comparative test or operational reselection instruction is asserted.",
+        "Any future capture remains proposed and subject to scope and authorization review."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:18:47.000000",
+          "status": "open",
+          "note": "Comparative throughput evidence review is pending; alternative-cell throughput remains unavailable."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:18:47.000000",
+          "author": "E04",
+          "text": "The final high-throughput source samples are original observations, not a controlled alternative-cell trial or validation of a proposed change."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm the neighbor-register input status and prepare the availability matrix.",
+        "Submit matched-comparison prerequisites and unresolved measurement gaps for review."
+      ],
+      "related_ticket_ids": [
+        "M-0025:doc:workorder:0012"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 25,
+    "batch_end": 27,
+    "human_review": "pending",
+    "approval_note": "Automatic acceptance permits preparation of proposed draft work packages only. It does not constitute human acceptance, access approval or operational authorization.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0025:doc:workorder:0025",
+        "json_path": "$.work_orders[0].observed_facts[0]",
+        "origin": "source",
+        "source_ref": "S-CELL-0001 through S-CELL-0004",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0025:doc:workorder:0025",
+        "json_path": "$.work_orders[0].observed_facts[1]",
+        "origin": "deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0004; integer PCI modulo 30",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0025:doc:workorder:0026",
+        "json_path": "$.work_orders[1].observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001, S-METRIC-0010, S-CELL-0001 and S-CELL-0003",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0025:doc:workorder:0027",
+        "json_path": "$.work_orders[2].observed_facts",
+        "origin": "source_and_field_availability_review",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; source throughput and neighbor field definitions",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0025:author:batch:0025-0027",
+        "json_path": "$.work_orders[*].data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window and timezone",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0025:author:batch:0025-0027",
+        "json_path": "$.work_orders[*]",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.items 25 through 27; speaker_assignment; previous_tail; checkpoint",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0025:author:batch:0025-0027",
+        "json_path": "$.work_orders[*].created_at",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "Continuation at 20-second draft-authoring intervals after previous_tail ticket 0024, within the manifest collaboration window",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Carrier frequencies, bandwidths and frequency relationships",
+      "Configured neighbor relations and handover permissions",
+      "Authoritative physical-site membership",
+      "Engineering identities for PCI 578 and PCI 618",
+      "Approved frozen geographic distance method and results",
+      "Height units and installation reference",
+      "Operational configuration versions and effective intervals",
+      "Neighbor throughput under matched test conditions",
+      "PRB utilization, network load and scheduling context",
+      "Timezone and measurement clock-alignment details",
+      "Completion status and deliverables of referenced earlier planned work packages"
+    ],
+    "derived_rules": [
+      "Compute PCI modulo 30 using integer remainder arithmetic on supplied engineering PCI values only.",
+      "Resolve PCI identities within the supplied engineering inventory, not globally.",
+      "Treat engineering coordinates as inputs, not calculated distances or physical colocation proof.",
+      "Do not derive throughput from neighbor rank or filtered Tx BRSRP.",
+      "Do not treat later serving throughput as a matched earlier neighbor test.",
+      "Keep dependency reservations separate from evidence and attachment references."
+    ],
+    "synthetic_assumptions_used": [],
+    "synthetic_metadata_note": "Ticket timestamps, proposed task wording and initial open-state entries are permitted draft workflow metadata, not synthetic network observations or recorded historical operations.",
+    "unresolved_pre_registered_refs": [
+      {
+        "ticket_id": "M-0025:doc:workorder:0003",
+        "usage": "Planned dependency for ticket 0025",
+        "status": "Reserved by the accepted plan; materialized content is not supplied in this context."
+      },
+      {
+        "ticket_id": "M-0025:doc:workorder:0011",
+        "usage": "Planned dependency for ticket 0025",
+        "status": "Reserved by the accepted plan; materialized content is not supplied in this context."
+      },
+      {
+        "ticket_id": "M-0025:doc:workorder:0004",
+        "usage": "Planned dependency for ticket 0026",
+        "status": "Reserved by the accepted plan; materialized content is not supplied in this context."
+      },
+      {
+        "ticket_id": "M-0025:doc:workorder:0007",
+        "usage": "Planned dependency for ticket 0026",
+        "status": "Reserved by the accepted plan; materialized content is not supplied in this context."
+      },
+      {
+        "ticket_id": "M-0025:doc:workorder:0012",
+        "usage": "Planned dependency for ticket 0027",
+        "status": "Reserved by the accepted plan; materialized content is not supplied in this context."
+      }
+    ],
+    "consistency_checks": [
+      "Exactly three work orders are returned, numbered 0025 through 0027; documents is empty.",
+      "Titles, assignees and dependencies follow the accepted plan.",
+      "Dependency IDs are planning links only, not evidence, completed prerequisites or attachments.",
+      "All measurement and engineering evidence references resolve to supplied source records.",
+      "All ten source metric rows and all four engineering rows were considered.",
+      "All draft timestamps follow ticket 0024 and precede the evidence cutoff.",
+      "No new radio observations, geographic distances, network faults or operational results are introduced.",
+      "No source answer label, completed change, post-change validation or parallel-artifact reference is included.",
+      "All tickets remain open with result null, due_at null and closed_at null.",
+      "Human review remains pending."
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0025:doc:workorder:0025",
+      "M-0025:doc:workorder:0026",
+      "M-0025:doc:workorder:0027"
+    ],
+    "next_ticket_number": 28,
+    "complete": false,
+    "issues": []
+  }
+}

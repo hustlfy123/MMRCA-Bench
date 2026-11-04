@@ -1,0 +1,478 @@
+{
+  "case_id": "M-0025",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0025:doc:workorder:0004",
+      "title": "Check Recorded Route Coordinates and Speeds",
+      "category": "drive_test_data_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:11:07.000000",
+      "updated_at": "2025-05-07 11:11:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E01",
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0025:cell:0000570:27",
+        "M-0025:cell:0000570:40"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:04:43.000000",
+        "end": "2025-05-07 11:04:52.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a source-only review of the recorded position and GPS speed fields before route-dependent interpretations are considered. Preserve the ten recorded positions without assigning road names, calculating distances or treating the short sequence as evidence of a longer drive-test route.",
+      "observed_facts": [
+        {
+          "text": "The first supplied position is longitude 128.147583 and latitude 32.62097 at 2025-05-07 11:04:43.000000, with recorded GPS speed 38 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0001"
+          ]
+        },
+        {
+          "text": "The final supplied position is longitude 128.147131 and latitude 32.620962 at 2025-05-07 11:04:52.000000, with recorded GPS speed 28 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The recorded GPS speeds in timestamp order are 38, 21, 15, 15, 13, 27, 24, 35, 8 and 28 km/h. These values range from 8 to 38 km/h.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The recorded coordinates can support sample ordering along the supplied route fragment. Their availability alone does not establish GPS accuracy, actual road geometry or coverage distance.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Use the source-to-canonical reconciliation as a prerequisite input, without assuming that the pending reconciliation has been completed.",
+        "Prepare a ten-row worksheet containing source reference, timestamp, longitude, latitude, GPS speed, serving PCI and frozen serving-cell key.",
+        "Check timestamp ordering and exact preservation of the coordinate and speed fields; list any discrepancy rather than correcting the source.",
+        "Calculate the arithmetic mean and minimum and maximum recorded speeds from the ten supplied values, identifying them as deterministic summaries.",
+        "Record that GPS accuracy, positioning method and road identity are not provided in the source.",
+        "Do not infer travel distance, acceleration, road direction or cell coverage radius from this worksheet."
+      ],
+      "dependencies": [
+        "M-0025:doc:workorder:0002"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0003"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The worksheet contains exactly ten timestamped rows and retains the original coordinate precision.",
+        "Each serving PCI is mapped only within the supplied engineering inventory.",
+        "The speed summary reproduces a minimum of 8 km/h, a maximum of 38 km/h and an arithmetic mean of 22.4 km/h.",
+        "No road name, geographic distance, inferred GPS accuracy or additional route sample is introduced.",
+        "The output distinguishes recorded speed values from any unverified explanation of their variation."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:11:07.000000",
+          "status": "open",
+          "note": "Coordinate and speed review is pending; no field visit or independent position verification is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:11:07.000000",
+          "author": "E01",
+          "text": "The requested deliverable is a recorded-position and speed worksheet, not a reconstructed route. No geographic distance method or frozen distance results are supplied."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm the reconciliation input is available before accepting the worksheet.",
+        "Prepare the source-only worksheet and submit any coordinate or speed concerns for review."
+      ],
+      "related_ticket_ids": [
+        "M-0025:doc:workorder:0002"
+      ]
+    },
+    {
+      "ticket_id": "M-0025:doc:workorder:0005",
+      "title": "Identify Samples Below the Throughput Threshold",
+      "category": "throughput_window_validation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:11:27.000000",
+      "updated_at": "2025-05-07 11:11:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0025:cell:0000570:27",
+        "M-0025:cell:0000570:40"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:04:43.000000",
+        "end": "2025-05-07 11:04:52.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an exact classification of the supplied MAC DL throughput samples against the strict below-600-Mbps threshold. Identify the observed sample boundaries and serving entities without extending the degradation interval beyond the recorded evidence or attributing a cause.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 11:04:45.000000 and 2025-05-07 11:04:46.000000, serving PCI 871 has MAC DL throughput of 520.42 and 529.75 Mbps, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 11:04:47.000000 and 2025-05-07 11:04:48.000000, serving PCI 405 has MAC DL throughput of 379.97 and 348.08 Mbps, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The immediately preceding supplied sample has throughput 1266.36 Mbps at 2025-05-07 11:04:44.000000. The immediately following supplied sample has throughput 1214.09 Mbps at 2025-05-07 11:04:49.000000.",
+          "evidence_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The four consecutive below-threshold samples may be treated as one observed low-throughput sample sequence for retrospective comparison. They do not establish exact continuous onset, continuous duration, recurrence or an operational recovery event.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0002",
+            "S-METRIC-0007"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Obtain the pending source reconciliation input before accepting numerical classifications.",
+        "Classify all ten supplied samples using MAC DL throughput strictly less than 600 Mbps.",
+        "Produce an exception table containing source reference, canonical record ID, timestamp, throughput, serving PCI and frozen serving-cell key for every below-threshold sample.",
+        "Include the immediately adjacent above-threshold samples as comparison context, not as evidence of a completed repair.",
+        "State the earliest and latest below-threshold sample timestamps separately from any unknown continuous incident boundaries.",
+        "Retain the Layer2 MAC throughput definition and do not relabel the values as application-layer throughput."
+      ],
+      "dependencies": [
+        "M-0025:doc:workorder:0002"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0003"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "All ten samples are classified, yielding exactly four below-threshold and six above-threshold observations.",
+        "The exception table contains only source samples S-METRIC-0003 through S-METRIC-0006, paired with canonical records M-0025:metric:000288 through M-0025:metric:000291.",
+        "The exception values remain 520.42, 529.75, 379.97 and 348.08 Mbps in timestamp order.",
+        "The observed below-threshold bounds are 2025-05-07 11:04:45.000000 and 2025-05-07 11:04:48.000000, without a claim of exact continuous incident duration.",
+        "No cause, completed corrective action or post-change validation is inferred from the classification."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:11:27.000000",
+          "status": "open",
+          "note": "Threshold classification deliverable is pending; no incident resolution is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:11:27.000000",
+          "author": "E04",
+          "text": "Above-threshold samples on either side are comparison observations from the original source sequence. They are not measurements taken after an authorized change."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Prepare the ten-sample classification and four-row exception table after the reconciliation input is accepted.",
+        "Submit the sample boundaries for review while leaving cause attribution open."
+      ],
+      "related_ticket_ids": [
+        "M-0025:doc:workorder:0002"
+      ]
+    },
+    {
+      "ticket_id": "M-0025:doc:workorder:0006",
+      "title": "Separate Serving and Neighbor Measurement Definitions",
+      "category": "radio_metric_definition_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:11:47.000000",
+      "updated_at": "2025-05-07 11:11:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E02",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0025:cell:0000570:27",
+        "M-0025:cell:0000570:51",
+        "M-0025:cell:0000570:40",
+        "M-0025:cell:0000277:13"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:04:43.000000",
+        "end": "2025-05-07 11:04:52.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a metric-definition note for subsequent radio analysis. Keep serving SS-RSRP, serving SS-SINR and ranked neighbor filtered Tx BRSRP distinct, and identify which interpretations cannot be established from the available field definitions.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 11:04:45.000000, serving PCI 871 has SS-RSRP -80.16 dBm and SS-SINR 8.84 dB. The rank-1 neighbor PCI 650 has filtered Tx BRSRP -82.92 dBm. The serving and neighbor power fields have different measurement labels despite both using dBm.",
+          "evidence_refs": [
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 11:04:47.000000, serving PCI 405 has SS-RSRP -89.16 dBm. Ranked neighbor measurements list PCI 650 at -78.79 dBm and PCI 871 at -90.82 dBm, both under filtered Tx BRSRP.",
+          "evidence_refs": [
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "The first supplied sample contains four populated neighbor PCI and filtered Tx BRSRP pairs and one absent pair. The canonical record represents the absent pair with null values.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "M-0025:metric:000286"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Neighbor measurement evolution may provide useful descriptive context for radio analysis, but direct serving-to-neighbor power differences cannot be treated as calibrated same-basis margins from the supplied labels alone.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0005"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "Use the pending reconciliation input to confirm the exact source headers and canonical field mappings.",
+        "Prepare a field dictionary identifying serving SS-RSRP in dBm, serving SS-SINR in dB, neighbor filtered Tx BRSRP in dBm, neighbor rank and neighbor PCI.",
+        "State that a common dBm unit does not make serving SS-RSRP and neighbor filtered Tx BRSRP interchangeable measurements.",
+        "Document unavailable measurement-method details without inventing filtering constants, reference-signal equivalence or cross-field calibration.",
+        "Specify that missing neighbor slots remain null and must not be plotted or analyzed as zero-power observations.",
+        "Require separate labels or legends for serving and neighbor power series in any proposed downstream presentation.",
+        "State that observed neighbor rank and signal measurements do not establish neighbor throughput, carrier equality, configured neighbor eligibility or handover permission."
+      ],
+      "dependencies": [
+        "M-0025:doc:workorder:0002"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "M-0025:metric:000286",
+        "S-METRIC-0003",
+        "S-METRIC-0005",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The note preserves the distinct serving SS-RSRP and neighbor filtered Tx BRSRP names and their dBm units.",
+        "Serving SS-SINR is identified separately in dB.",
+        "No direct cross-field power difference is presented as a verified same-basis radio margin.",
+        "Unavailable filtering and calibration details are explicitly marked as not provided in the source.",
+        "Null neighbor slots remain absent observations rather than numerical zeros.",
+        "The note does not infer neighbor throughput, frequency relationship, configured relations or protocol events from neighbor visibility."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:11:47.000000",
+          "status": "open",
+          "note": "Metric-definition note is pending; no measurement calibration or additional capture is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:11:47.000000",
+          "author": "E02",
+          "text": "Preserve the source measurement terminology. No vendor-specific measurement equivalence, filtering setting or protocol interpretation has been supplied."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Prepare the field dictionary and interpretation limits after checking the reconciliation input.",
+        "Submit the note for review before accepting cross-field signal comparisons."
+      ],
+      "related_ticket_ids": [
+        "M-0025:doc:workorder:0002"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "plan_version": "v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "batch_start": 4,
+    "batch_end": 6,
+    "human_review": "pending",
+    "approval_note": "Automatic acceptance permits preparation of these proposed work-order drafts. It does not constitute human acceptance, completed investigation or operational authorization.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0025:doc:workorder:0004",
+        "json_path": "$.work_orders[0].observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; recorded coordinate and speed fields, with minimum and maximum computed from the supplied speeds",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0025:doc:workorder:0004",
+        "json_path": "$.work_orders[0].acceptance_criteria",
+        "origin": "proposed_authoring_plan_and_deterministic_derivation",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.items number 4; ten recorded speeds yield arithmetic mean 22.4 km/h",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0025:doc:workorder:0005",
+        "json_path": "$.work_orders[1].observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0002 through S-METRIC-0007; timestamps, serving PCI and MAC DL throughput",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0025:doc:workorder:0005",
+        "json_path": "$.work_orders[1].acceptance_criteria",
+        "origin": "deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; strict throughput comparison against 600 Mbps and supplied canonical anchor mapping",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0025:doc:workorder:0006",
+        "json_path": "$.work_orders[2].observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001, S-METRIC-0003, S-METRIC-0005 and M-0025:metric:000286; measurement labels, values and null neighbor slot",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0025:doc:workorder:0006",
+        "json_path": "$.work_orders[2].requested_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.items number 6 and shared_authoring_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0025:doc:workorder:0004",
+        "json_path": "$.work_orders[0]",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan item 4; speaker_assignment E01; previous_tail and checkpoint for numbering and authoring-time continuation",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0025:doc:workorder:0005",
+        "json_path": "$.work_orders[1]",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan item 5; speaker_assignment E04; previous_tail and checkpoint for numbering and authoring-time continuation",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0025:doc:workorder:0006",
+        "json_path": "$.work_orders[2]",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan item 6; speaker_assignment E02; previous_tail and checkpoint for numbering and authoring-time continuation",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Timezone",
+      "GPS accuracy and positioning method",
+      "Road identity and verified route geometry",
+      "Continuous degradation onset and end times between recorded samples",
+      "Detailed measurement filtering and cross-field calibration",
+      "Carrier frequency and bandwidth",
+      "Configured neighbor relations and handover permissions",
+      "Physical colocation confirmation",
+      "Protocol mobility events and handover parameters",
+      "PRB utilization and network load",
+      "Neighbor throughput measurements",
+      "Authorized due dates",
+      "Investigation results"
+    ],
+    "derived_rules": [
+      "Preserve all ten original timestamps, coordinate pairs and speed values without interpolation.",
+      "Compute speed summaries only from the ten recorded values; their sum is 224 km/h and arithmetic mean is 22.4 km/h.",
+      "Classify a sample as below threshold only when its supplied MAC DL throughput is strictly less than 600 Mbps.",
+      "Map serving PCI 871 and PCI 405 to frozen cell keys only within the supplied engineering inventory.",
+      "Treat serving SS-RSRP and neighbor filtered Tx BRSRP as distinct measurement definitions.",
+      "Continue draft creation timestamps at 20-second intervals after the previous batch, within the collaboration window; these are authoring timestamps, not network event times.",
+      "Reference only supplied source evidence, canonical records and the existing prerequisite ticket."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly three work orders are returned, numbered 0004 through 0006, with no baseline documents or repeated prior tickets.",
+      "Titles, assignees and dependencies follow accepted plan items 4 through 6.",
+      "The prerequisite ticket 0002 exists in previous_tail and remains open; its completion is not asserted.",
+      "All authoring timestamps are after the preceding batch and before the evidence cutoff.",
+      "All measurement claims remain within the original ten-sample source window.",
+      "Every evidence reference resolves to a supplied source or canonical record.",
+      "No deferred metrics, alerts or logs are required or represented as available.",
+      "All three tickets remain open, with null results, due dates and closure timestamps.",
+      "No operational change, field verification, completed analysis deliverable or post-change measurement is invented.",
+      "No source answer label or confirmed root-cause conclusion is included."
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0025:doc:workorder:0004",
+      "M-0025:doc:workorder:0005",
+      "M-0025:doc:workorder:0006"
+    ],
+    "next_ticket_number": 7,
+    "complete": false,
+    "completion_scope": "Requested batch of proposed work-order drafts only; operational tasks and human review remain pending.",
+    "issues": []
+  }
+}

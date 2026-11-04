@@ -1,0 +1,180 @@
+{
+  "solver_data": [],
+  "qc_sidecar": {
+    "status": "pass",
+    "plan_status": "ok",
+    "model_plan": {
+      "case_id": "M-0023",
+      "modality": "logs",
+      "vendor_style": "Simulated Ericsson-inspired style; no proprietary format or code claims",
+      "manifest_version": "v1",
+      "canonical_version": "v1",
+      "plan_version": "monitoring-v2",
+      "generation_policy": "caller_monitoring_policy",
+      "approval_status": "automatic_draft_accepted_for_generation; human_review_pending",
+      "target_count": 20,
+      "record_scope": "Synthetic low-severity monitoring records on existing manifest entities only; not original TeleLogs, real alarms, radio observations, root-cause confirmation, repairs, or acknowledgements.",
+      "time_window": {
+        "start": "2025-05-07 10:28:19.000000",
+        "end": "2025-05-07 10:37:58.000000"
+      },
+      "timezone": null,
+      "source_cutoff": "2025-05-07 10:52:28.000000",
+      "allocation": {
+        "carrier_snapshot_availability": 7,
+        "handover_snapshot_availability": 7,
+        "source_sampling_coverage": 6,
+        "lifecycle": "Each scheduled monitoring scope raises once and may receive a distinct assessment update; no clear lifecycle or acknowledgement records.",
+        "severity_distribution": {
+          "informational": 18,
+          "minor": 2
+        },
+        "background_ratio": 1.0,
+        "source_anchor_symptom_records": 0
+      },
+      "entity_space": [
+        "M-0023:cell:0000258:24",
+        "M-0023:cell:0000570:15",
+        "M-0023:cell:0000277:27",
+        "M-0023:cell:0000277:12",
+        "M-0023:cell:0000258:5",
+        "M-0023:cell:0000258:25",
+        "M-0023:cell:0000277:24"
+      ],
+      "monitor_scope_space": "Use only the registered monitor_scope_id and entity_id pairs from caller_monitoring_policy.scope.monitor_scopes. Do not create additional scopes.",
+      "event_code_policy": {
+        "prefix": "SYN-",
+        "allowed_codes": [
+          "SYN-CARRIER-SNAPSHOT-INCOMPLETE",
+          "SYN-HANDOVER-SNAPSHOT-INCOMPLETE",
+          "SYN-SOURCE-COVERAGE-LIMITED"
+        ],
+        "forbidden_content": [
+          "root cause conclusion",
+          "C4 confirmation",
+          "new radio configuration values",
+          "PRB utilization percentage",
+          "hardware failure",
+          "transport failure",
+          "repair",
+          "recovery",
+          "operator acknowledgement"
+        ]
+      },
+      "component_policy": [
+        "MeasurementCollector",
+        "ConfigurationSnapshotMonitor",
+        "HandoverParameterMonitor",
+        "SourceCoverageMonitor"
+      ],
+      "level_policy": [
+        "INFO",
+        "DEBUG"
+      ],
+      "message_rules": [
+        "Use English only.",
+        "State the monitoring assessment and its interval or sequence explicitly.",
+        "Describe missing source information as availability monitoring, not as a network fault.",
+        "Do not claim that a vendor alarm actually occurred.",
+        "Do not add unregistered metric, event, alert, session, UE, or trace references."
+      ],
+      "value_rules": [
+        "Preserve supplied source values only when a slot explicitly provides them.",
+        "Use null for unavailable values; never replace missing values with zero.",
+        "Do not infer carrier frequency, bandwidth, A3 offset, hysteresis, time-to-trigger, PRB utilization, CPU, temperature, or throughput recovery.",
+        "Use metric_refs only when supplied by the monitoring slot; otherwise use an empty array."
+      ],
+      "rendering_rules": {
+        "style": "Ericsson-inspired",
+        "required_tokens": [
+          "ManagedElement",
+          "Component",
+          "Event",
+          "Details"
+        ],
+        "single_line": true,
+        "timestamp_precision": "Use the exact timestamp precision supplied by each monitoring slot; generated timestamps are scheduled synthetic times, not reconstructed device times."
+      },
+      "ordering": [
+        "timestamp ascending",
+        "frozen tie_breaker ascending",
+        "global record index ascending"
+      ],
+      "deduplication": [
+        "Record IDs must be M-0023:log:{global_index:06d}.",
+        "Do not reuse a record ID across batches.",
+        "Do not duplicate rendered_text for distinct assessments.",
+        "Distinct updates must have different assessment windows, assessment sequences, or monitoring scopes.",
+        "Do not introduce references outside manifest entities, registered scopes, supplied evidence records, and frozen plans."
+      ],
+      "batching": {
+        "global_range": "1..20",
+        "recommended_batch_size": "5",
+        "boundaries": [
+          {
+            "start": 1,
+            "end": 5
+          },
+          {
+            "start": 6,
+            "end": 10
+          },
+          {
+            "start": 11,
+            "end": 15
+          },
+          {
+            "start": 16,
+            "end": 20
+          }
+        ],
+        "generation_requires": "request.monitoring_slots with exact frozen schedule and global indices"
+      },
+      "provenance": {
+        "record_origin": "synthetic",
+        "source_copy_allowed": "Only for explicitly supplied source fields in a monitoring slot.",
+        "derived_allowed": "Only for deterministic formatting or explicitly supplied aggregation fields.",
+        "synthetic_fields": "Generated monitoring messages, lifecycle metadata, assessment windows, counters, and background status fields."
+      },
+      "references": {
+        "metric_refs": "Only canonical metric IDs explicitly supplied by the slot.",
+        "event_refs": "Only manifest.events IDs; currently no event reference is registered.",
+        "alert_refs": "Only frozen registered alert IDs if explicitly supplied; do not reserve or invent IDs.",
+        "evidence_refs": "Private sidecar only; not written into rendered_text."
+      },
+      "checkpoint_requirements": [
+        "Save next_index.",
+        "Save last_timestamp and last_record_id.",
+        "Save manifest_version, canonical_version, and plan_version.",
+        "Save monitoring scope, assessment sequence, session state, and counter state.",
+        "Do not claim cryptographic hashes were computed unless externally provided."
+      ],
+      "qc_requirements": [
+        "Report exact generated count.",
+        "Report ID and reference resolution.",
+        "Report timestamp ordering and evidence cutoff compliance.",
+        "Report level, component, and event-code quotas.",
+        "Report background ratio and duplicate rendered-text ratio.",
+        "Report monitoring-scope and assessment-sequence continuity.",
+        "Report field-level source, derived, synthetic, and unknown counts.",
+        "Run English-only, label-leakage, and version-consistency checks externally; use not_executed when not run.",
+        "Do not treat monitoring records as evidence of the underlying radio cause."
+      ],
+      "schedule_handling": "The caller-provided monitoring_slots are authoritative. The generator must not recreate, reorder, expand, or compress the schedule. Any missing or inconsistent slot field must return an English error instead of producing a partial record."
+    },
+    "validation": {
+      "executed": false,
+      "checks": {
+        "formal_record_generation": "not_executed",
+        "slot_schedule_consistency": "not_executed",
+        "reference_resolution": "not_executed",
+        "timestamp_order": "not_executed",
+        "cutoff_check": "not_executed",
+        "english_check": "not_executed",
+        "label_leakage_check": "not_executed",
+        "version_check": "not_executed"
+      },
+      "external_validation_required": true
+    }
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "case_id": "M-0006",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0006:doc:workorder:0004",
+      "title": "Check Sampling Interval and Timezone Availability",
+      "category": "measurement_validation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:21:47.000000",
+      "updated_at": "2025-05-07 11:21:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0006:cell:0000277:29",
+        "M-0006:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:15:23.000000",
+        "end": "2025-05-07 11:15:32.000000"
+      },
+      "issue_description": "Prepare a timestamp interpretation note for the ten supplied samples. Distinguish sample spacing, displayed timestamp precision and elapsed span from unavailable timezone and clock-accuracy information.",
+      "observed_facts": [
+        {
+          "text": "The ten supplied timestamps run from 2025-05-07 11:15:23.000000 through 2025-05-07 11:15:32.000000 in ascending order, with one-second differences between adjacent rows. The endpoint elapsed span is nine seconds.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The supplied timestamp strings display six fractional-second digits and do not contain a timezone designator. Display precision alone does not establish acquisition accuracy or synchronization with another system.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The supplied timestamp ordering may support adjacent-sample comparisons within this short observation window. Cross-system alignment would require additional timezone and clock-reference information.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After source-to-anchor reconciliation, check all ten timestamp strings and calculate the nine adjacent timestamp differences.",
+        "Record the sample count, first timestamp, last timestamp and endpoint elapsed span separately.",
+        "Retain timezone as unknown; do not append UTC, a local offset or a geographic timezone.",
+        "Document that fractional-second formatting does not establish clock accuracy, synchronization or the aggregation duration of throughput and RB counters.",
+        "Keep the source observation interval separate from the coordination interval and evidence cutoff.",
+        "Produce a timestamp interpretation note without extending the measurement interval or filling any surrounding metric grid."
+      ],
+      "dependencies": [
+        "M-0006:doc:workorder:0002"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The note accounts for ten timestamps and nine adjacent intervals, with source references.",
+        "Sample count and endpoint elapsed span are distinguished.",
+        "Timezone, clock accuracy and counter aggregation duration are not inferred from timestamp formatting.",
+        "No additional samples, protocol event times or cross-system synchronization results are asserted."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:21:47.000000",
+          "status": "open",
+          "note": "Timestamp review is proposed and awaits the reconciliation prerequisite. No completed timing audit is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:21:47.000000",
+          "author": "E04",
+          "text": "Planned deliverable: a timestamp interpretation note covering ordering, sample spacing and unresolved time-reference metadata."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm the reconciliation prerequisite before executing the timing review.",
+        "Prepare the note and identify any additional metadata needed for future cross-system alignment."
+      ],
+      "related_ticket_ids": [
+        "M-0006:doc:workorder:0002"
+      ]
+    },
+    {
+      "ticket_id": "M-0006:doc:workorder:0005",
+      "title": "Map Engineering Entities and Serving Identities",
+      "category": "engineering_identity_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:22:07.000000",
+      "updated_at": "2025-05-07 11:22:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E05",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0006:cell:0000277:3",
+        "M-0006:cell:0000570:25",
+        "M-0006:cell:0000502:14",
+        "M-0006:cell:0000277:29",
+        "M-0006:cell:0000660:3",
+        "M-0006:cell:0000570:40",
+        "M-0006:cell:0000277:24",
+        "M-0006:cell:0000570:13",
+        "M-0006:cell:0000570:51"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:15:23.000000",
+        "end": "2025-05-07 11:15:32.000000"
+      },
+      "issue_description": "Prepare a stable-key mapping for all nine engineering entities and reconcile the two serving identities represented in the supplied measurements. Preserve identifier strings and limit PCI matching claims to the supplied engineering snapshot.",
+      "observed_facts": [
+        {
+          "text": "The nine engineering rows identify gNodeB/cell and PCI combinations 0000277/3:477, 0000570/25:440, 0000502/14:354, 0000277/29:745, 0000660/3:218, 0000570/40:405, 0000277/24:990, 0000570/13:818 and 0000570/51:709.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "The first seven supplied metric rows report serving PCI 745; the final three report serving PCI 990. Within the supplied engineering snapshot, these PCIs match 0000277/29 and 0000277/24, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010",
+            "S-CELL-0004",
+            "S-CELL-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The supplied engineering snapshot provides unique within-snapshot matches for the two sampled serving PCIs. This can support a stable-key reconciliation, but it does not establish global PCI uniqueness or the historical validity interval of the snapshot.",
+          "supporting_refs": [
+            "S-CELL-0004",
+            "S-CELL-0007",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After source-to-anchor reconciliation, enumerate all nine engineering rows with their supplied entity keys, gNodeB ID strings, Cell ID strings and PCIs.",
+        "Preserve leading zeros in gNodeB identifiers and retain the supplied cell identifiers without numeric reformatting.",
+        "Check the composite gNodeB/Cell ID keys and PCI candidate counts within the supplied snapshot.",
+        "Associate each of the ten serving samples with its supplied canonical entity_id and supporting engineering row.",
+        "State explicitly that PCI is not a globally unique cell identity and that within-snapshot uniqueness does not establish network-wide uniqueness.",
+        "Prepare the stable-key mapping without inferring physical colocation, configured neighbor relations or a protocol handover procedure."
+      ],
+      "dependencies": [
+        "M-0006:doc:workorder:0002"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The mapping contains exactly nine engineering entities with unchanged stable keys and identifier strings.",
+        "All ten serving samples are accounted for, with seven associated with M-0006:cell:0000277:29 and three with M-0006:cell:0000277:24.",
+        "Each identity association includes resolvable measurement and engineering references.",
+        "Within-snapshot identity matching is distinguished from global PCI uniqueness, configuration validity and physical colocation.",
+        "No additional engineering entity or protocol event is invented."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:22:07.000000",
+          "status": "open",
+          "note": "Identity reconciliation is proposed and awaits its source-to-anchor prerequisite. No completed mapping review is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:22:07.000000",
+          "author": "E05",
+          "text": "Planned deliverable: a nine-entity stable-key mapping and a ten-sample serving-identity reconciliation. The deliverable is not an existing attachment."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await source-to-anchor reconciliation before executing the identity review.",
+        "Prepare the mapping and retain explicit limits on PCI-based identity resolution."
+      ],
+      "related_ticket_ids": [
+        "M-0006:doc:workorder:0002"
+      ]
+    },
+    {
+      "ticket_id": "M-0006:doc:workorder:0006",
+      "title": "Review Configuration Snapshot Completeness",
+      "category": "configuration_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:22:27.000000",
+      "updated_at": "2025-05-07 11:22:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E05",
+      "responsible_team": null,
+      "affected_cell_keys": [
+        "M-0006:cell:0000277:3",
+        "M-0006:cell:0000570:25",
+        "M-0006:cell:0000502:14",
+        "M-0006:cell:0000277:29",
+        "M-0006:cell:0000660:3",
+        "M-0006:cell:0000570:40",
+        "M-0006:cell:0000277:24",
+        "M-0006:cell:0000570:13",
+        "M-0006:cell:0000570:51"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:15:23.000000",
+        "end": "2025-05-07 11:15:32.000000"
+      },
+      "issue_description": "Inventory the supplied engineering fields and configuration evidence gaps for all nine entities. Treat the engineering table as an undated supplied snapshot, not as a newly retrieved live export or a verified historical configuration.",
+      "observed_facts": [
+        {
+          "text": "Each engineering row supplies gNodeB ID, Cell ID, longitude, latitude, mechanical azimuth, mechanical downtilt, digital tilt, digital azimuth, beam scenario, height, PCI, TxRx mode, maximum transmit power and antenna model.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "Carrier frequency, bandwidth, configured neighbor relations, handover permissions, mobility thresholds, network configuration version, effective dates and change references are not provided in the available configuration snapshot.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        },
+        {
+          "text": "The source headers do not specify units for Height or Max Transmit Power. All nine rows report maximum transmit power as 34.9 without establishing whether that value is expressed in watts, dBm or another unit.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007",
+            "S-CELL-0008",
+            "S-CELL-0009"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The supplied snapshot may support an inventory of antenna and identity fields, while carrier, mobility and historical applicability questions remain unresolved. Missing fields are evidence limitations, not proof of a configuration fault.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0004",
+            "S-CELL-0007",
+            "S-CELL-0009"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the engineering identity mapping prerequisite is satisfied, prepare a nine-row completeness checklist covering every supplied engineering field.",
+        "Separate supplied raw values, source-rule-derived fields and unavailable configuration fields.",
+        "Retain absent frequency, bandwidth, mobility parameters, configuration version, effective intervals and change references as null with the note not provided in the available configuration snapshot.",
+        "Record the height and maximum transmit power units as unit_not_specified; do not convert their numeric values.",
+        "Distinguish any document version from the unavailable network configuration version.",
+        "List the information needed to establish snapshot provenance and applicability to the source measurement window without asserting that retrieval has occurred.",
+        "Do not replace unknown fields with defaults, issue vendor commands or propose a specific configuration adjustment in this completeness review."
+      ],
+      "dependencies": [
+        "M-0006:doc:workorder:0005"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-CELL-0007",
+        "S-CELL-0008",
+        "S-CELL-0009"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The checklist covers all nine engineering entities and every supplied engineering column.",
+        "Unknown configuration fields remain null and have explicit missing-information descriptions.",
+        "Height and maximum transmit power retain their source values with unit_not_specified.",
+        "Raw configuration fields are distinguishable from deterministic decoding fields.",
+        "The checklist makes no claim of a live export, historical configuration validity, completed retrieval or configuration change."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:22:27.000000",
+          "status": "open",
+          "note": "Snapshot completeness review is proposed. The identity mapping prerequisite remains pending; no export or retrieval is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:22:27.000000",
+          "author": "E05",
+          "text": "Planned deliverable: a snapshot completeness checklist with explicit unknown fields and unit limitations. No configuration values are to be filled by assumption."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Complete the identity mapping prerequisite before executing the completeness review.",
+        "Prepare the checklist and identify pending provenance and configuration information requests."
+      ],
+      "related_ticket_ids": [
+        "M-0006:doc:workorder:0005"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "approval_status": "caller_accepted_synthetic_draft",
+    "human_review": "pending",
+    "batch_start": 4,
+    "batch_end": 6,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0006:doc:workorder:0004",
+        "json_path": "$.work_orders[0].observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: timestamp strings, ordering and adjacent differences",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0006:doc:workorder:0005",
+        "json_path": "$.work_orders[1].observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0009; S-METRIC-0001 through S-METRIC-0010; supplied canonical entity_id fields",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0006:doc:workorder:0006",
+        "json_path": "$.work_orders[2].observed_facts",
+        "origin": "source_and_absence_review",
+        "source_ref": "S-CELL-0001 through S-CELL-0009 and source engineering table headers",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0006",
+        "json_path": "$.work_orders[*].affected_cell_keys",
+        "origin": "source",
+        "source_ref": "case_manifest_json.entities; case_manifest_json.source_rows",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0006",
+        "json_path": "$.work_orders[*].data_window",
+        "origin": "source",
+        "source_ref": "case_manifest_json.timeline.source_window",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0006",
+        "json_path": "$.work_orders[*]",
+        "origin": "synthetic_workflow_authoring",
+        "source_ref": "accepted_plan.work_order_plan entries 4 through 6; accepted_plan.ticket_authoring_rules; previous_tail; shared_authoring_policy",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0006",
+        "json_path": "$.work_orders[*].created_at",
+        "origin": "synthetic_workflow_timestamp",
+        "source_ref": "Continuation of previous_tail twenty-second creation spacing within case_manifest_json.timeline.collaboration_window",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0006",
+        "json_path": "$.work_orders[*].assignee",
+        "origin": "authoring_plan",
+        "source_ref": "accepted_plan.work_order_plan entries 4 through 6; case_manifest_json.speaker_assignment",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Timezone and clock synchronization metadata",
+      "Actual acquisition accuracy and metric aggregation duration",
+      "Organizational team names",
+      "Due dates and closure dates",
+      "Engineering snapshot acquisition time and historical validity",
+      "Carrier frequency and bandwidth",
+      "Configured neighbor relations and handover permissions",
+      "Mobility measurement events, offsets, hysteresis and trigger duration",
+      "Network configuration versions, effective intervals and change references",
+      "Height and maximum transmit power units"
+    ],
+    "derived_rules": [
+      "The ten supplied timestamps have nine adjacent one-second differences and a nine-second endpoint elapsed span; this does not define counter aggregation duration.",
+      "Serving PCI 745 appears in seven supplied samples and serving PCI 990 in three.",
+      "Within the supplied nine-row engineering snapshot, serving PCI 745 maps uniquely to M-0006:cell:0000277:29 and serving PCI 990 maps uniquely to M-0006:cell:0000277:24.",
+      "Stable entity keys preserve gNodeB and Cell ID strings; PCI matching is limited to the supplied snapshot.",
+      "Missing fields are recorded as unknown rather than interpreted as faults or filled with defaults."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly work orders 0004 through 0006 are returned; documents is empty.",
+      "All ten metric rows and nine engineering rows were considered for the batch scope.",
+      "Ticket identifiers, titles, assignees and dependencies follow the accepted continuation plan.",
+      "The dependency on work order 0002 resolves to the supplied previous batch; the dependency on work order 0005 resolves within this batch.",
+      "Dependencies express pending execution prerequisites, not completed work or measurement evidence.",
+      "Synthetic creation, update, status-history and work-note timestamps fall within the coordination window and before the evidence cutoff.",
+      "All three work orders remain open with null results, due dates and closure dates.",
+      "All evidence references resolve to supplied source records; no parallel artifact is cited.",
+      "No deferred telemetry, invented attachment, operational command, completed retrieval, configuration change or validation result is asserted.",
+      "Automatic acceptance is treated as acceptance of a synthetic draft, not human approval."
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 7,
+    "complete": false,
+    "issues": [
+      "Only the requested batch has been materialized; later work orders remain outside this response.",
+      "Creation timestamps and initial workflow notes are synthetic coordination metadata, not TeleLogs operational history.",
+      "The accepted plan states eleven directed observed neighbor pairs, while the supplied observations contain ten. This pre-existing discrepancy does not affect work orders 0004 through 0006; the frozen plan has not been modified.",
+      "Human review remains pending."
+    ]
+  }
+}

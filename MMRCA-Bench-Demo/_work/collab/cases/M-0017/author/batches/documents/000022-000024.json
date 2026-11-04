@@ -1,0 +1,586 @@
+{
+  "case_id": "M-0017",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0017:doc:workorder:0022",
+      "title": "Request Handover Configuration Parameters",
+      "category": "configuration_retrieval",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:28:17.000000",
+      "updated_at": "2025-05-07 11:28:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E05",
+        "name": "Casey",
+        "role": "Configuration engineer"
+      },
+      "responsible_team": "Configuration engineering",
+      "affected_cell_keys": [
+        "M-0017:cell:0000570:25",
+        "M-0017:cell:0000570:27"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:12:23.000000",
+        "end": "2025-05-07 11:12:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a pending request for authoritative handover configuration in both directed scopes between cells 0000570:25 and 0000570:27. Establish relation applicability before interpreting event settings, offsets, hysteresis or trigger timers. These parameters are not provided in the available configuration snapshot.",
+      "observed_facts": [
+        {
+          "text": "The sample at 2025-05-07 11:12:28.000000 reports serving PCI 440, and the next sample at 2025-05-07 11:12:29.000000 reports serving PCI 871. This establishes an observed serving-cell change, not a documented protocol procedure or trigger.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "Within the supplied engineering inventory, PCI 440 matches cell 0000570:25 and PCI 871 matches cell 0000570:27. Their engineering rows contain no handover measurement event, offset, hysteresis, trigger timer, frequency or configuration validity fields.",
+          "evidence_refs": [
+            "S-CELL-0004",
+            "S-CELL-0003"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Applicable handover settings could help interpret the observed identity change once configuration and protocol context are available. The supplied observations do not establish an inappropriate threshold or timer.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After configured-relation and serving-transition review, prepare separate retrieval scopes for 0000570:25 to 0000570:27 and the reverse direction.",
+        "Request authoritative relation existence, handover permission, applicable carrier context and the source of each configuration record.",
+        "Request the applicable measurement event, event-specific offsets, hysteresis, time-to-trigger and other applicable offsets. Request an A3 offset only if the returned configuration identifies that event; do not assume A3.",
+        "Request units, parameter scope, configuration version, effective interval and any applicable inherited settings so that returned values can be interpreted without substituting vendor defaults.",
+        "Keep unavailable values null and label them not provided in the available configuration snapshot. Distinguish unavailable, explicitly disabled and not applicable states.",
+        "Require temporal applicability to the original measurement window before using returned configuration in technical interpretation.",
+        "Do not execute parameter changes or infer trigger settings from neighbor ranks, signal values or the interval between sample labels."
+      ],
+      "dependencies": [
+        "M-0017:doc:workorder:0018",
+        "M-0017:doc:workorder:0021"
+      ],
+      "evidence_refs": [
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-METRIC-0006",
+        "S-METRIC-0007"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed request covers both directed scopes independently without asserting that either relation exists or permits handover.",
+        "Measurement event, offsets, hysteresis and trigger timers have separate requested fields with units and applicability requirements.",
+        "Unavailable parameters remain null; no vendor default, assumed event or configuration revision is inserted.",
+        "Any returned configuration requires provenance and an effective interval applicable to the source window.",
+        "No executed retrieval, parameter change, protocol outcome or confirmed configuration defect is claimed."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:28:17.000000",
+          "status": "open",
+          "note": "Handover parameter request preparation is proposed and awaits configured-relation and serving-transition review."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:28:17.000000",
+          "author": "E05",
+          "text": "No authoritative handover parameter export or applicable configuration history has been retrieved under this work order. Both directions remain retrieval scopes only."
+        }
+      ],
+      "result": "not yet available",
+      "next_actions": [
+        "Await review of relation-record requirements and the bounded serving-cell transition account.",
+        "Prepare the two-direction parameter request with explicit missing-value and provenance handling."
+      ],
+      "related_ticket_ids": [
+        "M-0017:doc:workorder:0018",
+        "M-0017:doc:workorder:0021"
+      ]
+    },
+    {
+      "ticket_id": "M-0017:doc:workorder:0023",
+      "title": "Define Protocol Evidence Requirements",
+      "category": "evidence_planning",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:28:47.000000",
+      "updated_at": "2025-05-07 11:28:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E06",
+        "name": "Riley",
+        "role": "Operations engineer"
+      },
+      "responsible_team": "Operations engineering",
+      "affected_cell_keys": [
+        "M-0017:cell:0000570:25",
+        "M-0017:cell:0000570:27"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:12:23.000000",
+        "end": "2025-05-07 11:12:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Define a prospective evidence checklist for determining the type, timing and outcome of the procedure associated with the observed serving identity change. The checklist must distinguish required evidence from currently available observations and must not imply that protocol records exist.",
+      "observed_facts": [
+        {
+          "text": "Consecutive samples identify serving PCI 440 at 2025-05-07 11:12:28.000000 and serving PCI 871 at 2025-05-07 11:12:29.000000. Neither sample contains a protocol event type, event timestamp, transaction identifier, cause code or procedure outcome.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "Throughput is already 519.3 Mbps in the last supplied sample with serving PCI 440, then is 162.59 and 320.58 Mbps in the first two supplied samples with serving PCI 871.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The final two supplied samples retain serving PCI 871 and report 918.48 and 1113.98 Mbps. These are original comparison observations, not protocol success records or post-change validation.",
+          "evidence_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Protocol evidence could distinguish possible procedures behind the observed identity change and clarify whether an interruption occurred. A procedure-related contribution to throughput variation remains unverified, and the preceding low-throughput observation limits attributing the entire dip to the transition.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [
+            "S-METRIC-0006"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After serving-transition review, prepare an evidence checklist anchored to the two boundary samples while retaining the full ten-sample excerpt as comparison context.",
+        "Specify desired event fields: procedure type, source and target identities, event timestamps, correlation identifiers, observed stages and explicitly recorded outcomes, if such records are available.",
+        "Require source provenance, capture coverage, timestamp semantics, clock alignment and timezone before correlating any future records with the source samples.",
+        "Define separate evidence requirements for procedure initiation, completion, failure and user-plane interruption. Do not treat one recorded stage as proof of another.",
+        "Require documented timing definitions and adequate temporal resolution before calculating an interruption duration or attributing throughput loss to a procedure.",
+        "Record absent evidence as unavailable rather than a negative event finding. Do not invent messages, causes, counters or successful procedures.",
+        "Keep the checklist prospective. Deferred logs, alerts and extended metrics are not prerequisites for continuing source-based documentation, and no new collection or retrieval is claimed."
+      ],
+      "dependencies": [
+        "M-0017:doc:workorder:0021"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0003",
+        "S-CELL-0004"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed checklist separates available sample-level facts from prospective protocol evidence requirements.",
+        "Every prospective evidence item includes provenance, identity, time-alignment and capture-coverage requirements.",
+        "Procedure initiation, completion, failure and interruption duration require independently appropriate evidence.",
+        "The boundary sample timestamps are not represented as exact protocol-event timestamps.",
+        "No protocol trace, attachment, cause code, outcome or new observation is fabricated, and deferred data generation is not made a prerequisite."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:28:47.000000",
+          "status": "open",
+          "note": "Protocol evidence checklist preparation is proposed and awaits serving-transition review."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:28:47.000000",
+          "author": "E06",
+          "text": "Only the supplied sample-level identity change is available. No protocol capture, procedure confirmation or interruption measurement is recorded under this work order."
+        }
+      ],
+      "result": "not yet available",
+      "next_actions": [
+        "Await review of the timestamp-bounded transition account.",
+        "Prepare the prospective protocol evidence checklist without adding hypothetical records to the current evidence set."
+      ],
+      "related_ticket_ids": [
+        "M-0017:doc:workorder:0021"
+      ]
+    },
+    {
+      "ticket_id": "M-0017:doc:workorder:0024",
+      "title": "Assess Coverage Hypothesis Evidence Gaps",
+      "category": "radio_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:29:17.000000",
+      "updated_at": "2025-05-07 11:29:17.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E02",
+        "name": "Morgan",
+        "role": "Radio optimization engineer"
+      },
+      "responsible_team": "Radio optimization",
+      "affected_cell_keys": [
+        "M-0017:cell:0000570:25",
+        "M-0017:cell:0000570:27"
+      ],
+      "data_window": {
+        "start": "2025-05-07 11:12:23.000000",
+        "end": "2025-05-07 11:12:32.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a bounded assessment of the evidence needed to evaluate a coverage contribution to the throughput dip. Review serving signal levels alongside the supplied antenna settings without treating angle values alone as defects, calculating unapproved distances or proposing an executed antenna adjustment.",
+      "observed_facts": [
+        {
+          "text": "Cell 0000570:25, PCI 440, has mechanical azimuth 270 degrees, mechanical downtilt 3 degrees, digital azimuth 0 degrees, raw digital tilt 9 and Beam Scenario DEFAULT. Its listed height is 36.0, with no height unit specified by the source header.",
+          "evidence_refs": [
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "text": "Cell 0000570:27, PCI 871, has mechanical azimuth 220 degrees, mechanical downtilt 15 degrees, digital azimuth 0 degrees, raw digital tilt 10 and Beam Scenario DEFAULT. Its listed height is 35.0, with no height unit specified by the source header.",
+          "evidence_refs": [
+            "S-CELL-0003"
+          ]
+        },
+        {
+          "text": "The three below-600-Mbps observations report serving SS-RSRP values of -80.34, -88.34 and -72.59 dBm with throughput of 519.3, 162.59 and 320.58 Mbps, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "With serving PCI 871, the final two source samples report SS-RSRP -74.84 and -73.68 dBm and throughput 918.48 and 1113.98 Mbps. These observations do not document an antenna change.",
+          "evidence_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Coverage or signal-level variation may contribute to an individual low-throughput observation, including the -88.34 dBm sample. The below-threshold observation at -72.59 dBm and the higher-throughput comparison samples do not establish a uniform weak-signal explanation for the entire dip.",
+          "supporting_refs": [
+            "S-METRIC-0007"
+          ],
+          "counter_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        },
+        {
+          "description": "Antenna orientation and beam settings may be relevant to a later coverage assessment, but the supplied settings alone do not establish excessive downtilt, overshooting or an installation fault.",
+          "supporting_refs": [
+            "S-CELL-0003",
+            "S-CELL-0004"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After serving signal review and the prerequisite antenna-decoding and unit-clarification reviews, prepare a coverage evidence worksheet for both serving identities.",
+        "Preserve mechanical and electronic angles separately. Retain raw digital tilt and its source-rule decoded value; do not add mechanical and electronic angles into an asserted total physical tilt.",
+        "Apply only the supplied beam-scenario rule: DEFAULT corresponds to a vertical beamwidth of 6 degrees. Do not substitute an unprovided antenna radiation pattern.",
+        "Retain source height and transmit-power numbers with unit_not_specified until authoritative units are supplied.",
+        "Compare the three below-threshold serving SS-RSRP observations with the original higher-throughput observations, preserving timestamps, serving identities and distinct SINR fields.",
+        "Identify missing coverage inputs, including configuration applicability, installation confirmation, antenna-pattern context, height reference, terrain or obstruction context and an agreed interpretation criterion.",
+        "Do not calculate serving distance, designate a far-end location or assert coverage beyond a distance threshold. No approved distance method or result reference is available.",
+        "Submit a conditional coverage assessment for review. Any later antenna-change proposal requires verified inputs, risk review and separate authorization; no implementation or validation is included here."
+      ],
+      "dependencies": [
+        "M-0017:doc:workorder:0012"
+      ],
+      "evidence_refs": [
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "attachment_refs": [],
+      "acceptance_criteria": [
+        "The proposed worksheet preserves both serving identities, their original antenna settings and the source measurement context.",
+        "Decoded electronic tilt values are 9 and 10 degrees for cells 0000570:25 and 0000570:27, respectively; both DEFAULT beam scenarios decode to 6-degree vertical beamwidth under the supplied rule.",
+        "Mechanical and electronic angles remain separate, and unspecified height and power units are not silently assigned.",
+        "The assessment includes observations limiting a uniform weak-signal explanation and states the missing inputs required for further interpretation.",
+        "No distance calculation, excessive-downtilt finding, overshooting finding, installation fault, executed adjustment or post-change validation is asserted.",
+        "Prerequisite angle-decoding and unit-clarification reviews remain pending until their inputs and review outcomes are available."
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:29:17.000000",
+          "status": "open",
+          "note": "Coverage evidence-gap assessment is proposed. Serving signal review, antenna-decoding review and unit clarification remain prerequisites to the assessment."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:29:17.000000",
+          "author": "E02",
+          "text": "The supplied configuration values and signal observations support defining a bounded review, not confirming a coverage defect. No field installation check, approved distance calculation, antenna adjustment or validation measurement is recorded."
+        }
+      ],
+      "result": "not yet available",
+      "next_actions": [
+        "Await serving signal, antenna-decoding and unit-clarification review inputs.",
+        "Prepare the conditional coverage worksheet and submit unresolved evidence gaps for technical review."
+      ],
+      "related_ticket_ids": [
+        "M-0017:doc:workorder:0012"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "approval_status": "Caller-accepted synthetic draft; human review pending.",
+    "batch_start": 22,
+    "batch_end": 24,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0017:doc:workorder:0022",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-METRIC-0006",
+          "S-METRIC-0007"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0017:doc:workorder:0023",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0017:doc:workorder:0024",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0017:doc:workorder:0024",
+        "json_path": "$.acceptance_criteria[1]",
+        "origin": "deterministic_derivation",
+        "source_refs": [
+          "S-CELL-0003",
+          "S-CELL-0004"
+        ],
+        "rule": "Apply the supplied question's digital-tilt and beam-scenario decoding rules; preserve raw values.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0017:doc:workorder:0022",
+        "json_path": "$.dependencies",
+        "origin": "supplied_previous_batch",
+        "source_ref": "modality_context_json.previous_tail",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0017:doc:workorder:0023",
+        "json_path": "$.dependencies",
+        "origin": "supplied_previous_batch",
+        "source_ref": "modality_context_json.previous_tail",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0017:doc:workorder:0024",
+        "json_path": "$.dependencies",
+        "origin": "supplied_previous_batch",
+        "source_ref": "modality_context_json.previous_tail",
+        "assumption_id": null
+      },
+      {
+        "artifact_ids": [
+          "M-0017:doc:workorder:0022",
+          "M-0017:doc:workorder:0023",
+          "M-0017:doc:workorder:0024"
+        ],
+        "json_path": "$",
+        "fields": [
+          "title",
+          "assignee",
+          "requested_actions",
+          "acceptance_criteria",
+          "created_at",
+          "updated_at",
+          "status_history",
+          "work_notes"
+        ],
+        "origin": "authorized_synthetic_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan and execution_contract",
+        "rule": "Materialize proposed tasks and administrative timestamps only; do not assert execution or create radio observations.",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "scope": "Both directed handover retrieval scopes",
+        "fields": [
+          "configured_relation",
+          "handover_allowed",
+          "frequency",
+          "bandwidth",
+          "measurement_event",
+          "a3_offset_db",
+          "hysteresis_db",
+          "time_to_trigger_ms",
+          "other_offsets",
+          "configuration_version",
+          "effective_from",
+          "effective_to"
+        ],
+        "reason": "Not provided in the available configuration snapshot."
+      },
+      {
+        "scope": "Observed serving-cell change",
+        "fields": [
+          "protocol_event_type",
+          "protocol_event_timestamp",
+          "protocol_outcome",
+          "interruption_duration"
+        ],
+        "reason": "No protocol event records are supplied."
+      },
+      {
+        "scope": "Coverage assessment",
+        "fields": [
+          "height_unit",
+          "height_reference",
+          "max_transmit_power_unit",
+          "installation_confirmation",
+          "antenna_pattern",
+          "coverage_acceptance_criterion",
+          "approved_distance_result"
+        ],
+        "reason": "The supplied evidence does not establish these inputs."
+      },
+      {
+        "scope": "All three work orders",
+        "fields": [
+          "timezone",
+          "due_at",
+          "closed_at"
+        ],
+        "reason": "Timezone and due dates are not supplied; no closure is recorded."
+      }
+    ],
+    "derived_rules": [
+      "Consecutive serving identities establish serving_cell_change_observed only, not a protocol procedure or outcome.",
+      "Decode digital tilt and beamwidth only using the supplied source rules; keep mechanical and electronic angles separate.",
+      "No distance calculations are authorized by the supplied manifest.",
+      "Administrative drafting timestamps do not extend the original measurement window.",
+      "Missing configuration and protocol data remain unknown; no default parameter values or hypothetical evidence are inserted."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [
+      {
+        "artifact_id": "M-0017:doc:workorder:0024",
+        "planned_dependency_id": "M-0017:doc:workorder:0007",
+        "status": "not supplied as a materialized record in current context",
+        "handling": "Retained as an author-side prerequisite. The visible task requires antenna-decoding review without presenting the planned ID as an existing ticket."
+      },
+      {
+        "artifact_id": "M-0017:doc:workorder:0024",
+        "planned_dependency_id": "M-0017:doc:workorder:0008",
+        "status": "not supplied as a materialized record in current context",
+        "handling": "Retained as an author-side prerequisite. The visible task requires unit clarification without presenting the planned ID as an existing ticket."
+      }
+    ],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "status": "passed",
+        "detail": "Exactly work orders 0022 through 0024 are emitted; no base documents or earlier work orders are repeated."
+      },
+      {
+        "check": "Visible references",
+        "status": "passed",
+        "detail": "Evidence references resolve to supplied source records. Visible ticket dependencies resolve to supplied previous-tail records."
+      },
+      {
+        "check": "Timeline",
+        "status": "passed",
+        "detail": "Administrative timestamps follow work order 0021, remain within the collaboration window and precede the evidence cutoff. Source measurement boundaries remain unchanged."
+      },
+      {
+        "check": "Operational state",
+        "status": "passed",
+        "detail": "All tasks remain open, all results are not yet available, and no retrieval, change, validation or closure is asserted."
+      },
+      {
+        "check": "Human review",
+        "status": "pending",
+        "detail": "Automatic acceptance authorizes synthetic draft generation only."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 25,
+    "complete": false,
+    "issues": [
+      {
+        "severity": "informational",
+        "field": "work_orders[2].dependencies",
+        "detail": "The accepted plan includes dependencies 7, 8 and 12. Only ticket 12 is supplied as a materialized previous record in this context. Planned dependencies 7 and 8 remain in the author-side unresolved register, with their prerequisite functions preserved in the visible task. The frozen plan is not modified."
+      }
+    ]
+  }
+}

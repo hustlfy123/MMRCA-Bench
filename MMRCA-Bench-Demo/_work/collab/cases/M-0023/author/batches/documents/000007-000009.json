@@ -1,0 +1,480 @@
+{
+  "case_id": "M-0023",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0023:doc:workorder:0007",
+      "title": "Reconcile Engineering Cell Identities",
+      "category": "configuration_validation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:41:40.000000",
+      "updated_at": "2025-05-07 10:41:40.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E05 Casey — Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0023:cell:0000258:24",
+        "M-0023:cell:0000570:15",
+        "M-0023:cell:0000277:27",
+        "M-0023:cell:0000277:12",
+        "M-0023:cell:0000258:5",
+        "M-0023:cell:0000258:25",
+        "M-0023:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:33:04.000000",
+        "end": "2025-05-07 10:33:13.000000"
+      },
+      "issue_description": "Prepare a seven-entity identity register reconciling the supplied engineering rows with the frozen cell keys. Preserve leading-zero gNodeB identifiers and distinguish cell identity from PCI. This task checks the supplied inventory; it does not establish global identity uniqueness, physical colocation or operational configuration validity during the measurement interval.",
+      "observed_facts": [
+        {
+          "text": "The supplied inventory contains gNodeB 0000258 cell 24 with PCI 420, cell 5 with PCI 430 and cell 25 with PCI 374.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "The supplied inventory contains gNodeB 0000277 cell 27 with PCI 455, cell 12 with PCI 433 and cell 24 with PCI 990.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "The remaining engineering entity is gNodeB 0000570 cell 15 with PCI 454. Cell ID 24 occurs under both gNodeB 0000258 and gNodeB 0000277, so Cell ID alone does not distinguish those entities.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0001",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "The sampled serving PCI is 455 in S-METRIC-0001 through S-METRIC-0003 and 433 in S-METRIC-0004 through S-METRIC-0010. Each has one matching engineering entity within the supplied inventory.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010",
+            "S-CELL-0003",
+            "S-CELL-0004"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A register keyed by the supplied gNodeB and Cell ID pairs should prevent collisions caused by using Cell ID alone and reduce ambiguity in later configuration checks. Inventory-scoped PCI matches remain candidates rather than proof of globally unique cell identity.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After intake scope review, prepare one register entry for each of the seven engineering rows.",
+        "For each entry, retain the source reference, gNodeB ID and Cell ID as strings, PCI, supplied coordinates and exact frozen cell key.",
+        "Check every key against the manifest entity mapping without renumbering entities or removing leading zeros.",
+        "Check duplicate Cell IDs separately from duplicate composite identities and duplicate PCIs; record the scope of each uniqueness check.",
+        "Map the two sampled serving PCIs to inventory-scoped candidates, without treating PCI as a globally unique identifier.",
+        "Keep operational effective dates and physical colocation unresolved where supporting information is unavailable. Report discrepancies without modifying frozen source records."
+      ],
+      "dependencies": [
+        "M-0023:doc:workorder:0001"
+      ],
+      "acceptance_criteria": [
+        "The proposed register contains exactly seven entries covering S-CELL-0001 through S-CELL-0007.",
+        "Every entry preserves its exact manifest cell key, string identifiers, PCI and coordinate pair.",
+        "The two occurrences of Cell ID 24 remain separate entities under their respective gNodeB identifiers.",
+        "Serving PCI 455 maps to M-0023:cell:0000277:27 and serving PCI 433 maps to M-0023:cell:0000277:12 only within the supplied inventory scope.",
+        "No global PCI uniqueness, physical colocation, configuration effective interval or completed inventory reconciliation is asserted."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:41:40.000000",
+          "status": "open",
+          "note": "Identity reconciliation task registered; intake review and register preparation remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:41:40.000000",
+          "author": "E05 Casey — Configuration engineer",
+          "text": "Retain all seven engineering entities, including cells not observed as serving cells. No reviewed identity register or configuration retrieval result is attached."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await acceptance of the intake scope.",
+        "Prepare the seven-entry identity register and submit any mapping discrepancies for review."
+      ],
+      "related_ticket_ids": [
+        "M-0023:doc:workorder:0001"
+      ]
+    },
+    {
+      "ticket_id": "M-0023:doc:workorder:0008",
+      "title": "Review Electronic Tilt Decoding",
+      "category": "configuration_validation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:42:12.000000",
+      "updated_at": "2025-05-07 10:42:12.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E05 Casey — Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0023:cell:0000258:24",
+        "M-0023:cell:0000570:15",
+        "M-0023:cell:0000277:27",
+        "M-0023:cell:0000277:12",
+        "M-0023:cell:0000258:5",
+        "M-0023:cell:0000258:25",
+        "M-0023:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:33:04.000000",
+        "end": "2025-05-07 10:33:13.000000"
+      },
+      "issue_description": "Prepare a raw-to-decoded electronic tilt checklist for all seven engineering entities. Apply the supplied case rule that raw value 255 represents 6 degrees, while retaining the original value. Keep electronic tilt, mechanical downtilt and azimuth fields separate; decoding does not establish coverage adequacy or authorize a parameter change.",
+      "observed_facts": [
+        {
+          "text": "Digital Tilt is 255 for gNodeB 0000277 cell 27, PCI 455, and gNodeB 0000258 cell 5, PCI 430. The supplied case rule decodes each occurrence to 6 degrees; the raw values remain 255.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "The other supplied Digital Tilt values are 6 for PCI 420, 9 for PCI 454, 6 for PCI 433, 6 for PCI 374 and 10 for PCI 990. Under the supplied rule, these values represent degrees directly.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0004",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "The engineering rows for PCI 455 and PCI 433 separately report Mechanical Downtilt values of 9 and 17, respectively. These are separate source fields from Digital Tilt.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0004"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Keeping raw and decoded electronic tilt in separate fields should prevent the 255 sentinel from being interpreted as a physical angle. Correct decoding alone cannot establish an excessive downtilt condition or explain throughput variation.",
+          "supporting_refs": [
+            "S-CELL-0003",
+            "S-CELL-0005"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After engineering identity reconciliation is reviewed, prepare one tilt checklist entry per supplied entity.",
+        "Retain digital_tilt_raw exactly and derive digital_tilt_deg using only the supplied case decoding rule.",
+        "Explicitly check both occurrences of raw value 255; do not replace the raw field with the decoded angle.",
+        "Verify that all other provided Digital Tilt values are retained as their degree values without further conversion.",
+        "Retain mechanical downtilt and both azimuth fields independently. Do not create a total tilt or combined azimuth without an approved interpretation method.",
+        "Record decoding provenance and submit the checklist for review without proposing an unsupported numerical adjustment."
+      ],
+      "dependencies": [
+        "M-0023:doc:workorder:0007"
+      ],
+      "acceptance_criteria": [
+        "The proposed checklist contains exactly seven entity-linked entries and preserves every original Digital Tilt value.",
+        "S-CELL-0003 and S-CELL-0005 each retain digital_tilt_raw of 255 and digital_tilt_deg of 6.",
+        "In engineering source order, the decoded electronic tilt values are 6, 9, 6, 6, 6, 6 and 10 degrees.",
+        "The decoding rule is attributed to the supplied case definition, not represented as a retrieved live configuration or independently measured angle.",
+        "No total tilt formula, coverage diagnosis, executed adjustment or completed checklist review is asserted."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:42:12.000000",
+          "status": "open",
+          "note": "Electronic tilt decoding task registered; identity reconciliation and checklist review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:42:12.000000",
+          "author": "E05 Casey — Configuration engineer",
+          "text": "Check both sentinel occurrences and retain the raw fields. No antenna adjustment, live parameter export or completed decoding review is recorded."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await review of the engineering identity register.",
+        "Prepare the seven-entry raw-to-decoded tilt checklist with rule provenance."
+      ],
+      "related_ticket_ids": [
+        "M-0023:doc:workorder:0007"
+      ]
+    },
+    {
+      "ticket_id": "M-0023:doc:workorder:0009",
+      "title": "Review Beam Scenario Decoding",
+      "category": "configuration_validation",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:42:44.000000",
+      "updated_at": "2025-05-07 10:42:44.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 Jordan — Incident coordinator",
+      "assignee": "E05 Casey — Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0023:cell:0000258:24",
+        "M-0023:cell:0000570:15",
+        "M-0023:cell:0000277:27",
+        "M-0023:cell:0000277:12",
+        "M-0023:cell:0000258:5",
+        "M-0023:cell:0000258:25",
+        "M-0023:cell:0000277:24"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:33:04.000000",
+        "end": "2025-05-07 10:33:13.000000"
+      },
+      "issue_description": "Prepare an entity-linked vertical beamwidth derivation register from the supplied Beam Scenario fields and case mapping rules. Preserve original scenario labels and distinguish a rule-derived width from a field measurement or live beam configuration verification.",
+      "observed_facts": [
+        {
+          "text": "Beam Scenario is DEFAULT for PCI 420, 455, 433, 430, 374 and 990 in the supplied engineering rows.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        },
+        {
+          "text": "The row for gNodeB 0000570 cell 15, PCI 454, reports Beam Scenario SCENARIO_4.",
+          "evidence_refs": [
+            "S-CELL-0002"
+          ]
+        },
+        {
+          "text": "All seven supplied scenario labels fall within the case rule assigning a vertical beamwidth of 6 degrees to Default and SCENARIO_1 through SCENARIO_5.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The supplied mapping should yield the same nominal vertical beamwidth for all seven engineering entries despite the different scenario label on PCI 454. A shared derived width does not establish identical antenna patterns, coverage footprints or interference behavior.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006",
+            "S-CELL-0007"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After engineering identity reconciliation is reviewed, prepare one beamwidth register entry for each supplied entity.",
+        "Retain the original Beam Scenario label, source reference and stable cell key in each entry.",
+        "Apply the supplied mapping: Default or SCENARIO_1 through SCENARIO_5 gives 6 degrees; SCENARIO_6 through SCENARIO_11 gives 12 degrees; SCENARIO_12 or above gives 25 degrees.",
+        "For the supplied DEFAULT and SCENARIO_4 labels, record vertical_beamwidth_deg as 6 and identify it as rule-derived.",
+        "If an unrecognized label is encountered during reconciliation, leave its derived width unresolved rather than guessing or silently changing the label.",
+        "Submit the register for review without inferring measured beam patterns, effective coverage distances or an operational scenario change."
+      ],
+      "dependencies": [
+        "M-0023:doc:workorder:0007"
+      ],
+      "acceptance_criteria": [
+        "The proposed register has exactly seven entries covering all supplied engineering entities.",
+        "Six original labels remain DEFAULT and the PCI 454 label remains SCENARIO_4.",
+        "Every supplied entry has a rule-derived vertical_beamwidth_deg of 6; no supplied entity is assigned 12 or 25 degrees.",
+        "The register distinguishes the supplied scenario field, the case decoding rule and the derived width.",
+        "No live beam verification, antenna pattern measurement, scenario change, coverage conclusion or completed review is asserted."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:42:44.000000",
+          "status": "open",
+          "note": "Beam scenario decoding task registered; identity reconciliation and derivation-register review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:42:44.000000",
+          "author": "E05 Casey — Configuration engineer",
+          "text": "Use the supplied case mapping only. No proprietary beam definition, live configuration check or measured antenna pattern is available."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await review of the engineering identity register.",
+        "Prepare the seven-entry beamwidth derivation register for review."
+      ],
+      "related_ticket_ids": [
+        "M-0023:doc:workorder:0007"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "approval_status": "Caller-accepted synthetic draft; human review remains pending.",
+    "batch_start": 7,
+    "batch_end": 9,
+    "field_provenance": [
+      {
+        "artifact_id": "M-0023:doc:workorder:0007",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_inventory_scoped_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0007; S-METRIC-0001 through S-METRIC-0010; case_manifest_json.entities",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0023:doc:workorder:0008",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_rule_derived",
+        "source_ref": "S-CELL-0001 through S-CELL-0007; source_case_json.question digital tilt decoding rule",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0023:doc:workorder:0009",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_rule_derived",
+        "source_ref": "S-CELL-0001 through S-CELL-0007; source_case_json.question beam scenario mapping",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0023:doc:workorder:0007",
+        "json_path": "$.affected_cell_keys",
+        "origin": "source",
+        "source_ref": "case_manifest_json.entities",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0023:doc:workorder:0008",
+        "json_path": "$.affected_cell_keys",
+        "origin": "source",
+        "source_ref": "case_manifest_json.entities",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0023:doc:workorder:0009",
+        "json_path": "$.affected_cell_keys",
+        "origin": "source",
+        "source_ref": "case_manifest_json.entities",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0023:doc:workorder:0007",
+        "json_path": "$.requested_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[number=7]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0023:doc:workorder:0008",
+        "json_path": "$.requested_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[number=8]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0023:doc:workorder:0009",
+        "json_path": "$.requested_actions",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan[number=9]",
+        "assumption_id": null
+      }
+    ],
+    "administrative_metadata": {
+      "origin": "synthetic_administrative_metadata",
+      "authorization_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_defaults.timestamp_policy",
+      "description": "Creation, update, initial status-history and work-note timestamps are proposed ticket administration times within the collaboration window. They are not source event times or evidence that personnel performed these tasks.",
+      "timestamp_rule": "Continue the preceding batch's 32-second ticket registration spacing after ticket 0006.",
+      "timezone": null,
+      "assignment_ref": "case_manifest_json.speaker_assignment",
+      "workflow_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan"
+    },
+    "unknown_fields": [
+      "Timezone",
+      "Operational configuration versions and effective intervals",
+      "Physical colocation and global PCI identity resolution",
+      "Carrier frequencies and bandwidths",
+      "Antenna height and maximum transmit power units",
+      "Live configuration retrieval results",
+      "Measured antenna patterns and independently verified physical tilt",
+      "Review outcomes and task completion results"
+    ],
+    "derived_rules": [
+      "Use the frozen manifest cell key and string gNodeB and Cell ID pair for entity identity; PCI matching is restricted to the supplied inventory.",
+      "Raw Digital Tilt 255 decodes to 6 degrees; other supplied Digital Tilt values represent degrees directly.",
+      "Retain raw electronic tilt separately from decoded electronic tilt and do not add mechanical and electronic angles into an asserted total tilt.",
+      "The supplied DEFAULT labels and SCENARIO_4 label each decode to a vertical beamwidth of 6 degrees under the case rule.",
+      "The source data window identifies the retrospective measurement scope, not the effective interval of the engineering snapshot."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly tickets 0007, 0008 and 0009 are returned; no base documents or earlier tickets are regenerated.",
+      "Titles, assignees and dependencies follow the accepted work-order plan.",
+      "Ticket 0007 depends on the supplied existing ticket 0001; tickets 0008 and 0009 depend on ticket 0007 materialized in this batch.",
+      "Dependencies are pending workflow prerequisites, not completed evidence or attachments.",
+      "All seven engineering entities and all ten source metric rows were considered; no additional observations were introduced.",
+      "All gNodeB identifiers retain leading zeros and all cell keys match the frozen inventory.",
+      "Both raw 255 tilt values are retained and decoded correctly.",
+      "All seven scenario-derived vertical beamwidths are 6 degrees.",
+      "All administrative timestamps fall within the collaboration window and precede the evidence cutoff.",
+      "All tickets remain open with null results, due dates and closure timestamps.",
+      "No parallel artifacts, deferred machine data, nonexistent attachments, implemented changes or validation results are cited.",
+      "Human review remains pending and no operational approval is implied."
+    ],
+    "materialized_ticket_ids": [
+      "M-0023:doc:workorder:0007",
+      "M-0023:doc:workorder:0008",
+      "M-0023:doc:workorder:0009"
+    ],
+    "completed_ticket_ids": [],
+    "completion_note": "The requested batch is fully authored. No operational task is completed; the overall 35-work-order package remains incomplete.",
+    "next_ticket_number": 10,
+    "complete": false,
+    "issues": []
+  }
+}

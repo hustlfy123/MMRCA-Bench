@@ -1,0 +1,426 @@
+{
+  "case_id": "M-0022",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0022:doc:workorder:0013",
+      "title": "Request Frequency and Bandwidth Parameters",
+      "category": "configuration_retrieval_request",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:45:38.000000",
+      "updated_at": "2025-05-07 10:45:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Casey (E05), Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:1"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare a pending retrieval specification for frequency and bandwidth parameters applicable to the two observed serving entities. These parameters are not provided in the available configuration snapshot. Their absence prevents confirmation of the frequency relationship; it does not establish a configuration defect.",
+      "observed_facts": [
+        {
+          "text": "The engineering inventory identifies PCI 919 as gNodeB 0000258, Cell ID 15, and PCI 737 as gNodeB 0000258, Cell ID 1. Neither engineering row includes frequency or bandwidth.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0001"
+          ]
+        },
+        {
+          "text": "The adjacent samples at 2025-05-07 10:34:20.000000 and 2025-05-07 10:34:21.000000 have serving PCIs 919 and 737, respectively. The samples do not supply the serving frequencies or channel bandwidths.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Frequency and bandwidth information could clarify the radio context of the observed serving identity change and support later comparison. The available records do not establish whether the two cells operate on the same frequency.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After the configuration metadata request is reviewed, prepare a retrieval specification identifying both cells by their frozen cell keys and original gNodeB and Cell ID strings.",
+        "Request the applicable frequency fields, their units and encoding definitions, and the configured channel bandwidth with its unit.",
+        "Request operational revision and effective-interval evidence linking any returned values to the supplied measurement window.",
+        "Keep frequency and bandwidth null and frequency relationship unknown until supported information is available; do not infer them from PCI, antenna model, TxRx mode, throughput, or scheduled RB counts.",
+        "If later overlap review requires additional neighbor frequencies, identify that expanded retrieval scope explicitly rather than extrapolating values from these two cells.",
+        "Submit the specification for review and authorized retrieval without inventing commands, export attachments, or returned values."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0006"
+      ],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-METRIC-0007",
+        "S-METRIC-0008"
+      ],
+      "acceptance_criteria": [
+        "The proposed request identifies both serving entities using stable keys and preserves leading zeros in their gNodeB identifiers.",
+        "Requested frequency and bandwidth fields include units, interpretation, operational revision, and applicability to the measurement window.",
+        "Unreturned values remain null, with the explanation not provided in the available configuration snapshot.",
+        "No same-frequency classification, inferred bandwidth, completed export, or parameter defect is asserted."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:45:38.000000",
+          "status": "blocked",
+          "note": "Pending the configuration provenance request input from work order 0006. No frequency or bandwidth retrieval has been performed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:45:38.000000",
+          "author": "Casey (E05), Configuration engineer",
+          "text": "Pending action: prepare the frequency and bandwidth retrieval specification. Scheduled RB counts must not be used to reconstruct channel bandwidth."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await review of the configuration metadata request.",
+        "Prepare and submit the frequency and bandwidth retrieval specification."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0006"
+      ]
+    },
+    {
+      "ticket_id": "M-0022:doc:workorder:0014",
+      "title": "Request Configured Neighbor Relations",
+      "category": "configuration_retrieval_request",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:46:08.000000",
+      "updated_at": "2025-05-07 10:46:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Casey (E05), Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:1"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare a pending request for configured neighbor relations and mobility permissions for the observed serving transition pair. Keep operational configuration separate from neighbor visibility, and request each direction independently rather than assuming reciprocal configuration.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 10:34:20.000000, PCI 919 is serving and PCI 737 is listed as the rank-1 neighbor with filtered Tx BRSRP -98.21 dBm.",
+          "evidence_refs": [
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:34:21.000000, PCI 737 is serving and PCI 919 is listed as the rank-1 neighbor with filtered Tx BRSRP -95.92 dBm.",
+          "evidence_refs": [
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The engineering records identify the two inventory entities but provide no configured neighbor relation records or handover permission fields.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0001"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A verified directed relation record could clarify mobility eligibility for the observed cell pair. Bidirectional neighbor visibility does not prove that either directed relation is configured, permitted, missing, or defective.",
+          "supporting_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After the directed observation register is accepted, prepare a relation retrieval request for source cell M-0022:cell:0000258:15 and target cell M-0022:cell:0000258:1.",
+        "Request the reverse direction separately, retaining source and target identities rather than assuming reciprocal configuration.",
+        "Request configured relation existence, operational status, mobility permission, operational revision, effective interval, and source-record provenance.",
+        "Distinguish a confirmed absent relation from an unavailable or incomplete export; do not interpret a missing response as proof of missing configuration.",
+        "Retain observed_measurement for existing measurement observations. Use configured_relation only if a supporting operational record becomes available through an authorized evidence process.",
+        "Keep configured relation status unknown and handover permission null while the request is pending.",
+        "Submit any later discrepancy between observation and configuration for review without proposing automatic relation creation or deletion."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0011"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-CELL-0002",
+        "S-CELL-0001"
+      ],
+      "acceptance_criteria": [
+        "The proposed request distinguishes the two directed cell pairs and identifies each endpoint by its stable inventory key.",
+        "The requested output separates relation existence, operational status, mobility permission, and configuration applicability.",
+        "Observed neighbor visibility is not relabeled as a verified configured relation.",
+        "Unavailable configuration remains unknown or null, not absent, disabled, or prohibited.",
+        "No relation retrieval, relation change, or protocol-confirmed handover outcome is represented as completed."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:46:08.000000",
+          "status": "blocked",
+          "note": "Pending acceptance of the directed observation register from work order 0011. Configured relations and mobility permissions remain unavailable."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:46:08.000000",
+          "author": "Casey (E05), Configuration engineer",
+          "text": "Pending action: prepare a directed relation request. The serving identity change and reciprocal neighbor observations do not establish configured adjacency or permission."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the accepted directed observation register.",
+        "Prepare the relation and permission request for both directions and submit it for review."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0011"
+      ]
+    },
+    {
+      "ticket_id": "M-0022:doc:workorder:0015",
+      "title": "Request Mobility Parameter Availability",
+      "category": "configuration_retrieval_request",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 10:46:38.000000",
+      "updated_at": "2025-05-07 10:46:38.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "Jordan (E03), Incident coordinator",
+      "assignee": "Casey (E05), Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0022:cell:0000258:15",
+        "M-0022:cell:0000258:1"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:34:14.000000",
+        "end": "2025-05-07 10:34:23.000000"
+      },
+      "issue_description": "Prepare a pending checklist for mobility configuration applicable to the observed serving identity change from cell 0000258:15 to cell 0000258:1. Request the actual event configuration and applicable parameters without presuming an event type, assigning default values, or treating missing configuration as a mobility defect.",
+      "observed_facts": [
+        {
+          "text": "The last supplied sample with serving PCI 919 is at 2025-05-07 10:34:20.000000; the next supplied sample has serving PCI 737 at 2025-05-07 10:34:21.000000. These adjacent observations bound a serving identity change but do not identify an exact protocol event time.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The engineering rows for the two cells do not include measurement event, event offset, hysteresis, time to trigger, other mobility offsets, or effective configuration dates.",
+          "evidence_refs": [
+            "S-CELL-0002",
+            "S-CELL-0001"
+          ]
+        },
+        {
+          "text": "The two adjacent samples report MAC downlink throughput of 479.72 and 481.79 Mbps, respectively. Neither sample supplies an RRC procedure, trigger, or outcome.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Applicable mobility configuration could support a later review of the serving transition. The supplied measurements do not establish which event applied, whether a configured threshold was unsuitable, or whether mobility caused the low throughput.",
+          "supporting_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-CELL-0002",
+            "S-CELL-0001"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After the configured relation request is reviewed, prepare a mobility parameter checklist for the directed source and target pair.",
+        "Request the applicable measurement event and its configuration scope without assuming that the event is A3.",
+        "Request applicable event offsets, hysteresis, time to trigger, and other relevant configured offsets, retaining units, encoding definitions, and any applicability conditions.",
+        "Keep measurement_event, a3_offset_db, hysteresis_db, time_to_trigger_ms, other_offsets, operational version, and effective dates null while no supporting configuration is available.",
+        "If a returned event does not use an A3 offset, distinguish confirmed non-applicability from an unknown value instead of substituting zero.",
+        "Request provenance and effective-interval evidence linking returned settings to the source measurement window, including any cell-level or relation-level scope needed to interpret them.",
+        "Separate configuration retrieval from protocol confirmation and engineering suitability review. Do not infer a trigger or outcome from configured values alone.",
+        "Submit the checklist for review without prescribing parameter values, claiming a standards violation, or authorizing a change."
+      ],
+      "dependencies": [
+        "M-0022:doc:workorder:0014"
+      ],
+      "evidence_refs": [
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-CELL-0002",
+        "S-CELL-0001"
+      ],
+      "acceptance_criteria": [
+        "The proposed checklist identifies the directed cell pair and requests event type, applicable offsets, hysteresis, trigger time, units, scope, revision, and effective interval.",
+        "No event type or parameter default is assumed; missing values are described as not provided in the available configuration snapshot.",
+        "Unknown, confirmed non-applicable, zero, and disabled states are kept distinct.",
+        "The observed serving change remains separate from any unconfirmed RRC procedure, trigger, success, or failure.",
+        "No parameter defect, standards violation, completed retrieval, implemented adjustment, or validation result is asserted."
+      ],
+      "attachment_refs": [],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:46:38.000000",
+          "status": "blocked",
+          "note": "Pending the directed relation request input from work order 0014. Mobility parameters have not been retrieved or assessed."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:46:38.000000",
+          "author": "Casey (E05), Configuration engineer",
+          "text": "Pending action: prepare the mobility configuration availability checklist. Null values mean unavailable information, not zero, disabled, or an unsuitable setting."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await review of the configured relation request.",
+        "Prepare the event and parameter retrieval checklist for review and authorization."
+      ],
+      "related_ticket_ids": [
+        "M-0022:doc:workorder:0014"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "artifact_scope": "Work orders 0013 through 0015 only.",
+    "human_review": "pending",
+    "approval_interpretation": "Automatic acceptance permits preparation of this synthetic draft; it does not constitute human acceptance, completed operational work, or authorization to retrieve or change network configuration.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0022:doc:workorder:0013",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-CELL-0001; S-CELL-0002; S-METRIC-0007; S-METRIC-0008",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0014",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0007; S-METRIC-0008; S-CELL-0001; S-CELL-0002",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0015",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0007; S-METRIC-0008; S-CELL-0001; S-CELL-0002: adjacent serving identities and configuration field availability",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0013",
+        "json_path": "$",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=13]; supplied speaker_assignment; previous work order 0006",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0014",
+        "json_path": "$",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=14]; supplied speaker_assignment; previous work order 0011",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0022:doc:workorder:0015",
+        "json_path": "$",
+        "origin": "proposed_authoring_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=15]; supplied speaker_assignment",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Frequency and bandwidth for the two serving entities.",
+      "Configured directed neighbor relations and mobility permissions.",
+      "Applicable measurement event, offsets, hysteresis, time to trigger, and other mobility parameters.",
+      "Operational configuration revision, provenance, and effective interval.",
+      "Exact transition time and protocol-confirmed procedure or outcome.",
+      "Timezone, due dates, and investigation results."
+    ],
+    "derived_rules": [
+      {
+        "field": "serving_cell_change_observed",
+        "rule": "Compare serving entity identities in adjacent source samples. The change is bounded by S-METRIC-0007 and S-METRIC-0008 without assigning an exact protocol event time."
+      },
+      {
+        "field": "created_at and updated_at",
+        "rule": "Continue the prior batch's 30-second authoring cadence after work order 0012. These timestamps describe proposed ticket authoring, not network observations or completed actions."
+      },
+      {
+        "field": "status",
+        "rule": "Use blocked because the required predecessor deliverables remain pending. Do not change predecessor states."
+      }
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope and continuation",
+        "status": "passed",
+        "detail": "Exactly three work orders use global identifiers 0013 through 0015. No base documents or earlier tickets are repeated."
+      },
+      {
+        "check": "Dependencies",
+        "status": "passed",
+        "detail": "Work orders 0013 and 0014 reference supplied prior tickets 0006 and 0011. Work order 0015 references work order 0014 materialized earlier in this batch."
+      },
+      {
+        "check": "Timeline",
+        "status": "passed",
+        "detail": "All creation and update timestamps follow work order 0012, remain within the collaboration window, and precede the evidence cutoff. The source measurement window is unchanged."
+      },
+      {
+        "check": "Evidence boundaries",
+        "status": "passed",
+        "detail": "Evidence references resolve only to supplied metric and engineering records. No deferred machine data, parallel artifacts, invented attachments, retrieved settings, or new radio observations are asserted."
+      },
+      {
+        "check": "Operational and review state",
+        "status": "passed",
+        "detail": "All three tasks remain blocked with null results and no completed retrieval, approval, implementation, validation, or closure."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0022:doc:workorder:0013",
+      "M-0022:doc:workorder:0014",
+      "M-0022:doc:workorder:0015"
+    ],
+    "next_ticket_number": 16,
+    "complete": false,
+    "issues": []
+  }
+}

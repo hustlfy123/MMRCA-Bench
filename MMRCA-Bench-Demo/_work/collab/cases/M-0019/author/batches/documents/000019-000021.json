@@ -1,0 +1,469 @@
+{
+  "case_id": "M-0019",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0019:doc:workorder:0019",
+      "title": "Review Shared Node Membership and Antenna Coordinates",
+      "category": "inventory_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:37:48.000000",
+      "updated_at": "2025-05-07 10:37:48.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E02",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0019:cell:0000258:5",
+        "M-0019:cell:0000258:25"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:26:24.000000",
+        "end": "2025-05-07 10:26:33.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an inventory-based review of shared gNodeB membership and reported coordinates for the two observed serving entities. Keep node membership, literal coordinate equality and confirmed physical colocation as separate concepts. No approved distance method or physical colocation classification is supplied.",
+      "observed_facts": [
+        {
+          "text": "PCI 430 maps within the supplied inventory to gNodeB 0000258, cell 5, with longitude 128.140909 and latitude 32.621664.",
+          "evidence_refs": [
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "PCI 374 maps within the supplied inventory to gNodeB 0000258, cell 25, with longitude 128.140909 and latitude 32.621672.",
+          "evidence_refs": [
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "text": "The two engineering rows share the same gNodeB identifier and longitude but have different reported latitude values. This literal comparison does not establish the physical separation or antenna-location equivalence of the cells.",
+          "evidence_refs": [
+            "S-CELL-0004",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "At 10:26:28.000000, PCI 430 is serving and PCI 374 is the Top 1 measured neighbor. At 10:26:29.000000, PCI 374 is serving and PCI 430 is the Top 1 measured neighbor.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The shared gNodeB identifier supports recording shared node membership. A physical colocation classification remains unverified because the source provides neither antenna-location semantics nor an approved coordinate tolerance.",
+          "supporting_refs": [
+            "S-CELL-0004",
+            "S-CELL-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After engineering identity and directed-neighbor inventory reviews, prepare a comparison retaining both stable cell keys, gNodeB IDs, Cell IDs and original coordinates.",
+        "Record shared_gnodeb as true for this pair and record the literal coordinate difference without converting it into a distance or physical colocation conclusion.",
+        "Request clarification of whether the engineering coordinates describe antennas, sectors, site reference points or another inventory location concept, including precision and provenance.",
+        "Request an approved physical colocation classification or assessment method if downstream analysis requires one. Do not select a coordinate tolerance independently.",
+        "Submit the comparison and unresolved metadata questions for technical review before using a colocation classification in coverage or interference assessment."
+      ],
+      "dependencies": [
+        "M-0019:doc:workorder:0004",
+        "M-0019:doc:workorder:0015"
+      ],
+      "acceptance_criteria": [
+        "Both stable cell keys and all original coordinate values match their engineering source rows.",
+        "The deliverable distinguishes shared gNodeB membership, literal coordinate comparison and physical colocation.",
+        "Different reported latitudes are retained without inventing a distance, accuracy estimate or coordinate tolerance.",
+        "Physical colocation remains unknown unless separately supported by reviewed evidence.",
+        "No common carrier frequency, configured relation, interference mechanism or antenna relocation is inferred from this comparison."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-CELL-0004",
+        "S-CELL-0006",
+        "S-METRIC-0005",
+        "S-METRIC-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:37:48.000000",
+          "status": "open",
+          "note": "Inventory comparison proposed; predecessor review, metadata clarification and technical acceptance remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:37:48.000000",
+          "author": "E02",
+          "text": "No reviewed colocation assessment is attached. Shared node membership must not be substituted for confirmed antenna colocation, and differing coordinates must not be substituted for confirmed physical non-colocation."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm predecessor review readiness, then prepare the literal inventory comparison and coordinate-semantics clarification request."
+      ],
+      "related_ticket_ids": [
+        "M-0019:doc:workorder:0004",
+        "M-0019:doc:workorder:0015"
+      ]
+    },
+    {
+      "ticket_id": "M-0019:doc:workorder:0020",
+      "title": "Review Measurement-Type Comparability",
+      "category": "measurement_governance",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:38:08.000000",
+      "updated_at": "2025-05-07 10:38:08.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E01",
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0019:cell:0000258:5",
+        "M-0019:cell:0000258:25"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:26:24.000000",
+        "end": "2025-05-07 10:26:33.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a measurement-comparability note for serving SS-RSRP and neighbor filtered Tx BRSRP. Preserve the original field definitions and identify missing measurement metadata before any cross-type signal comparison is used to support radio or mobility conclusions.",
+      "observed_facts": [
+        {
+          "text": "At 10:26:24.000000, serving PCI 430 has serving SS-RSRP -74.85 dBm, while Top 1 neighbor PCI 374 has filtered Tx BRSRP -76.44 dBm. The source labels these as different measurement types.",
+          "evidence_refs": [
+            "S-METRIC-0001"
+          ]
+        },
+        {
+          "text": "At 10:26:28.000000, serving PCI 430 has serving SS-RSRP -78.21 dBm and Top 1 neighbor PCI 374 has filtered Tx BRSRP -76.73 dBm. Their numerical ordering does not establish a calibrated same-definition power comparison.",
+          "evidence_refs": [
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "At 10:26:33.000000, serving PCI 374 has serving SS-RSRP -87.81 dBm and Top 1 neighbor PCI 430 has filtered Tx BRSRP -81.52 dBm. The recorded MAC downlink throughput of 1042.16 Mbps belongs to the serving sample, not a simultaneous neighbor throughput measurement.",
+          "evidence_refs": [
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Measurement-definition, filtering and aggregation differences may limit interpretation of apparent serving-to-neighbor signal differences. The supplied fields alone do not establish an interchangeable power scale or a valid mobility-trigger comparison.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0005",
+            "S-METRIC-0010"
+          ],
+          "counter_refs": [],
+          "confidence": "unverified"
+        }
+      ],
+      "requested_actions": [
+        "After serving-signal and directed-neighbor reviews, prepare a field dictionary retaining the exact serving SS-RSRP and neighbor filtered Tx BRSRP labels, units and source references.",
+        "Specify separate table columns and plot legends for the two measurement types. Do not relabel both as a common RSRP series.",
+        "Request available metadata for reference signals, beam or cell aggregation, filtering, measurement timing and aggregation intervals without assuming a particular tool implementation.",
+        "Document that no conversion or calibration rule is supplied. Do not calculate a cross-type power margin as evidence of a configured measurement-event trigger.",
+        "Submit the note for review and identify which proposed comparisons remain unsupported until additional metadata is available."
+      ],
+      "dependencies": [
+        "M-0019:doc:workorder:0011",
+        "M-0019:doc:workorder:0015"
+      ],
+      "acceptance_criteria": [
+        "Serving SS-RSRP and neighbor filtered Tx BRSRP remain separately named and retain dBm units.",
+        "Illustrative values and identities match the cited source samples exactly.",
+        "The note explicitly states that a shared unit does not establish identical measurement definitions.",
+        "Missing filtering, aggregation and timing metadata remains unknown; no conversion factor or measurement-event threshold is invented.",
+        "Neighbor signal measurements are not presented as simultaneous neighbor throughput or proof of a protocol-level mobility trigger."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0005",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:38:08.000000",
+          "status": "open",
+          "note": "Measurement-comparability review proposed; predecessor acceptance, metadata requests and review remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:38:08.000000",
+          "author": "E01",
+          "text": "No measurement-definition clarification or reviewed comparability note is attached. Numerical signal ordering must not be promoted into an unsupported same-definition comparison."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm predecessor review readiness, then prepare the field dictionary, comparison limits and measurement-metadata request."
+      ],
+      "related_ticket_ids": [
+        "M-0019:doc:workorder:0011",
+        "M-0019:doc:workorder:0015"
+      ]
+    },
+    {
+      "ticket_id": "M-0019:doc:workorder:0021",
+      "title": "Enumerate Observed Serving-Cell Changes",
+      "category": "mobility_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:38:28.000000",
+      "updated_at": "2025-05-07 10:38:28.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03",
+      "assignee": "E04",
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0019:cell:0000258:5",
+        "M-0019:cell:0000258:25"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:26:24.000000",
+        "end": "2025-05-07 10:26:33.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare an adjacent-sample serving-identity change register for all ten supplied observations. Use sample bounds to describe observed changes without assigning exact transition times, reconstructing protocol procedures or inferring events outside the source window.",
+      "observed_facts": [
+        {
+          "text": "The serving PCI sequence in chronological order is 430, 430, 430, 430, 430, 374, 430, 374, 374 and 374.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Adjacent samples show a serving identity change from PCI 430 to PCI 374 between 10:26:28.000000 and 10:26:29.000000, from PCI 374 to PCI 430 between 10:26:29.000000 and 10:26:30.000000, and from PCI 430 to PCI 374 between 10:26:30.000000 and 10:26:31.000000.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "Within the supplied engineering inventory, PCI 430 maps to M-0019:cell:0000258:5 and PCI 374 maps to M-0019:cell:0000258:25.",
+          "evidence_refs": [
+            "S-CELL-0006",
+            "S-CELL-0004"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The three adjacent-sample changes identify a focused sequence for further mobility analysis. They do not establish the number, timing, type or outcomes of protocol-level handover procedures, nor do unchanged sample endpoints prove that no intervening procedure occurred.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After source reconciliation and engineering identity review, order all ten supplied samples by their original timestamps and retain their source references and stable serving cell keys.",
+        "Compare all nine adjacent sample pairs and create a serving_cell_change_observed entry only when the recorded serving identities differ.",
+        "For each entry, retain previous and next sample timestamps, source and target cell keys, direction and both supporting source references.",
+        "Summarize the three observed changes by direction without converting sample timestamps into exact protocol-event times or calculating an extrapolated event rate.",
+        "Record protocol procedure type, exact transition time, cause code, interruption duration and success or failure outcome as unavailable.",
+        "Submit the register for review before temporal association analysis. Do not require deferred logs or generate additional observations to complete this source-only task."
+      ],
+      "dependencies": [
+        "M-0019:doc:workorder:0002",
+        "M-0019:doc:workorder:0004"
+      ],
+      "acceptance_criteria": [
+        "The register reviews exactly ten source samples and all nine adjacent comparisons.",
+        "Exactly three serving_cell_change_observed entries are recorded: two from cell 0000258:5 to cell 0000258:25 and one in the reverse direction.",
+        "Each entry preserves both bounding timestamps and both source references, with no invented exact transition timestamp.",
+        "Unchanged adjacent endpoints are described only as no observed identity difference at those endpoints.",
+        "No protocol request, completion, failure, timer, cause code, interruption duration or causal throughput conclusion is invented.",
+        "All non-null serving cell keys resolve to the supplied engineering inventory, and the review does not extend beyond the source window."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0004",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:38:28.000000",
+          "status": "open",
+          "note": "Serving-identity change enumeration proposed; reconciliation acceptance, identity review and register preparation remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:38:28.000000",
+          "author": "E04",
+          "text": "No reviewed change register is attached. Adjacent serving identities support bounded observation entries only; they do not provide protocol outcomes or a completed mobility diagnosis."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Confirm reconciliation and identity-review readiness, then prepare the nine-comparison register and three bounded change entries."
+      ],
+      "related_ticket_ids": [
+        "M-0019:doc:workorder:0002",
+        "M-0019:doc:workorder:0004"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 19,
+    "batch_end": 21,
+    "human_review": "pending",
+    "release_status": "synthetic_draft_not_formally_accepted",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0019:doc:workorder:0019",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0004; S-CELL-0006; S-METRIC-0005; S-METRIC-0006. Shared node membership and literal coordinate equality are direct field comparisons.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0019:doc:workorder:0020",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001; S-METRIC-0005; S-METRIC-0010, including the original serving and neighbor measurement field definitions.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0019:doc:workorder:0021",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010; S-CELL-0004; S-CELL-0006. Change intervals follow adjacent recorded serving identities.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "batch:0019-0021",
+        "json_path": "$.work_orders[*].ticket_id; title; category; assignee; dependencies",
+        "origin": "accepted_authoring_plan",
+        "source_ref": "modality_context_json.accepted_plan.author_sidecar.work_order_plan entries 19 through 21",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "batch:0019-0021",
+        "json_path": "$.work_orders[*].created_at; updated_at; status_history; work_notes",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "Accepted work_order_defaults.time_policy; manifest collaboration_window; previous_tail ticket 0018. Continue proposed creation times at 20-second intervals without asserting operational execution.",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "batch:0019-0021",
+        "json_path": "$.work_orders[*].requested_actions; acceptance_criteria; next_actions; working_hypotheses",
+        "origin": "proposed_task_content",
+        "source_ref": "Accepted work packages 19 through 21 and shared_authoring_policy",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      {
+        "field": "Physical colocation and coordinate semantics",
+        "reason": "No approved colocation classification, coordinate tolerance, distance method or antenna-location semantics is supplied."
+      },
+      {
+        "field": "Cross-type measurement calibration, filtering and aggregation",
+        "reason": "Serving SS-RSRP and neighbor filtered Tx BRSRP have distinct source labels; no equivalence or conversion rule is supplied."
+      },
+      {
+        "field": "Protocol procedures and exact transition times",
+        "reason": "The source provides sampled serving identities, not protocol events, cause codes, interruption durations or outcomes."
+      },
+      {
+        "field": "Carrier frequency, bandwidth and mobility parameters",
+        "reason": "These values are not provided in the available configuration snapshot and are not inferred."
+      },
+      {
+        "field": "Timezone",
+        "reason": "The frozen timeline supplies no timezone."
+      },
+      {
+        "field": "Due dates, closure times and task results",
+        "reason": "No approved schedule, executed work or accepted result is supplied; corresponding fields remain null."
+      }
+    ],
+    "derived_rules": [
+      "Compare gNodeB identifiers literally to record shared node membership without equating membership with physical colocation.",
+      "Compare supplied coordinates literally; perform no distance calculation or coordinate-tolerance classification.",
+      "Preserve serving SS-RSRP and neighbor filtered Tx BRSRP as different measurement definitions.",
+      "Compare all nine adjacent pairs of the ten source samples; record three observed identity changes bounded by the adjacent sample timestamps.",
+      "Resolve serving identities only within the supplied engineering inventory; do not treat PCI as globally unique.",
+      "Treat dependencies as proposed workflow prerequisites, not evidence of completed predecessor tasks."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly work orders 0019 through 0021 are returned; documents is empty.",
+      "Ticket numbering continues from checkpoint 0018 without modifying prior tickets.",
+      "Titles, categories, assignees and dependency ordering match the accepted plan.",
+      "All evidence references resolve to supplied source measurements or engineering records.",
+      "Only assigned manifest personnel and their responsible functions are used.",
+      "Creation and update times are within the collaboration window and before the evidence cutoff.",
+      "All three tickets remain open; no result, closure, approved change or validation measurement is asserted.",
+      "No parallel artifact is used as evidence, and no deferred metrics, alerts or logs are required.",
+      "The full ten-sample serving sequence yields three bounded changes across two directions.",
+      "No distance, physical colocation classification, cross-type signal conversion or protocol outcome is invented.",
+      "No answer label or source answer is included in the work orders."
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0019:doc:workorder:0019",
+      "M-0019:doc:workorder:0020",
+      "M-0019:doc:workorder:0021"
+    ],
+    "next_ticket_number": 22,
+    "complete": false,
+    "issues": [
+      {
+        "severity": "informational",
+        "field": "human_review",
+        "description": "Automatic acceptance permits synthetic draft generation only; human operational acceptance remains pending."
+      },
+      {
+        "severity": "informational",
+        "field": "completed_ticket_ids",
+        "description": "No operational task is completed. Materialized ticket IDs identify authored draft records, not executed work."
+      }
+    ]
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "case_id": "M-0013",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0013:doc:workorder:0022",
+      "title": "Verify Beam Scenario Decoding",
+      "category": "beam_parameter_semantics_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:02:07.000000",
+      "updated_at": "2025-05-07 11:02:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E05 — Casey, Configuration engineer",
+      "responsible_team": "Configuration engineer",
+      "affected_cell_keys": [
+        "M-0013:cell:0000570:52",
+        "M-0013:cell:0000570:15",
+        "M-0013:cell:0000285:15",
+        "M-0013:cell:0000255:17",
+        "M-0013:cell:0000285:17",
+        "M-0013:cell:0000570:49"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a six-entity reconciliation of the original Beam Scenario values and vertical beamwidth derived under the supplied case rule. Preserve the scenario strings and distinguish rule-based decoding from an antenna-pattern measurement, configuration export or coverage diagnosis.",
+      "observed_facts": [
+        {
+          "text": "The engineering rows for 0000570:52, 0000285:15, 0000255:17, 0000285:17 and 0000570:49 report Beam Scenario DEFAULT.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "The engineering row for gNodeB 0000570, Cell ID 15, reports Beam Scenario SCENARIO_4. Under the supplied case mapping, DEFAULT and SCENARIO_4 both map to a vertical beamwidth of 6 degrees; all six supplied engineering rows therefore map to 6 degrees.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "The supplied engineering rows do not include measured vertical antenna patterns, configuration effective intervals or change references.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "An explicit scenario-to-beamwidth reconciliation can prevent interpretation errors in later engineering review. A decoded width alone does not establish the actual coverage footprint or explain the throughput variation.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "source_bounded"
+        }
+      ],
+      "requested_actions": [
+        "After the engineering identity reconciliation is reviewed, prepare a six-row register containing stable cell key, source reference, original beam_scenario, derived vertical_beamwidth_deg and decoding basis.",
+        "Apply only the supplied case mapping: DEFAULT and SCENARIO_1 through SCENARIO_5 map to 6 degrees; SCENARIO_6 through SCENARIO_11 map to 12 degrees; SCENARIO_12 and above map to 25 degrees.",
+        "Reconcile the supplied rows in engineering order as DEFAULT, SCENARIO_4, DEFAULT, DEFAULT, DEFAULT and DEFAULT, each with derived vertical beamwidth 6 degrees.",
+        "Keep original scenario values separate from derived widths. Identify the width as a case-rule derivation rather than a field measurement or verified antenna-pattern export.",
+        "Retain mechanical azimuth, digital azimuth and tilt fields separately; do not introduce an unsupported combination formula or infer a coverage distance from beamwidth.",
+        "Submit the register for review with historical configuration applicability unresolved. Do not propose a beam-scenario change through this decoding task."
+      ],
+      "dependencies": [
+        "M-0013:doc:workorder:0003"
+      ],
+      "acceptance_criteria": [
+        "Exactly six supplied engineering entities are represented with unchanged identifiers and source references.",
+        "SCENARIO_4 remains attached to M-0013:cell:0000570:15; the other five entities retain DEFAULT.",
+        "Every supplied row has derived vertical_beamwidth_deg equal to 6, explicitly attributed to the supplied case mapping.",
+        "No raw scenario is overwritten, no unprovided antenna pattern is asserted and no unknown scenario is assigned a guessed width.",
+        "The review claims no completed configuration change, measured coverage footprint or verified throughput cause."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:02:07.000000",
+          "status": "blocked",
+          "note": "Awaiting the reviewed engineering identity reconciliation. The formal beam-scenario decoding deliverable remains pending; no antenna-pattern verification or scenario change is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:02:07.000000",
+          "author": "E05",
+          "text": "Use the supplied case mapping, not assumed vendor defaults. A derived 6-degree width is not evidence that an antenna pattern was measured or that the configuration was historically verified."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed six-entity identity crosswalk.",
+        "Prepare the scenario-to-vertical-beamwidth reconciliation for human review."
+      ],
+      "related_ticket_ids": [
+        "M-0013:doc:workorder:0003"
+      ]
+    },
+    {
+      "ticket_id": "M-0013:doc:workorder:0023",
+      "title": "Review Coverage Assessment Limitations",
+      "category": "coverage_hypothesis_review",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:02:37.000000",
+      "updated_at": "2025-05-07 11:02:37.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E02 — Morgan, Radio optimization engineer",
+      "responsible_team": "Radio optimization engineer",
+      "affected_cell_keys": [
+        "M-0013:cell:0000285:17",
+        "M-0013:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a qualified review of what the supplied serving-signal samples and antenna attributes can establish about coverage. Identify missing inputs and counterevidence without calculating unapproved distances, inferring a total physical tilt or treating a parameter magnitude as a confirmed coverage defect.",
+      "observed_facts": [
+        {
+          "text": "At 10:46:16.000000, serving PCI 697 reports SS-RSRP -74.18 dBm, SS-SINR 5.5 dB and throughput 1090.09 Mbps. At 10:46:17.000000, PCI 697 remains serving with SS-RSRP -75.34 dBm, SS-SINR 3.35 dB and throughput 403.4 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "At 10:46:18.000000, serving PCI 236 reports SS-RSRP -85.63 dBm and SS-SINR -2.45 dB. At 10:46:19.000000, serving PCI 697 reports SS-RSRP -87.9 dBm and SS-SINR 3.09 dB. Both samples are below 600 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ]
+        },
+        {
+          "text": "With PCI 236 serving at 10:46:20.000000 and 10:46:21.000000, throughput changes from 347.59 to 849.07 Mbps while SS-RSRP changes from -79.94 to -79.11 dBm and SS-SINR changes from 6.84 to 4.74 dB. These are original observations, not measurements following a repair.",
+          "evidence_refs": [
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ]
+        },
+        {
+          "text": "The engineering row for PCI 697 reports Mechanical Downtilt 1 and raw Digital Tilt 255, decoded as 6 degrees under the supplied rule. The row for PCI 236 reports Mechanical Downtilt 23 and Digital Tilt 6. Both report DEFAULT, mapping to a 6-degree vertical beamwidth. The source does not provide a formula for verified total tilt, height units or configuration effective dates.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0003"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Coverage or radio-quality variation may warrant further assessment because serving signal measurements vary within the low-throughput cluster. The supplied samples do not establish far-end weak coverage, overshooting or a tilt defect; the onset and later source observations limit a simple signal-level-only explanation.",
+          "supporting_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-CELL-0003",
+            "S-CELL-0005"
+          ],
+          "counter_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the serving RF, electronic tilt and beam-scenario reviews are accepted, prepare a coverage assessment with separate sections for source observations, deterministic decoding, candidate explanations and unresolved inputs.",
+        "Align the original serving SS-RSRP, SS-SINR and throughput values by timestamp and serving identity. Preserve the onset comparison and the later low/high throughput comparison under PCI 236.",
+        "Keep neighbor filtered Tx BRSRP distinct from serving SS-RSRP. Do not substitute neighbor power observations for same-basis serving coverage measurements.",
+        "Retain mechanical and electronic tilt separately. Do not sum them into an asserted total physical angle or derive a coverage radius from tilt, height or vertical beamwidth.",
+        "Preserve the supplied coordinates without calculating site-to-vehicle distance, route length or an overshooting threshold comparison; no frozen distance-calculation method and result reference are supplied.",
+        "List additional inputs needed for a defensible geometric coverage assessment, including confirmed units, applicable antenna-pattern information, installation context, terrain or obstruction context and source-window configuration applicability.",
+        "State which coverage questions remain unresolved and submit the assessment for technical review. Keep any future inspection or measurement as proposed rather than executed."
+      ],
+      "dependencies": [
+        "M-0013:doc:workorder:0008",
+        "M-0013:doc:workorder:0021",
+        "M-0013:doc:workorder:0022"
+      ],
+      "acceptance_criteria": [
+        "Each reported signal or throughput value resolves to the corresponding supplied source sample and serving identity.",
+        "The review includes both observations motivating coverage assessment and observations limiting a simple coverage-only interpretation.",
+        "Raw electronic tilt, decoded electronic tilt, mechanical tilt and derived beamwidth remain separately labeled.",
+        "No unsupported distance calculation, total-tilt formula, far-end classification or overshooting conclusion is introduced.",
+        "Height units and historical configuration applicability remain unresolved where not supplied.",
+        "No physical inspection, antenna adjustment, new measurement or verified coverage cause is claimed."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0003",
+        "S-CELL-0005"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:02:37.000000",
+          "status": "blocked",
+          "note": "Awaiting reviewed serving RF, electronic tilt and beam-scenario inputs. Coverage suitability and geometric interpretation remain unresolved; no field verification is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:02:37.000000",
+          "author": "E02",
+          "text": "A large mechanical angle or a decoded beamwidth is not, by itself, a demonstrated defect. Keep the observed timing and measurement limitations visible rather than turning antenna attributes into a causal conclusion."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed RF timeline and both parameter-decoding reconciliations.",
+        "Prepare the source-bounded coverage assessment and missing-input checklist for human review."
+      ],
+      "related_ticket_ids": [
+        "M-0013:doc:workorder:0008",
+        "M-0013:doc:workorder:0021",
+        "M-0013:doc:workorder:0022"
+      ]
+    },
+    {
+      "ticket_id": "M-0013:doc:workorder:0024",
+      "title": "Request Site and Colocation Clarification",
+      "category": "site_identity_clarification_request",
+      "priority": "medium",
+      "status": "blocked",
+      "created_at": "2025-05-07 11:03:07.000000",
+      "updated_at": "2025-05-07 11:03:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": "E03 — Jordan, Incident coordinator",
+      "assignee": "E06 — Riley, Operations engineer",
+      "responsible_team": "Operations engineer",
+      "affected_cell_keys": [
+        "M-0013:cell:0000570:52",
+        "M-0013:cell:0000570:15",
+        "M-0013:cell:0000285:15",
+        "M-0013:cell:0000255:17",
+        "M-0013:cell:0000285:17",
+        "M-0013:cell:0000570:49"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a read-only site-identity clarification request for the supplied engineering entities and observed directed pairs. Distinguish logical gNodeB identity, recorded coordinates and physical installation location. Retain colocation as unknown until applicable site evidence establishes it.",
+      "observed_facts": [
+        {
+          "text": "The two serving-cell engineering rows share gNodeB ID 0000285 but report different coordinates: Cell ID 15 at longitude 128.143803, latitude 32.612851, and Cell ID 17 at longitude 128.144234, latitude 32.614258. Shared gNodeB identity does not establish physical colocation.",
+          "evidence_refs": [
+            "S-CELL-0003",
+            "S-CELL-0005"
+          ]
+        },
+        {
+          "text": "Three engineering rows share gNodeB ID 0000570. Cell ID 52 reports coordinates 128.147902, 32.619011; Cell ID 15 reports 128.145498, 32.620001; Cell ID 49 reports 128.147902, 32.619015. The source provides no physical site identifier or definition of what each coordinate represents.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0006"
+          ]
+        },
+        {
+          "text": "PCI 240 maps within the supplied snapshot to gNodeB 0000255, Cell ID 17, at coordinates 128.143647, 32.618039. Its different gNodeB identity does not independently establish whether it is physically colocated with another entity.",
+          "evidence_refs": [
+            "S-CELL-0004"
+          ]
+        },
+        {
+          "text": "The neighbor observations include PCI 794 and PCI 618, neither of which has a matching entity in the six-row engineering snapshot. Their physical site relationships remain unresolved.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0004",
+            "S-METRIC-0007",
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A site inventory with explicit installation mappings could resolve physical colocation for the observed pairs. Logical identifiers and coordinate similarity or difference alone are insufficient to assign that status in the current evidence set.",
+          "supporting_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the engineering identity reconciliation and directed neighbor inventory are reviewed, prepare a site-clarification request keyed by all six frozen engineering identities.",
+        "Request physical site identifiers, radio or antenna installation mappings, the meaning and reference point of recorded coordinates, and provenance for those mappings.",
+        "Request effective intervals or other evidence establishing applicability to the original measurement window. Keep a current inventory separate from a verified historical site mapping.",
+        "Prepare a reconciliation checklist for the nine observed directed pairs, distinguishing resolved engineering identities from the unresolved PCIs 794 and 618.",
+        "For PCI 794 and PCI 618, retain null cell keys and request identity clarification using the supplied observation references. Do not assign a physical site from PCI alone.",
+        "Do not classify colocation from shared or different gNodeB IDs, rounded coordinate similarity or unapproved distance calculations. Preserve every original coordinate without correction.",
+        "Keep physical colocation, carrier relationship and configured relation status as separate questions. A site response must not be treated as proof of same-frequency operation or interference.",
+        "Submit the request scope for review and track preparation, submission, receipt and interpretation separately. No site response or field inspection is recorded through this task."
+      ],
+      "dependencies": [
+        "M-0013:doc:workorder:0003",
+        "M-0013:doc:workorder:0010"
+      ],
+      "acceptance_criteria": [
+        "All six supplied engineering identities are covered with unchanged gNodeB and Cell ID strings and original coordinates.",
+        "The request distinguishes logical node identity, physical installation identity and coordinate semantics.",
+        "The nine observed directions are used only as a reconciliation scope, not asserted configured relations.",
+        "PCI 794 and PCI 618 retain unresolved identities and no invented site or cell key.",
+        "Colocation remains unknown until supported site evidence establishes it; no distance threshold or identifier-based shortcut is used.",
+        "No site inspection, retrieval response, coordinate correction, same-frequency conclusion or interference diagnosis is claimed."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:03:07.000000",
+          "status": "blocked",
+          "note": "Awaiting reviewed engineering identities and the directed observation inventory. Physical site mappings remain unknown; no request submission, response or inspection is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:03:07.000000",
+          "author": "E06",
+          "text": "Preserve the coordinate differences as source facts, not errors to repair. Site clarification must establish what those coordinates represent before any physical colocation classification is considered."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed engineering identity crosswalk and directed observation inventory.",
+        "Prepare the site-identity clarification request and unresolved-pair checklist for review."
+      ],
+      "related_ticket_ids": [
+        "M-0013:doc:workorder:0003",
+        "M-0013:doc:workorder:0010"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 22,
+    "batch_end": 24,
+    "review_status": "human_review_pending",
+    "acceptance_basis": "Caller-accepted synthetic draft policy permits this continuation. Automatic acceptance is not human review, task completion or implementation authorization.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0013:doc:workorder:0022",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0006: Beam Scenario; source_case_json.question: supplied scenario-to-vertical-beamwidth mapping",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0013:doc:workorder:0023",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-METRIC-0004 through S-METRIC-0009: serving PCI, SS-RSRP, SS-SINR and throughput; S-CELL-0003 and S-CELL-0005: antenna attributes; supplied case decoding rules",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0013:doc:workorder:0024",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_ref": "S-CELL-0001 through S-CELL-0006: identifiers and coordinates; S-METRIC-0001 through S-METRIC-0010: neighbor observations and snapshot-limited PCI matching",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0013:doc:workorder:0022",
+        "json_path": "$.requested_actions",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=22]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0013:doc:workorder:0023",
+        "json_path": "$.requested_actions",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=23]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0013:doc:workorder:0024",
+        "json_path": "$.requested_actions",
+        "origin": "proposed_workflow",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan[number=24]",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0013:doc:workorder:0022 through M-0013:doc:workorder:0024",
+        "json_path": "$.created_at; $.updated_at; $.status_history; $.work_notes",
+        "origin": "synthetic_workflow_metadata",
+        "source_ref": "Accepted work-order timestamp policy and previous_tail ticket 0021; proposed records continue at 30-second intervals inside the collaboration window",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0013:doc:workorder:0022 through M-0013:doc:workorder:0024",
+        "json_path": "$.requester; $.assignee; $.responsible_team; $.dependencies; $.status",
+        "origin": "proposed_workflow",
+        "source_ref": "Manifest speaker_assignment; accepted work_order_plan entries 22 through 24; pending prerequisite reviews",
+        "assumption_id": null
+      }
+    ],
+    "unknown_fields": [
+      "Source timestamp timezone",
+      "Engineering snapshot effective interval and change history",
+      "Measured antenna patterns and installation-specific coverage geometry",
+      "Height and maximum transmit-power units",
+      "Physical site identifiers, coordinate reference-point definitions and colocation",
+      "Engineering identities and site mappings for PCI 794 and PCI 618",
+      "Carrier frequencies and bandwidths",
+      "Configured neighbor relations and handover permissions",
+      "Mobility measurement events, offsets, hysteresis and time-to-trigger",
+      "Protocol-level mobility procedures and outcomes",
+      "Prerequisite review acceptance and future retrieval availability"
+    ],
+    "derived_rules": [
+      "Apply the supplied Beam Scenario mapping only; all six supplied engineering rows map to vertical beamwidth 6 degrees.",
+      "Preserve raw Digital Tilt 255 and decode it as 6 degrees using the supplied case rule.",
+      "Do not combine mechanical and electronic angles into an asserted total physical tilt.",
+      "Match PCI identities only within the supplied engineering snapshot; retain unresolved keys for PCI 794 and PCI 618.",
+      "The source observations aggregate to nine distinct directed neighbor pairs; observed pairs do not establish configured relations.",
+      "Shared or different gNodeB identities and recorded coordinate proximity do not independently establish physical colocation.",
+      "Keep serving SS-RSRP and neighbor filtered Tx BRSRP distinct.",
+      "No distance calculation, radio interpolation or new measurement is introduced."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      "Exactly three work orders are returned for the requested inclusive range 22 through 24; documents is empty.",
+      "Ticket IDs, titles, assignees and dependency lists follow the accepted plan.",
+      "Creation and update times continue after ticket 0021 and remain before the evidence cutoff.",
+      "All three work orders are blocked pending prerequisite reviews; results, due dates and closure dates remain null.",
+      "Dependency IDs are workflow links, not evidence attachments; attachment_refs remains empty.",
+      "All evidence references resolve to supplied measurement or engineering records.",
+      "All ten source samples and all six engineering rows were considered; none was extended or altered.",
+      "The original answer label is not included in the generated work orders.",
+      "No deferred machine modality or parallel collaboration artifact is used as evidence.",
+      "No completed retrieval, physical inspection, configuration change, validation measurement or repair is invented.",
+      "Human review remains pending."
+    ],
+    "completed_ticket_ids": [],
+    "generated_ticket_ids": [
+      "M-0013:doc:workorder:0022",
+      "M-0013:doc:workorder:0023",
+      "M-0013:doc:workorder:0024"
+    ],
+    "next_ticket_number": 25,
+    "complete": false,
+    "completion_scope": "Requested batch 22 through 24 only. Generated work-order records do not indicate completion of their operational tasks.",
+    "issues": []
+  }
+}

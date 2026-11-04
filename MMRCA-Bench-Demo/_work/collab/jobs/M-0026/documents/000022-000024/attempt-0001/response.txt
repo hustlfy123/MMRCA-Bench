@@ -1,0 +1,640 @@
+{
+  "case_id": "M-0026",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0026:doc:workorder:0022",
+      "title": "Review Transition and Throughput Timing",
+      "category": "temporal_performance_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:06:27.000000",
+      "updated_at": "2025-05-07 11:06:27.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0026:cell:0000277:24",
+        "M-0026:unresolved_serving_pci:210"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:54:03.000000",
+        "end": "2025-05-07 10:54:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a sample-level comparison of throughput before and after the observed serving PCI change. Distinguish the sampled below-threshold sequence from an exact impairment duration, and distinguish temporal association from a protocol-confirmed handover effect.",
+      "observed_facts": [
+        {
+          "text": "The first two samples report serving PCI 990 and MAC DL throughput of 1007.69 and 1012.18 Mbps at 2025-05-07 10:54:03.000000 and 2025-05-07 10:54:04.000000, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002"
+          ]
+        },
+        {
+          "text": "Throughput is below 600 Mbps in four consecutive supplied samples: 383.32 Mbps at 10:54:05, 386.73 Mbps at 10:54:06, 431.36 Mbps at 10:54:07, and 436.8 Mbps at 10:54:08 on 2025-05-07. The first two have serving PCI 990 and the next two have serving PCI 210.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The last sample reporting serving PCI 990 is timestamped 2025-05-07 10:54:06.000000; the next sample reports serving PCI 210 at 2025-05-07 10:54:07.000000. These observations bound a serving PCI change, not an exact protocol event time.",
+          "evidence_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005"
+          ]
+        },
+        {
+          "text": "Serving PCI remains 210 from 2025-05-07 10:54:08.000000 to 2025-05-07 10:54:09.000000 while throughput changes from 436.8 to 1070.15 Mbps. The remaining three samples also retain serving PCI 210 and report 1047.24, 1031.09, and 1018.83 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "A transient mobility-related contribution could be investigated if suitable protocol evidence becomes available. However, below-threshold samples precede the observed serving change, and throughput subsequently exceeds 1000 Mbps without another observed serving PCI change. Timing alone cannot establish a handover-induced impairment.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After threshold and serving-transition reviews, prepare a ten-row sequence retaining exact timestamp, source reference, frozen serving entity key, MAC DL throughput, and strict below-600 Mbps classification.",
+        "Separate the last observed PCI 990 sample and first observed PCI 210 sample from any unknown protocol event time.",
+        "Identify the four consecutive below-threshold samples and their preceding and following above-threshold samples. Do not convert this sampled sequence into an exact continuous impairment duration.",
+        "Compare the low-throughput observations on both sides of the serving change and the subsequent same-serving throughput increase.",
+        "Keep MAC measurement aggregation timing, protocol procedure type, and any interruption duration unknown unless additional evidence is supplied.",
+        "State which temporal observations are compatible with multiple explanations and what identity-linked, time-aligned evidence would be needed to assess a mobility contribution.",
+        "Do not describe the later high-throughput samples as post-fix validation or claim that any operational action caused the increase."
+      ],
+      "dependencies": [
+        "M-0026:doc:workorder:0007",
+        "M-0026:doc:workorder:0019"
+      ],
+      "acceptance_criteria": [
+        "The proposed comparison includes all ten samples in timestamp order with unchanged throughput values and serving keys.",
+        "Exactly four samples are classified as strictly below 600 Mbps, with two observed under each serving PCI.",
+        "The serving-change bounds remain 2025-05-07 10:54:06.000000 and 2025-05-07 10:54:07.000000; no exact transition time is substituted.",
+        "The pre-change low-throughput samples and the same-serving increase between the 10:54:08 and 10:54:09 samples are explicitly retained.",
+        "No continuous outage duration, handover interruption duration, protocol-confirmed outcome, completed fix, or causal performance conclusion is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:06:27.000000",
+          "status": "open",
+          "note": "Temporal comparison proposed; threshold and serving-transition reviews remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:06:27.000000",
+          "author_id": "E04",
+          "text": "Proposed deliverable: a source-linked timing comparison with explicit sampling and causality limits. No protocol trace has been inspected and no interruption duration has been established."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the threshold-verification and serving-transition review inputs.",
+        "Prepare the sample-level temporal comparison without assigning a confirmed mobility effect."
+      ],
+      "related_ticket_ids": [
+        "M-0026:doc:workorder:0007",
+        "M-0026:doc:workorder:0019"
+      ]
+    },
+    {
+      "ticket_id": "M-0026:doc:workorder:0023",
+      "title": "Review Unavailable Load Indicators",
+      "category": "load_evidence_gap_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:06:47.000000",
+      "updated_at": "2025-05-07 11:06:47.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": "Performance analyst",
+      "affected_cell_keys": [
+        "M-0026:cell:0000277:24",
+        "M-0026:unresolved_serving_pci:210"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:54:03.000000",
+        "end": "2025-05-07 10:54:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a register of missing load and capacity context needed to interpret the supplied scheduled RB counts. Keep per-sample reported RB counts separate from utilization, available carrier resources, cell-wide demand, and a network-load classification.",
+      "observed_facts": [
+        {
+          "text": "The prb_utilization_pct field is null in all ten supplied canonical metric records.",
+          "evidence_refs": [
+            "M-0026:metric:000286",
+            "M-0026:metric:000287",
+            "M-0026:metric:000288",
+            "M-0026:metric:000289",
+            "M-0026:metric:000290",
+            "M-0026:metric:000291",
+            "M-0026:metric:000292",
+            "M-0026:metric:000293",
+            "M-0026:metric:000294",
+            "M-0026:metric:000295"
+          ]
+        },
+        {
+          "text": "The supplied DL RB Num (Including 0) values range from 160 to 194. The four below-600 Mbps samples report counts of 165, 160, 178, and 194; these are not utilization percentages.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The six engineering rows do not provide carrier frequency, configured bandwidth, a resource-grid definition, or utilization counters.",
+          "evidence_refs": [
+            "S-CELL-0001",
+            "S-CELL-0002",
+            "S-CELL-0003",
+            "S-CELL-0004",
+            "S-CELL-0005",
+            "S-CELL-0006"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Load or scheduling context could influence throughput, but the supplied evidence cannot establish congestion, spare capacity, or resource starvation. A larger reported RB count does not by itself identify higher throughput or a particular load state.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0006",
+            "S-METRIC-0007"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the scheduled-RB and carrier-request reviews, prepare an evidence-gap register with separate entries for PRB utilization, carrier resource-grid context, scheduling aggregation, cell-wide demand, and traffic-session demand.",
+        "For each entry, record current availability, the definition and scope needed for interpretation, and the proposed source of any future authorized evidence request without asserting that the evidence exists.",
+        "Require any future utilization indicator to retain its numerator, denominator, direction, aggregation interval, cell identity, and clock basis.",
+        "Require any future carrier-capacity assessment to use identity-linked bandwidth and resource-grid information rather than a guessed maximum RB count.",
+        "Distinguish user-specific scheduled resources from cell-wide resource consumption and demand.",
+        "Keep utilization percentages and network-load category unknown. Do not normalize the supplied RB counts against an assumed carrier size.",
+        "Define handling for unavailable historical counters so the gap register can remain useful without generating deferred metrics, alerts, or logs."
+      ],
+      "dependencies": [
+        "M-0026:doc:workorder:0012",
+        "M-0026:doc:workorder:0013"
+      ],
+      "acceptance_criteria": [
+        "The register separately identifies missing utilization, capacity, scheduling-definition, and demand inputs.",
+        "Current PRB utilization remains null and network load remains unknown.",
+        "The supplied RB field retains its including-zero definition and is not relabeled as cell utilization.",
+        "Any future evidence requirements include identity, scope, measurement definition, aggregation interval, and temporal relevance.",
+        "No utilization percentage, congestion finding, spare-capacity estimate, retrieved counter, or load-driven fault is invented.",
+        "The planning deliverable does not depend on generating deferred machine artifacts."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "M-0026:metric:000286",
+        "M-0026:metric:000287",
+        "M-0026:metric:000288",
+        "M-0026:metric:000289",
+        "M-0026:metric:000290",
+        "M-0026:metric:000291",
+        "M-0026:metric:000292",
+        "M-0026:metric:000293",
+        "M-0026:metric:000294",
+        "M-0026:metric:000295",
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0001",
+        "S-CELL-0002",
+        "S-CELL-0003",
+        "S-CELL-0004",
+        "S-CELL-0005",
+        "S-CELL-0006"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:06:47.000000",
+          "status": "open",
+          "note": "Load-evidence gap review proposed; scheduled-RB review and carrier retrieval requirements remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:06:47.000000",
+          "author_id": "E04",
+          "text": "Proposed deliverable: a load-evidence gap register and qualified future input requirements. No utilization calculation, counter retrieval, or congestion assessment has been completed."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await the scheduled-RB review and carrier-request inputs.",
+        "Prepare the evidence-gap register without assigning a load category."
+      ],
+      "related_ticket_ids": [
+        "M-0026:doc:workorder:0012",
+        "M-0026:doc:workorder:0013"
+      ]
+    },
+    {
+      "ticket_id": "M-0026:doc:workorder:0024",
+      "title": "Specify User-Plane Test Metadata Requirements",
+      "category": "test_metadata_request",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 11:07:07.000000",
+      "updated_at": "2025-05-07 11:07:07.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "role": "Drive-test engineer"
+      },
+      "responsible_team": "Drive-test engineer",
+      "affected_cell_keys": [
+        "M-0026:cell:0000277:24",
+        "M-0026:unresolved_serving_pci:210"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:54:03.000000",
+        "end": "2025-05-07 10:54:12.000000",
+        "timezone": null
+      },
+      "issue_description": "Specify the missing device, traffic-session, and test-method metadata needed to interpret the reported MAC DL throughput. Establish requirements for any future authorized metadata request without inventing a device model, application, traffic profile, server, session history, or test setup.",
+      "observed_facts": [
+        {
+          "text": "The supplied metric fields identify timestamps, coordinates, GPS speed, serving and neighbor radio measurements, MAC DL throughput, and DL RB counts. They do not identify the test device, software version, traffic endpoint, traffic generator, protocol, or session identifier.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The below-600 Mbps observations are 383.32, 386.73, 431.36, and 436.8 Mbps at the four timestamps from 2025-05-07 10:54:05.000000 through 2025-05-07 10:54:08.000000.",
+          "evidence_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "The throughput field is labeled PCell Layer2 MAC DL Throughput. The supplied records contain no separate application-goodput measurement or documented traffic-session start and stop events.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0007"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Device capability, traffic demand, session continuity, or test methodology could affect interpretation of the throughput variation. No supplied metadata establishes any such limitation, and the presence of samples above 1000 Mbps does not identify the test setup or exclude transient test-related influences.",
+          "supporting_refs": [
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0007"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After threshold verification, prepare a pending metadata request linked to the supplied source window and relevant test session, if that session can later be identified.",
+        "Specify device model, radio capability, software and test-tool versions, capture configuration, and any available device-state metadata as requested inputs, retaining their present values as unknown.",
+        "Request the traffic method, transport protocol, connection or stream count, configured demand, endpoint context, and documented session start, stop, pause, or restart times where available.",
+        "Request the MAC throughput field definition, aggregation interval, timestamp semantics, and alignment with any future application-level measurements.",
+        "Require provenance and clock-basis information for returned metadata and verify that it applies to this capture rather than a different run.",
+        "Separate requested metadata from observed radio measurements. Do not infer continuous full-buffer demand, a saturated server, a device fault, or a transport limitation.",
+        "Provide an unavailable-metadata response path and retain unresolved items rather than filling them with a conventional drive-test setup.",
+        "Do not schedule or claim a repeat test under this metadata-specification work package."
+      ],
+      "dependencies": [
+        "M-0026:doc:workorder:0007"
+      ],
+      "acceptance_criteria": [
+        "The proposed request covers device, traffic-session, test-method, metric-definition, provenance, and time-alignment requirements.",
+        "All currently unprovided setup values remain unknown; no device, server, protocol, traffic profile, or session identifier is invented.",
+        "MAC DL throughput is not relabeled as application goodput.",
+        "Any future metadata must be linked to this capture and its source window before being used in analysis.",
+        "An explicit handling path exists for unavailable metadata.",
+        "No test-method fault, completed metadata retrieval, executed replay, or validated performance result is asserted."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 11:07:07.000000",
+          "status": "open",
+          "note": "User-plane test metadata requirements proposed; threshold verification remains pending and no metadata retrieval is recorded."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 11:07:07.000000",
+          "author_id": "E01",
+          "text": "Proposed deliverable: a capture-specific metadata request with an unavailable-input handling path. The supplied throughput values do not establish the device, traffic demand, or application behavior."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Await threshold-verification review.",
+        "Prepare the metadata requirements for authorized routing while retaining the test setup as unknown."
+      ],
+      "related_ticket_ids": [
+        "M-0026:doc:workorder:0007"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "segmented-v1",
+    "manifest_version": "v1",
+    "canonical_version": "v1",
+    "plan_version": "v1",
+    "batch_start": 22,
+    "batch_end": 24,
+    "human_review": "pending",
+    "approval_note": "Automatic acceptance permits this synthetic draft only; it does not constitute human approval, implementation authorization, or operational validation.",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0026:doc:workorder:0022",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "assumption_id": null,
+        "note": "Values and timestamps are preserved. Threshold classification and adjacent serving-PCI comparisons are deterministic; no protocol event is inferred."
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0023",
+        "json_path": "$.observed_facts",
+        "origin": "source_and_deterministic_derivation",
+        "source_refs": [
+          "M-0026:metric:000286",
+          "M-0026:metric:000287",
+          "M-0026:metric:000288",
+          "M-0026:metric:000289",
+          "M-0026:metric:000290",
+          "M-0026:metric:000291",
+          "M-0026:metric:000292",
+          "M-0026:metric:000293",
+          "M-0026:metric:000294",
+          "M-0026:metric:000295",
+          "S-CELL-0001",
+          "S-CELL-0002",
+          "S-CELL-0003",
+          "S-CELL-0004",
+          "S-CELL-0005",
+          "S-CELL-0006"
+        ],
+        "assumption_id": null,
+        "note": "Null utilization values, supplied RB counts, and absent engineering fields support the gap register. No load value is synthesized."
+      },
+      {
+        "artifact_id": "M-0026:doc:workorder:0024",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_refs": [
+          "S-METRIC-0001",
+          "S-METRIC-0002",
+          "S-METRIC-0003",
+          "S-METRIC-0004",
+          "S-METRIC-0005",
+          "S-METRIC-0006",
+          "S-METRIC-0007",
+          "S-METRIC-0008",
+          "S-METRIC-0009",
+          "S-METRIC-0010"
+        ],
+        "assumption_id": null,
+        "note": "The supplied field inventory supports the metadata-availability statements; no test setup is inferred."
+      },
+      {
+        "artifact_ids": [
+          "M-0026:doc:workorder:0022",
+          "M-0026:doc:workorder:0023",
+          "M-0026:doc:workorder:0024"
+        ],
+        "json_path": "$",
+        "origin": "authorized_synthetic_workflow",
+        "source_refs": [],
+        "assumption_id": null,
+        "note": "Titles, assignments, dependencies, open status, proposal timestamps, requested actions, and acceptance criteria follow the accepted work-order plan and frozen authoring policy. They are not historical operational events."
+      }
+    ],
+    "unknown_fields": [
+      {
+        "json_path": "$.work_orders[*].data_window.timezone",
+        "reason": "The frozen timeline does not specify a timezone."
+      },
+      {
+        "json_path": "$.work_orders[*].due_at",
+        "reason": "No deadline has been supplied or authorized."
+      },
+      {
+        "json_path": "$.work_orders[*].result",
+        "reason": "The proposed tasks have not been executed; results are not yet available."
+      },
+      {
+        "scope": "M-0026:doc:workorder:0022",
+        "fields": [
+          "exact_transition_time",
+          "protocol_procedure_type",
+          "protocol_outcome",
+          "interruption_duration",
+          "mac_measurement_aggregation_timing"
+        ],
+        "reason": "The source samples do not provide these timing or protocol details."
+      },
+      {
+        "scope": "M-0026:doc:workorder:0023",
+        "fields": [
+          "prb_utilization_pct",
+          "network_load",
+          "frequency",
+          "bandwidth",
+          "resource_grid",
+          "cell_wide_demand"
+        ],
+        "reason": "These inputs are not provided; scheduled RB counts cannot substitute for them."
+      },
+      {
+        "scope": "M-0026:doc:workorder:0024",
+        "fields": [
+          "device_model",
+          "device_software",
+          "test_tool_version",
+          "traffic_protocol",
+          "traffic_demand",
+          "traffic_endpoint",
+          "session_identifier",
+          "session_events",
+          "application_goodput"
+        ],
+        "reason": "No device, session, or test-method metadata is supplied."
+      }
+    ],
+    "derived_rules": [
+      "Classify a supplied sample as below threshold only when MAC DL throughput is strictly less than 600 Mbps.",
+      "Compare adjacent serving PCI fields to identify an observed serving-cell change, not a protocol-confirmed handover.",
+      "Sample timestamps bound observations but do not establish continuous impairment or an exact interruption duration.",
+      "Retain scheduled RB counts separately from PRB utilization and network load.",
+      "Dependency and related-ticket links are workflow references, not evidence of completed predecessor tasks."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope",
+        "result": "Exactly work orders 0022 through 0024 are returned. No base documents or prior work orders are repeated."
+      },
+      {
+        "check": "Continuation",
+        "result": "Identifiers continue from checkpoint 0021. Proposal timestamps continue at twenty-second intervals and remain within the frozen collaboration window and evidence cutoff."
+      },
+      {
+        "check": "Dependency integrity",
+        "result": "Dependencies preserve the accepted plan and point only to earlier same-task work orders. Their completion is not assumed."
+      },
+      {
+        "check": "Evidence integrity",
+        "result": "Evidence references resolve to supplied metric, canonical, or engineering records. No parallel artifacts or deferred machine outputs are cited."
+      },
+      {
+        "check": "Source coverage",
+        "result": "All ten metric samples and all six engineering rows were considered for the requested tasks; no additional observations or entity mappings were introduced."
+      },
+      {
+        "check": "Operational state",
+        "result": "All three work orders remain open with null results and closure times. No retrieval, implementation, validation, or incident closure is claimed."
+      },
+      {
+        "check": "Language and disclosure",
+        "result": "All generated text and keys are English. No source answer labels or answer-derived diagnostic conclusions are included."
+      }
+    ],
+    "completed_ticket_ids": [],
+    "materialized_ticket_ids": [
+      "M-0026:doc:workorder:0022",
+      "M-0026:doc:workorder:0023",
+      "M-0026:doc:workorder:0024"
+    ],
+    "next_ticket_number": 25,
+    "complete": false,
+    "issues": [
+      "Human review remains pending. Materialization denotes draft record generation, not completion of operational work.",
+      "The overall 35-work-order package remains incomplete; this response covers only the requested batch."
+    ]
+  }
+}

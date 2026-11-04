@@ -1,0 +1,568 @@
+{
+  "case_id": "M-0018",
+  "status": "ok",
+  "documents": [],
+  "work_orders": [
+    {
+      "ticket_id": "M-0018:doc:workorder:0004",
+      "title": "Review Route Coordinates and Speed Fields",
+      "category": "drive_test_data_quality",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:51:40.000000",
+      "updated_at": "2025-05-07 10:51:40.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E01",
+        "name": "Alex",
+        "role": "Drive-test engineer"
+      },
+      "responsible_team": "Drive-test engineering",
+      "affected_cell_keys": [
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a source-limited review of recorded route coordinates and GPS speed fields. Identify repeated coordinate values and their interpretation limits without inventing a road name, calculating unsupported distances, or replacing supplied speeds with coordinate-derived estimates.",
+      "observed_facts": [
+        {
+          "text": "The first three samples share longitude 128.145298 and latitude 32.616048 while their supplied GPS speeds are 7, 4, and 20 km/h, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003"
+          ]
+        },
+        {
+          "text": "The last four samples share longitude 128.145319 and latitude 32.616067 while their supplied GPS speeds are 7, 23, 15, and 24 km/h, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "The sample at 2025-05-07 10:46:17.000000 records longitude 128.145304, latitude 32.616059, GPS speed 37 km/h, and MAC DL throughput 403.4 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0005"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Repeated coordinate values alongside differing supplied speeds may limit fine-grained route interpretation. Coordinate reporting precision or acquisition behavior could be relevant, but neither a positioning fault nor its cause is established.",
+          "supporting_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After source reconciliation is accepted, prepare a ten-row ledger retaining each source reference, timestamp, longitude, latitude, and supplied GPS speed.",
+        "Identify repeated coordinate pairs and coordinate changes using the recorded values only.",
+        "Document that repeated coordinates do not independently establish a stationary vehicle or justify overwriting the supplied speed field.",
+        "Record acquisition precision, position update behavior, and speed derivation metadata as unavailable unless supported by identifiable source metadata.",
+        "Keep any request for acquisition metadata pending; do not infer a road name, route length, positioning fault, or coordinate-derived vehicle speed."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 2,
+          "required_output": "Reviewed reconciliation of the ten original samples with their canonical anchors.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The coordinate and speed ledger contains exactly the ten supplied samples with their original timestamp precision and numeric semantics.",
+        "Repeated coordinate pairs are explicitly identified without changing their recorded values.",
+        "Supplied GPS speeds remain separate from coordinate interpretation and are not replaced by inferred speeds.",
+        "No unsupported distance calculation, road identity, or positioning-fault conclusion is included.",
+        "Unavailable acquisition metadata is distinguished from demonstrated data errors."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:51:40.000000",
+          "status": "open",
+          "note": "Coordinate and speed review registered; execution awaits reviewed source reconciliation."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:51:40.000000",
+          "author": "E01",
+          "text": "The proposed ledger is not an existing attachment. Recorded coordinates and GPS speed are retained as separate source fields; repeated positions alone do not demonstrate that the speed measurements are incorrect."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed source reconciliation.",
+        "Prepare the coordinate and speed ledger and submit interpretation limitations for review."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0002"
+      ]
+    },
+    {
+      "ticket_id": "M-0018:doc:workorder:0005",
+      "title": "Identify Samples Below the Throughput Threshold",
+      "category": "throughput_window_review",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:51:41.000000",
+      "updated_at": "2025-05-07 10:51:41.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": "Performance analysis",
+      "affected_cell_keys": [
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a reproducible classification of the ten supplied MAC DL throughput samples against the strict below-600-Mbps review threshold. Preserve the serving identity of each selected sample and distinguish sampled observations from an inferred continuous impairment interval.",
+      "observed_facts": [
+        {
+          "text": "At 2025-05-07 10:46:17.000000 and 2025-05-07 10:46:18.000000, serving PCI 697 reports MAC DL throughput of 403.4 and 376.99 Mbps, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006"
+          ]
+        },
+        {
+          "text": "At 2025-05-07 10:46:19.000000 and 2025-05-07 10:46:20.000000, serving PCI 236 reports MAC DL throughput of 563.13 and 547.59 Mbps, respectively.",
+          "evidence_refs": [
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The other six supplied throughput values are 1027.02, 1166.96, 1136.1, 1090.09, 849.07, and 813.46 Mbps; each is above 600 Mbps.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004",
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        },
+        {
+          "text": "Within the supplied engineering inventory, PCI 697 maps to gNodeB 0000285, Cell 17 and PCI 236 maps to gNodeB 0000285, Cell 15.",
+          "evidence_refs": [
+            "S-CELL-0005",
+            "S-CELL-0003"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "The four consecutive below-threshold samples provide a bounded set for focused analysis, but do not establish continuous impairment between samples, recurrence outside the source window, or a shared technical cause.",
+          "supporting_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ],
+          "counter_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0009"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After source reconciliation is accepted, apply MAC DL throughput < 600 Mbps to all ten supplied samples.",
+        "Prepare a classification ledger containing source reference, timestamp, exact throughput, serving PCI, stable serving-cell key, and threshold classification.",
+        "Identify the first and last below-threshold sample timestamps without treating them as exact impairment onset and clearance times.",
+        "Retain the six nonselected samples as context and record the two observed serving identities among the selected samples.",
+        "Submit the ledger for review before using it as the input to descriptive segmentation."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 2,
+          "required_output": "Reviewed source-to-canonical reconciliation preserving throughput and serving identity fields.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "All ten samples are classified using a strict less-than comparison, not a less-than-or-equal comparison.",
+        "Exactly S-METRIC-0005, S-METRIC-0006, S-METRIC-0007, and S-METRIC-0008 are selected.",
+        "Selected values remain 403.4, 376.99, 563.13, and 547.59 Mbps with their correct timestamps and serving entities.",
+        "The first and last selected timestamps are reported as sample bounds, not verified event boundaries or an exact impairment duration.",
+        "The ledger does not infer a technical cause or a protocol-level handover from the classification."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0003",
+        "S-CELL-0005"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:51:41.000000",
+          "status": "open",
+          "note": "Threshold classification task registered; preparation and acceptance of the classification ledger remain pending."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:51:41.000000",
+          "author": "E04",
+          "text": "The listed source values support the proposed selection rule. Their inclusion here does not represent completion or acceptance of the requested classification ledger. The 600 Mbps threshold is an investigation criterion, not a newly asserted service-level commitment."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed source reconciliation.",
+        "Prepare and submit the ten-sample classification ledger."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0002"
+      ]
+    },
+    {
+      "ticket_id": "M-0018:doc:workorder:0006",
+      "title": "Describe Throughput Before and After the Low-Rate Interval",
+      "category": "descriptive_performance_analysis",
+      "priority": "medium",
+      "status": "open",
+      "created_at": "2025-05-07 10:51:42.000000",
+      "updated_at": "2025-05-07 10:51:42.000000",
+      "due_at": null,
+      "closed_at": null,
+      "requester": {
+        "engineer_id": "E03",
+        "name": "Jordan",
+        "role": "Incident coordinator"
+      },
+      "assignee": {
+        "engineer_id": "E04",
+        "name": "Taylor",
+        "role": "Performance analyst"
+      },
+      "responsible_team": "Performance analysis",
+      "affected_cell_keys": [
+        "M-0018:cell:0000285:17",
+        "M-0018:cell:0000285:15"
+      ],
+      "data_window": {
+        "start": "2025-05-07 10:46:13.000000",
+        "end": "2025-05-07 10:46:22.000000",
+        "timezone": null
+      },
+      "issue_description": "Prepare a descriptive segmentation of throughput before, during, and after the supplied below-threshold sample sequence. Keep the comparison within the original ten samples and prevent later higher readings from being presented as verified repair, sustained recovery, or a matched-condition comparison between cells.",
+      "observed_facts": [
+        {
+          "text": "The four initial samples from 2025-05-07 10:46:13.000000 through 2025-05-07 10:46:16.000000 report 1027.02, 1166.96, 1136.1, and 1090.09 Mbps while PCI 697 is serving.",
+          "evidence_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0004"
+          ]
+        },
+        {
+          "text": "The next four samples report 403.4, 376.99, 563.13, and 547.59 Mbps. The first two use serving PCI 697 and the next two use serving PCI 236.",
+          "evidence_refs": [
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008"
+          ]
+        },
+        {
+          "text": "The final two samples at 2025-05-07 10:46:21.000000 and 2025-05-07 10:46:22.000000 report 849.07 and 813.46 Mbps while PCI 236 is serving.",
+          "evidence_refs": [
+            "S-METRIC-0009",
+            "S-METRIC-0010"
+          ]
+        }
+      ],
+      "working_hypotheses": [
+        {
+          "description": "Temporal segmentation may help organize subsequent radio, mobility, resource, and test-context reviews. It does not establish that the serving-cell change caused the throughput variation or that any intervention produced the later higher readings.",
+          "supporting_refs": [
+            "S-METRIC-0004",
+            "S-METRIC-0005",
+            "S-METRIC-0006",
+            "S-METRIC-0007",
+            "S-METRIC-0008",
+            "S-METRIC-0009"
+          ],
+          "counter_refs": [
+            "S-METRIC-0001",
+            "S-METRIC-0002",
+            "S-METRIC-0003",
+            "S-METRIC-0010"
+          ],
+          "confidence": "tentative"
+        }
+      ],
+      "requested_actions": [
+        "After the threshold classification is reviewed, define three descriptive groups: the four preceding samples, the four below-threshold samples, and the two subsequent samples.",
+        "Prepare a segment table with sample count, timestamp bounds, individual throughput values, serving identities, and source references.",
+        "If summary statistics are included, calculate them only from the explicitly listed samples and document the formula and rounding.",
+        "Annotate the sampled serving-cell change between 10:46:18.000000 and 10:46:19.000000 without assigning an exact protocol-event time or outcome.",
+        "State that unequal segment sizes, changing serving identity, and unavailable matched test conditions prevent an isolated cell-performance or intervention-effect conclusion.",
+        "Submit the descriptive comparison for review without extrapolating beyond the source window."
+      ],
+      "dependencies": [
+        {
+          "ticket_number": 5,
+          "required_output": "Reviewed ten-sample throughput classification ledger and selected sample bounds.",
+          "state": "pending"
+        }
+      ],
+      "acceptance_criteria": [
+        "The three groups contain four, four, and two samples, respectively, and together cover exactly the ten supplied samples.",
+        "Each throughput value and serving identity remains traceable to a supplied source record.",
+        "Segment timestamp bounds describe observations rather than continuous monitoring coverage.",
+        "Any summary statistic is reproducible from the listed source values and does not imply statistical significance.",
+        "Later above-threshold samples are not described as verified repair, sustained recovery, or post-change validation.",
+        "No simultaneous neighbor throughput, exact handover procedure, or causal effect of the serving-cell change is inferred."
+      ],
+      "attachment_refs": [],
+      "evidence_refs": [
+        "S-METRIC-0001",
+        "S-METRIC-0002",
+        "S-METRIC-0003",
+        "S-METRIC-0004",
+        "S-METRIC-0005",
+        "S-METRIC-0006",
+        "S-METRIC-0007",
+        "S-METRIC-0008",
+        "S-METRIC-0009",
+        "S-METRIC-0010",
+        "S-CELL-0003",
+        "S-CELL-0005"
+      ],
+      "status_history": [
+        {
+          "time": "2025-05-07 10:51:42.000000",
+          "status": "open",
+          "note": "Descriptive segmentation task registered; execution awaits review of the threshold classification."
+        }
+      ],
+      "work_notes": [
+        {
+          "time": "2025-05-07 10:51:42.000000",
+          "author": "E04",
+          "text": "Before and after refer only to sample ordering within the supplied observation window. No operational intervention or post-change measurement is established, and the proposed segment table is not an existing attachment."
+        }
+      ],
+      "result": null,
+      "next_actions": [
+        "Obtain the reviewed threshold classification ledger.",
+        "Prepare the source-referenced segment table and submit its interpretation limits for review."
+      ],
+      "related_ticket_ids": [
+        "M-0018:doc:workorder:0005"
+      ]
+    }
+  ],
+  "author_sidecar": {
+    "generation_mode": "work_orders",
+    "plan_version": "v1",
+    "batch_start": 4,
+    "batch_end": 6,
+    "approval_status": "caller_accepted_synthetic_draft",
+    "human_review": "pending",
+    "field_provenance": [
+      {
+        "artifact_id": "M-0018:doc:workorder:0004",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: timestamps, longitude, latitude, GPS speed and throughput",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0005",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: throughput and serving PCI; S-CELL-0003 and S-CELL-0005: entity identifiers",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0005",
+        "json_path": "$.acceptance_criteria",
+        "origin": "deterministic_derivation",
+        "source_ref": "Strict throughput < 600 Mbps comparison applied to S-METRIC-0001 through S-METRIC-0010",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0006",
+        "json_path": "$.observed_facts",
+        "origin": "source",
+        "source_ref": "S-METRIC-0001 through S-METRIC-0010: timestamp order, throughput and serving PCI",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0006",
+        "json_path": "$.requested_actions",
+        "origin": "synthetic_plan",
+        "source_ref": "accepted_plan.author_sidecar.work_order_plan.tickets[number=6]; source-limited segmentation into sample groups 1-4, 5-8 and 9-10",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0004",
+        "json_path": "$.created_at",
+        "origin": "synthetic_plan",
+        "source_ref": "Manifest collaboration window; continuation after previous_tail ticket 0003",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0005",
+        "json_path": "$.created_at",
+        "origin": "synthetic_plan",
+        "source_ref": "Manifest collaboration window; sequential administrative registration",
+        "assumption_id": null
+      },
+      {
+        "artifact_id": "M-0018:doc:workorder:0006",
+        "json_path": "$.created_at",
+        "origin": "synthetic_plan",
+        "source_ref": "Manifest collaboration window; sequential administrative registration",
+        "assumption_id": null
+      }
+    ],
+    "workflow_provenance": {
+      "artifact_ids": [
+        "M-0018:doc:workorder:0004",
+        "M-0018:doc:workorder:0005",
+        "M-0018:doc:workorder:0006"
+      ],
+      "origin": "synthetic_plan",
+      "source_ref": "Accepted work-order plan entries 4-6, manifest speaker_assignment and collaboration_policy",
+      "fields": [
+        "title",
+        "category",
+        "priority",
+        "status",
+        "requester",
+        "assignee",
+        "responsible_team",
+        "requested_actions",
+        "dependencies",
+        "acceptance_criteria",
+        "status_history",
+        "work_notes",
+        "next_actions"
+      ],
+      "note": "Administrative timestamps, assignments and workflow text represent proposed work packages, not historical operational activity. Priority is a review scheduling choice, not measured outage severity."
+    },
+    "unknown_fields": [
+      "Source timezone and acquisition clock accuracy",
+      "Coordinate acquisition precision, update behavior and speed derivation metadata",
+      "Exact impairment onset, clearance and continuity between samples",
+      "Matched-condition throughput comparison between cells",
+      "Protocol-level mobility procedure, exact event timing and outcome",
+      "Carrier frequency, bandwidth, mobility parameters and configuration effective intervals",
+      "PRB utilization and network load",
+      "Task execution results, acceptance records and closure times"
+    ],
+    "derived_rules": [
+      "Retain repeated coordinate pairs without substituting coordinate-derived speeds.",
+      "A strict MAC DL throughput < 600 Mbps comparison selects source samples 0005 through 0008.",
+      "Descriptive segmentation partitions the ten samples into preceding samples 0001-0004, below-threshold samples 0005-0008 and subsequent samples 0009-0010.",
+      "The change between the serving PCI values in samples 0006 and 0007 establishes only a sampled serving-cell change.",
+      "Stable serving identities are resolved within the supplied engineering inventory; PCI is not treated as a globally unique identifier."
+    ],
+    "synthetic_assumptions_used": [],
+    "unresolved_pre_registered_refs": [],
+    "consistency_checks": [
+      {
+        "check": "Batch scope and continuity",
+        "status": "passed",
+        "note": "Exactly work orders 0004-0006 are emitted. No preceding tickets or base documents are repeated."
+      },
+      {
+        "check": "Plan and assignment alignment",
+        "status": "passed",
+        "note": "Titles, assignees and dependencies follow accepted plan entries 4-6. All personnel come from the frozen assignment."
+      },
+      {
+        "check": "Reference integrity",
+        "status": "passed",
+        "note": "Evidence references resolve to supplied source records. Workflow links point only to prior ticket 0002 or ticket 0005 materialized in this batch; they are not presented as completed deliverables."
+      },
+      {
+        "check": "Temporal boundaries",
+        "status": "passed",
+        "note": "Administrative timestamps follow the previous batch and fall within the collaboration window before the evidence cutoff. Measurement scope remains the original ten-sample window."
+      },
+      {
+        "check": "Execution boundaries",
+        "status": "passed",
+        "note": "All tasks remain open with pending dependencies, null results and null closure times. No retrieval, implementation, verification or repair is asserted."
+      },
+      {
+        "check": "Measurement and disclosure boundaries",
+        "status": "passed",
+        "note": "No new observations, unsupported distance calculations, PRB utilization estimates, protocol events, answer labels or causal conclusions are introduced."
+      }
+    ],
+    "materialized_ticket_ids": [
+      "M-0018:doc:workorder:0004",
+      "M-0018:doc:workorder:0005",
+      "M-0018:doc:workorder:0006"
+    ],
+    "completed_ticket_ids": [],
+    "next_ticket_number": 7,
+    "complete": false,
+    "issues": [
+      "Human review remains pending; automatic acceptance authorizes a synthetic draft only.",
+      "Work-order materialization does not mean operational task completion.",
+      "Work orders 0007-0035 remain outside this requested batch."
+    ]
+  }
+}
